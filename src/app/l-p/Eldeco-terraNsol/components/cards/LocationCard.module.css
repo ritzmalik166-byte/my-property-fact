@@ -1,0 +1,144 @@
+/* map frame — keeps the Figma slot: 714×320 (mobile 220), r12, 1px border, clip */
+.map {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 1px solid var(--ets-border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #efe7d9; /* shown while the map loads */
+}
+.mapFrame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Locked map — stylised blurred "map" + call to action; whole area opens the enquiry popup */
+.mapLocked {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  background: #efe7d9;
+  cursor: pointer;
+  overflow: hidden;
+}
+.mapLockedBg {
+  position: absolute;
+  inset: -20px;
+  background:
+    linear-gradient(115deg, transparent 46%, rgba(255, 255, 255, 0.9) 46.5%, rgba(255, 255, 255, 0.9) 49%, transparent 49.5%),
+    linear-gradient(25deg, transparent 60%, rgba(255, 255, 255, 0.8) 60.5%, rgba(255, 255, 255, 0.8) 62.5%, transparent 63%),
+    linear-gradient(160deg, transparent 30%, rgba(226, 176, 74, 0.55) 30.5%, rgba(226, 176, 74, 0.55) 32%, transparent 32.5%),
+    radial-gradient(circle at 22% 30%, rgba(146, 186, 128, 0.55) 0 14%, transparent 15%),
+    radial-gradient(circle at 78% 72%, rgba(146, 186, 128, 0.5) 0 12%, transparent 13%),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.04) 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.04) 0 1px, transparent 1px 36px),
+    #ece3d3;
+  filter: blur(3px);
+  transform: scale(1.04);
+}
+.mapLockedPanel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  max-width: 340px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 12px 32px rgba(51, 64, 51, 0.18);
+  text-align: center;
+}
+.mapLockedPin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(226, 176, 74, 0.18);
+}
+.mapLockedTitle {
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 700;
+  color: var(--ets-text);
+}
+.mapLockedText {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ets-muted);
+}
+.mapLockedCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  margin-top: 4px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: var(--ets-gradient);
+  box-shadow: var(--ets-shadow-btn);
+  color: var(--ets-black);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.address {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.addressLabel {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--ets-text);
+}
+
+.divider {
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--ets-border);
+  opacity: 1;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 23:902 mobile — map 220, only "Book a Site Visit" (full width) */
+@media (max-width: 767px) {
+  .map {
+    height: 220px;
+  }
+  .mapLockedPanel {
+    padding: 14px 16px;
+    gap: 6px;
+  }
+  .mapLockedTitle {
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .mapLockedCta {
+    height: 40px;
+  }
+  .ctas .cta {
+    width: 100%;
+  }
+  .ctas .directions {
+    display: none;
+  }
+}

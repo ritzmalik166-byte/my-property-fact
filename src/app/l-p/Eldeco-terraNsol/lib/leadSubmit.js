@@ -1,6 +1,8 @@
-import { normalizeIndianPhone, validateLeadFields } from "@/lib/leadValidation";
+import { normalizePhone, validateLead } from "./validation";
 import {
   CRM_API_KEY,
+  ELDECO_CRM_ENDPOINT,
+  ELDECO_CRM_PROJECT,
   CRM_ENDPOINT,
   CRM_PROJECT,
   CRM_TIMEOUT_MS,
@@ -92,25 +94,25 @@ function nowInIndia() {
 
 export class LeadValidationError extends Error {
   constructor(fieldErrors) {
-    super(fieldErrors.name || fieldErrors.phone || fieldErrors.email || "Please check your details.");
+    super(
+      fieldErrors.name || fieldErrors.phone || fieldErrors.email || fieldErrors.message || "Please check your details.",
+    );
     this.name = "LeadValidationError";
     this.fieldErrors = fieldErrors;
   }
 }
 
-/** Validate a form's name / phone / email. Returns cleaned values or throws LeadValidationError. */
+/** Validate a form's name / phone / email / message. Returns cleaned values or throws LeadValidationError. */
 export function readLeadForm(form) {
   const data = new FormData(form);
   const lead = {
     name: String(data.get("name") ?? "").trim().replace(/\s+/g, " "),
-    phone: normalizeIndianPhone(String(data.get("phone") ?? "")),
+    phone: normalizePhone(String(data.get("phone") ?? "")),
     email: String(data.get("email") ?? "").trim().toLowerCase(),
-    message: String(data.get("message") ?? "").trim(),
+    message: String(data.get("message") ?? "").trim().replace(/\s+/g, " "),
   };
-  const check = validateLeadFields(lead);
-  if (!check.isValid) {
-    throw new LeadValidationError({ name: check.name, phone: check.phone, email: check.email });
-  }
+  const { errors, isValid } = validateLead(lead);
+  if (!isValid) throw new LeadValidationError(errors);
   return lead;
 }
 
@@ -146,6 +148,45 @@ async function sendToCrm(payload) {
 }
 
 /**
+ * Eldeco CRM (4erealty) via the server route /api/crm-lead — same call the
+ * Echoes of Eden page uses. Lead fields + message (remark) + UTM tags (fld1–4).
+ */
+async function sendToEldecoCrm(lead, tracking, remark) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), CRM_TIMEOUT_MS);
+  try {
+    const response = await fetch(ELDECO_CRM_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      signal: controller.signal,
+      body: JSON.stringify({
+        mob: lead.phone,
+        email: lead.email,
+        name: lead.name,
+        project: ELDECO_CRM_PROJECT,
+        remark,
+        url: `${window.location.host}${window.location.pathname}`,
+        uniqueId: `${Date.now()}${Math.floor(Math.random() * 9000 + 1000)}`,
+        fld1: tracking.utm_source ?? "",
+        fld2: tracking.utm_campaign ?? "",
+        fld3: tracking.utm_medium ?? "",
+        fld4: tracking.utm_term ?? "",
+      }),
+    });
+    if (response.ok) return;
+    const result = await response.json().catch(() => ({}));
+    throw new Error(result.error ?? "Could not submit to CRM. Please try again.");
+  } catch (error) {
+    if (error.name === "AbortError") throw new Error("The request took too long. Please try again.");
+    if (error instanceof TypeError) throw new Error("Network error — please check your connection and try again.");
+    throw error;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
  * Google Sheet backup via Apps Script. `no-cors` → the response is opaque, so this
  * never blocks or fails the visitor's submission. `keepalive` lets it finish even
  * though the page redirects to the thank-you page right after.
@@ -164,7 +205,9 @@ function sendToGoogleSheet(row) {
 
 /**
  * Submit one lead from a form on this page.
- * @param {HTMLFormElement} form   needs inputs named name / phone / email (+ optional message)
+ * Sends to both CRMs in parallel (RMW CRM + Eldeco CRM). The visitor sees success
+ * if at least one CRM accepted the lead; both results go to the Google Sheet.
+ * @param {HTMLFormElement} form   inputs named name / phone / email (+ optional message)
  * @param {string} formName        which form it came from (shown in the CRM + sheet)
  * @throws LeadValidationError | Error — message is safe to show to the visitor
  */
@@ -172,12 +215,13 @@ export async function submitLead(form, formName) {
   const lead = readLeadForm(form);
   const tracking = readTracking();
   const { date, time } = nowInIndia();
+  const remark = lead.message ? `${lead.message} (${formName})` : `Enquiry via ${formName}`;
 
   const common = {
     name: lead.name,
     phone: lead.phone,
     email: lead.email,
-    message: lead.message || formName,
+    message: lead.message,
     project: CRM_PROJECT,
     form_name: formName,
     page_url: window.location.href,
@@ -186,16 +230,20 @@ export async function submitLead(form, formName) {
     ...tracking,
   };
 
-  let crmStatus = "success";
-  try {
-    await sendToCrm({ api_key: CRM_API_KEY, ...common });
-  } catch (error) {
-    crmStatus = `failed: ${error.message}`;
-    // still record the attempt in the sheet, then surface the error
-    await sendToGoogleSheet({ ...common, date, time, crm_status: crmStatus });
-    throw error;
-  }
+  const [rmw, eldeco] = await Promise.allSettled([
+    sendToCrm({ api_key: CRM_API_KEY, ...common, message: remark }),
+    sendToEldecoCrm(lead, tracking, remark),
+  ]);
+
+  const status = (r) => (r.status === "fulfilled" ? "success" : `failed: ${r.reason?.message ?? r.reason}`);
+  const crmStatus = `RMW: ${status(rmw)} | Eldeco: ${status(eldeco)}`;
+  if (rmw.status === "rejected") console.error("RMW CRM:", rmw.reason);
+  if (eldeco.status === "rejected") console.error("Eldeco CRM:", eldeco.reason);
 
   await sendToGoogleSheet({ ...common, date, time, crm_status: crmStatus });
+
+  if (rmw.status === "rejected" && eldeco.status === "rejected") {
+    throw rmw.reason instanceof Error ? rmw.reason : new Error("We couldn't submit your details. Please try again.");
+  }
   return { ok: true };
 }
