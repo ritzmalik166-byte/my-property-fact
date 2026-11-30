@@ -17,7 +17,7 @@ export const CRM_PROJECT = "Eldeco Terra & Sol (l-p)";
 
 /** Eldeco CRM (4erealty) — proxied through the Next.js route src/app/api/crm-lead. */
 export const ELDECO_CRM_ENDPOINT = "/api/crm-lead";
-export const ELDECO_CRM_PROJECT = "Eldeco-terraNsol";
+export const ELDECO_CRM_PROJECT = "Eldeco Terra N Sol";
 
 /**
  * Google Apps Script web-app URL (ends in /exec).
