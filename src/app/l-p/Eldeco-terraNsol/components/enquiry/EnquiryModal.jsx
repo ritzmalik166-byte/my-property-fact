@@ -6,7 +6,7 @@ import { startPageScroll, stopPageScroll } from "../motion/lenisStore";
 import styles from "./EnquiryModal.module.css";
 
 /** Popup version of the enquiry form, opened by every "Get Price / Unlock / Request" CTA. */
-export default function EnquiryModal({ open, onClose, title, submitLabel, source }) {
+export default function EnquiryModal({ open, onClose, title, submitLabel, source, returnTo }) {
   const dialogRef = useRef(null);
 
   useEffect(() => {
@@ -50,6 +50,7 @@ export default function EnquiryModal({ open, onClose, title, submitLabel, source
           submitLabel={submitLabel}
           source={`Popup — ${source}`}
           idPrefix="ets-modal"
+          returnTo={returnTo}
           className={styles.form}
         />
       </div>

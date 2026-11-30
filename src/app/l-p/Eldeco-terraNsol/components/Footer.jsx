@@ -1,9 +1,8 @@
 import Image from "next/image";
-import Button from "./ui/Button";
 import Icon from "./ui/Icon";
 import EnquiryButton from "./enquiry/EnquiryButton";
 import { icons, images } from "../assets";
-import { DISCLAIMER, FOOTER_LINKS, PHONE_DISPLAY, PHONE_TEL, RERA } from "../data/content";
+import { DISCLAIMER, FOOTER_LINKS, RERA } from "../data/content";
 import styles from "./Footer.module.css";
 
 /** 06 Footer — desktop 23:596, mobile 23:970. */
@@ -21,10 +20,6 @@ export default function Footer() {
             <Icon src={icons.pinGold18} size={18} />
             Sector 80, Gurugram, Haryana
           </p>
-          <a href={PHONE_TEL} className={styles.contact}>
-            <Icon src={icons.phoneGold18} size={18} />
-            {PHONE_DISPLAY}
-          </a>
         </div>
 
         <nav className={`${styles.links} ets-d`} aria-label="Quick links">
@@ -50,9 +45,16 @@ export default function Footer() {
           <EnquiryButton arrow full>
             Get Exclusive Price
           </EnquiryButton>
-          <Button href={PHONE_TEL} variant="ghost" icon={icons.phoneGold20} full>
-            Tap To Call
-          </Button>
+          <EnquiryButton
+            variant="ghost"
+            icon={icons.phoneGold20}
+            full
+            title="Get a Call"
+            submitLabel="Get a Call"
+            source="Footer — Get a Call"
+          >
+            Get a Call
+          </EnquiryButton>
         </div>
       </div>
 

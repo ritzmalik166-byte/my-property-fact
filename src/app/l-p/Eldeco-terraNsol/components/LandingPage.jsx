@@ -27,7 +27,7 @@ import styles from "./LandingPage.module.css";
  * Eldeco Terra & Sol — v6 landing page.
  * Section order follows "Desktop / 1440 (v6)" (23:162); below 1024px it follows
  * "Mobile / 390 (v6)" (23:659): the enquiry form moves under the hero and the
- * sidebar is replaced by the fixed Call / Enquire bar.
+ * sidebar is replaced by the fixed Call / Enquire bar (both open the enquiry popup).
  */
 export default function LandingPage() {
   return (

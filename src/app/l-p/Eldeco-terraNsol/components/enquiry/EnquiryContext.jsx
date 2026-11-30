@@ -14,6 +14,7 @@ export function EnquiryProvider({ children }) {
       title: options.title ?? "Get Exclusive Price from Developer",
       submitLabel: options.submitLabel ?? "Get Exclusive Price",
       source: options.source ?? options.title ?? "Popup",
+      returnTo: options.returnTo ?? "",
     });
   }, []);
   const close = useCallback(() => setState(null), []);

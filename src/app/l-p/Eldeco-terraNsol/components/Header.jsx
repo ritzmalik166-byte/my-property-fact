@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Icon from "./ui/Icon";
 import { icons, images } from "../assets";
-import { HEADER_NAV, PHONE_DISPLAY, PHONE_TEL } from "../data/content";
+import { HEADER_NAV } from "../data/content";
+import { useEnquiry } from "./enquiry/EnquiryContext";
 import { getLenis } from "./motion/lenisStore";
 import styles from "./Header.module.css";
 
@@ -35,6 +36,7 @@ const SCROLL_THRESHOLD = 8;
  */
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { openEnquiry } = useEnquiry();
   const [hidden, setHidden] = useState(false);
   const headerRef = useRef(null);
 
@@ -108,17 +110,20 @@ export default function Header() {
         </nav>
 
         <div className={styles.actions}>
-          <a href={PHONE_TEL} className={styles.phone}>
-            <Icon src={icons.phoneBronze18} size={18} />
-            <span>{PHONE_DISPLAY}</span>
-          </a>
           <span className={styles.rera}>HARERA/20/2026</span>
         </div>
 
         <div className={styles.mobileActions}>
-          <a href={PHONE_TEL} className={`ets-water ${styles.callButton}`} aria-label={`Call ${PHONE_DISPLAY}`}>
+          <button
+            type="button"
+            className={`ets-water ${styles.callButton}`}
+            aria-label="Request a call back"
+            onClick={() =>
+              openEnquiry({ title: "Request a Call Back", submitLabel: "Request Call Back", source: "Header — Call button" })
+            }
+          >
             <Icon src={icons.phoneDark22} size={22} />
-          </a>
+          </button>
           <button
             type="button"
             className={`${styles.menuButton} ${menuOpen ? styles.menuButtonOpen : ""}`}
