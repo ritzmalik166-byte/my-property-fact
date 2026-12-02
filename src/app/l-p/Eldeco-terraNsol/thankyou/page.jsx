@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Script from "next/script";
 import { useEffect, useState } from "react";
 import { BASE_PATH } from "../config/paths";
 import { RETURN_SECTIONS } from "../lib/leadUnlock";
@@ -28,6 +29,27 @@ export default function ThankYouPage() {
   }, [secondsLeft, backHref]);
 
   return (
+    <>
+      {/* Google tag (gtag.js) - Google Ads */}
+      <Script src="https://www.googletagmanager.com/gtag/js?id=AW-17892647835" strategy="afterInteractive" />
+      {/* Event snippet for Eldeco Terra & Sol Submit lead form conversion page */}
+      <Script
+        id="gtag-ets-submit-lead-conversion"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'AW-17892647835');
+            gtag('event', 'conversion', {
+              'send_to': 'AW-17892647835/R2h7CIDYta0cEJvH8NNC',
+              'value': 0.0,
+              'currency': 'INR'
+            });
+          `,
+        }}
+      />
     <main className={styles.page}>
       <div className={styles.card}>
         <Image src={images.logo} alt="Eldeco Terra & Sol" className={styles.logo} priority />
@@ -48,5 +70,6 @@ export default function ThankYouPage() {
         </a>
       </div>
     </main>
+    </>
   );
 }
