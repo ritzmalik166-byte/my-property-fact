@@ -3816,3 +3816,49 @@ ul {
     font-size: 14px;
   }
 }
+
+/* ---------- Header spacing ---------- */
+.header-links.header-links--spaced {
+  gap: clamp(18px, 2vw, 34px);
+}
+
+/* ---------- Dubai button (classic) ---------- */
+.header-dubai-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border: 1px solid #d4af6a;
+  border-radius: 999px;
+  color: #f3dfb1 !important;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none !important;
+  white-space: nowrap;
+  background: transparent;
+  transition: background .2s ease, color .2s ease;
+}
+
+.header-dubai-cta:hover,
+.header-dubai-cta.is-active {
+  color: #1d1406 !important;
+  background: #d4af6a;
+}
+
+.header-dubai-cta__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.header-dubai-cta--mobile {
+  margin: 4px 0 8px;
+  color: #8a6a2f !important;
+}
+
+/* Keep Dubai right after Contact, including the homepage's reordered menu */
+.header-links .header-nav-dubai {
+  order: 7;
+}

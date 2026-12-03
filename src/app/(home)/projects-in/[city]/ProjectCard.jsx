@@ -7,7 +7,7 @@ function text(value) {
 }
 
 /** Prices come from the API in crore, e.g. "3.73" -> ₹3.73 Cr. */
-function formatPrice(value) {
+export function formatPrice(value) {
   const raw = text(value);
   if (!raw || /request/i.test(raw)) return "Price on request";
   if (/[a-z]/i.test(raw)) return raw.startsWith("₹") ? raw : `₹${raw}`;
@@ -18,7 +18,7 @@ function formatPrice(value) {
 }
 
 /** "Studio Apartments-373 sq.ft, 1 BHK-753 sq.ft, 3 BHK-1496 sq.ft" -> "Studio · 1–3 BHK" */
-function summarizeConfiguration(value) {
+export function summarizeConfiguration(value) {
   const raw = text(value);
   if (!raw) return "";
 

@@ -1083,7 +1083,7 @@ const isProjectTypeRoute =
           </div>
           <nav className="d-none d-lg-flex flex-grow-1 justify-content-end align-items-center">
             <div className={`menu position-relative${isHomePage ? " header-home-ss__menu" : ""}`}>
-              <ul className="d-flex gap-5 m-0 align-items-center header-links list-unstyled fw-bold">
+              <ul className="d-flex m-0 align-items-center header-links header-links--spaced list-unstyled fw-bold">
                 <li
                   className={`hasChild header-nav-cities${isNavDropdownDismissed ? " nav-dropdown-dismissed" : ""}`}
                   onMouseEnter={() => {
@@ -1648,6 +1648,16 @@ const isProjectTypeRoute =
                     {isHomePage ? "Contact" : "Contact Us"}
                   </Link>
                 </li>
+                <li className="header-nav-dubai">
+                  <Link
+                    href="/projects-in-dubai"
+                    className={`header-dubai-cta${pathname === "/projects-in-dubai" ? " is-active" : ""}`}
+                    title="Explore projects in Dubai"
+                  >
+                    <span className="header-dubai-cta__dot" aria-hidden="true" />
+                    Dubai
+                  </Link>
+                </li>
               </ul>
             </div>
             {isHomePage ? (
@@ -2136,6 +2146,17 @@ const isProjectTypeRoute =
             </div>
             <div className="smallMenuList">
               <ul className="list-inline list-unstyled">
+                <li>
+                  <Link
+                    className="text-decoration-none header-dubai-cta header-dubai-cta--mobile"
+                    href="/projects-in-dubai"
+                    onClick={openMenu}
+                    title="Explore projects in Dubai"
+                  >
+                    <span className="header-dubai-cta__dot" aria-hidden="true" />
+                    Projects in Dubai
+                  </Link>
+                </li>
                 <li>
                   <Link
                     className="text-decoration-none"

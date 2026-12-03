@@ -2,16 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fetchAllProjects, fetchBuilderData } from "@/app/_global_components/masterFunction";
-import DreamPropertySection from "@/app/(home)/components/home/dream-project/DreamPropertySection";
 import { slimProjectForListing } from "@/lib/slimProjectListing";
 import AbroadProjectsClient from "./AbroadProjectsClient";
 import PopularBuilders from "./sections/PopularBuilders";
 import RecommendedProjects from "./sections/RecommendedProjects";
 import SellRentSection from "./sections/SellRentSection";
+import WhyInvest from "./sections/WhyInvest";
+import { AreaTiles, BuyingSteps, DeveloperMarquee, FeaturedLaunches } from "./sections/DubaiShowcase";
+import { formatPrice } from "./ProjectCard";
 import { pickPopularBuilders, pickRecommendedProjects } from "./sections/sectionData";
-import "@/app/(home)/components/home/dream-project/DreamPropertySection.css";
 import "./abroad-projects.css";
 import "./sections/sections.css";
+import "./dubai-premium.css";
 
 // Public URL is /projects-in-{slug}; next.config.js rewrites it to this route.
 
@@ -161,18 +163,53 @@ export default async function AbroadProjectsPage({ params }) {
   const newLaunchCount = projects.filter((p) => /new\s*launch/i.test(p.projectStatusName || "")).length;
   const showCountry = countryShort && !isCountryPage;
 
+  const priceOf = (p) => {
+    const n = Number.parseFloat(String(p.projectPrice ?? "").replace(/,/g, ""));
+    return Number.isFinite(n) && n > 0 ? n : null;
+  };
+  const prices = projects.map(priceOf).filter((n) => n !== null);
+  const startingFrom = prices.length ? formatPrice(String(Math.min(...prices))) : null;
+
+  const developers = [...new Set(projects.map((p) => String(p.builderName || "").trim()).filter(Boolean))];
+
+  const byNewest = [...projects].sort(
+    (a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime(),
+  );
+  const featured = [
+    ...byNewest.filter((p) => /new\s*launch/i.test(p.projectStatusName || "")),
+    ...byNewest.filter((p) => !/new\s*launch/i.test(p.projectStatusName || "")),
+  ].slice(0, 5).map(slimProjectForListing);
+
+  const areaMap = new Map();
+  for (const p of projects) {
+    const name = String(p.projectLocality || "").trim();
+    if (!name) continue;
+    const entry = areaMap.get(name) || { name, count: 0, cover: slimProjectForListing(p), min: null };
+    entry.count += 1;
+    const price = priceOf(p);
+    if (price !== null && (entry.min === null || price < entry.min)) entry.min = price;
+    areaMap.set(name, entry);
+  }
+  const areas = [...areaMap.values()]
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+    .slice(0, 8)
+    .map(({ min, ...area }) => ({ ...area, from: min !== null ? formatPrice(String(min)) : null }));
+
+  const isUae = countryShort === "UAE";
+
   return (
-    <main className="abroad-page" id="primary-content">
-      <section className="abroad-hero">
+    <main className="abroad-page dx-page" id="primary-content">
+      <section className="dx-hero">
         <Image
           src="/static/banners/uae-projects-banner.webp"
           alt=""
           fill
           priority
           sizes="100vw"
-          className="abroad-hero__bg"
+          className="dx-hero__bg"
         />
-        <div className="abroad-container abroad-hero__inner">
+        <div className="dx-hero__veil" aria-hidden="true" />
+        <div className="abroad-container dx-hero__inner">
           <nav className="abroad-crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span aria-hidden="true">/</span>
@@ -181,49 +218,93 @@ export default async function AbroadProjectsPage({ params }) {
             <span aria-current="page">{countryName || placeName}</span>
           </nav>
 
-          <div className="abroad-eyebrow">International Collection </div>
+          <div className="dx-hero__badge">
+            <span className="dx-hero__pulse" aria-hidden="true" />
+            {newLaunchCount} new launches live now
+          </div>
 
           <h1>
-            Projects in <span>{placeName}</span>
-            {showCountry ? <> &amp; across the {countryShort}</> : null}
+            Own a piece of <span>{placeName}</span>
+            {showCountry ? <small> Projects across the {countryShort}</small> : null}
           </h1>
 
-          <p className="abroad-hero__description">
-            Handpicked residential and commercial developments from leading developers
-            {countryName ? ` across ${countryName}` : ` in ${placeName}`}. Compare
-            locations, configurations and starting prices in one place.
+          <p className="dx-hero__description">
+            Handpicked off-plan and ready homes from {developerCount} leading developers
+            {countryName ? ` across ${countryName}` : ` in ${placeName}`}
+            {startingFrom ? `, starting from ${startingFrom}` : ""}. Verified details, payment plans and
+            expert guidance in one place.
           </p>
 
-          <dl className="abroad-hero__stats">
-            <div className="abroad-stat">
+          <div className="dx-hero__ctas">
+            <a href="#ap-results" className="abroad-btn abroad-btn--gold">Explore {projects.length} projects</a>
+            <Link href="/contact-us" className="abroad-btn abroad-btn--ghost">Talk to a Dubai expert</Link>
+          </div>
+
+          <dl className="dx-hero__stats">
+            <div>
               <dt>Projects</dt>
               <dd>{projects.length}</dd>
             </div>
-            <div className="abroad-stat">
-              <dt>{countryShort === "UAE" ? "Emirates" : "Cities"}</dt>
+            <div>
+              <dt>{isUae ? "Emirates" : "Cities"}</dt>
               <dd>{cityCount}</dd>
             </div>
-            <div className="abroad-stat">
+            <div>
               <dt>Developers</dt>
               <dd>{developerCount}</dd>
             </div>
-            <div className="abroad-stat">
-              <dt>New Launches</dt>
-              <dd>{newLaunchCount}</dd>
-            </div>
+            {startingFrom ? (
+              <div>
+                <dt>Starting from</dt>
+                <dd>{startingFrom}</dd>
+              </div>
+            ) : null}
           </dl>
+        </div>
+        <a href="#dx-featured" className="dx-hero__scroll" aria-label="Scroll to featured projects">
+          <span />
+        </a>
+      </section>
+
+      <DeveloperMarquee developers={developers} />
+
+      <div id="dx-featured">
+        <FeaturedLaunches projects={featured} placeName={placeName} />
+      </div>
+
+      <AreaTiles areas={areas} placeName={placeName} />
+
+      <section className="abroad-listing dx-listing">
+        <div className="abroad-container">
+          <div className="dx-head">
+            <div>
+              <div className="abroad-eyebrow">All projects</div>
+              <h2>
+                Browse every project in <span>{placeName}</span>
+              </h2>
+            </div>
+          </div>
+          <AbroadProjectsClient projects={listingProjects} />
         </div>
       </section>
 
-      <section className="abroad-listing">
-        <div className="abroad-container">
-          <AbroadProjectsClient projects={listingProjects} />
+      {isUae ? <WhyInvest placeName={placeName} /> : null}
+
+      {isUae ? <BuyingSteps /> : null}
+
+      <section className="ap-cta-band">
+        <div className="abroad-container ap-cta-band__inner">
+          <div>
+            <div className="abroad-eyebrow">Personal guidance</div>
+            <h2>Not sure which {placeName} project fits you?</h2>
+            <p>Get a shortlist, payment plans and site-visit help from our international property experts.</p>
+          </div>
+          <Link href="/contact-us" className="abroad-btn abroad-btn--gold">Get expert advice</Link>
         </div>
       </section>
 
       <RecommendedProjects projects={recommendedProjects} />
       <PopularBuilders builders={popularBuilders} localLabel={countryShort} />
-      <DreamPropertySection title="Explore Real Estate in Popular Indian Cities" className="ap-cities" />
       <SellRentSection />
     </main>
   );
