@@ -956,3 +956,72 @@
     transform: none;
   }
 }
+
+/* =====================================================================
+   Simple bold banner (current Dubai layout)
+   ===================================================================== */
+.dx-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(300px, 30vw, 420px);
+  padding: 64px 0;
+  color: #fff;
+  background: var(--ap-night);
+  overflow: hidden;
+}
+
+.dx-banner__bg {
+  object-fit: cover;
+  object-position: 75% center;
+}
+
+.dx-banner__veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(5, 12, 9, .88) 0%, rgba(5, 12, 9, .55) 50%, rgba(5, 12, 9, .15) 100%);
+}
+
+.dx-banner__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.dx-banner .abroad-crumbs {
+  margin-bottom: 18px;
+}
+
+.dx-banner h1 {
+  margin: 0 0 14px;
+  font-family: var(--mpf-font-display), Georgia, serif;
+  font-size: clamp(40px, 5.2vw, 76px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+
+.dx-banner h1 span {
+  color: #e2c48e;
+}
+
+.dx-banner p {
+  margin: 0;
+  max-width: 560px;
+  font-size: clamp(15px, 1.2vw, 18px);
+  font-weight: 500;
+  color: rgba(255, 255, 255, .78);
+}
+
+.dx-page .dx-listing {
+  padding: 40px 0 80px;
+}
+
+/* Bolder cards */
+.dx-page .ap-card__title {
+  font-weight: 700;
+}
+
+.dx-page .ap-card__price {
+  font-weight: 800;
+}
