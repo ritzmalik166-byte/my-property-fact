@@ -6,7 +6,7 @@ export default function MobileEnquiry() {
   return (
     <section className={styles.section} aria-label="Get exclusive price">
       <div className={styles.inner}>
-        <EnquiryForm idPrefix="ets-hero" showCallRow source="Hero form — Get Exclusive Price" />
+        <EnquiryForm idPrefix="ets-hero" source="Hero form — Get Exclusive Price" />
       </div>
     </section>
   );

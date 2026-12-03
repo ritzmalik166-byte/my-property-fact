@@ -621,6 +621,8 @@ module.exports = {
       if (res.ok) {
         projectsData = coerceArray(await res.json());
         for (const p of projectsData) {
+          // Unpublished projects ("Publish Project" off in admin) return 404 on the site, so never list them.
+          if (p?.status === false) continue;
           const slug = toPathSlug(p?.slugURL || p?.slugUrl);
           if (slug) pushLoc(`/${slug}`);
         }

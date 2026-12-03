@@ -1,9 +1,7 @@
-import Button from "./ui/Button";
 import Icon from "./ui/Icon";
 import EnquiryForm from "./enquiry/EnquiryForm";
-import { EnquiryTrigger } from "./enquiry/EnquiryButton";
+import EnquiryButton, { EnquiryTrigger } from "./enquiry/EnquiryButton";
 import { icons } from "../assets";
-import { PHONE_TEL, WHATSAPP_URL } from "../data/content";
 import styles from "./Sidebar.module.css";
 
 /** Sidebar (sticky) 23:560 — enquiry form, "Prefer to talk?" and the brochure card. Desktop only. */
@@ -19,12 +17,15 @@ export default function Sidebar() {
             Speak to an Eldeco Terra &amp; Sol expert about prices, availability and site visits.
           </p>
           <div className={styles.talkButtons}>
-            <Button href={PHONE_TEL} icon={icons.phoneDark20} className={styles.talkButton}>
-              Call Now
-            </Button>
-            <Button href={WHATSAPP_URL} variant="outline" icon={icons.whatsappBronze} className={styles.talkButton}>
-              WhatsApp
-            </Button>
+            <EnquiryButton
+              icon={icons.phoneDark20}
+              className={styles.talkButton}
+              title="Get a Call Back"
+              submitLabel="Get a Call Back"
+              source="Sidebar — Get a Call Back"
+            >
+              Get a Call Back
+            </EnquiryButton>
           </div>
         </div>
 

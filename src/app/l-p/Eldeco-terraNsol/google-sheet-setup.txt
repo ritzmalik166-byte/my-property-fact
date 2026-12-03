@@ -1,5 +1,5 @@
 =====================================================================
- ELDECO TERRA & SOL (/l-p/Eldeco-terra&sol) — GOOGLE SHEET LEAD SETUP
+ ELDECO TERRA & SOL (/l-p/Eldeco-terraNsol) — GOOGLE SHEET LEAD SETUP
 =====================================================================
 
 Every form on the landing page (sidebar form, mobile hero form, final
@@ -13,8 +13,8 @@ Every form on the landing page (sidebar form, mobile hero form, final
 Leads are written to the sheet even when the CRM rejects them; the
 "CRM Status" column tells you which ones reached the CRM.
 
-Code that sends the data:  src/app/l-p/Eldeco-terra&sol/lib/leadSubmit.js
-URL / keys config:         src/app/l-p/Eldeco-terra&sol/config/leads.js
+Code that sends the data:  src/app/l-p/Eldeco-terraNsol/lib/leadSubmit.js
+URL / keys config:         src/app/l-p/Eldeco-terraNsol/config/leads.js
 
 
 ---------------------------------------------------------------------
@@ -35,7 +35,7 @@ The script creates this header row automatically on the first lead
   H  | Form          | Sidebar — Get Exclusive Price | form_name
   I  | Project       | Eldeco Terra & Sol (l-p)      | project
   J  | CRM Status    | success  /  failed: <reason>  | crm_status
-  K  | Page URL      | https://…/l-p/Eldeco-terra&sol?utm_source=google | page_url
+  K  | Page URL      | https://…/l-p/Eldeco-terraNsol?utm_source=google | page_url
   L  | Landing Page  | first page of the visit       | landing_page
   M  | Referrer      | https://www.google.com/       | referrer
   N  | UTM Source    | google                        | utm_source
@@ -68,7 +68,7 @@ leading digits are never lost.
        Who has access:  Anyone
     Click Deploy and COPY the "Web app URL" (ends with /exec).
  f) Put the URL in the site, ONE of:
-       • src/app/l-p/Eldeco-terra&sol/config/leads.js
+       • src/app/l-p/Eldeco-terraNsol/config/leads.js
            export const GOOGLE_SHEET_WEB_APP_URL = "https://script.google.com/macros/s/XXXX/exec";
        • or an environment variable (then rebuild / restart):
            NEXT_PUBLIC_ETS_LEADS_SHEET_URL=https://script.google.com/macros/s/XXXX/exec
@@ -218,7 +218,7 @@ function json_(obj) {
      mobile, valid email) — errors show under each field
    • while sending: every field + the button are disabled, the button
      shows a spinner and "Submitting…" (no double submits)
-   • CRM success → "Redirecting…" → /l-p/Eldeco-terra&sol/thankyou
+   • CRM success → "Redirecting…" → /l-p/Eldeco-terraNsol/thankyou
    • CRM error / timeout (15 s) / no internet → message above the
      consent text, form unlocks so they can try again
    • gclid / UTM tags from the ad URL are remembered for 90 days

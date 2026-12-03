@@ -21,42 +21,6 @@
   box-shadow: var(--ets-shadow-float);
 }
 
-/*
-  WhatsApp brand button: #25D366 fill, white border + glyph.
-  Hover / press / focus: white water fills it, border + glyph turn WhatsApp green.
-*/
-.fabWhatsapp {
-  --ets-water-color: #ffffff;
-  color: #ffffff; /* glyph colour */
-  background: #25d366;
-  border-color: #ffffff;
-  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
-}
-.whatsappIcon {
-  display: block;
-  width: 26px;
-  height: 26px;
-  background-color: currentColor;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: contain;
-  mask-size: contain;
-}
-/* beats the shared .ets-water rules (which turn labels white) */
-.fabWhatsapp:global(.ets-water):active,
-.fabWhatsapp:global(.ets-water):focus-visible {
-  color: #25d366 !important;
-  border-color: #25d366 !important;
-}
-@media (hover: hover) {
-  .fabWhatsapp:global(.ets-water):hover {
-    color: #25d366 !important;
-    border-color: #25d366 !important;
-  }
-}
-
 /* 1024–1439: the page gutter is narrower than the 60px buttons, so they would sit on
    the sticky enquiry form — make them 48px and tuck them into the gutter. */
 @media (min-width: 1024px) and (max-width: 1439px) {
@@ -68,8 +32,7 @@
     width: 48px;
     height: 48px;
   }
-  .fab img,
-  .fab .whatsappIcon {
+  .fab img {
     width: 22px !important;
     height: 22px !important;
   }
@@ -83,8 +46,7 @@
     width: 44px;
     height: 44px;
   }
-  .fab img,
-  .fab .whatsappIcon {
+  .fab img {
     width: 20px !important;
     height: 20px !important;
   }

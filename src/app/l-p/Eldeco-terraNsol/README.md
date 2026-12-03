@@ -1,4 +1,4 @@
-# /l-p/Eldeco-terra&sol — Eldeco Terra & Sol (v6)
+# /l-p/Eldeco-terraNsol — Eldeco Terra & Sol (v6)
 
 Built from Figma file `H36LWEBD7Tr4SrlnY18Rzu`:
 `Desktop / 1440 (v6)` (node 23:162) and `Mobile / 390 (v6)` (node 23:659).

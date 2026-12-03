@@ -7,11 +7,7 @@
   (desktop / mobile) and is rendered with <Responsive />.
 */
 
-export const PHONE_DISPLAY = "+91-9770708080";
-export const PHONE_TEL = "tel:+919770708080";
-export const WHATSAPP_URL =
-  "https://wa.me/919770708080?text=" +
-  encodeURIComponent("Hi, I am interested in Eldeco Terra & Sol, Sector 80 Gurugram.");
+/* No phone number / WhatsApp link on this landing page — all contact goes through the enquiry form. */
 export const DIRECTIONS_URL =
   "https://www.google.com/maps/search/?api=1&query=" +
   encodeURIComponent("Eldeco Terra & Sol, Sector 80, Gurugram, Haryana");

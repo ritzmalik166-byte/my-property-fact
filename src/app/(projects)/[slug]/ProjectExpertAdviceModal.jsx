@@ -44,9 +44,21 @@ import "./projectExpertAdviceModal.css";
 
 
 
-const PLACEHOLDER_EMAIL = "social@mypropertyfact.com";
 
 
+
+function validateName(value) {
+  const v = String(value || "").trim();
+  if (!v) return "Please enter your name";
+  if (v.length < 2) return "Name is too short";
+  return "";
+}
+
+function validateEmail(value) {
+  const v = String(value || "").trim();
+  if (!v) return "Please enter your email";
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "Please enter a valid email";
+}
 
 function maskPhone(phone) {
 
@@ -71,6 +83,14 @@ export default function ProjectExpertAdviceModal({
 }) {
 
   const pathname = usePathname();
+
+  const [name, setName] = useState("");
+
+  const [email, setEmail] = useState("");
+
+  const [nameError, setNameError] = useState("");
+
+  const [emailError, setEmailError] = useState("");
 
   const [phone, setPhone] = useState("");
 
@@ -100,6 +120,14 @@ export default function ProjectExpertAdviceModal({
 
 
   const resetState = useCallback(() => {
+
+    setName("");
+
+    setEmail("");
+
+    setNameError("");
+
+    setEmailError("");
 
     setPhone("");
 
@@ -169,15 +197,15 @@ export default function ProjectExpertAdviceModal({
 
         id: 0,
 
-        name: "Expert Advice",
+        name: name.trim() || "Expert Advice",
 
-        email: PLACEHOLDER_EMAIL,
+        email: email.trim(),
 
         phone: normalizedPhone,
 
-        message: `Verified mobile enquiry for expert property advice on ${projectName}. User opted to continue on WhatsApp.`,
+        message: `Verified mobile enquiry for expert property advice on ${projectName}. User opted to continue on WhatsApp. (Lead type: Expert Advice)`,
 
-        enquiryFrom: `Expert Property Advice - ${projectName}`,
+        enquiryFrom: `${projectName} - Expert Advice`,
 
         projectLink: projectUrl,
 
@@ -236,7 +264,7 @@ export default function ProjectExpertAdviceModal({
 
     }
 
-  }, [phone, projectDetail, projectName, pathname]);
+  }, [name, email, phone, projectDetail, projectName, pathname]);
 
 
 
@@ -275,6 +303,22 @@ export default function ProjectExpertAdviceModal({
   const handleSendOtp = async (event) => {
 
     event?.preventDefault();
+
+    const nErr = validateName(name);
+
+    const eErr = validateEmail(email);
+
+    setNameError(nErr);
+
+    setEmailError(eErr);
+
+    if (nErr || eErr) {
+
+      toast.error(nErr || eErr);
+
+      return;
+
+    }
 
     const error = validateLeadPhone(phone);
 
@@ -443,7 +487,7 @@ export default function ProjectExpertAdviceModal({
 
             <p className="pd3-expert-advice-modal__subtitle">
 
-              Enter your mobile number to connect on WhatsApp
+              Enter your details to connect on WhatsApp
 
               about {projectName}.
 
@@ -489,6 +533,50 @@ export default function ProjectExpertAdviceModal({
 
           >
 
+            <label className="pd3-expert-advice-label" htmlFor="pd3-expert-name">
+              Name
+            </label>
+            <input
+              id="pd3-expert-name"
+              type="text"
+              name="name"
+              className={`pd3-expert-advice-input ${nameError ? "is-invalid" : ""}`}
+              placeholder="Enter name"
+              value={name}
+              onChange={(e) => {
+                setName(e.target.value);
+                if (nameError) setNameError("");
+              }}
+              onBlur={() => setNameError(validateName(name))}
+              autoComplete="name"
+              required
+            />
+            {nameError ? (
+              <p className="pd3-expert-advice-error" role="alert">{nameError}</p>
+            ) : null}
+
+            <label className="pd3-expert-advice-label" htmlFor="pd3-expert-email">
+              Email
+            </label>
+            <input
+              id="pd3-expert-email"
+              type="email"
+              name="email"
+              className={`pd3-expert-advice-input ${emailError ? "is-invalid" : ""}`}
+              placeholder="Enter email"
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                if (emailError) setEmailError("");
+              }}
+              onBlur={() => setEmailError(validateEmail(email))}
+              autoComplete="email"
+              required
+            />
+            {emailError ? (
+              <p className="pd3-expert-advice-error" role="alert">{emailError}</p>
+            ) : null}
+
             <label className="pd3-expert-advice-label" htmlFor="pd3-expert-phone">
 
               Mobile Number
@@ -505,7 +593,7 @@ export default function ProjectExpertAdviceModal({
 
               className={`pd3-expert-advice-input ${phoneError ? "is-invalid" : ""}`}
 
-              placeholder="+91 00000 00000"
+              placeholder="Enter phone number"
 
               value={phone}
 
