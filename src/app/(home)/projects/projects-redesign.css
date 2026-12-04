@@ -2940,6 +2940,44 @@
 
 .listing-seo-content__body table {
   border-collapse: collapse;
+  /* admin editor saves fixed widths; always span the full content width */
+  width: 100% !important;
+  max-width: 100%;
+  height: auto !important;
+  table-layout: auto;
+  margin: 16px 0;
+}
+
+.listing-seo-content__body table colgroup col {
+  width: auto !important;
+}
+
+.listing-seo-content__body table td,
+.listing-seo-content__body table th {
+  width: auto !important;
+  height: auto !important;
+  vertical-align: top;
+}
+
+.listing-seo-content__body table tr:first-child td,
+.listing-seo-content__body table th {
+  background: #f3f7f5;
+  color: #0d5834;
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  /* narrow screens: let the table scroll sideways instead of crushing columns */
+  .listing-seo-content__body table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .listing-seo-content__body table td,
+  .listing-seo-content__body table th {
+    min-width: 140px;
+  }
 }
 
 .listing-seo-content__body table td,
