@@ -8,11 +8,13 @@ export function splitLuxuryPrice(value) {
   const hasOnwards = /onwards/i.test(raw);
   const stripped = raw.replace(/\s*onwards\.?\s*/gi, "").trim();
 
+  // text prices (e.g. Dubai "AED 1.2M"): a real amount always reads "*  Onwards"
   if (/[a-zA-Z]/.test(stripped.replace(/cr|lakh|lac/gi, ""))) {
+    const isAmount = /\d/.test(stripped);
     return {
       kicker: "Starting Price",
-      amount: stripped,
-      suffix: hasOnwards ? "Onwards" : "",
+      amount: isAmount && !stripped.endsWith("*") ? `${stripped}*` : stripped,
+      suffix: isAmount || hasOnwards ? "Onwards" : "",
     };
   }
 

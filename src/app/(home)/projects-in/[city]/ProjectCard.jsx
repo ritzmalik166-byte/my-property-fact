@@ -119,7 +119,20 @@ export default function ProjectCard({ project, currency = "INR", aedToInr = 0 })
           <div className="ap-card__footer">
             <div className="ap-card__meta">
               {configuration ? <span className="ap-card__config">{configuration}</span> : null}
-              <strong className="ap-card__price">{formatPrice(project.projectPrice, currency, aedToInr)}</strong>
+              {(() => {
+                const price = formatPrice(project.projectPrice, currency, aedToInr);
+                const onwards = !/request/i.test(price);
+                return (
+                  <strong className="ap-card__price">
+                    {price}
+                    {onwards ? (
+                      <>
+                        * <span className="ap-card__onwards">Onwards</span>
+                      </>
+                    ) : null}
+                  </strong>
+                );
+              })()}
             </div>
             <span className="ap-card__arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

@@ -36,6 +36,7 @@ import {
 const HOME_SSR_CARD_LIMIT = 6;
 const HOME_FEATURED_TAB_LIMIT = 6;
 const HOME_MARQUEE_LOGO_LIMIT = 16;
+const HOME_MARQUEE_PINNED_SLUGS = ["gygy-group"];
 
 const HOME_NCR_LABEL = "Delhi NCR";
 const SHOW_FEATURED_PROPERTIES = false;
@@ -204,10 +205,17 @@ export default async function HomePage() {
     limit: HOME_SSR_CARD_LIMIT,
   });
 
-  const topDevelopersMarqueeItems = buildTopDevelopersMarqueeItems(buildersRes).slice(
-    0,
-    HOME_MARQUEE_LOGO_LIMIT,
+  // pinned developers always make the marquee, even when they sit past the logo limit
+  const allMarqueeItems = buildTopDevelopersMarqueeItems(buildersRes);
+  const pinnedMarqueeItems = allMarqueeItems.filter((item) =>
+    HOME_MARQUEE_PINNED_SLUGS.includes(String(item.href || "").replace("/builder/", "")),
   );
+  const topDevelopersMarqueeItems = [
+    ...allMarqueeItems
+      .filter((item) => !pinnedMarqueeItems.includes(item))
+      .slice(0, HOME_MARQUEE_LOGO_LIMIT - pinnedMarqueeItems.length),
+    ...pinnedMarqueeItems,
+  ];
 
   const slimResidential = slimProjectListForListing(residentialProjects);
   const slimCommercial = slimProjectListForListing(commercialProjects);

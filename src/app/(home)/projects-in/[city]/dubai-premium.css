@@ -1025,3 +1025,9 @@
 .dx-page .ap-card__price {
   font-weight: 800;
 }
+.ap-card__onwards {
+  font-size: 0.62em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0.75;
+}

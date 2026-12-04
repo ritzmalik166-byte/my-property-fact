@@ -51,7 +51,14 @@ function BentoCard({ project, large }) {
         <h3>{name}</h3>
         <div className="dx-bento__meta">
           {config ? <span>{config}</span> : null}
-          <strong>{formatPrice(project.projectPrice)}</strong>
+          <strong>
+            {formatPrice(project.projectPrice)}
+            {/request/i.test(formatPrice(project.projectPrice)) ? null : (
+              <>
+                * <span className="ap-card__onwards">Onwards</span>
+              </>
+            )}
+          </strong>
         </div>
       </div>
       <span className="dx-bento__go" aria-hidden="true">
