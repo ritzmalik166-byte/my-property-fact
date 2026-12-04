@@ -3816,3 +3816,46 @@ ul {
     font-size: 14px;
   }
 }
+
+/* ---------- Header spacing ---------- */
+.header-links.header-links--spaced {
+  gap: clamp(18px, 2vw, 34px);
+}
+
+/* ---------- Dubai bar in the location dropdown ---------- */
+.mpf-location-intl-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 12px 12px;
+  padding: 12px 14px;
+  border: 1px solid #e6d3ab;
+  border-radius: 12px;
+  color: #1d1406 !important;
+  text-decoration: none !important;
+  background: linear-gradient(135deg, #fbf5e8 0%, #f3e4c3 100%);
+  transition: border-color .2s ease, background .2s ease;
+}
+
+.mpf-location-intl-bar:hover {
+  border-color: #c9a35e;
+  background: linear-gradient(135deg, #f8ecd2 0%, #ecd6a6 100%);
+}
+
+.mpf-location-intl-bar__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.2;
+}
+
+.mpf-location-intl-bar__copy strong {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mpf-location-intl-bar__copy small {
+  font-size: 12px;
+  color: #8a6a2f;
+}

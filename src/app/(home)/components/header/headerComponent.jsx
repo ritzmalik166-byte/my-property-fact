@@ -937,6 +937,20 @@ const isProjectTypeRoute =
           );
         })}
       </div>
+      <div className="mpf-location-dropdown-label">International</div>
+      <Link
+        href="/projects-in-dubai"
+        className="mpf-location-intl-bar"
+        onClick={() => setShowLocationMenu(false)}
+      >
+        <span className="mpf-location-intl-bar__copy">
+          <strong>Dubai</strong>
+          <small>Projects across the UAE</small>
+        </span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m9 6 6 6-6 6" />
+        </svg>
+      </Link>
     </>
   );
 
@@ -1083,7 +1097,7 @@ const isProjectTypeRoute =
           </div>
           <nav className="d-none d-lg-flex flex-grow-1 justify-content-end align-items-center">
             <div className={`menu position-relative${isHomePage ? " header-home-ss__menu" : ""}`}>
-              <ul className="d-flex gap-5 m-0 align-items-center header-links list-unstyled fw-bold">
+              <ul className="d-flex m-0 align-items-center header-links header-links--spaced list-unstyled fw-bold">
                 <li
                   className={`hasChild header-nav-cities${isNavDropdownDismissed ? " nav-dropdown-dismissed" : ""}`}
                   onMouseEnter={() => {

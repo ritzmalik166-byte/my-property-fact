@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useSiteData } from "@/app/_global_components/contexts/SiteDataContext";
 import { getHubListingProjects } from "@/lib/listingProjectsViewConfig";
@@ -102,6 +103,8 @@ function renderCityList(cities, category, prefix, generateSlugFn) {
 }
 
 export default function FooterCityLinksSection({ cityList: cityListProp, className = "" }) {
+  const pathname = usePathname() || "";
+  const isAbroadPage = pathname.startsWith("/projects-in-") || pathname.startsWith("/projects-in/");
   const { cityList: contextCityList = [], projectList = [] } = useSiteData();
   const [isMounted, setIsMounted] = useState(false);
 
@@ -156,6 +159,8 @@ export default function FooterCityLinksSection({ cityList: cityListProp, classNa
     [safeCityList, projectList],
   );
 
+  // India city links don't belong on the international (Dubai etc.) listing pages.
+  if (isAbroadPage) return null;
   if (!safeCityList.length) return null;
 
   return (
