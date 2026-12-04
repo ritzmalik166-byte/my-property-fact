@@ -32,6 +32,24 @@ function formatSlug(slug) {
     .join(" ");
 }
 
+// Used only if the live rate service is unreachable (approx. Dec 2026).
+const FALLBACK_AED_TO_INR = 25.3;
+
+/** Live 1 AED -> INR rate, refreshed hourly. */
+async function fetchAedToInr() {
+  try {
+    const res = await fetch("https://open.er-api.com/v6/latest/AED", { next: { revalidate: 3600 } });
+    if (res.ok) {
+      const data = await res.json();
+      const rate = Number(data?.rates?.INR);
+      if (Number.isFinite(rate) && rate > 0) return { rate, live: true };
+    }
+  } catch (error) {
+    console.error("Error fetching AED/INR rate:", error);
+  }
+  return { rate: FALLBACK_AED_TO_INR, live: false };
+}
+
 /** City name (lowercase) -> { cityName, stateName, countryName }, built from state/get-all. */
 async function fetchGeoIndex() {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
@@ -141,7 +159,7 @@ export async function generateMetadata({ params }) {
 export default async function AbroadProjectsPage({ params }) {
   const { city } = await params;
   const slug = city.toLowerCase();
-  const { projects, placeName, countryName } = await resolvePageData(slug);
+  const [{ projects, placeName, countryName }, fx] = await Promise.all([resolvePageData(slug), fetchAedToInr()]);
 
   if (!projects.length && !countryName) notFound();
 
@@ -184,7 +202,12 @@ export default async function AbroadProjectsPage({ params }) {
 
       <section className="abroad-listing dx-listing">
         <div className="abroad-container">
-          <AbroadProjectsClient projects={listingProjects} />
+          <AbroadProjectsClient
+            projects={listingProjects}
+            aedToInr={fx.rate}
+            rateIsLive={fx.live}
+            defaultCurrency={/united arab emirates|uae/i.test(countryName) ? "AED" : "INR"}
+          />
         </div>
       </section>
     </main>

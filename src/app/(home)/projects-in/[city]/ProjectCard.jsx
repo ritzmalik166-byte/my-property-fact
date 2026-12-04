@@ -7,14 +7,39 @@ function text(value) {
 }
 
 /** Prices come from the API in crore, e.g. "3.73" -> ₹3.73 Cr. */
-export function formatPrice(value) {
+export function formatPrice(value, currency = "INR", aedToInr = 0) {
   const raw = text(value);
   if (!raw || /request/i.test(raw)) return "Price on request";
   if (/[a-z]/i.test(raw)) return raw.startsWith("₹") ? raw : `₹${raw}`;
   const number = Number.parseFloat(raw.replace(/,/g, ""));
   if (!Number.isFinite(number) || number <= 0) return "Price on request";
+  if (currency === "AED" && aedToInr > 0) return formatAed((number * 1e7) / aedToInr);
   if (number < 1) return `₹${Math.round(number * 100)} L`;
   return `₹${Number(number.toFixed(2))} Cr`;
+}
+
+/** 1850000 -> "AED 1.85M", 920000 -> "AED 920K" */
+export function formatAed(amount) {
+  if (amount >= 1e6) return `AED ${Number((amount / 1e6).toFixed(2))}M`;
+  if (amount >= 1e3) return `AED ${Math.round(amount / 1e3)}K`;
+  return `AED ${Math.round(amount)}`;
+}
+
+/** "Studio-373 sq.ft, 1 BHK-753 sq.ft, 3 BHK" -> ["Studio", "1 BHK", "3 BHK"] */
+export function configurationTypes(value) {
+  const types = new Set();
+  for (const part of text(value).split(",")) {
+    const label = part.split(/-|\d[\d,.]*\s*sq/i)[0].trim();
+    if (!label) continue;
+    const bhk = label.match(/(\d+)\s*(?:BHK|BR|bed)/i);
+    if (bhk) types.add(`${Number(bhk[1])} BHK`);
+    else if (/studio/i.test(label)) types.add("Studio");
+    else if (/penthouse/i.test(label)) types.add("Penthouse");
+    else if (/town\s*house/i.test(label)) types.add("Townhouse");
+    else if (/villa/i.test(label)) types.add("Villa");
+    else if (/duplex/i.test(label)) types.add("Duplex");
+  }
+  return [...types];
 }
 
 /** "Studio Apartments-373 sq.ft, 1 BHK-753 sq.ft, 3 BHK-1496 sq.ft" -> "Studio · 1–3 BHK" */
@@ -60,7 +85,7 @@ function statusTone(status) {
   return "default";
 }
 
-export default function ProjectCard({ project }) {
+export default function ProjectCard({ project, currency = "INR", aedToInr = 0 }) {
   const name = text(project.projectName) || "Untitled Project";
   const slug = text(project.slugURL || project.slugUrl);
   const status = text(project.projectStatusName);
@@ -94,7 +119,7 @@ export default function ProjectCard({ project }) {
           <div className="ap-card__footer">
             <div className="ap-card__meta">
               {configuration ? <span className="ap-card__config">{configuration}</span> : null}
-              <strong className="ap-card__price">{formatPrice(project.projectPrice)}</strong>
+              <strong className="ap-card__price">{formatPrice(project.projectPrice, currency, aedToInr)}</strong>
             </div>
             <span className="ap-card__arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

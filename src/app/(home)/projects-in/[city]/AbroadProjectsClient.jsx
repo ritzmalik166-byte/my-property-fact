@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import ProjectCard from "./ProjectCard";
+import ProjectCard, { configurationTypes, formatAed } from "./ProjectCard";
 
 const PAGE_SIZE = 12;
 const VISIBLE_LOCATIONS = 4;
@@ -30,6 +30,45 @@ function countBy(projects, field) {
 function priceNumber(value) {
   const number = Number.parseFloat(text(value).replace(/,/g, ""));
   return Number.isFinite(number) && number > 0 ? number : null;
+}
+
+/* Budget bands in each currency's own units; filtering happens in INR crore. */
+const PRICE_BANDS = {
+  AED: [
+    { min: 0, max: 1e6 },
+    { min: 1e6, max: 2e6 },
+    { min: 2e6, max: 5e6 },
+    { min: 5e6, max: 10e6 },
+    { min: 10e6, max: Infinity },
+  ],
+  INR: [
+    { min: 0, max: 2 },
+    { min: 2, max: 5 },
+    { min: 5, max: 10 },
+    { min: 10, max: 25 },
+    { min: 25, max: Infinity },
+  ],
+};
+
+function bandLabel(band, currency) {
+  const fmt = (n) => (currency === "AED" ? formatAed(n).replace("AED ", "") : `₹${n} Cr`);
+  const prefix = currency === "AED" ? "AED " : "";
+  if (band.min === 0) return `Under ${prefix}${fmt(band.max)}`;
+  if (band.max === Infinity) return `${prefix}${fmt(band.min)}+`;
+  return `${prefix}${fmt(band.min)} – ${fmt(band.max)}`;
+}
+
+/** Band bounds converted to INR crore so they compare with projectPrice. */
+function bandInCrore(band, currency, aedToInr) {
+  if (currency === "INR") return band;
+  const toCr = (aed) => (aed === Infinity ? Infinity : (aed * aedToInr) / 1e7);
+  return { min: toCr(band.min), max: toCr(band.max) };
+}
+
+function configSortKey(value) {
+  if (value === "Studio") return 0;
+  const bhk = value.match(/^(\d+) BHK$/);
+  return bhk ? Number(bhk[1]) : 100;
 }
 
 function PillGroup({ label, options, value, onChange }) {
@@ -127,10 +166,12 @@ function LocationsModal({ locations, total, value, onSelect, onClose }) {
   );
 }
 
-export default function AbroadProjectsClient({ projects = [] }) {
+export default function AbroadProjectsClient({ projects = [], aedToInr = 0, rateIsLive = false, defaultCurrency = "INR" }) {
+  const [currency, setCurrency] = useState(defaultCurrency);
+  const [priceBand, setPriceBand] = useState("");
+  const [config, setConfig] = useState("");
   const [location, setLocation] = useState(ALL);
   const [search, setSearch] = useState("");
-  const [area, setArea] = useState("");
   const [propertyType, setPropertyType] = useState("");
   const [status, setStatus] = useState("");
   const [sortBy, setSortBy] = useState("newest");
@@ -152,7 +193,35 @@ export default function AbroadProjectsClient({ projects = [] }) {
     [projects, location],
   );
 
-  const areas = useMemo(() => countBy(inLocation, "projectLocality"), [inLocation]);
+  const projectConfigs = useMemo(
+    () => new Map(projects.map((p) => [p, configurationTypes(p.projectConfiguration)])),
+    [projects],
+  );
+
+  const configs = useMemo(() => {
+    const counts = new Map();
+    for (const project of inLocation) {
+      for (const type of projectConfigs.get(project) || []) counts.set(type, (counts.get(type) || 0) + 1);
+    }
+    return [...counts.entries()]
+      .map(([value, count]) => ({ value, count }))
+      .sort((a, b) => configSortKey(a.value) - configSortKey(b.value) || a.value.localeCompare(b.value));
+  }, [inLocation, projectConfigs]);
+
+  const canConvert = currency === "INR" || aedToInr > 0;
+  const priceBands = useMemo(() => {
+    if (!canConvert) return [];
+    return PRICE_BANDS[currency]
+      .map((band) => {
+        const cr = bandInCrore(band, currency, aedToInr);
+        const count = inLocation.filter((p) => {
+          const price = priceNumber(p.projectPrice);
+          return price != null && price >= cr.min && price < cr.max;
+        }).length;
+        return { value: bandLabel(band, currency), count, range: cr };
+      })
+      .filter((band) => band.count > 0);
+  }, [inLocation, currency, aedToInr, canConvert]);
   const propertyTypes = useMemo(() => countBy(inLocation, "propertyTypeName"), [inLocation]);
   const statuses = useMemo(() => countBy(inLocation, "projectStatusName"), [inLocation]);
 
@@ -171,7 +240,12 @@ export default function AbroadProjectsClient({ projects = [] }) {
         ].map(normalize).join(" ");
         if (!haystack.includes(query)) return false;
       }
-      if (area && text(project.projectLocality) !== area) return false;
+      if (priceBand) {
+        const band = priceBands.find((b) => b.value === priceBand);
+        const price = priceNumber(project.projectPrice);
+        if (band && (price == null || price < band.range.min || price >= band.range.max)) return false;
+      }
+      if (config && !(projectConfigs.get(project) || []).includes(config)) return false;
       if (propertyType && text(project.propertyTypeName) !== propertyType) return false;
       if (status && text(project.projectStatusName) !== status) return false;
       return true;
@@ -188,16 +262,15 @@ export default function AbroadProjectsClient({ projects = [] }) {
     }
 
     return result;
-  }, [inLocation, search, area, propertyType, status, sortBy]);
+  }, [inLocation, search, priceBand, priceBands, config, projectConfigs, propertyType, status, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProjects.length / PAGE_SIZE));
   const safePage = Math.min(page, totalPages);
   const pageProjects = filteredProjects.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
-  const activeFilters = [area, propertyType, status].filter(Boolean).length;
+  const activeFilters = [priceBand, config, propertyType, status].filter(Boolean).length;
 
   function selectLocation(value) {
     setLocation(value);
-    setArea("");
     setPage(1);
     setLocationsOpen(false);
   }
@@ -209,8 +282,16 @@ export default function AbroadProjectsClient({ projects = [] }) {
     };
   }
 
+  function switchCurrency(code) {
+    if (code === currency) return;
+    setCurrency(code);
+    setPriceBand(""); // bands differ per currency
+    setPage(1);
+  }
+
   function clearFilters() {
-    setArea("");
+    setPriceBand("");
+    setConfig("");
     setPropertyType("");
     setStatus("");
     setSearch("");
@@ -224,7 +305,8 @@ export default function AbroadProjectsClient({ projects = [] }) {
 
   const filterGroups = (
     <>
-      <PillGroup label="Area" options={areas} value={area} onChange={update(setArea)} />
+      <PillGroup label={`Budget (${currency})`} options={priceBands} value={priceBand} onChange={update(setPriceBand)} />
+      <PillGroup label="Configuration" options={configs} value={config} onChange={update(setConfig)} />
       <PillGroup label="Property type" options={propertyTypes} value={propertyType} onChange={update(setPropertyType)} />
       <PillGroup label="Status" options={statuses} value={status} onChange={update(setStatus)} />
     </>
@@ -300,6 +382,9 @@ export default function AbroadProjectsClient({ projects = [] }) {
               <strong>{filteredProjects.length}</strong>{" "}
               {filteredProjects.length === 1 ? "project" : "projects"}
               {location !== ALL ? <> in {location}</> : null}
+              {aedToInr > 0 ? (
+                <small className="ap-rate">1 AED = ₹{aedToInr.toFixed(2)}{rateIsLive ? " · live rate" : " · approx."}</small>
+              ) : null}
             </p>
 
             <div className="ap-summary__actions">
@@ -309,6 +394,23 @@ export default function AbroadProjectsClient({ projects = [] }) {
                 </svg>
                 Filters{activeFilters ? ` (${activeFilters})` : ""}
               </button>
+
+              {aedToInr > 0 ? (
+                <div className="ap-currency" role="group" aria-label="Currency">
+                  {["AED", "INR"].map((code) => (
+                    <button
+                      type="button"
+                      key={code}
+                      className={currency === code ? "is-active" : ""}
+                      aria-pressed={currency === code}
+                      onClick={() => switchCurrency(code)}
+                      title={`1 AED = ₹${aedToInr.toFixed(2)}${rateIsLive ? " (live rate)" : " (approx.)"}`}
+                    >
+                      {code === "AED" ? "AED" : "₹ INR"}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
 
               <label className="ap-sort">
                 <span>Sort</span>
@@ -325,7 +427,12 @@ export default function AbroadProjectsClient({ projects = [] }) {
           {pageProjects.length ? (
             <div className="ap-grid">
               {pageProjects.map((project) => (
-                <ProjectCard key={project.id || project.slugURL || project.projectName} project={project} />
+                <ProjectCard
+                  key={project.id || project.slugURL || project.projectName}
+                  project={project}
+                  currency={currency}
+                  aedToInr={aedToInr}
+                />
               ))}
             </div>
           ) : (
