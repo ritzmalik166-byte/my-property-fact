@@ -20,7 +20,6 @@ import {
   isDelhiNcrProject,
   scopeHomeProjectsToDelhiNcr,
 } from "@/app/_global_components/popularRightNowProjects";
-import RotatingHeroHeadline from "./RotatingHeroHeadline";
 import NavratriPropertyPicks, {
   pickNavratriProjects,
 } from "../festive/NavratriPropertyPicks";
@@ -41,10 +40,7 @@ const HOME_MARQUEE_PINNED_SLUGS = ["gygy-group"];
 const HOME_NCR_LABEL = "Delhi NCR";
 const SHOW_FEATURED_PROPERTIES = false;
 
-const TopDevelopersMarquee = dynamic(
-  () => import("../_homecomponents/TopDevelopersMarquee"),
-  { ssr: true },
-);
+import TopDevelopersShowcase from "../_homecomponents/TopDevelopersShowcase";
 
 const HomeDeferredSections = dynamic(() => import("./HomeDeferredSections"), {
   ssr: true,
@@ -285,27 +281,7 @@ export default async function HomePage() {
         )} */}
         {row(
           2,
-          <section className="container transform-home-section">
-            <div className="transform-home-image-wrap">
-              <div className="transform-home-copy">
-                <div className="transform-home-content">
-                  <div className="transform-home-headline-stack">
-                    <RotatingHeroHeadline />
-                    <TopDevelopersMarquee items={topDevelopersMarqueeItems} />
-                    <div className="transform-home-explore-projects-wrap">
-                      <Link
-                        href="/projects"
-                        title="Explore Projects"
-                        className="transform-home-explore-projects-btn"
-                      >
-                        Explore Projects
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>,
+          <TopDevelopersShowcase items={topDevelopersMarqueeItems} />,
         )}
 
         {row(3, null)}

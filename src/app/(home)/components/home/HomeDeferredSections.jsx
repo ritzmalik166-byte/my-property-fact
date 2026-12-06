@@ -32,8 +32,8 @@ const SocialFeedsOfMPF = dynamic(
   () => import("../_homecomponents/SocialFeedsOfMPF"),
   { ssr: false, loading: () => sectionPlaceholder(320) },
 );
-const PopularCitiesSection = dynamic(
-  () => import("./popular-cities/PopularCitiesSection"),
+const LookingForSection = dynamic(
+  () => import("./looking-for/LookingForSection"),
   { ssr: false, loading: () => sectionPlaceholder(200) },
 );
 const NoidaProjectsSection = dynamic(
@@ -156,7 +156,7 @@ export default function HomeDeferredSections({
         {row(11, <TestimonialSection testimonials={testimonials} />)}
         {row(12, <VaastuStripSection />)}
         {row(13, <SocialFeedsOfMPF />)}
-        {row(14, <PopularCitiesSection />)}
+        {row(14, <LookingForSection />)}
       </div>
     </>
   );

@@ -253,9 +253,10 @@ function getCardPayload(item, kind) {
   };
 }
 
-const TILE_WIDTH = 248;
-const TILE_GAP = 18;
-const TILE_IMAGE_HEIGHT = 168;
+const TILE_WIDTH = 511;
+const TILE_GAP = 20;
+const TILE_IMAGE_WIDTH = 190;
+const TILE_IMAGE_HEIGHT = 220;
 
 function tilesThatFit(width) {
   if (!width || width < TILE_WIDTH) return 1;
@@ -462,14 +463,27 @@ export default function HomeRecommendationCards({
   const scrollPxRef = useRef(0);
   const wheelSnapTimerRef = useRef(null);
 
-  const tileStep = TILE_WIDTH + TILE_GAP;
-  const maxStartIndex = Math.max(0, safeItems.length - visibleCount);
-  const canSlide = safeItems.length > visibleCount;
+  const [viewportWidth, setViewportWidth] = useState(0);
+  // Stretch tiles so the visible ones fill the row exactly (no dead space on the right).
+  const tileWidth =
+    viewportWidth > 600 && visibleCount > 0
+      ? Math.floor((viewportWidth - TILE_GAP * (visibleCount - 1)) / visibleCount)
+      : TILE_WIDTH;
+  const tileStep = tileWidth + TILE_GAP;
+  const isFewLayout =
+    Boolean(cityHref) &&
+    !loading &&
+    safeItems.length > 0 &&
+    safeItems.length < visibleCount;
+  const showExploreCard = !loading && safeItems.length > 0 && !isFewLayout;
+  const slideCount = safeItems.length + (showExploreCard ? 1 : 0);
+  const maxStartIndex = Math.max(0, slideCount - visibleCount);
+  const canSlide = slideCount > visibleCount;
   const trackStyle = {
     transform: `translateX(-${startIndex * tileStep - dragOffset}px)`,
     transition: isDragging ? "none" : undefined,
     "--preview-visible": visibleCount,
-    "--tile-width": `${TILE_WIDTH}px`,
+    "--tile-width": `${tileWidth}px`,
     "--tile-gap": `${TILE_GAP}px`,
   };
 
@@ -488,6 +502,7 @@ export default function HomeRecommendationCards({
     const el = viewportRef.current;
     const update = () => {
       const width = el?.clientWidth || window.innerWidth - 360;
+      setViewportWidth(el?.clientWidth || 0);
       setVisibleCount(tilesThatFit(width));
     };
     update();
@@ -711,8 +726,6 @@ export default function HomeRecommendationCards({
   }, [canSlide, loading, maxStartIndex, tileStep]);
 
   // Only a handful of matches for the picked city: cards + alert panel, no city "view all".
-  const isFewLayout =
-    Boolean(cityHref) && !loading && safeItems.length > 0 && !canSlide;
   const viewMoreHref = cityHref ? "" : viewAllHref;
   const viewMoreLabel = getViewAllLabel(kind);
   const openEnquire = useCallback(() => setEnquireOpen(true), []);
@@ -822,10 +835,10 @@ export default function HomeRecommendationCards({
         : (card.key ?? idx);
     return (
       <div key={rowKey} className="home-projects-preview__slide">
-        <article className="home-project-card home-project-card--tile home-project-card--showcase">
+        <article className="hpc-row">
           <Link
             href={card.href}
-            className="home-project-card__hit"
+            className="hpc-row__hit"
             target="_blank"
             rel="noopener noreferrer"
             aria-label={
@@ -835,80 +848,59 @@ export default function HomeRecommendationCards({
             }
             title={cardLinkTitle}
           />
-          <div className="home-project-card__media">
+          <div className="hpc-row__media">
             <img
               {...buildHomeCardImageProps({
                 src: card.image,
-                width: TILE_WIDTH,
+                width: TILE_IMAGE_WIDTH,
                 height: TILE_IMAGE_HEIGHT,
                 alt: cardImageMeta,
                 priority: idx < eagerImageCount,
               })}
-              className="home-project-card__image"
-              width={TILE_WIDTH}
+              className="hpc-row__image"
+              width={TILE_IMAGE_WIDTH}
               height={TILE_IMAGE_HEIGHT}
             />
             {card.badge ? (
-              <span
-                className={`home-project-card__chip home-project-card__chip--${card.badgeTone}`}
-              >
+              <span className={`hpc-row__chip hpc-row__chip--${card.badgeTone}`}>
                 {card.badge}
               </span>
             ) : null}
+            <ProjectShortlistButton
+              project={card.shortlist}
+              className="hpc-row__save"
+            />
           </div>
-          <span className="home-project-card__loc">
-            <span className="home-project-card__loc-icon" aria-hidden="true">
-              <PinIcon />
-            </span>
-            <span className="home-project-card__loc-text">{card.place}</span>
-          </span>
-          <div className="home-project-card__body">
-            <div className="home-project-card__title-row">
-              <h3 className="home-project-card__title">{card.title}</h3>
-              <p className="home-project-card__price">
+          <div className="hpc-row__body">
+            <div className="hpc-row__top">
+              <h3 className="hpc-row__title" title={card.title}>{card.title}</h3>
+              {card.builder ? (
+                <span className="hpc-row__by" title={`By ${card.builder}`}>
+                  By {card.builder}
+                </span>
+              ) : null}
+            </div>
+            <p className="hpc-row__loc" title={card.location}>{card.place || card.location}</p>
+            {card.meta ? <p className="hpc-row__meta">{card.meta}</p> : null}
+            {card.propertyType || card.lifestyle ? (
+              <p className="hpc-row__meta">{card.propertyType || card.lifestyle}</p>
+            ) : null}
+            <div className="hpc-row__foot">
+              <p className="hpc-row__price">
                 <strong>
                   {card.price}
                   {card.onwards ? "*" : null}
                 </strong>
                 {card.onwards ? <span>Onwards</span> : null}
               </p>
-            </div>
-            {card.builder ? (
-              <p className="home-project-card__by">By {card.builder}</p>
-            ) : null}
-            <div className="home-project-card__facts">
-              {card.meta ? (
-                <span className="home-project-card__fact">
-                  <BuildingIcon />
-                  {card.meta}
-                </span>
-              ) : null}
-              {card.lifestyle ? (
-                <span className="home-project-card__fact">
-                  <SparkIcon />
-                  {card.lifestyle}
-                </span>
-              ) : null}
-            </div>
-            <div className="home-project-card__foot">
-              <span className="home-project-card__view">View Details</span>
-              <span className="home-project-card__go" aria-hidden="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M5 12h14M13 6l6 6-6 6"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
+              <span className="hpc-row__view">
+                View details
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
             </div>
           </div>
-          <ProjectShortlistButton
-            project={card.shortlist}
-            className="home-project-card__save"
-          />
         </article>
       </div>
     );
@@ -967,6 +959,26 @@ export default function HomeRecommendationCards({
             style={trackStyle}
           >
             {safeItems.map(renderCard)}
+            {showExploreCard ? (
+              <div className="home-projects-preview__slide hpc-explore-slide">
+                <Link
+                  href={cityHref || viewAllHref || "/projects"}
+                  className="hpc-explore"
+                  title={`Explore more ${isLaunchRail(title) ? "new launches" : "projects"}${cityName ? ` in ${cityName}` : ""}`}
+                >
+                  <span className="hpc-explore__kicker">
+                    {isLaunchRail(title) ? "New launches" : "Projects"}
+                    {cityName ? ` in ${cityName}` : ""}
+                  </span>
+                  <span className="hpc-explore__title">Explore more</span>
+                  <span className="hpc-explore__go" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                </Link>
+              </div>
+            ) : null}
             {isFewLayout ? (
               <LaunchAlertPanel
                 count={safeItems.length}

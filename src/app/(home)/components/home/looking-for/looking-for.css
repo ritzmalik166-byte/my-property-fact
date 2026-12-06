@@ -1,0 +1,32 @@
+.mpf-lf { padding: 56px 0; background: #fff; }
+.mpf-lf__inner { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.mpf-lf__title { margin: 0 0 14px; font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; color: #1b1b1b; }
+.mpf-lf__sub { margin: 0 0 36px; font-size: 15px; color: #666; }
+.mpf-lf__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.mpf-lf__card {
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 24px 22px 20px; border-radius: 12px; text-decoration: none; color: inherit !important;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.mpf-lf__card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,.08); }
+.mpf-lf__card--cream { background: #fdf3e2; }
+.mpf-lf__card--blue { background: #eef6fd; }
+.mpf-lf__card--green { background: #d8f0e1; }
+.mpf-lf__icon { width: 60px; height: 60px; object-fit: contain; margin-bottom: 28px; transition: transform .3s ease; }
+.mpf-lf__card:hover .mpf-lf__icon { transform: scale(1.08); }
+.mpf-lf__card-title { margin: 0 0 8px; font-size: 18px; font-weight: 600; color: #111; }
+.mpf-lf__card-text { margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: #666; }
+.mpf-lf__more {
+  margin-top: auto; font-size: 13px; font-weight: 700; color: #1b1b1b;
+  padding-bottom: 4px; border-bottom: 2px solid #12382c;
+}
+@media (max-width: 991px) { .mpf-lf__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) {
+  .mpf-lf { padding: 40px 0; }
+  .mpf-lf__inner { padding: 0 16px; }
+  .mpf-lf__grid { gap: 12px; }
+  .mpf-lf__card { padding: 18px 16px; }
+  .mpf-lf__icon { width: 48px; height: 48px; margin-bottom: 18px; }
+  .mpf-lf__card-title { font-size: 15.5px; }
+  .mpf-lf__card-text { font-size: 12.5px; }
+}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useSiteData } from "@/app/_global_components/contexts/SiteDataContext";
 import { getHubListingProjects } from "@/lib/listingProjectsViewConfig";
 
@@ -62,19 +62,34 @@ function sortCitiesDelhiNCRFirst(cities) {
   });
 }
 
-function renderCityList(cities, category, prefix, generateSlugFn) {
-  const useScroll = cities.length >= SCROLL_HINT_MIN_CITIES;
+const COLLAPSED_COUNT = 4;
+
+function CityRow({ title, cities, category, prefix }) {
+  const [expanded, setExpanded] = useState(false);
+  const scrollRef = useRef(null);
+  if (!cities.length) return null;
+  const visible = expanded ? cities : cities.slice(0, COLLAPSED_COUNT);
+  const hasMore = cities.length > COLLAPSED_COUNT;
+
+  const toggle = () => {
+    setExpanded((v) => !v);
+    if (scrollRef.current) scrollRef.current.scrollLeft = 0;
+  };
 
   return (
-    <div className="footer-new-links-body">
-      <div className={useScroll ? "footer-new-links-scroll" : "footer-new-links-static"}>
-        <ul className="footer-new-links">
-          {cities.map((city, index) => (
+    <div className="mpf-cl__row">
+      <div className="mpf-cl__title">{title}</div>
+      <div className="mpf-cl__track-wrap">
+        <ul
+          ref={scrollRef}
+          className={`mpf-cl__track${expanded ? " is-expanded" : ""}`}
+        >
+          {visible.map((city, index) => (
             <li key={`${category}-${city.id || index}`}>
               <Link
-                href={`${generateSlugFn(prefix)}${city.slugURL}`}
+                href={`${generateSlug(prefix)}${city.slugURL}`}
                 prefetch={false}
-                className="footer-new-link"
+                className="mpf-cl__link"
                 title={`${prefix}${formatCityName(city.cityName)}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -85,19 +100,17 @@ function renderCityList(cities, category, prefix, generateSlugFn) {
             </li>
           ))}
         </ul>
+        {hasMore && (
+          <button
+            type="button"
+            className="mpf-cl__more"
+            onClick={toggle}
+            aria-expanded={expanded}
+          >
+            {expanded ? "− Show less" : "+ Show more"}
+          </button>
+        )}
       </div>
-      {useScroll && (
-        <div
-          className="footer-scroll-hint"
-          role="status"
-          aria-label="Scroll the list above to view more links"
-        >
-          <span className="footer-scroll-hint__pulse" aria-hidden>
-            <span className="footer-scroll-hint__pulse-dot" />
-          </span>
-          <span className="footer-scroll-hint__text">Scroll to view more</span>
-        </div>
-      )}
     </div>
   );
 }
@@ -164,23 +177,13 @@ export default function FooterCityLinksSection({ cityList: cityListProp, classNa
   if (!safeCityList.length) return null;
 
   return (
-    <div className={`container footer-city-links-section ${className}`.trim()}>
-      <div className="footer-bottom-column">
-        <div className="footer-new-heading">Apartments in India</div>
-        {renderCityList(apartmentsCities, "apartments", "Apartments in ", generateSlug)}
+    <section className={`mpf-cl ${className}`.trim()} aria-label="Browse properties by city">
+      <div className="mpf-cl__inner">
+        <CityRow title="Apartments in India" cities={apartmentsCities} category="apartments" prefix="Apartments in " />
+        <CityRow title="New Projects in India" cities={newProjectsCities} category="newProjects" prefix="New Projects in " />
+        <CityRow title="Commercial Property in India" cities={commercialCities} category="commercial" prefix="Commercial Property in " />
+        <CityRow title="Flats in India" cities={flatsCities} category="flats" prefix="Flats in " />
       </div>
-      <div className="footer-bottom-column">
-        <div className="footer-new-heading">New Projects in India</div>
-        {renderCityList(newProjectsCities, "newProjects", "New Projects in ", generateSlug)}
-      </div>
-      <div className="footer-bottom-column">
-        <div className="footer-new-heading">Commercial Property in India</div>
-        {renderCityList(commercialCities, "commercial", "Commercial Property in ", generateSlug)}
-      </div>
-      <div className="footer-bottom-column">
-        <div className="footer-new-heading">Flats in India</div>
-        {renderCityList(flatsCities, "flats", "Flats in ", generateSlug)}
-      </div>
-    </div>
+    </section>
   );
 }

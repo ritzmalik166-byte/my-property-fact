@@ -4851,13 +4851,9 @@ body:has(.mpf-home-r26) .lead-form-popup-trigger__enquire-label {
   background: #fff !important;
   color: #12382c !important;
   box-shadow: none !important;
+  transition: background .2s ease, color .2s ease, border-color .2s ease !important;
 }
 
-.mpf-home-r26 .home-projects-preview--showcase .home-projects-preview__nav-btn:last-child {
-  border: 0 !important;
-  background: #12382c !important;
-  color: #fff !important;
-}
 
 .mpf-home-r26 .home-projects-preview--showcase .home-projects-preview__nav-btn:hover,
 .mpf-home-r26 .home-projects-preview--showcase .home-projects-preview__nav-btn:focus-visible {
@@ -5525,4 +5521,109 @@ body:has(.mpf-home-r26) .lead-form-popup-trigger__enquire-label {
 .mpf-home-r26 .recommended-properties-section.home-projects-preview {
   margin-top: 48px;
   padding-top: 28px;
+}
+/* ===== Horizontal project cards (New Launches / Popular Projects) ===== */
+.mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__stage,
+.mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__viewport {
+  min-height: 0 !important;
+}
+.mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__track { align-items: flex-start !important; }
+.mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__slide,
+.mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__slide--more {
+  flex: 0 0 var(--tile-width, 511px) !important;
+  width: var(--tile-width, 511px) !important;
+  max-width: var(--tile-width, 511px) !important;
+  min-width: var(--tile-width, 511px) !important;
+  margin-right: var(--tile-gap, 20px) !important;
+  padding: 6px 0 18px !important;
+}
+.mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__more-card {
+  width: 100% !important; min-height: 220px !important; height: 220px !important; border-radius: 8px !important;
+}
+.hpc-row {
+  position: relative; display: flex; width: 100%; height: 220px;
+  background: #fff; border-radius: 8px; overflow: hidden;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+.hpc-row__hit { position: absolute; inset: 0; z-index: 2; }
+.hpc-row__media { position: relative; flex: 0 0 190px; height: 100%; overflow: hidden; background: #eee; }
+.hpc-row__image { width: 100% !important; height: 100% !important; object-fit: cover; display: block; transition: transform .5s ease; }
+.hpc-row:hover .hpc-row__image { transform: scale(1.05); }
+.hpc-row__chip {
+  position: absolute; left: 8px; bottom: 8px; z-index: 1;
+  font-size: 12px; font-weight: 600; line-height: 1; padding: 5px 8px; border-radius: 4px;
+  background: rgba(255,255,255,.95); color: #1a3d31; max-width: calc(100% - 16px);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.hpc-row__save { position: absolute !important; top: 8px; left: 8px; right: auto !important; z-index: 3; }
+.hpc-row__body { flex: 1; min-width: 0; padding: 20px 20px 18px; display: flex; flex-direction: column; }
+.hpc-row__top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.hpc-row__title { margin: 0; flex: 1 1 auto; font-size: 17px; font-weight: 700; color: #111; line-height: 1.3; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hpc-row__by { flex: 0 0 auto; max-width: 55%; font-size: 12.5px; color: #666; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hpc-row__loc { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: #222; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hpc-row__meta { margin: 0 0 6px; font-size: 14px; color: #777; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hpc-row__foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.hpc-row__price { margin: 0; display: flex; align-items: baseline; gap: 6px; color: #1f7a2e; white-space: nowrap; }
+.hpc-row__price strong { font-size: 21px; font-weight: 700; }
+.hpc-row__price span { font-size: 11px; color: #666; }
+.hpc-row__view { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #1f7a2e; white-space: nowrap; }
+.hpc-row__view svg { transition: transform .2s; }
+.hpc-row:hover .hpc-row__view svg { transform: translateX(3px); }
+
+/* Few-results alert panel: same height as the cards, no tall column */
+.mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__alert {
+  align-self: flex-start; height: 220px; margin-top: 6px; min-width: 300px;
+  padding: 20px 24px; gap: 8px; border-radius: 8px;
+}
+.mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__alert-perks,
+.mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__alert-text { display: none; }
+.mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__alert-title { margin: 0; font-size: 1.15rem; }
+.mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__alert-cta { margin-top: auto; align-self: flex-start; }
+
+@media (max-width: 575px) {
+  .mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__slide,
+  .mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__slide--more {
+    flex-basis: 88vw !important; width: 88vw !important; max-width: 88vw !important; min-width: 88vw !important;
+    margin-right: 12px !important;
+  }
+  .hpc-row { height: 170px; }
+  .hpc-row__media { flex-basis: 120px; }
+  .hpc-row__body { padding: 14px 14px 12px; }
+  .hpc-row__top { margin-bottom: 8px; }
+  .hpc-row__title { font-size: 14.5px; }
+  .hpc-row__by { font-size: 11px; }
+  .hpc-row__loc { font-size: 13px; margin-bottom: 6px; }
+  .hpc-row__meta { font-size: 12px; margin-bottom: 3px; }
+  .hpc-row__price strong { font-size: 16px; }
+  .hpc-row__view { font-size: 12px; }
+  .mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__alert { height: auto; min-width: 0; }
+}
+
+/* Builder name: give it room, truncate the title first */
+.hpc-row__top { align-items: flex-start; }
+.hpc-row__by { color: #444; font-weight: 500; padding-top: 3px; }
+.hpc-row__by::first-letter { color: #888; }
+
+
+/* "Explore more" end-of-rail card */
+.hpc-explore {
+  position: relative; height: 220px; border-radius: 8px; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center; gap: 8px;
+  padding: 28px 32px; text-decoration: none; color: #fff !important;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(200,162,74,.3) 0%, rgba(200,162,74,0) 55%),
+    linear-gradient(150deg, #12382c 0%, #0d5834 100%);
+  box-shadow: 0 4px 18px rgba(0,0,0,.08);
+}
+.hpc-explore__kicker { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #e6c77a; }
+.hpc-explore__title { font-size: 26px; font-weight: 700; line-height: 1.2; }
+.hpc-explore__go {
+  margin-top: 10px; width: 44px; height: 44px; border-radius: 50%;
+  background: #fff; color: #12382c; display: inline-flex; align-items: center; justify-content: center;
+  transition: transform .25s ease;
+}
+.hpc-explore:hover .hpc-explore__go { transform: translateX(6px); }
+@media (max-width: 575px) {
+  .hpc-explore { height: 170px; padding: 20px 22px; }
+  .hpc-explore__title { font-size: 21px; }
 }
