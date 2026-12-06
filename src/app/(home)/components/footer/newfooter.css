@@ -2089,3 +2089,24 @@ body:has([data-lec-page]) .new-footer-design {
   .mpf-cl__row { grid-template-columns: 1fr; gap: 6px; }
   .mpf-cl__track { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
 }
+
+/* ===== Responsive polish: footer v2 + city strip ===== */
+@media (min-width: 1025px) and (max-width: 1200px) {
+  .mpf-fv2__top { grid-template-columns: 1.2fr .7fr .7fr; }
+  .mpf-fv2__map { grid-column: 1 / -1; }
+}
+@media (max-width: 767px) {
+  .mpf-fv2__strip { gap: 14px; }
+  .mpf-fv2__connect { gap: 8px 12px; text-align: center; }
+  .mpf-fv2__connect .mpf-fv2__strip-label { flex-basis: 100%; }
+  .mpf-cl__title { font-size: 15px; }
+  .mpf-cl__link, .mpf-cl__more { font-size: 13px; }
+  .mpf-cl__track li + li::before { margin: 0 12px; }
+}
+@media (max-width: 420px) {
+  .mpf-fv2__sep { display: none; }
+  .mpf-fv2__connect { flex-direction: column; gap: 6px; }
+  .mpf-fv2__gbtn { font-size: 11.5px; gap: 8px; }
+  .mpf-fv2__desc { font-size: 14px; }
+  .mpf-fv2__bottom { padding: 6px 16px 18px; }
+}

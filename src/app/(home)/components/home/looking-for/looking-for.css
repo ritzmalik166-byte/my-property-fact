@@ -30,3 +30,28 @@
   .mpf-lf__card-title { font-size: 15.5px; }
   .mpf-lf__card-text { font-size: 12.5px; }
 }
+
+/* Responsive polish */
+@media (max-width: 767px) {
+  .mpf-lf__title, .mpf-lf__sub { text-align: center; }
+  .mpf-lf__sub { margin-bottom: 24px; font-size: 14px; }
+}
+@media (max-width: 575px) {
+  .mpf-lf { padding: 36px 0; }
+  .mpf-lf__inner { padding: 0 14px; }
+  .mpf-lf__title { font-size: 24px; margin-bottom: 8px; }
+  .mpf-lf__sub { font-size: 13px; line-height: 1.5; }
+  .mpf-lf__grid { gap: 10px; }
+  .mpf-lf__card { padding: 16px 14px 14px; border-radius: 10px; }
+  .mpf-lf__card:hover { transform: none; box-shadow: none; }
+  .mpf-lf__icon { width: 40px; height: 40px; margin-bottom: 12px; }
+  .mpf-lf__card-title { font-size: 14.5px; line-height: 1.3; margin-bottom: 6px; }
+  .mpf-lf__card-text {
+    font-size: 12px; margin-bottom: 12px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .mpf-lf__more { font-size: 12px; }
+}
+@media (max-width: 340px) {
+  .mpf-lf__card-text { display: none; }
+}

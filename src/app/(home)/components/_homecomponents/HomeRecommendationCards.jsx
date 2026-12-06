@@ -465,10 +465,12 @@ export default function HomeRecommendationCards({
 
   const [viewportWidth, setViewportWidth] = useState(0);
   // Stretch tiles so the visible ones fill the row exactly (no dead space on the right).
-  const tileWidth =
-    viewportWidth > 600 && visibleCount > 0
-      ? Math.floor((viewportWidth - TILE_GAP * (visibleCount - 1)) / visibleCount)
-      : TILE_WIDTH;
+  // On narrow screens show one card at ~88% so the next one peeks in.
+  const tileWidth = !viewportWidth
+    ? TILE_WIDTH
+    : visibleCount <= 1
+      ? Math.floor(Math.min(TILE_WIDTH, viewportWidth * 0.88))
+      : Math.floor((viewportWidth - TILE_GAP * (visibleCount - 1)) / visibleCount);
   const tileStep = tileWidth + TILE_GAP;
   const isFewLayout =
     Boolean(cityHref) &&
@@ -991,7 +993,7 @@ export default function HomeRecommendationCards({
         </div>
       </div>
 
-      {!loading && viewMoreHref ? (
+      {!loading && viewMoreHref && !showExploreCard ? (
         <div className="home-projects-preview__actions home-projects-preview__actions--center">
           {renderViewMoreLink()}
         </div>

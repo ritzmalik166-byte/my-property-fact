@@ -5581,11 +5581,6 @@ body:has(.mpf-home-r26) .lead-form-popup-trigger__enquire-label {
 .mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__alert-cta { margin-top: auto; align-self: flex-start; }
 
 @media (max-width: 575px) {
-  .mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__slide,
-  .mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__slide--more {
-    flex-basis: 88vw !important; width: 88vw !important; max-width: 88vw !important; min-width: 88vw !important;
-    margin-right: 12px !important;
-  }
   .hpc-row { height: 170px; }
   .hpc-row__media { flex-basis: 120px; }
   .hpc-row__body { padding: 14px 14px 12px; }
@@ -5626,4 +5621,58 @@ body:has(.mpf-home-r26) .lead-form-popup-trigger__enquire-label {
 @media (max-width: 575px) {
   .hpc-explore { height: 170px; padding: 20px 22px; }
   .hpc-explore__title { font-size: 21px; }
+}
+
+/* ===== Responsive polish for new homepage blocks ===== */
+@media (max-width: 991px) {
+  .hpc-row__body { padding: 16px 16px 14px; }
+  .hpc-row__title { font-size: 16px; }
+}
+@media (max-width: 575px) {
+  .hpc-row__top { flex-direction: column; gap: 2px; }
+  .hpc-row__by { max-width: 100%; padding-top: 0; }
+  .mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__head { flex-wrap: wrap; gap: 12px; }
+  .mpf-home-r26 .home-projects-preview--showcase .home-projects-preview__nav-btn { width: 36px !important; height: 36px !important; }
+  .mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__alert-count strong { font-size: 1.6rem; }
+}
+@media (max-width: 360px) {
+  .hpc-row { height: 160px; }
+  .hpc-row__media { flex-basis: 96px; }
+  .hpc-row__body { padding: 10px 10px 8px; }
+  .hpc-row__meta:last-of-type { display: none; }
+  .hpc-row__price strong { font-size: 14.5px; }
+  .hpc-row__view { font-size: 11px; }
+  .hpc-explore__title { font-size: 18px; }
+}
+
+/* ===== Project cards: tablet + mobile layout ===== */
+.hpc-row__top > * { min-width: 0; }
+@media (max-width: 991px) {
+  .hpc-row__media { flex-basis: 38%; }
+  .hpc-row__foot { flex-wrap: wrap; row-gap: 4px; }
+}
+/* Phones: stack image over details so nothing gets clipped */
+@media (max-width: 575px) {
+  .mpf-home-r26 .home-projects-preview--tiles.home-projects-preview { padding-bottom: 8px !important; margin-bottom: 0 !important; }
+  .mpf-home-r26 .home-projects-preview--tiles .home-projects-preview__slide { padding: 4px 0 10px !important; }
+  .hpc-row { flex-direction: column; height: auto; }
+  .hpc-row__media { flex: 0 0 auto; width: 100%; height: 170px; }
+  .hpc-row__body { padding: 14px 14px 14px; }
+  .hpc-row__top { flex-direction: column; align-items: stretch; gap: 2px; margin-bottom: 8px; }
+  .hpc-row__title { font-size: 16px; }
+  .hpc-row__by { max-width: 100%; font-size: 12px; padding-top: 0; }
+  .hpc-row__loc { font-size: 14px; margin-bottom: 4px; }
+  .hpc-row__meta { font-size: 13px; margin-bottom: 2px; }
+  .hpc-row__meta:last-of-type { display: block; }
+  .hpc-row__foot { margin-top: 10px; flex-wrap: nowrap; align-items: center; }
+  .hpc-row__price strong { font-size: 18px; }
+  .hpc-row__view { font-size: 13px; }
+  .hpc-explore { height: 100%; min-height: 330px; justify-content: center; }
+}
+@media (max-width: 360px) {
+  .hpc-row { height: auto; }
+  .hpc-row__media { flex-basis: auto; height: 150px; }
+  .hpc-row__body { padding: 12px; }
+  .hpc-row__price strong { font-size: 16px; }
+  .hpc-row__view { font-size: 12px; }
 }

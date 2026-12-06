@@ -88,6 +88,31 @@ export default function TopDevelopersShowcase({ items = [] }) {
               </div>
             </div>
           )}
+          {logos.length > 0 && (
+            <div className="tds__marquee">
+              {[0, 1].map((row) => {
+                const rowLogos = logos.filter((_, i) => i % 2 === row);
+                const loop = [...rowLogos, ...rowLogos, ...rowLogos];
+                return (
+                  <div className={`tds__marquee-row${row ? " is-reverse" : ""}`} key={row}>
+                    <div className="tds__marquee-track">
+                      {loop.map((item, i) => (
+                        <LogoCard
+                          key={`m${row}-${item.id}-${i}`}
+                          item={item}
+                          className="tds-card--mini"
+                          tabIndex={i >= rowLogos.length ? -1 : undefined}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
+              <Link href="/projects" className="tds__marquee-cta" title="View all developers">
+                View all developers <Arrow />
+              </Link>
+            </div>
+          )}
           <div className="tds__grid">
             {grid.map((item, i) => (
               <LogoCard key={`${i}-${item.id}`} item={item} className="tds-card--in" />
