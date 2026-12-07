@@ -4,7 +4,7 @@ import "../../common/common.css";
 
 export default function SocialFeed({ data }) {
   return (
-    <div className="blog-section-container mt-2 mt-lg-4 pt-2 pb-4">
+    <div className="blog-section-container mt-2 mt-lg-4 pt-2">
       <div className="container px-0">
         {!data?.length ? (
           <div
