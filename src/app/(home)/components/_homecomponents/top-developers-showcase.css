@@ -174,9 +174,9 @@ a.tds-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,0
 
 /* First column: Down */
 
-.tds__desktop-column--1 {
+/* .tds__desktop-column--1 {
   opacity: .55;
-}
+} */
 
 .tds__desktop-column--1 .tds__desktop-track {
   animation-name: tds-desktop-down;
@@ -253,3 +253,58 @@ a.tds-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,0
     animation: none;
   }
 }
+
+
+/* ==========================================
+   DESKTOP MARQUEE - GHOST + HOVER EFFECT
+========================================== */
+
+/* Remove shadows from all marquee cards */
+.tds__desktop-marquee .tds-card,
+.tds__marquee .tds-card {
+  box-shadow: none !important;
+}
+
+/* First and third columns: ghost appearance */
+.tds__desktop-column--1 .tds-card--desktop,
+.tds__desktop-column--3 .tds-card--desktop {
+  opacity: 0.45;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Middle column stays fully visible */
+.tds__desktop-column--2 .tds-card--desktop {
+  opacity: 1;
+}
+
+/* Pause the animation when hovering over a column */
+.tds__desktop-column:hover .tds__desktop-track {
+  animation-play-state: paused;
+}
+
+/* Highlight only the logo being hovered */
+.tds__desktop-column .tds-card--desktop:hover {
+  opacity: 1;
+  /* transform: scale(1.06); */
+  /* background-color: #ffffff; */
+  /* border: 1px solid #b8902f; */
+  box-shadow: none !important;
+  /* z-index: 2; */
+}
+
+/* Keep the ghost columns faded when not hovering */
+.tds__desktop-column--1,
+.tds__desktop-column--2,
+.tds__desktop-column--3 {
+  transition: opacity 0.25s ease;
+}
+
+/* Pause mobile marquee on row hover too */
+.tds__marquee-row:hover .tds__marquee-track {
+  animation-play-state: paused;
+}
+
