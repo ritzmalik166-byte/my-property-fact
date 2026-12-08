@@ -218,6 +218,8 @@ export default function BrokerLoginModal({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [fullName, setFullName] = useState("");
+  const [userId, setUserId] = useState("");
+  const [password, setPassword] = useState("");
   const [otpDigits, setOtpDigits] = useState(["", "", "", ""]);
   const [otpStatus, setOtpStatus] = useState("idle");
   const [isLoading, setIsLoading] = useState(false);
@@ -241,6 +243,8 @@ export default function BrokerLoginModal({
       setEmail("");
       setPhone("");
       setFullName("");
+      setUserId("");
+      setPassword("");
       setOtpDigits(["", "", "", ""]);
       setOtpStatus("idle");
       setError("");
@@ -273,6 +277,7 @@ export default function BrokerLoginModal({
     if (step === "persona") return "Tell us who you are before we continue";
     if (step === "details") return "Enter your details — we'll send an OTP to your mobile";
     if (step === "login-phone") return "Enter the mobile number on your account";
+    if (step === "login-password") return "Sign in with your User ID and password";
     if (step === "login-no-account") return "We could not find an account for this number";
     return `Enter the 4-digit code sent to ${phone}`;
   };
@@ -405,6 +410,35 @@ export default function BrokerLoginModal({
       setStep("login-otp");
       setOtpDigits(["", "", "", ""]);
       setTimeout(() => otpRefs.current[0]?.focus(), 100);
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handlePasswordLogin = async (e) => {
+    e?.preventDefault();
+    if (!userId.trim() || !password) {
+      setError("Enter your User ID and password");
+      return;
+    }
+    setIsLoading(true);
+    setError("");
+    try {
+      const res = await fetch("/api/broker/login-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ userId: userId.trim(), password }),
+      });
+      const data = await res.json();
+      if (!res.ok || !extractAccessToken(data)) {
+        setError(data.message || "Invalid User ID or password");
+        return;
+      }
+      saveAuthCookies(data);
+      onClose(false);
+      window.location.href = redirectPath;
     } catch {
       setError("Network error. Please try again.");
     } finally {
@@ -695,10 +729,57 @@ export default function BrokerLoginModal({
                 )}
               </button>
 
+              <button type="button" className="broker-login-modal-link" onClick={() => { setStep("login-password"); setError(""); }} disabled={isLoading}>
+                Login with User ID &amp; password
+              </button>
+
               <p className="broker-login-modal-toggle">
                 New here?
                 <button type="button" onClick={goToCreateAccount} disabled={isLoading}>Create an account</button>
               </p>
+            </form>
+          ) : step === "login-password" ? (
+            <form onSubmit={handlePasswordLogin} className="broker-login-modal-form">
+              <button type="button" className="broker-login-modal-back" onClick={() => { setStep("login-phone"); setError(""); }} disabled={isLoading}>
+                <BackIcon /> Login with OTP instead
+              </button>
+
+              <div className="broker-login-modal-field">
+                <label htmlFor="broker-modal-login-userid">User ID</label>
+                <input
+                  id="broker-modal-login-userid"
+                  type="text"
+                  value={userId}
+                  onChange={(e) => { setUserId(e.target.value); setError(""); }}
+                  placeholder="Enter User ID"
+                  disabled={isLoading}
+                  className="broker-login-modal-input"
+                  autoComplete="username"
+                  autoFocus
+                />
+              </div>
+
+              <div className="broker-login-modal-field">
+                <label htmlFor="broker-modal-login-password">Password</label>
+                <input
+                  id="broker-modal-login-password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => { setPassword(e.target.value); setError(""); }}
+                  placeholder="Enter password"
+                  disabled={isLoading}
+                  className="broker-login-modal-input"
+                  autoComplete="current-password"
+                />
+              </div>
+
+              <button type="submit" className="broker-login-modal-btn broker-login-modal-btn--continue" disabled={isLoading}>
+                {isLoading ? (
+                  <><span className="broker-login-modal-spinner" /> Signing in…</>
+                ) : (
+                  <>Login <ArrowRightIcon /></>
+                )}
+              </button>
             </form>
           ) : step === "login-otp" ? (
             <form onSubmit={handleVerifyLoginOtp} className="broker-login-modal-form">

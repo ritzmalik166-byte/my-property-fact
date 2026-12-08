@@ -55,7 +55,11 @@ export async function POST(request) {
       );
     }
 
-    await sendLeadOtpSms(phone, String(otpCode));
+    // Demo account (9000000001) uses fixed OTP 1234 — no SMS needed.
+    const isDemoPhone = String(phone).replace(/\D/g, "").slice(-10) === "9000000001";
+    if (!isDemoPhone) {
+      await sendLeadOtpSms(phone, String(otpCode));
+    }
 
     return NextResponse.json({
       success: true,
