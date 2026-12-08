@@ -2070,8 +2070,8 @@ body:has([data-lec-page]) .new-footer-design {
 }
 .mpf-cl__track::-webkit-scrollbar { display: none; }
 .mpf-cl__track.is-expanded {
-  -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
-          mask-image: linear-gradient(90deg, #000 92%, transparent);
+  /* -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, #000 92%, transparent); */
   cursor: grab;
 }
 .mpf-cl__track li { flex-shrink: 0; display: flex; align-items: center; white-space: nowrap; }
@@ -2087,7 +2087,7 @@ body:has([data-lec-page]) .new-footer-design {
   .mpf-cl { padding: 30px 0; }
   .mpf-cl__inner { gap: 20px; }
   .mpf-cl__row { grid-template-columns: 1fr; gap: 6px; }
-  .mpf-cl__track { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  /* .mpf-cl__track { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); } */
 }
 
 /* ===== Responsive polish: footer v2 + city strip ===== */

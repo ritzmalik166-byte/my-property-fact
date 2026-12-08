@@ -119,7 +119,7 @@ export default function TestimonialSection() {
         className="home-testimonials-inner-container"
         style={{
           width: "100%",
-          padding: "48px clamp(16px, 6vw, 240px)",
+          padding: "48px clamp(16px, 6vw, 240px) 25px",
           boxSizing: "border-box",
         }}
       >
