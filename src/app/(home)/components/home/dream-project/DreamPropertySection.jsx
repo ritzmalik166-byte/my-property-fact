@@ -69,7 +69,7 @@ const DreamPropertySection = ({ title = DEFAULT_TITLE, className = "" }) => {
   useDeferredStylesheet(() => import("./DreamPropertySection.css"));
 
   return (
-    <section className={`dream-property-section mb-4 mb-lg-5 ${className}`.trim()}>
+    <section className={`dream-property-section ${className}`.trim()}>
       <div className="dream-property-section-bg" aria-hidden="true">
         <img
           {...buildHomeCardImageProps({

@@ -137,3 +137,119 @@ a.tds-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,0
   .tds__inner { grid-template-columns: minmax(0, 1fr); }
   .tds__visual, .tds__marquee, .tds__marquee-row { max-width: 100%; min-width: 0; }
 }
+
+
+/* ==========================================
+   DESKTOP: THREE VERTICAL MARQUEE COLUMNS
+========================================== */
+
+.tds__desktop-marquee {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.tds__desktop-column {
+  position: relative;
+  width: 170px;
+  height: 480px;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Vertical track */
+
+.tds__desktop-track {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  animation: tds-desktop-up 35s linear infinite;
+  will-change: transform;
+}
+
+/* First column: Down */
+
+.tds__desktop-column--1 {
+  opacity: .55;
+}
+
+.tds__desktop-column--1 .tds__desktop-track {
+  animation-name: tds-desktop-down;
+  animation-duration: 40s;
+}
+
+/* Second column: Up */
+
+.tds__desktop-column--2 .tds__desktop-track {
+  animation-name: tds-desktop-up;
+  animation-duration: 34s;
+}
+
+/* Third column: Down */
+
+.tds__desktop-column--3 .tds__desktop-track {
+  animation-name: tds-desktop-down;
+  animation-duration: 38s;
+}
+
+/* Logo cards */
+
+.tds-card--desktop {
+  width: 100%;
+  height: 100px;
+  flex-shrink: 0;
+  padding: 16px 18px;
+  border-radius: 14px;
+}
+
+.tds-card--desktop img {
+  max-width: 100%;
+  max-height: 64px;
+  object-fit: contain;
+}
+
+/* Seamless vertical animations */
+
+@keyframes tds-desktop-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-33.333%);
+  }
+}
+
+@keyframes tds-desktop-down {
+  from {
+    transform: translateY(-33.333%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.tds__desktop-column:hover .tds__desktop-track {
+  animation-play-state: paused;
+}
+
+@media (max-width: 860px) {
+  .tds__desktop-marquee {
+    display: none;
+  }
+
+  .tds__marquee {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tds__desktop-track,
+  .tds__marquee-track {
+    animation: none;
+  }
+}

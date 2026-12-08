@@ -10,7 +10,13 @@ import { normalizeBuildersResponse } from "../components/_homecomponents/topDeve
 
 export const metadata = {
   title: "About Us | MyPropertyFact – Real Estate Price Trends & Insights",
+  
   description: "Discover the story behind MyPropertyFact – your trusted source for accurate real estate price trends, market insights, and property data across major Indian cities.",
+
+  keywords : [
+   "about MyPropertyFact", "MyPropertyFact real estate portal", "property portal in Delhi NCR", "trusted real estate platform", "verified property listings", "buy flats in Noida and Gurgaon", "real estate advisory services", "property buying platform in India", "real estate company in Noida", "MyPropertyFact team and mission",
+  ],
+
   alternates: {
     canonical: "/about-us",
   },

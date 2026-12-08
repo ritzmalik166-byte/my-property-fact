@@ -536,7 +536,7 @@
   }
   
   .social-feeds-swiper-wrapper {
-    padding: 15px 0 60px 0;
+    padding: 15px 0 30px 0;
   }
   
   .instagram-post-card {
@@ -612,7 +612,7 @@
   }
   
   .social-feeds-swiper-wrapper {
-    padding: 10px 0 55px 0;
+    padding: 10px 0 25px 0;
   }
   
   .instagram-post-card {
@@ -1112,7 +1112,7 @@ body.mpf-social-reels-open .lead-form-popup-trigger--home-beside-chat {
     max-width: 100% !important;
     min-width: 0;
     margin: 0 auto;
-    padding: 15px 0 45px !important;
+    padding: 15px 0 30px !important;
     overflow: hidden !important;
     position: relative;
     box-sizing: border-box;

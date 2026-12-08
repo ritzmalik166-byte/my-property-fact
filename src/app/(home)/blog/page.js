@@ -14,6 +14,20 @@ export const metadata = {
     "Real Estate Blogs & Property Tips | My Property Fact",
   description:
     "Explore real estate blogs, property investment tips, market trends and home-buying guides for India and Delhi NCR on My Property Fact. Make informed decisions.",
+
+    keywords: [
+  "real estate blog India",
+  "property investment tips",
+  "Noida real estate news",
+  "Delhi NCR property market trends",
+  "home buying guide",
+  "Jewar Airport property updates",
+  "Greater Noida West vs Noida",
+  "RERA rules and updates",
+  "home loan and property advice",
+  "MyPropertyFact blog",
+],
+
   alternates: {
     canonical: "/blog",
   },
