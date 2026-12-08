@@ -6,6 +6,20 @@ export const metadata = {
   title: "Privacy Policy | My Property Fact",
   description:
     "Read the My Property Fact privacy policy and data handling practices.",
+
+    keywords: [
+  "MyPropertyFact privacy policy",
+  "real estate portal privacy policy",
+  "user data protection policy",
+  "personal information security",
+  "data collection and usage policy",
+  "cookie policy",
+  "terms and privacy",
+  "user consent and data sharing",
+  "information security practices",
+  "MyPropertyFact legal policies",
+],
+
   alternates: {
     canonical: `${process.env.NEXT_PUBLIC_UI_URL}/privacy-policy`,
   },
