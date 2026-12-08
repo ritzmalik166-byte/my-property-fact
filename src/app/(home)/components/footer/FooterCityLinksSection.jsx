@@ -33,6 +33,17 @@ const COMMERCIAL_HIDDEN_CITY_NAMES = [
 
 const APARTMENTS_HIDDEN_CITY_NAMES = ["Karnal"];
 
+/** International (UAE) cities have their own /projects-in pages; keep them out of the India footer links. */
+const UAE_CITY_NAMES = new Set(
+  ["dubai", "abu dhabi", "sharjah", "ajman", "ras al khaimah", "fujairah", "umm al quwain", "uae", "united arab emirates"],
+);
+
+function isIndiaCity(city) {
+  const country = String(city?.countryName || "").trim().toLowerCase();
+  if (country && country !== "india") return false;
+  return !UAE_CITY_NAMES.has(String(city?.cityName || "").trim().toLowerCase());
+}
+
 const SCROLL_HINT_MIN_CITIES = 4;
 
 function generateSlug(prefix) {
@@ -138,6 +149,7 @@ export default function FooterCityLinksSection({ cityList: cityListProp, classNa
     sortCitiesDelhiNCRFirst(
       safeCityList.filter((item) => {
         if (!item?.cityName || !item?.slugURL) return false;
+        if (!isIndiaCity(item)) return false;
         if (!hasProjects) return !fallbackHidden.includes(item.cityName);
         const hubProjects = getHubListingProjects({
           slug: `${hubPrefix}${item.slugURL}`,

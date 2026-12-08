@@ -136,6 +136,7 @@ export default function VideoCTASection() {
   const trackRef = useRef(null);
   const directionRef = useRef(1);
   const pausedRef = useRef(false);
+  const nudgeRef = useRef(null);
   const defaultPodcastRef = useRef(INITIAL_DEFAULT_PODCAST);
 
   const [defaultPodcast, setDefaultPodcast] = useState(INITIAL_DEFAULT_PODCAST);
@@ -236,6 +237,25 @@ export default function VideoCTASection() {
       });
     };
 
+    // Prev/next buttons: glide the track by one card, then keep looping.
+    nudgeRef.current = (dir) => {
+      if (!distance) return;
+      const card = track.querySelector(".videoPodcastCard");
+      const gap = parseFloat(getComputedStyle(sets()[0]).columnGap) || 12;
+      const step = (card?.offsetWidth || 243) + gap;
+      const proxy = { v: pos };
+      gsap.to(proxy, {
+        v: pos - dir * step,
+        duration: 0.5,
+        ease: "power2.out",
+        overwrite: true,
+        onUpdate: () => {
+          pos = gsap.utils.wrap(-distance, 0, proxy.v);
+          gsap.set(track, { x: pos, force3D: true });
+        },
+      });
+    };
+
     window.addEventListener("resize", onResize);
     window.addEventListener("scroll", onScroll, { passive: true });
     marquee?.addEventListener("pointerenter", pauseMarquee);
@@ -249,6 +269,7 @@ export default function VideoCTASection() {
       if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
       if (resizeRaf) window.cancelAnimationFrame(resizeRaf);
       gsap.ticker.remove(onTick);
+      nudgeRef.current = null;
       ctx.revert();
     };
   }, []);
@@ -300,6 +321,22 @@ export default function VideoCTASection() {
               ))}
             </div>
           </div>
+          <button
+            type="button"
+            className="videoPodcastNav videoPodcastNav--prev"
+            aria-label="Previous videos"
+            onClick={() => nudgeRef.current?.(-1)}
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
+          <button
+            type="button"
+            className="videoPodcastNav videoPodcastNav--next"
+            aria-label="Next videos"
+            onClick={() => nudgeRef.current?.(1)}
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
         </div>
       </div>
     </section>
