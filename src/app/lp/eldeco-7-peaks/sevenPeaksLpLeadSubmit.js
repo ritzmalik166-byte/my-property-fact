@@ -13,7 +13,7 @@ const SHEET_NAME = "Sheet1";
 
 // RMW CRM lead capture (also stores the Google Ads gclid for conversion tracking)
 const RMW_CRM_ENDPOINT = "https://crm.ritzmediaworld.com/api/public/leads";
-const RMW_CRM_API_KEY = "lc_dlNf31Xvp7VKLUo7JS_67eOBR5Xlpw8r";
+const RMW_CRM_API_KEY = "lc_1cEYLLamrgPIfDmWH1Zv4ax_uViD1V6M";
 const RMW_TRACK_KEYS = ["gclid", "gbraid", "wbraid", "fbclid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
 
 /** Call once on page load: remembers ad click IDs / UTM tags and the landing URL. */
