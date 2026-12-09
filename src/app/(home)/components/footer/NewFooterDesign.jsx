@@ -22,6 +22,7 @@ const FOOTER_PHONE_HREF = "tel:+918920024793";
 const FOOTER_EMAIL_HREF = "mailto:social@mypropertyfact.com";
 const FOOTER_MAP_SRC =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.22059770138!2d77.411435!3d28.50301!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce9cc1ae0ebad%3A0xc60e4de11898150c!2sMy%20Property%20Fact!5e0!3m2!1sen!2sin!4v1796587314656!5m2!1sen!2sin";
+const FOOTER_GMB_HREF = "https://maps.app.goo.gl/KDTyn61YoLTgAqdPA";
 const GOOGLE_PREFERRED_SOURCE_HREF =
   "https://www.google.com/preferences/source?q=mypropertyfact.in";
 
@@ -176,6 +177,14 @@ export default function NewFooterDesign({
               <div className="mpf-fv2__address-label">Address</div>
               <p>7th Floor, Tower A2, Corporate Park, Sector 142, Noida 201305, Uttar Pradesh, India</p>
             </div>
+            <a
+              href={FOOTER_GMB_HREF}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mpf-fv2__map-link"
+              aria-label="Open My Property Fact on Google Maps"
+              title="View My Property Fact on Google Maps"
+            />
           </div>
         </div>
 
