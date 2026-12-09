@@ -11,6 +11,54 @@ const GOOGLE_SHEET_URL =
   "https://script.google.com/macros/s/AKfycbyyedOH6EGMtS77DTL_DIq0dBSYW8_oLesAL08xftThDtdbYQzAl6JVjTLAZe0kAnGx/exec";
 const SHEET_NAME = "Sheet1";
 
+// RMW CRM lead capture (also stores the Google Ads gclid for conversion tracking)
+const RMW_CRM_ENDPOINT = "https://crm.ritzmediaworld.com/api/public/leads";
+const RMW_CRM_API_KEY = "lc_dlNf31Xvp7VKLUo7JS_67eOBR5Xlpw8r";
+const RMW_TRACK_KEYS = ["gclid", "gbraid", "wbraid", "fbclid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
+
+/** Call once on page load: remembers ad click IDs / UTM tags and the landing URL. */
+export function rememberCrmTracking() {
+  if (typeof window === "undefined") return;
+  const qs = new URLSearchParams(window.location.search);
+  RMW_TRACK_KEYS.forEach((k) => {
+    const v = qs.get(k);
+    if (v) try { localStorage.setItem(`crm_${k}`, v); } catch {}
+  });
+  try {
+    if (!sessionStorage.getItem("crm_landing")) sessionStorage.setItem("crm_landing", window.location.href);
+  } catch {}
+}
+
+function sendToRmwCrm({ name, email, phone, message }, formLocation) {
+  const data = {
+    api_key: RMW_CRM_API_KEY,
+    form_name: formLocation ? `Eldeco 7 Peaks LP - ${formLocation}` : "Eldeco 7 Peaks LP",
+    name,
+    phone,
+    email,
+    message,
+    project: SEVEN_PEAKS_LP_CRM_PROJECT_NAME,
+    page_url: window.location.href,
+    referrer: document.referrer,
+  };
+  try { data.landing_page = sessionStorage.getItem("crm_landing") || window.location.href; } catch { data.landing_page = window.location.href; }
+  const qs = new URLSearchParams(window.location.search);
+  RMW_TRACK_KEYS.forEach((k) => {
+    let v = qs.get(k);
+    if (!v) try { v = localStorage.getItem(`crm_${k}`); } catch {}
+    if (v) data[k] = v;
+  });
+  // Errors are logged only, so this CRM never blocks the existing submit flow.
+  return fetch(RMW_CRM_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  })
+    .then((r) => r.json())
+    .then((r) => { if (!r.success) throw new Error(r.message || "RMW CRM rejected lead"); })
+    .catch((e) => console.error("RMW CRM:", e));
+}
+
 function getTrackingFields() {
   const query = new URLSearchParams(window.location.search);
 
@@ -32,7 +80,7 @@ function buildMessage(configuration) {
  * Validate, save lead to Google Sheet, and send to CRM.
  * Sheet uses no-cors simple fetch — response body cannot be read; success = request sent.
  */
-export async function submitSevenPeaksLpLead({ name, email, phone, configuration }) {
+export async function submitSevenPeaksLpLead({ name, email, phone, configuration, formLocation }) {
   const formData = {
     name: String(name || "").trim(),
     email: String(email || "").trim(),
@@ -91,7 +139,9 @@ export async function submitSevenPeaksLpLead({ name, email, phone, configuration
     throw new Error("Could not save your enquiry. Please try again.");
   });
 
-  await Promise.all([crmPromise, sheetPromise]);
+  const rmwPromise = sendToRmwCrm(formData, formLocation);
+
+  await Promise.all([crmPromise, sheetPromise, rmwPromise]);
   return { ok: true };
 }
 
