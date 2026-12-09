@@ -18,6 +18,7 @@ import { faqItems, project } from "@/eldeco-7-peak/lib/project-data";
 import { validateLeadFields } from "@/lib/leadValidation";
 import {
   goToSevenPeaksLpThankYou,
+  rememberCrmTracking,
   submitSevenPeaksLpLead,
 } from "./sevenPeaksLpLeadSubmit";
 import { Autoplay, Navigation } from "swiper/modules";
@@ -155,7 +156,7 @@ function LeadForm({ intent, location, compact = false }: { intent: Intent; locat
     setStatus("loading");
     track("form_submit", { form_location: location, intent, configuration, utm_source: utms.utm_source || "", utm_medium: utms.utm_medium || "", utm_campaign: utms.utm_campaign || "" });
     try {
-      await submitSevenPeaksLpLead({ name, email, phone: mobile, configuration });
+      await submitSevenPeaksLpLead({ name, email, phone: mobile, configuration, formLocation: location });
       sessionStorage.setItem(USER_FILLED_KEY, "true");
       setStatus("success");
       goToSevenPeaksLpThankYou(intent);
@@ -197,6 +198,8 @@ export default function LandingPage() {
     if (nextIntent === "whatsapp") track("click_whatsapp", { section });
     setIntent(nextIntent); setModalOpen(true); setMenuOpen(false);
   }
+
+  useEffect(() => { rememberCrmTracking(); }, []);
 
   useEffect(() => {
     if (modalOpen) {
