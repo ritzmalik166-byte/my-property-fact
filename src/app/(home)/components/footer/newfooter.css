@@ -1988,7 +1988,7 @@ body:has([data-lec-page]) .new-footer-design {
 .mpf-fv2__address-label { color: #c0392b; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
 .mpf-fv2__address p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #222; }
 .mpf-fv2__strip {
-  background: #f8f1e4;
+  background: #F5F3EE;
   display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
   gap: 24px 140px; padding: 18px 24px 0;
 }
@@ -2003,7 +2003,15 @@ body:has([data-lec-page]) .new-footer-design {
   box-shadow: 0 1px 4px rgba(0,0,0,.08); transition: background .2s, color .2s, transform .2s;
 }
 .mpf-fv2__social a:hover { background: #111; color: #fff; transform: translateY(-2px); }
-.mpf-fv2__skyline { background: linear-gradient(#f8f1e4 0%, #fbf7f0 70%, #fdfbf7 100%); line-height: 0; }
+.mpf-fv2__skyline {
+  background: linear-gradient(
+    to bottom,
+    #F5F3EE 0%,
+    transparent 50%,
+    #F5F3EE 100%
+  );
+  line-height: 0;
+}
 .mpf-fv2__skyline img { width: 100%; height: auto; display: block; }
 .mpf-fv2__bottom { background: #fdfbf7; text-align: center; padding: 8px 24px 22px; }
 .mpf-fv2__disclaimer { max-width: 900px; margin: 0 auto 8px; font-size: 11.5px; line-height: 1.5; color: #8a8a8a; }
