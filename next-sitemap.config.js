@@ -2,6 +2,7 @@
 
 const path = require("path");
 const { pathToFileURL } = require("url");
+const { isExcludedSitemapPath } = require("./scripts/sitemap-exclusion-utils");
 
 // ─── Env normalisation ────────────────────────────────────────────────────────
 (function normalizeLegacyPublicApiEnv() {
@@ -495,6 +496,7 @@ function shouldExcludePathFromSitemap(path) {
   const withoutTrailingSlash =
     normalized.length > 1 ? normalized.replace(/\/+$/, "") : normalized;
   if (SITEMAP_BLOCKED_EXACT.has(withoutTrailingSlash)) return true;
+  if (isExcludedSitemapPath(withoutTrailingSlash)) return true;
   if (
     pathHasSegment(withoutTrailingSlash, "portal") ||
     pathHasSegment(withoutTrailingSlash, "dashboard")
