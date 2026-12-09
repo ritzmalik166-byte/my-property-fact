@@ -5010,10 +5010,21 @@ body:has(.mpf-home-r26) .lead-form-popup-trigger__enquire-label {
 }
 
 .mpf-home-r26 .home-projects-preview--tiles .home-project-card--showcase .home-project-card__chip--construction,
-.mpf-home-r26 .home-projects-preview--tiles .home-project-card--showcase .home-project-card__chip--launch,
 .mpf-home-r26 .home-projects-preview--tiles .home-project-card--showcase .home-project-card__chip--default {
   background: #f3ead3;
   color: #8d6d32;
+}
+
+/* New Launch stands out from the other statuses: solid brand green, white text */
+.mpf-home-r26 .home-projects-preview--tiles .home-project-card--showcase .home-project-card__chip--launch {
+  background: #0d5834;
+  color: #ffffff;
+}
+
+/* Ready To Move: solid teal, white text */
+.mpf-home-r26 .home-projects-preview--tiles .home-project-card--showcase .home-project-card__chip--ready {
+  background: #0e7490;
+  color: #ffffff;
 }
 
 .mpf-home-r26 .home-projects-preview--tiles .home-project-card--showcase .home-project-card__loc {
@@ -5292,10 +5303,21 @@ body:has(.mpf-home-r26) .lead-form-popup-trigger__enquire-label {
 }
 
 .mpf-home-r26 .home-featured-section .home-project-card--showcase .home-project-card__chip--construction,
-.mpf-home-r26 .home-featured-section .home-project-card--showcase .home-project-card__chip--launch,
 .mpf-home-r26 .home-featured-section .home-project-card--showcase .home-project-card__chip--default {
   background: #f3ead3;
   color: #8d6d32;
+}
+
+/* New Launch stands out from the other statuses: solid brand green, white text */
+.mpf-home-r26 .home-featured-section .home-project-card--showcase .home-project-card__chip--launch {
+  background: #0d5834;
+  color: #ffffff;
+}
+
+/* Ready To Move: solid teal, white text */
+.mpf-home-r26 .home-featured-section .home-project-card--showcase .home-project-card__chip--ready {
+  background: #0e7490;
+  color: #ffffff;
 }
 
 .mpf-home-r26 .home-featured-section .home-project-card--showcase .home-project-card__loc {
@@ -5555,6 +5577,10 @@ body:has(.mpf-home-r26) .lead-form-popup-trigger__enquire-label {
   background: rgba(255,255,255,.95); color: #1a3d31; max-width: calc(100% - 16px);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+/* New Launch: solid brand green with white text (same as the showcase card chip) */
+.hpc-row__chip--launch { background: #0d5834; color: #ffffff; }
+/* Ready To Move: solid teal with white text */
+.hpc-row__chip--ready { background: #0e7490; color: #ffffff; }
 .hpc-row__save { position: absolute !important; top: 8px; left: 8px; right: auto !important; z-index: 3; }
 .hpc-row__body { flex: 1; min-width: 0; padding: 20px 20px 18px; display: flex; flex-direction: column; }
 .hpc-row__top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }

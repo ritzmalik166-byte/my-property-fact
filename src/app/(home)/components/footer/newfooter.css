@@ -2114,7 +2114,8 @@ body:has([data-lec-page]) .new-footer-design {
 }
 
 .mpf-fv2__strip {
-    background: #F5F3EE;
+    /* Same colour as the footer above, so no band shows before the skyline */
+    background: transparent;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -2189,9 +2190,12 @@ body:has([data-lec-page]) .new-footer-design {
 
 .mpf-fv2__skyline {
     position: relative;
+    /* One smooth blend from the footer colour above (#f4f3f1) into the cream of the
+       illustration's own mist (#fdfbf7), reached where the mist begins */
     background: linear-gradient(to bottom,
-            #F5F3EE 0%,
-            transparent 45%,
+            #f4f3f1 0%,
+            #f8f6f3 40%,
+            #fdfbf7 78%,
             #fdfbf7 100%);
     line-height: 0;
 }
