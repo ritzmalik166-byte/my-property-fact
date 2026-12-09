@@ -2084,6 +2084,14 @@ body:has([data-lec-page]) .new-footer-design {
     filter: grayscale(.35);
 }
 
+.mpf-fv2__map-link {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: block;
+    cursor: pointer;
+}
+
 .mpf-fv2__address {
     position: absolute;
     top: 10px;
