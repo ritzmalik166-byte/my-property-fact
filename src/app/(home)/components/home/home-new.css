@@ -4631,9 +4631,9 @@ body:has(.mpf-home-r26) .lead-form-popup-trigger--home-beside-chat {
   bottom: 140px;
   z-index: 2147483644 !important;
   min-height: 0;
-  width: 44px;
-  max-width: 44px;
-  padding: 20px 8px;
+  width: 38px;
+  max-width: 38px;
+  padding: 20px 6px;
   border-radius: 12px 0 0 12px !important;
   border: 0 !important;
   border-color: transparent !important;
@@ -4685,8 +4685,8 @@ body:has(.mpf-home-r26) .lead-form-popup-trigger__enquire-label {
     bottom: calc(20px + 78px + 10px);
     width: auto;
     max-width: min(180px, calc(100vw - 30px));
-    min-height: 44px;
-    height: 44px;
+    min-height: 38px;
+    height: 38px;
     padding: 0 14px;
     writing-mode: horizontal-tb;
     text-orientation: mixed;
