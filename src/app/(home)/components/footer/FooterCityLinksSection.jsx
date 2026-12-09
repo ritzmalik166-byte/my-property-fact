@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
+import { FaTimes, FaMapMarkerAlt, FaSearch, FaArrowRight } from "react-icons/fa";
 import { useSiteData } from "@/app/_global_components/contexts/SiteDataContext";
 import { getHubListingProjects } from "@/lib/listingProjectsViewConfig";
 
@@ -44,8 +46,6 @@ function isIndiaCity(city) {
   return !UAE_CITY_NAMES.has(String(city?.cityName || "").trim().toLowerCase());
 }
 
-const SCROLL_HINT_MIN_CITIES = 4;
-
 function generateSlug(prefix) {
   return `/${prefix.replace(/ /g, "-").toLowerCase().trim()}`;
 }
@@ -75,26 +75,16 @@ function sortCitiesDelhiNCRFirst(cities) {
 
 const COLLAPSED_COUNT = 4;
 
-function CityRow({ title, cities, category, prefix }) {
-  const [expanded, setExpanded] = useState(false);
-  const scrollRef = useRef(null);
+function CityRow({ title, cities, category, prefix, onShowMore }) {
   if (!cities.length) return null;
-  const visible = expanded ? cities : cities.slice(0, COLLAPSED_COUNT);
+  const visible = cities.slice(0, COLLAPSED_COUNT);
   const hasMore = cities.length > COLLAPSED_COUNT;
-
-  const toggle = () => {
-    setExpanded((v) => !v);
-    if (scrollRef.current) scrollRef.current.scrollLeft = 0;
-  };
 
   return (
     <div className="mpf-cl__row">
       <div className="mpf-cl__title">{title}</div>
       <div className="mpf-cl__track-wrap">
-        <ul
-          ref={scrollRef}
-          className={`mpf-cl__track${expanded ? " is-expanded" : ""}`}
-        >
+        <ul className="mpf-cl__track">
           {visible.map((city, index) => (
             <li key={`${category}-${city.id || index}`}>
               <Link
@@ -115,14 +105,149 @@ function CityRow({ title, cities, category, prefix }) {
           <button
             type="button"
             className="mpf-cl__more"
-            onClick={toggle}
-            aria-expanded={expanded}
+            onClick={() => onShowMore(category)}
+            aria-haspopup="dialog"
           >
-            {expanded ? "− Show less" : "+ Show more"}
+            + Show more
           </button>
         )}
       </div>
     </div>
+  );
+}
+
+function CityLinksModal({ categories, activeCategory, onSelectCategory, onClose }) {
+  const [query, setQuery] = useState("");
+  const current = categories.find((c) => c.category === activeCategory) || categories[0];
+
+  useEffect(() => {
+    setQuery("");
+  }, [activeCategory]);
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [onClose]);
+
+  if (!current) return null;
+
+  const trimmed = query.trim().toLowerCase();
+  const filteredCities = trimmed
+    ? current.cities.filter((city) =>
+        String(city.cityName || "").toLowerCase().includes(trimmed),
+      )
+    : current.cities;
+
+  return createPortal(
+    <div
+      className="mpf-cl-modal__backdrop"
+      role="presentation"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        className="mpf-cl-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="mpf-cl-modal-title"
+      >
+        <div className="mpf-cl-modal__header">
+          <div className="mpf-cl-modal__title-wrap">
+            <span className="mpf-cl-modal__eyebrow">Explore by Location</span>
+            <div className="mpf-cl-modal__title-row">
+              <h2 id="mpf-cl-modal-title" className="mpf-cl-modal__title">
+                {current.title}
+              </h2>
+              <span className="mpf-cl-modal__count">
+                {current.cities.length} {current.cities.length === 1 ? "Area" : "Areas"}
+              </span>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="mpf-cl-modal__close"
+            onClick={onClose}
+            aria-label="Close locations modal"
+          >
+            <FaTimes aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="mpf-cl-modal__controls">
+          <div className="mpf-cl-modal__tabs" role="tablist" aria-label="Property categories">
+            {categories.map((cat) => {
+              const isActive = cat.category === current.category;
+              return (
+                <button
+                  key={cat.category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`mpf-cl-modal__tab${isActive ? " is-active" : ""}`}
+                  onClick={() => onSelectCategory(cat.category)}
+                >
+                  {cat.shortLabel}
+                </button>
+              );
+            })}
+          </div>
+          <div className="mpf-cl-modal__search">
+            <FaSearch className="mpf-cl-modal__search-icon" aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search city or area..."
+              aria-label="Search city or area"
+            />
+          </div>
+        </div>
+
+        <div className="mpf-cl-modal__body">
+          {filteredCities.length > 0 ? (
+            <ul className="mpf-cl-modal__grid">
+              {filteredCities.map((city, index) => {
+                const cityLabel = formatCityName(city.cityName);
+                const fullLabel = `${current.prefix}${cityLabel}`;
+                return (
+                  <li key={`${current.category}-modal-${city.id || index}`}>
+                    <Link
+                      href={`${generateSlug(current.prefix)}${city.slugURL}`}
+                      prefetch={false}
+                      className="mpf-cl-modal__item"
+                      title={fullLabel}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="mpf-cl-modal__item-icon" aria-hidden="true">
+                        <FaMapMarkerAlt />
+                      </span>
+                      <span className="mpf-cl-modal__item-text">{fullLabel}</span>
+                      <FaArrowRight className="mpf-cl-modal__item-arrow" aria-hidden="true" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
+            <p className="mpf-cl-modal__empty">
+              No areas found matching &ldquo;{query.trim()}&rdquo;.
+            </p>
+          )}
+        </div>
+      </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -131,6 +256,7 @@ export default function FooterCityLinksSection({ cityList: cityListProp, classNa
   const isAbroadPage = pathname.startsWith("/projects-in-") || pathname.startsWith("/projects-in/");
   const { cityList: contextCityList = [], projectList = [] } = useSiteData();
   const [isMounted, setIsMounted] = useState(false);
+  const [modalCategory, setModalCategory] = useState(null);
 
   useEffect(() => {
     setIsMounted(true);
@@ -184,6 +310,41 @@ export default function FooterCityLinksSection({ cityList: cityListProp, classNa
     [safeCityList, projectList],
   );
 
+  const categories = useMemo(
+    () =>
+      [
+        {
+          category: "apartments",
+          shortLabel: "Apartments",
+          title: "Apartments in India",
+          prefix: "Apartments in ",
+          cities: apartmentsCities,
+        },
+        {
+          category: "newProjects",
+          shortLabel: "New Projects",
+          title: "New Projects in India",
+          prefix: "New Projects in ",
+          cities: newProjectsCities,
+        },
+        {
+          category: "commercial",
+          shortLabel: "Commercial",
+          title: "Commercial Property in India",
+          prefix: "Commercial Property in ",
+          cities: commercialCities,
+        },
+        {
+          category: "flats",
+          shortLabel: "Flats",
+          title: "Flats in India",
+          prefix: "Flats in ",
+          cities: flatsCities,
+        },
+      ].filter((c) => c.cities.length > 0),
+    [apartmentsCities, newProjectsCities, commercialCities, flatsCities],
+  );
+
   // India city links don't belong on the international (Dubai etc.) listing pages.
   if (isAbroadPage) return null;
   if (!safeCityList.length) return null;
@@ -191,11 +352,26 @@ export default function FooterCityLinksSection({ cityList: cityListProp, classNa
   return (
     <section className={`mpf-cl ${className}`.trim()} aria-label="Browse properties by city">
       <div className="mpf-cl__inner">
-        <CityRow title="Apartments in India" cities={apartmentsCities} category="apartments" prefix="Apartments in " />
-        <CityRow title="New Projects in India" cities={newProjectsCities} category="newProjects" prefix="New Projects in " />
-        <CityRow title="Commercial Property in India" cities={commercialCities} category="commercial" prefix="Commercial Property in " />
-        <CityRow title="Flats in India" cities={flatsCities} category="flats" prefix="Flats in " />
+        {categories.map((cat) => (
+          <CityRow
+            key={cat.category}
+            title={cat.title}
+            cities={cat.cities}
+            category={cat.category}
+            prefix={cat.prefix}
+            onShowMore={setModalCategory}
+          />
+        ))}
       </div>
+
+      {isMounted && modalCategory && (
+        <CityLinksModal
+          categories={categories}
+          activeCategory={modalCategory}
+          onSelectCategory={setModalCategory}
+          onClose={() => setModalCategory(null)}
+        />
+      )}
     </section>
   );
 }
