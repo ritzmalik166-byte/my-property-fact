@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { isExcludedSitemapPath } = require("./sitemap-exclusion-utils");
 
 function resolveSiteUrl() {
   const raw =
@@ -25,7 +26,11 @@ const { changefreq = "weekly", priority = 0.8, paths = [] } = JSON.parse(
   fs.readFileSync(dataPath, "utf8"),
 );
 
-if (!Array.isArray(paths) || paths.length === 0) {
+const includedPaths = Array.isArray(paths)
+  ? paths.filter((entry) => !isExcludedSitemapPath(entry))
+  : [];
+
+if (includedPaths.length === 0) {
   console.error("[sitemap] data/sitemap-custom.json has no paths");
   process.exit(1);
 }
@@ -33,7 +38,7 @@ if (!Array.isArray(paths) || paths.length === 0) {
 const siteUrl = resolveSiteUrl();
 const lastmod = new Date().toISOString();
 
-const urlEntries = paths
+const urlEntries = includedPaths
   .map((entry) => {
     const normalized =
       entry === "/" ? "/" : entry.startsWith("/") ? entry : `/${entry}`;
@@ -62,5 +67,5 @@ const xml = [
 
 fs.writeFileSync(dest, xml);
 console.log(
-  `[sitemap] generated public/sitemap-custom.xml (${paths.length} URLs)`,
+  `[sitemap] generated public/sitemap-custom.xml (${includedPaths.length} URLs)`,
 );

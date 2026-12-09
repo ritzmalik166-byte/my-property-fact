@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { isExcludedSitemapPath } = require("./sitemap-exclusion-utils");
 
 (function normalizeLegacyPublicApiEnv() {
   const v = process.env.NEXT_PUBLIC_API_URL;
@@ -132,7 +133,7 @@ function buildBlogItems(records, siteUrl) {
     if (!slug) continue;
 
     const blogPath = `/blog/${slug}`;
-    if (seen.has(blogPath)) continue;
+    if (seen.has(blogPath) || isExcludedSitemapPath(blogPath)) continue;
     seen.add(blogPath);
 
     items.push({
@@ -167,7 +168,8 @@ function syncSitemap0(blogItems, previousBlogPaths) {
   const xml = fs.readFileSync(filePath, "utf8");
   const existingEntries = parseSitemapUrlEntries(xml);
   const keptEntries = existingEntries.filter(
-    (entry) => !blogPathsToReplace.has(entry.path),
+    (entry) =>
+      !blogPathsToReplace.has(entry.path) && !isExcludedSitemapPath(entry.path),
   );
   const blogBlocks = blogItems.map((item) => formatUrlEntry(item));
   const header =
