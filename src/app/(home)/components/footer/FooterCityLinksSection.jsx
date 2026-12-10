@@ -54,6 +54,33 @@ function isUaeCityName(name) {
   return UAE_CITY_NAMES.has(String(name || "").trim().toLowerCase());
 }
 
+const UAE_PATH_TOKENS = [
+  "dubai",
+  "abu-dhabi",
+  "sharjah",
+  "ras-al-khaimah",
+  "ajman",
+  "fujairah",
+  "umm-al-quwain",
+  "uae",
+  "united-arab-emirates",
+];
+
+function isUaePathname(pathname) {
+  const normalized = String(pathname || "").toLowerCase();
+  if (normalized.startsWith("/projects-in-") || normalized.startsWith("/projects-in/")) {
+    return true;
+  }
+  return UAE_PATH_TOKENS.some(
+    (token) =>
+      normalized === `/${token}` ||
+      normalized.startsWith(`/${token}/`) ||
+      normalized.endsWith(`-${token}`) ||
+      normalized.includes(`-${token}/`) ||
+      normalized.includes(`-${token}-`),
+  );
+}
+
 function isIndiaCity(city) {
   const country = String(city?.countryName || "").trim().toLowerCase();
   if (country && country !== "india") return false;
@@ -287,7 +314,7 @@ function CityLinksModal({ categories, activeCategory, onSelectCategory, onClose 
 
 export default function FooterCityLinksSection({ cityList: cityListProp, className = "" }) {
   const pathname = usePathname() || "";
-  const isAbroadPage = pathname.startsWith("/projects-in-") || pathname.startsWith("/projects-in/");
+  const isAbroadPage = isUaePathname(pathname);
   const { cityList: contextCityList = [], projectList = [] } = useSiteData();
   const [isMounted, setIsMounted] = useState(false);
   const [modalCategory, setModalCategory] = useState(null);

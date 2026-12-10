@@ -21,10 +21,10 @@ const CATEGORIES = [
     tone: "blue",
   },
   {
-    title: "Land/Plots",
-    text: "Residential plots in fast-growing, well-connected sectors.",
-    href: "/plot-in-noida",
-    img: `/looking-for/plots.png?v=${ASSET_VERSION}`,
+    title: "New Launches",
+    text: "Discover newly launched projects from leading developers.",
+    href: "/projects/new-launches",
+    img: `/looking-for/new-launches.png?v=${ASSET_VERSION}`,
     tone: "green",
   },
   {
