@@ -23,6 +23,7 @@ import { NEW_PROJECTS_CITY_KEYWORDS } from "./new-projects-city-keywords";
 import { COMMERCIAL_PROPERTY_CITY_KEYWORDS } from "./commercial-property-city-keywords";
 import { FLATS_CITY_KEYWORDS } from "./flats-city-keywords";
 import { fetchListingPageContentBySlug } from "@/lib/fetchListingPageContent";
+import { isUaeRouteSlug } from "@/lib/uaeRoutes";
 
 const NEW_PROJECTS_CITY_METADATA = {
   delhi: {
@@ -651,7 +652,7 @@ const normalizeKeywords = (keywords, slug) => {
     "apartments",
     "villas",
     "plots",
-    "BHK flats in India",
+    isUaeRouteSlug(slug) ? "BHK flats in UAE" : "BHK flats in India",
   ];
 };
 
@@ -792,11 +793,19 @@ if (!response || response?.slugURL !== slug) {
     };
   }
   const listingTitle = formatSlugAsListingTitle(slug);
+  const isUaeListing = isUaeRouteSlug(slug);
+  const resolvedDbTitle =
+    isUaeListing && dbTitle
+      ? dbTitle.replace(/\s*\|\s*Flats in India$/i, " | Prices & Floor Plans")
+      : dbTitle;
+  const fallbackTitle = isUaeListing
+    ? `${listingTitle || String(slug).replace(/-/g, " ")} | Prices & Floor Plans`
+    : listingTitle
+      ? `${listingTitle} | Flats in India`
+      : `${String(slug).replace(/-/g, " ")} Flats in India`;
+
   return {
-    title: dbTitle
-      || (listingTitle
-        ? `${listingTitle} | Flats in India`
-        : `${String(slug).replace(/-/g, " ")} Flats in India`),
+    title: resolvedDbTitle || fallbackTitle,
     description: dbDescription
       || (listingTitle
         ? `${listingTitle} | ${META_LISTING_BROWSE_SUFFIX}`
