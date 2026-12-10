@@ -12,68 +12,62 @@ import { getPublicApiBase } from "@/lib/publicApiBase";
 
 const CATALOG_REVALIDATE_SECONDS = 120;
 
+/**
+ * Every selectable listing page, built once and shared by all category filters.
+ * Building it walks every city against every project, so it is the only part
+ * that is cached; each category is a cheap filter of this list.
+ */
 export const getCachedListingPageOptions = unstable_cache(
   async () => {
     const [cityList, projects] = await Promise.all([
       fetchCityData(),
       fetchAllProjects(),
     ]);
+    // Both fetchers swallow errors and return []. Throw so a failed backend
+    // call is never cached as an empty / unfiltered page list.
+    if (!Array.isArray(cityList) || cityList.length === 0) {
+      throw new Error("City list unavailable for listing page catalog");
+    }
+    if (!Array.isArray(projects) || projects.length === 0) {
+      throw new Error("Project list unavailable for listing page catalog");
+    }
     return buildListingPageSlugOptions(cityList, projects, "all");
   },
-  ["admin-listing-page-options-all"],
+  ["admin-listing-page-options-all-v2"],
   { revalidate: CATALOG_REVALIDATE_SECONDS },
 );
 
-const catalogCacheByCategory = new Map();
-
-function getCachedListingPageOptionsForCategory(category = "all") {
+async function getListingPageOptionsForCategory(category = "all") {
   const cat = category || "all";
-  if (!catalogCacheByCategory.has(cat)) {
-    catalogCacheByCategory.set(
-      cat,
-      unstable_cache(
-        async () => {
-          const [cityList, projects] = await Promise.all([
-            fetchCityData(),
-            fetchAllProjects(),
-          ]);
-          return buildListingPageSlugOptions(cityList, projects, cat);
-        },
-        ["admin-listing-page-options", cat],
-        { revalidate: CATALOG_REVALIDATE_SECONDS },
-      ),
-    );
+  const options = await getCachedListingPageOptions();
+  if (cat === "all") return options;
+  return options.filter(
+    (option) => getListingPageCategory(option.pageSlug) === cat,
+  );
+}
+
+/**
+ * Saved content / FAQ summaries are tiny and change whenever an admin saves,
+ * so they are always read fresh: the table reflects a save immediately.
+ */
+async function fetchSummaries(path) {
+  const baseUrl = getPublicApiBase();
+  if (!baseUrl) return [];
+  const response = await fetch(`${baseUrl}${path}`, { cache: "no-store" });
+  if (!response.ok) {
+    throw new Error(`Failed to load ${path} (${response.status})`);
   }
-  return catalogCacheByCategory.get(cat)();
+  const summaries = await response.json();
+  return Array.isArray(summaries) ? summaries : [];
 }
 
-async function fetchJson(url) {
-  const response = await fetch(url, { next: { revalidate: CATALOG_REVALIDATE_SECONDS } });
-  if (!response.ok) return null;
-  return response.json();
+export function fetchContentSummaries() {
+  return fetchSummaries("listing-page-contents/summaries");
 }
 
-const getCachedContentSummaries = unstable_cache(
-  async () => {
-    const baseUrl = getPublicApiBase();
-    if (!baseUrl) return [];
-    const summaries = await fetchJson(`${baseUrl}listing-page-contents/summaries`);
-    return Array.isArray(summaries) ? summaries : [];
-  },
-  ["admin-listing-content-summaries"],
-  { revalidate: CATALOG_REVALIDATE_SECONDS },
-);
-
-const getCachedFaqSummaries = unstable_cache(
-  async () => {
-    const baseUrl = getPublicApiBase();
-    if (!baseUrl) return [];
-    const summaries = await fetchJson(`${baseUrl}listing-page-faqs/summaries`);
-    return Array.isArray(summaries) ? summaries : [];
-  },
-  ["admin-listing-faq-summaries"],
-  { revalidate: CATALOG_REVALIDATE_SECONDS },
-);
+export function fetchFaqSummaries() {
+  return fetchSummaries("listing-page-faqs/summaries");
+}
 
 function buildContentRows(options, summaries) {
   const savedBySlug = new Map();
@@ -147,63 +141,23 @@ function buildFaqRows(options, summaries) {
   return rows;
 }
 
-const mergedContentCacheByCategory = new Map();
-const mergedFaqCacheByCategory = new Map();
-
-function getMergedContentCache(category = "all") {
+function inCategory(category) {
   const cat = category || "all";
-  if (!mergedContentCacheByCategory.has(cat)) {
-    mergedContentCacheByCategory.set(
-      cat,
-      unstable_cache(
-        async () => {
-          const [options, summaries] = await Promise.all([
-            getCachedListingPageOptionsForCategory(cat),
-            getCachedContentSummaries(),
-          ]);
-          return buildContentRows(options, summaries);
-        },
-        ["admin-listing-content-catalog", cat],
-        { revalidate: CATALOG_REVALIDATE_SECONDS },
-      ),
-    );
-  }
-  return mergedContentCacheByCategory.get(cat);
-}
-
-function getMergedFaqCache(category = "all") {
-  const cat = category || "all";
-  if (!mergedFaqCacheByCategory.has(cat)) {
-    mergedFaqCacheByCategory.set(
-      cat,
-      unstable_cache(
-        async () => {
-          const [options, summaries] = await Promise.all([
-            getCachedListingPageOptionsForCategory(cat),
-            getCachedFaqSummaries(),
-          ]);
-          return buildFaqRows(options, summaries);
-        },
-        ["admin-listing-faq-catalog", cat],
-        { revalidate: CATALOG_REVALIDATE_SECONDS },
-      ),
-    );
-  }
-  return mergedFaqCacheByCategory.get(cat);
+  return (row) => cat === "all" || row.category === cat;
 }
 
 export async function getCachedContentCatalogRows(category = "all") {
-  return getMergedContentCache(category)();
+  const [options, summaries] = await Promise.all([
+    getListingPageOptionsForCategory(category),
+    fetchContentSummaries(),
+  ]);
+  return buildContentRows(options, summaries).filter(inCategory(category));
 }
 
 export async function getCachedFaqCatalogRows(category = "all") {
-  return getMergedFaqCache(category)();
-}
-
-export async function fetchFaqSummaries() {
-  return getCachedFaqSummaries();
-}
-
-export async function fetchContentSummaries() {
-  return getCachedContentSummaries();
+  const [options, summaries] = await Promise.all([
+    getListingPageOptionsForCategory(category),
+    fetchFaqSummaries(),
+  ]);
+  return buildFaqRows(options, summaries).filter(inCategory(category));
 }

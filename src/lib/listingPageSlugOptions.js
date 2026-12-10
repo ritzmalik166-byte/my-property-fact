@@ -3,6 +3,10 @@ import {
   hasFloorListingDataInCity,
 } from "./listingFloorValidation.js";
 import { getHubListingProjects } from "./listingProjectsViewConfig.js";
+import {
+  cityNameMatchesFilter,
+  resolveCitySlug,
+} from "../app/_global_components/cityAliasUtils.js";
 
 /** Hub page prefixes used in footer links (e.g. new-projects-in-noida). */
 export const LISTING_HUB_PREFIXES = [
@@ -147,9 +151,25 @@ export function buildListingPageSlugOptions(
       }
     }
 
+    // City matching is the expensive part of the config / BHK checks, so match
+    // each city against the full project list once and run the ~40 checks per
+    // city on that small subset instead of on every project.
+    let cityProjectsCache = null;
+    const getCityProjects = () => {
+      if (cityProjectsCache === null) {
+        const canonicalCity = resolveCitySlug(citySlug);
+        cityProjectsCache = canonicalCity
+          ? projectList.filter((project) =>
+              cityNameMatchesFilter(canonicalCity, project),
+            )
+          : [];
+      }
+      return cityProjectsCache;
+    };
+
     if (includeConfigPages) {
       for (const floor of LISTING_FLOOR_TYPES) {
-        if (!hasFloorListingDataInCity(projectList, citySlug, floor.slug)) continue;
+        if (!hasFloorListingDataInCity(getCityProjects(), citySlug, floor.slug)) continue;
         options.push({
           pageSlug: `${floor.slug}-in-${citySlug}`,
           pageTitle: `${floor.label} ${placeLabel}`,
@@ -160,7 +180,7 @@ export function buildListingPageSlugOptions(
     if (includeBhkPages) {
       for (const n of LISTING_BHK_COUNTS) {
         const bhkSlug = `${n}-bhk`;
-        if (hasFloorListingDataInCity(projectList, citySlug, bhkSlug)) {
+        if (hasFloorListingDataInCity(getCityProjects(), citySlug, bhkSlug)) {
           options.push({
             pageSlug: `${bhkSlug}-in-${citySlug}`,
             pageTitle: `${n} BHK in ${placeLabel}`,
@@ -169,7 +189,7 @@ export function buildListingPageSlugOptions(
 
         for (const bhkCategory of LISTING_BHK_CATEGORIES) {
           const compoundKey = `${bhkSlug}-${bhkCategory.segment}`;
-          if (!hasCompoundListingDataInCity(projectList, citySlug, compoundKey)) {
+          if (!hasCompoundListingDataInCity(getCityProjects(), citySlug, compoundKey)) {
             continue;
           }
           options.push({
