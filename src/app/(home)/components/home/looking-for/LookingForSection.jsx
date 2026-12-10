@@ -1,33 +1,37 @@
 import Link from "next/link";
 import "./looking-for.css";
 
+// Bump when these icons change: the query string gives the CDN (Cloudflare) a new cache key,
+// so a stale cached response for an old URL is never served again.
+const ASSET_VERSION = "2";
+
 const CATEGORIES = [
   {
     title: "Residential Properties",
     text: "Apartments, flats and villas from trusted developers.",
     href: "/projects/residential",
-    img: "/looking-for/residential.png",
+    img: `/looking-for/residential.png?v=${ASSET_VERSION}`,
     tone: "cream",
   },
   {
     title: "Commercial Properties",
     text: "Offices, retail shops and high-street spaces to invest in.",
     href: "/projects/commercial",
-    img: "/looking-for/commercial.png",
+    img: `/looking-for/commercial.png?v=${ASSET_VERSION}`,
     tone: "blue",
   },
   {
     title: "Land/Plots",
     text: "Residential plots in fast-growing, well-connected sectors.",
     href: "/plot-in-noida",
-    img: "/looking-for/plots.png",
+    img: `/looking-for/plots.png?v=${ASSET_VERSION}`,
     tone: "green",
   },
   {
     title: "Projects",
     text: "Browse every verified project, from new launches to ready to move.",
     href: "/projects",
-    img: "/looking-for/projects.png",
+    img: `/looking-for/projects.png?v=${ASSET_VERSION}`,
     tone: "cream",
   },
 ];
