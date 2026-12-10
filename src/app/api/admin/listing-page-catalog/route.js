@@ -38,12 +38,17 @@ export async function GET(request) {
     });
   } catch (error) {
     console.error("Failed to build listing page catalog:", error);
-    return NextResponse.json({
-      content: [],
-      totalElements: 0,
-      totalPages: 0,
-      number: page,
-      size,
-    });
+    // Report the failure so the admin sees an error instead of an empty table.
+    return NextResponse.json(
+      {
+        content: [],
+        totalElements: 0,
+        totalPages: 0,
+        number: page,
+        size,
+        message: "Could not load listing pages",
+      },
+      { status: 502 },
+    );
   }
 }
