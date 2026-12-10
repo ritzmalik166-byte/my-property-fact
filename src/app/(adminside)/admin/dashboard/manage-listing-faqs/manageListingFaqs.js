@@ -51,6 +51,9 @@ export default function ManageListingFaqs({ pageOptions = [] }) {
     Array.isArray(pageOptions) ? pageOptions : [],
   );
   const [faqListLoading, setFaqListLoading] = useState(false);
+  const [selectedFaqIds, setSelectedFaqIds] = useState([]);
+  const [showBulkDeleteConfirm, setShowBulkDeleteConfirm] = useState(false);
+  const [bulkDeleting, setBulkDeleting] = useState(false);
 
   const [showBulk, setShowBulk] = useState(false);
   const [bulkRows, setBulkRows] = useState([emptyBulkRow()]);
@@ -502,6 +505,65 @@ export default function ManageListingFaqs({ pageOptions = [] }) {
     loadPageOptions();
   };
 
+  // Drop selections for FAQs that are no longer in the open list.
+  useEffect(() => {
+    setSelectedFaqIds((prev) => {
+      const present = new Set(faqList.map((item) => item.id));
+      const next = prev.filter((id) => present.has(id));
+      return next.length === prev.length ? prev : next;
+    });
+  }, [faqList]);
+
+  useEffect(() => {
+    if (!showFaqList) setSelectedFaqIds([]);
+  }, [showFaqList]);
+
+  const selectableFaqIds = faqList
+    .map((item) => item.id)
+    .filter((id) => Number(id) > 0);
+  const allFaqsSelected =
+    selectableFaqIds.length > 0 &&
+    selectedFaqIds.length === selectableFaqIds.length;
+
+  const toggleFaqSelected = (id) => {
+    setSelectedFaqIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+    );
+  };
+
+  const toggleSelectAllFaqs = () => {
+    setSelectedFaqIds(allFaqsSelected ? [] : selectableFaqIds);
+  };
+
+  const deleteSelectedFaqs = async () => {
+    if (bulkDeleting || selectedFaqIds.length === 0) return;
+    setBulkDeleting(true);
+    try {
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_URL}listing-page-faqs/delete-many`,
+        { ids: selectedFaqIds },
+        {
+          withCredentials: true,
+          headers: { "Content-Type": "application/json" },
+        },
+      );
+      if (response.data?.isSuccess === 1) {
+        toast.success(response.data.message || "FAQs deleted");
+        setSelectedFaqIds([]);
+        setShowBulkDeleteConfirm(false);
+        await refreshFaqTable();
+      } else {
+        toast.error(response.data?.message || "Could not delete the FAQs");
+      }
+    } catch (error) {
+      toast.error(
+        error?.response?.data?.message || "Could not delete the FAQs",
+      );
+    } finally {
+      setBulkDeleting(false);
+    }
+  };
+
   const openConfirmationBox = (id) => {
     setFaqId(id);
     setShowConfirmationBox(true);
@@ -925,10 +987,42 @@ export default function ManageListingFaqs({ pageOptions = [] }) {
             ) : faqList.length === 0 ? (
               <div className="mpf-modal__empty">No FAQs on this page yet.</div>
             ) : (
-              faqList.map((item, index) => (
+              <>
+              <div className="d-flex align-items-center justify-content-between gap-3 mb-3">
+                <Form.Check
+                  type="checkbox"
+                  id="faq-select-all"
+                  label={
+                    selectedFaqIds.length > 0
+                      ? `${selectedFaqIds.length} of ${selectableFaqIds.length} selected`
+                      : "Select all"
+                  }
+                  checked={allFaqsSelected}
+                  onChange={toggleSelectAllFaqs}
+                />
+                <Button
+                  type="button"
+                  variant="danger"
+                  size="sm"
+                  disabled={selectedFaqIds.length === 0}
+                  onClick={() => setShowBulkDeleteConfirm(true)}
+                >
+                  {selectedFaqIds.length > 0
+                    ? `Delete selected (${selectedFaqIds.length})`
+                    : "Delete selected"}
+                </Button>
+              </div>
+              {faqList.map((item, index) => (
                 <div className="admin-faq-card" key={item.id ?? index}>
                   <div className="admin-faq-card__header">
-                    <p className="admin-faq-card__question">
+                    <Form.Check
+                      type="checkbox"
+                      className="me-2 flex-shrink-0"
+                      aria-label={`Select question ${index + 1}`}
+                      checked={selectedFaqIds.includes(item.id)}
+                      onChange={() => toggleFaqSelected(item.id)}
+                    />
+                    <p className="admin-faq-card__question flex-grow-1">
                       {`Q${index + 1}. ${item.question}`}
                     </p>
                     <div className="admin-faq-card__actions">
@@ -960,7 +1054,8 @@ export default function ManageListingFaqs({ pageOptions = [] }) {
                     {item.answer}
                   </p>
                 </div>
-              ))
+              ))}
+              </>
             )}
           </div>
         </Modal.Body>
@@ -1026,6 +1121,42 @@ export default function ManageListingFaqs({ pageOptions = [] }) {
           </Button>
           <Button variant="success" onClick={confirmKeepCurrentSelection}>
             Yes — same page on all
+          </Button>
+        </Modal.Footer>
+      </Modal>
+
+      <Modal
+        show={showBulkDeleteConfirm}
+        onHide={() => !bulkDeleting && setShowBulkDeleteConfirm(false)}
+        centered
+        backdrop={bulkDeleting ? "static" : true}
+      >
+        <Modal.Header closeButton={!bulkDeleting}>
+          <Modal.Title>Delete selected FAQs?</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          {selectedFaqIds.length === 1
+            ? "1 FAQ"
+            : `${selectedFaqIds.length} FAQs`}{" "}
+          will be permanently deleted from {pageTitle || pageSlug}. This cannot
+          be undone.
+        </Modal.Body>
+        <Modal.Footer>
+          <Button
+            type="button"
+            variant="outline-secondary"
+            disabled={bulkDeleting}
+            onClick={() => setShowBulkDeleteConfirm(false)}
+          >
+            Cancel
+          </Button>
+          <Button
+            type="button"
+            variant="danger"
+            disabled={bulkDeleting}
+            onClick={deleteSelectedFaqs}
+          >
+            {bulkDeleting ? "Deleting…" : "Delete"}
           </Button>
         </Modal.Footer>
       </Modal>
