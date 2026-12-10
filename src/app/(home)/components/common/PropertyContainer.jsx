@@ -325,7 +325,7 @@ export default function PropertyContainer({
             <p className="home-project-card__price">
               <strong>
                 {price}
-                {onwards ? "*" : null}
+                {onwards ? <sup className="mpf-price-asterisk">*</sup> : null}
               </strong>
               {onwards ? <span>Onwards</span> : null}
             </p>

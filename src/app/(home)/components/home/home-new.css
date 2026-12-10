@@ -5592,6 +5592,15 @@ body:has(.mpf-home-r26) .lead-form-popup-trigger__enquire-label {
 .hpc-row__price { margin: 0; display: flex; align-items: baseline; gap: 6px; color: #1f7a2e; white-space: nowrap; }
 .hpc-row__price strong { font-size: 21px; font-weight: 700; }
 .hpc-row__price span { font-size: 11px; color: #666; }
+.mpf-price-asterisk {
+  position: relative;
+  top: -0.38em;
+  vertical-align: baseline;
+  font-size: 0.72em;
+  line-height: 0;
+  margin-left: 1px;
+  font-weight: inherit;
+}
 .hpc-row__view { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #1f7a2e; white-space: nowrap; }
 .hpc-row__view svg { transition: transform .2s; }
 .hpc-row:hover .hpc-row__view svg { transform: translateX(3px); }

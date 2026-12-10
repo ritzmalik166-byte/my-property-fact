@@ -891,7 +891,7 @@ export default function HomeRecommendationCards({
               <p className="hpc-row__price">
                 <strong>
                   {card.price}
-                  {card.onwards ? "*" : null}
+                  {card.onwards ? <sup className="mpf-price-asterisk">*</sup> : null}
                 </strong>
                 {card.onwards ? <span>Onwards</span> : null}
               </p>
