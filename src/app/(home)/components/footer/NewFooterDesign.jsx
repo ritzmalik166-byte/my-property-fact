@@ -208,7 +208,7 @@ export default function NewFooterDesign({
         </div>
 
         <div className="mpf-fv2__skyline" aria-hidden="true">
-          <img src="/footer-india-skyline.png" alt="" width={1440} height={296} loading="lazy" decoding="async" />
+          <img src="/footer-india-skyline.png?v=2" alt="" width={1440} height={296} loading="lazy" decoding="async" />
         </div>
 
         <div className="mpf-fv2__bottom">
