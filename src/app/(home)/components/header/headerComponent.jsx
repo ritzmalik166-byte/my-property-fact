@@ -937,20 +937,22 @@ const isProjectTypeRoute =
           );
         })}
       </div>
-      <div className="mpf-location-dropdown-label">International</div>
-      <Link
-        href="/projects-in-dubai"
-        className="mpf-location-intl-bar"
-        onClick={() => setShowLocationMenu(false)}
-      >
-        <span className="mpf-location-intl-bar__copy">
-          <strong>Dubai</strong>
-          <small>Projects across the UAE</small>
-        </span>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="m9 6 6 6-6 6" />
-        </svg>
-      </Link>
+      <div className="mpf-location-dropdown-intl">
+        <div className="mpf-location-dropdown-label">International</div>
+        <Link
+          href="/projects-in-dubai"
+          className="mpf-location-intl-bar"
+          onClick={() => setShowLocationMenu(false)}
+        >
+          <span className="mpf-location-intl-bar__copy">
+            <strong>Dubai</strong>
+            <small>Projects across the UAE</small>
+          </span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="m9 6 6 6-6 6" />
+          </svg>
+        </Link>
+      </div>
     </>
   );
 

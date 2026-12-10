@@ -211,7 +211,22 @@
 }
 
 .mpf-location-dropdown-cities {
-  display: contents;
+  display: block;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-bottom: 4px;
+}
+
+.mpf-location-dropdown-cities::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mpf-location-dropdown-cities::-webkit-scrollbar-thumb {
+  background: #cfcfcf;
+  border-radius: 10px;
 }
 
 .mpf-location-dropdown-menu {
@@ -219,26 +234,26 @@
   top: calc(100% + 10px);
   left: 0;
   width: 260px;
-  max-height: min(360px, 70vh);
-  overflow-y: auto;
-  overflow-x: hidden;
+  max-height: min(440px, 78vh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
   z-index: 9999;
-  padding: 6px 0 8px;
+  padding: 6px 0 0;
 }
 
-.mpf-location-dropdown-menu::-webkit-scrollbar {
-  width: 6px;
-}
-
-.mpf-location-dropdown-menu::-webkit-scrollbar-thumb {
-  background: #cfcfcf;
-  border-radius: 10px;
+.mpf-location-dropdown-intl {
+  flex-shrink: 0;
+  background: #fff;
+  border-top: 1px solid #eee;
+  padding-top: 4px;
 }
 
 .mpf-location-dropdown-label {
+  flex-shrink: 0;
   padding: 8px 16px 4px;
   font-size: 0.68rem;
   font-weight: 700;
@@ -287,6 +302,7 @@
 }
 
 .mpf-location-dropdown-item--gps {
+  flex-shrink: 0;
   font-weight: 600;
   color: #0d5834;
   border-bottom: 1px solid #eee;
