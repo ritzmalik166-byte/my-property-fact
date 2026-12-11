@@ -2354,7 +2354,12 @@ body:has([data-lec-page]) .new-footer-design {
 
 @media (max-width: 380px) {
     .mpf-fv2__top {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
+    }
+
+    .mpf-fv2__col {
+        min-width: 0;
     }
 }
 
