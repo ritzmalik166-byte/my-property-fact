@@ -47,6 +47,7 @@ export default function SocialFeedsOfMPF({
   /** Only attach heavy MP4 `src` after the slide is near viewport / user interacts. */
   const [loadedVideoIndexes, setLoadedVideoIndexes] = useState(() => ({}));
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [snapCount, setSnapCount] = useState(SOCIAL_POSTS.length);
   const videoRefs = useRef([]);
   const wrapperRefs = useRef([]);
   const swiperRef = useRef(null);
@@ -220,7 +221,7 @@ export default function SocialFeedsOfMPF({
   }, [ensureVideoSrc, startInlinePreview]);
 
   const handleSwiperSlideChange = useCallback((swiper) => {
-    const index = swiper.realIndex;
+    const index = Number.isFinite(swiper?.activeIndex) ? swiper.activeIndex : 0;
     setActiveSlideIndex(index);
     ensureVideoSrc(index);
     const activeVideo = videoRefs.current[index];
@@ -228,6 +229,15 @@ export default function SocialFeedsOfMPF({
       startInlinePreview(activeVideo, index);
     }
   }, [ensureVideoSrc, startInlinePreview]);
+
+  const syncSwiperMeta = useCallback((swiper) => {
+    if (!swiper) return;
+    const totalSnaps = Array.isArray(swiper.snapGrid) && swiper.snapGrid.length > 0
+      ? swiper.snapGrid.length
+      : SOCIAL_POSTS.length;
+    setSnapCount(totalSnaps);
+    setActiveSlideIndex(Number.isFinite(swiper.activeIndex) ? swiper.activeIndex : 0);
+  }, []);
 
   useEffect(() => {
     if (!isPopupOpen || selectedVideoIndex === null || !popupVideoSlotRef.current) return;
@@ -320,33 +330,26 @@ export default function SocialFeedsOfMPF({
                 modules={[Navigation, Pagination]}
                 onSwiper={(swiper) => {
                   swiperRef.current = swiper;
-                  setActiveSlideIndex(swiper.realIndex || 0);
+                  syncSwiperMeta(swiper);
                 }}
-                spaceBetween={20}
+                spaceBetween={16}
                 slidesPerView={1}
                 centeredSlides={false}
                 navigation={false}
                 pagination={false}
-                loop={socialPosts.length > 1}
+                loop={false}
+                rewind={true}
                 grabCursor={true}
-                speed={600}
+                speed={450}
                 watchSlidesProgress={true}
+                onResize={syncSwiperMeta}
+                onBreakpoint={syncSwiperMeta}
                 onSlideChange={handleSwiperSlideChange}
                 onSlideChangeTransitionEnd={handleSwiperSlideChange}
                 breakpoints={{
-                  320: {
+                  0: {
                     slidesPerView: 1,
-                    spaceBetween: 15,
-                    centeredSlides: true,
-                  },
-                  480: {
-                    slidesPerView: 1.5,
-                    spaceBetween: 15,
-                    centeredSlides: true,
-                  },
-                  576: {
-                    slidesPerView: 2,
-                    spaceBetween: 20,
+                    spaceBetween: 16,
                     centeredSlides: false,
                   },
                   768: {
@@ -451,13 +454,13 @@ export default function SocialFeedsOfMPF({
                 ))}
               </Swiper>
 
-              {socialPosts.length > 1 && (
+              {snapCount > 1 && (
                 <div className="social-feeds-dots" role="tablist" aria-label="Social feeds pagination">
-                  {socialPosts.map((post, index) => {
+                  {Array.from({ length: snapCount }, (_, index) => {
                     const isActive = index === activeSlideIndex;
                     return (
                       <button
-                        key={post.video || index}
+                        key={`feed-dot-${index}`}
                         type="button"
                         role="tab"
                         aria-selected={isActive}
@@ -465,7 +468,7 @@ export default function SocialFeedsOfMPF({
                         className={`social-feeds-dot${isActive ? " is-active" : ""}`}
                         onClick={() => {
                           setActiveSlideIndex(index);
-                          swiperRef.current?.slideToLoop(index);
+                          swiperRef.current?.slideTo(index);
                         }}
                       />
                     );
