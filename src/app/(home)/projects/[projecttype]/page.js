@@ -10,6 +10,7 @@ import {
   fetchListingPageContentBySlug,
   slimListingContentForClient,
 } from "@/lib/fetchListingPageContent";
+import { getSeoTitleOverride } from "@/lib/seoTitleOverrides";
 
 const COMMERCIAL_META = {
   title: "Top Commercial Real Estate Projects in India | MyPropertyFact",
@@ -29,7 +30,7 @@ const COMMERCIAL_META = {
 };
 
 const RESIDENTIAL_META = {
-  title: "Buy Residential Property in India |  Luxury & Affordable Homes | MPF",
+  title: "Residential Projects in India | Flats, Villas & Homes",
   description:
     "Browse affordable and luxury residential properties across India. MyPropertyFact offers verified listings, smart tools, and insights for better home buying.",
   keywords: [
@@ -112,8 +113,10 @@ function listingMetaFromContent(listingContent) {
 
 export async function generateMetadata({ params }) {
   const { projecttype } = await params;
+  const normalizedProjectType = String(projecttype || "").trim().toLowerCase();
+  const titleOverride = getSeoTitleOverride(`projects/${normalizedProjectType}`);
   const listingContent = await fetchListingPageContentBySlug(
-    `projects/${String(projecttype || "").trim().toLowerCase()}`,
+    `projects/${normalizedProjectType}`,
   );
   const dbMeta = listingMetaFromContent(listingContent);
 
@@ -121,6 +124,7 @@ export async function generateMetadata({ params }) {
     return {
       ...COMMERCIAL_META,
       ...(dbMeta.title ? { title: dbMeta.title } : {}),
+      ...(titleOverride ? { title: titleOverride } : {}),
       ...(dbMeta.description ? { description: dbMeta.description } : {}),
       ...(dbMeta.keywords.length ? { keywords: dbMeta.keywords } : {}),
       alternates: {
@@ -132,6 +136,7 @@ export async function generateMetadata({ params }) {
     return {
       ...RESIDENTIAL_META,
       ...(dbMeta.title ? { title: dbMeta.title } : {}),
+      ...(titleOverride ? { title: titleOverride } : {}),
       ...(dbMeta.description ? { description: dbMeta.description } : {}),
       ...(dbMeta.keywords.length ? { keywords: dbMeta.keywords } : {}),
       alternates: {
@@ -143,6 +148,7 @@ export async function generateMetadata({ params }) {
     return {
       ...NEW_LAUNCHES_META,
       ...(dbMeta.title ? { title: dbMeta.title } : {}),
+      ...(titleOverride ? { title: titleOverride } : {}),
       ...(dbMeta.description ? { description: dbMeta.description } : {}),
       ...(dbMeta.keywords.length ? { keywords: dbMeta.keywords } : {}),
       alternates: {
@@ -162,7 +168,8 @@ export async function generateMetadata({ params }) {
       notFound();
     }
     return {
-      title: response.metaTitle || `Projects - ${projecttype}`,
+      title:
+        titleOverride || response.metaTitle || `Projects - ${projecttype}`,
       description: response.metaDesc || `Browse ${projecttype} projects`,
       alternates: {
         canonical: `/projects/${projecttype}`,

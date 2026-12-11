@@ -1,6 +1,7 @@
 import { fetchBuilderDetails } from "@/app/_global_components/masterFunction";
 import { notFound } from "next/navigation";
 import BuilderPage from "./builderpage";
+import { getSeoTitleOverride } from "@/lib/seoTitleOverrides";
 
 export const revalidate = 120;
 
@@ -34,8 +35,13 @@ export async function generateMetadata({ params }) {
     };
   }
 
+  const titleOverride = getSeoTitleOverride(`builder/${normalizedBuilderSlug}`);
+
   return {
-    title: response.metaTitle || `${response.builderName || "Builder"} | My Property Fact`,
+    title:
+      titleOverride ||
+      response.metaTitle ||
+      `${response.builderName || "Builder"} | My Property Fact`,
     description:
       response.metaDescription ||
       "Explore verified builder details, projects and company information.",
