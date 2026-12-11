@@ -45,6 +45,8 @@ export default function LazyBelowFold() {
     "/eldeco-echoes-of-eden/thankyou",
     "/lp/eldeco-echoes-of-eden",
     "/lp/eldeco-echoes-of-eden/thankyou",
+    "/eldeco-sigma3",
+    "/eldeco-sigma3/thank-you",
     "/Eldeco-terra&sol",
     "/Eldeco-terra&sol/thankyou",
     "/Eldeco-terra%26sol",
