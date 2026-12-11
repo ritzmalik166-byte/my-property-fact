@@ -66,6 +66,7 @@ export const PUBLIC_KNOWN_PREFIXES = new Set([
   "eldeco-terra%26sol",
   "eldeco-echoes-of-eden",
   "eldeco-7-peaks",
+  "eldeco-sigma3",
 ]);
 
 const CITY_HUB_PREFIXES = [
@@ -205,6 +206,7 @@ export function isDefinitelyInvalidPublicPath(pathname) {
     if (prefix === "subh-anandam" || prefix === "lavidabella") return false;
     if (prefix === "eldeco-echoes-of-eden") return false;
     if (prefix === "eldeco-7-peaks") return false;
+    if (prefix === "eldeco-sigma3") return false;
     if (prefix === "api") return false;
     return true;
   }

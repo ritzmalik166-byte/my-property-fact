@@ -187,7 +187,11 @@ export async function middleware(req) {
     return NextResponse.rewrite(url);
   }
 
-  if (isEldecoTerraSolPath(path)) {
+  if (
+    isEldecoTerraSolPath(path) ||
+    path === "/eldeco-sigma3" ||
+    path.startsWith("/eldeco-sigma3/")
+  ) {
     const requestHeaders = new Headers(req.headers);
     requestHeaders.set("x-mpf-hide-popular-promo", "1");
     return NextResponse.next({ request: { headers: requestHeaders } });
