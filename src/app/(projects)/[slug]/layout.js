@@ -23,10 +23,12 @@ import { NEW_PROJECTS_CITY_KEYWORDS } from "./new-projects-city-keywords";
 import { COMMERCIAL_PROPERTY_CITY_KEYWORDS } from "./commercial-property-city-keywords";
 import { FLATS_CITY_KEYWORDS } from "./flats-city-keywords";
 import { fetchListingPageContentBySlug } from "@/lib/fetchListingPageContent";
+import { isUaeRouteSlug } from "@/lib/uaeRoutes";
+import { getSeoTitleOverride } from "@/lib/seoTitleOverrides";
 
 const NEW_PROJECTS_CITY_METADATA = {
   delhi: {
-    title: "Best New Residential & Commercial Projects in Delhi | Smart Living",
+    title: "New Projects in Delhi | Residential & Commercial",
     description:
       "Explore the best new residential and commercial projects in Delhi. Smart homes, luxury apartments, gated communities, and office spaces in prime zones with modern amenities.",
   },
@@ -36,20 +38,17 @@ const NEW_PROJECTS_CITY_METADATA = {
       "Discover top new projects in Noida with metro-connected apartments, villas, gated societies, and office spaces. Perfect blend of lifestyle, affordability, and connectivity.",
   },
   gurugram: {
-    title:
-      "Exclusive New Projects in Gurugram | Premium Flats & Business Spaces",
+    title: "New Projects in Gurugram | Flats & Business Spaces",
     description:
       "Exclusive new projects in Gurugram with premium flats, luxury apartments, gated communities, and business spaces. Located in prime sectors of the city's leading hub.",
   },
   faridabad: {
-    title:
-      "Affordable New Projects in Faridabad | Villas, Apartments & Shops",
+    title: "New Projects in Faridabad | Apartments & Villas",
     description:
       "Affordable new projects in Faridabad featuring family homes, villas, apartments, and retail shops. Well-connected neighborhoods with modern amenities for comfortable living.",
   },
   ghaziabad: {
-    title:
-      "Top New Projects in Ghaziabad | Gated Homes & Commercial Hubs",
+    title: "New Projects in Ghaziabad | Apartments & Villas",
     description:
       "Top new projects in Ghaziabad offering gated societies, modern apartments, villas, and commercial hubs. Excellent transport links and lifestyle facilities for families and professionals.",
   },
@@ -60,20 +59,17 @@ const NEW_PROJECTS_CITY_METADATA = {
       "Best new projects in Greater Noida with affordable flats, luxury apartments, integrated townships, and retail spaces. Designed for smart living with world-class amenities.",
   },
   "noida-extension": {
-    title:
-      "Budget New Projects in Noida Extension | Smart Homes & Workspaces",
+    title: "New Projects in Noida Extension | Flats & Offices",
     description:
       "Budget-friendly new projects in Noida Extension offering smart apartments, gated homes, and office spaces. Great connectivity with modern lifestyle features and family-friendly options.",
   },
   sonipat: {
-    title:
-      "Emerging New Projects in Sonipat | Residential & Commercial Growth",
+    title: "New Projects in Sonipat | Flats & Commercial Spaces",
     description:
       "Emerging new projects in Sonipat with residential apartments, villas, and commercial developments. Growing neighborhoods with affordable housing and investment opportunities.",
   },
   bangalore: {
-    title:
-      "Top New Projects in Bangalore | IT Hub Apartments & Office Spaces",
+    title: "New Projects in Bangalore | Apartments & Offices",
     description:
       "Top new projects in Bangalore offering IT hub apartments, luxury villas, gated communities, and office spaces. Perfect for professionals seeking modern living and workspaces.",
   },
@@ -83,20 +79,17 @@ const NEW_PROJECTS_CITY_METADATA = {
       "Affordable new projects in Bareilly with family-friendly housing, apartments, villas, and retail shops. Designed for modern living with excellent connectivity and amenities.",
   },
   chandigarh: {
-    title:
-      "Best New Projects in Chandigarh | Modern Apartments & Commercial Units",
+    title: "New Projects in Chandigarh | Apartments & Villas",
     description:
       "Best new projects in Chandigarh featuring modern apartments, villas, gated communities, and commercial units. Located in green, well-planned zones for premium lifestyle.",
   },
   chennai: {
-    title:
-      "Premium New Projects in Chennai | Coastal Villas & Business Spaces",
+    title: "New Projects in Chennai | Flats, Villas & Offices",
     description:
       "Premium new projects in Chennai with coastal villas, urban apartments, gated societies, and business spaces. Perfect mix of modern living and investment opportunities.",
   },
   dehradun: {
-    title:
-      "Scenic New Projects in Dehradun | Hill-View Homes & Retail Projects",
+    title: "New Projects in Dehradun | Apartments & Villas",
     description:
       "Scenic new projects in Dehradun offering hill-view apartments, villas, gated communities, and retail projects. Peaceful surroundings with modern amenities for families.",
   },
@@ -107,26 +100,22 @@ const NEW_PROJECTS_CITY_METADATA = {
       "Top new projects in Dwarka with metro-linked affordable apartments, gated communities, and office spaces. Prime sectors offering modern lifestyle and connectivity.",
   },
   goa: {
-    title:
-      "Exclusive New Projects in Goa | Beachside Villas & Commercial Spaces",
+    title: "New Projects in Goa | Villas & Apartments",
     description:
       "Exclusive new projects in Goa featuring beachside villas, luxury apartments, gated communities, and commercial spaces. Ideal for holiday homes and premium investments.",
   },
   hyderabad: {
-    title:
-      "Best New Projects in Hyderabad | Premium Flats & IT Hub Offices",
+    title: "New Projects in Hyderabad | Flats & IT Offices",
     description:
       "Best new projects in Hyderabad with premium flats, gated communities, and IT hub office spaces. Located in prime corridors with modern lifestyle amenities.",
   },
   indore: {
-    title:
-      "Affordable New Projects in Indore | Luxury Homes & Commercial Spaces",
+    title: "New Projects in Indore | Apartments & Commercial",
     description:
       "Affordable new projects in Indore offering luxury homes, apartments, gated societies, and commercial spaces. Designed for modern living with excellent facilities.",
   },
   jaipur: {
-    title:
-      "Top New Projects in Jaipur | Heritage Homes & Modern Business Spaces",
+    title: "New Projects in Jaipur | Apartments & Villas",
     description:
       "Top new projects in Jaipur blending heritage charm with modern apartments, villas, gated communities, and business spaces. Perfect for lifestyle and investment.",
   },
@@ -137,25 +126,22 @@ const NEW_PROJECTS_CITY_METADATA = {
       "Waterfront new projects in Kochi with premium apartments, villas, gated communities, and office spaces. Located near prime coastal areas with modern amenities.",
   },
   lucknow: {
-    title:
-      "Best New Projects in Lucknow | Affordable Flats & Commercial Hubs",
+    title: "New Projects in Lucknow | Flats & Commercial Hubs",
     description:
       "Best new projects in Lucknow featuring affordable flats, luxury apartments, gated communities, and commercial hubs. Perfect for families and professionals.",
   },
   ludhiana: {
-    title: "Modern New Projects in Ludhiana | Apartments & Business Spaces",
+    title: "New Projects in Ludhiana | Apartments & Villas",
     description:
       "Modern new projects in Ludhiana offering apartments, villas, gated societies, and commercial spaces. Prime city locations with lifestyle and investment benefits.",
   },
   mohali: {
-    title:
-      "Premium New Projects in Mohali | Top Apartments & Commercial Units",
+    title: "New Projects in Mohali | Apartments & Commercial",
     description:
       "Premium new projects in Mohali with top apartments, villas, gated communities, and commercial units. Growing residential hubs with modern amenities.",
   },
   mumbai: {
-    title:
-      "Exclusive New Projects in Mumbai | Sea-View Homes & Office Towers",
+    title: "New Projects in Mumbai | Apartments & Offices",
     description:
       "Exclusive new projects in Mumbai featuring sea-view luxury apartments, premium homes, gated communities, and office towers in prime city locations.",
   },
@@ -172,14 +158,12 @@ const NEW_PROJECTS_CITY_METADATA = {
       "Affordable new projects in Rohini offering metro-connected apartments, gated homes, and retail shops. Designed for modern living with excellent connectivity.",
   },
   thiruvananthapuram: {
-    title:
-      "Coastal New Projects in Thiruvananthapuram | Villas & Commercial Spaces",
+    title: "New Projects in Thiruvananthapuram | Villas & Flats",
     description:
       "Coastal new projects in Thiruvananthapuram featuring villas, apartments, gated communities, and commercial spaces. Modern amenities with scenic surroundings.",
   },
   karnal: {
-    title:
-      "Emerging New Projects in Karnal | Residential & Commercial Growth",
+    title: "New Projects in Karnal | Homes & Commercial Spaces",
     description:
       "Discover new projects in Karnal with residential apartments, villas, and commercial developments. Growing neighborhoods with affordable housing and investment opportunities.",
   },
@@ -335,39 +319,37 @@ const APARTMENTS_CITY_METADATA = {
 
 const COMMERCIAL_PROPERTY_CITY_METADATA = {
   delhi: {
-    title: "Commercial Property in Delhi: Secrets Investors Can't Ignore in 2026",
+    title: "Commercial Property in Delhi: Offices & Shops for Sale",
     description:
       "Unlock the hottest commercial property in Delhi - premium offices, retail hotspots & sky-high ROI in prime NCR hubs. Don't miss these game-changing deals before they're gone!",
   },
   noida: {
-    title: "Commercial Property in Noida: Smart Investors Are Buying NOW",
+    title: "Commercial Property in Noida: Offices & Shops for Sale",
     description:
       "Dive into top commercial property in Noida - modern offices, booming retail & massive returns in exploding business zones. Grab these high-growth opportunities today!",
   },
   gurugram: {
-    title: "Commercial Property in Gurugram: 2026's Highest ROI Goldmines",
+    title: "Commercial Property in Gurugram: Offices & Shops for Sale",
     description:
       "Gurugram commercial property secrets revealed - luxury offices, prime retail & insane returns in corporate epicenters. Investors are rushing in - secure yours fast!",
   },
   faridabad: {
-    title: "Hidden Commercial Property in Faridabad Deals You NEED to See",
+    title: "Commercial Property in Faridabad: Offices & Shops for Sale",
     description:
       "Unearth affordable commercial property in Faridabad - offices, shops & undervalued gems in fast-rising zones. These hidden winners deliver big profits - act now!",
   },
   ghaziabad: {
-    title: "Commercial Property in Ghaziabad: Top Picks for Explosive Growth",
+    title: "Commercial Property in Ghaziabad: Offices & Shops for Sale",
     description:
       "Best commercial property in Ghaziabad - sleek offices, retail spots & strong NCR links for smart gains. Connectivity + potential = massive upside. Invest before prices soar!",
   },
   "greater-noida": {
-    title:
-      "Commercial Property in Greater Noida: The 2026 Breakthrough Revealed",
+    title: "Commercial Property in Greater Noida: Shops & Offices",
     description:
       "Explore unbeatable commercial property in Greater Noida - IT-focused offices, retail & high-ROI projects in booming zones. This is where smart money is flowing right now!",
   },
   "noida-extension": {
-    title:
-      "Commercial Property in Noida Extension: Why Everyone's Buying in 2026",
+    title: "Commercial Property in Noida Extension: Shops & Offices",
     description:
       "Investors can't stop snapping up commercial property in Noida Extension - retail, offices & emerging hubs with huge upside. Emerging hotspot = your next big win. Don't wait!",
   },
@@ -378,13 +360,12 @@ const COMMERCIAL_PROPERTY_CITY_METADATA = {
       "Sonipat commercial property is on fire - offices, retail & investment gems in rising districts. Get in early for explosive returns before the rush hits peak!",
   },
   bangalore: {
-    title: "Commercial Property in Bangalore: What Top Investors Are Grabbing",
+    title: "Commercial Property in Bangalore: Offices & Shops for Sale",
     description:
       "Prime commercial property in Bangalore near IT corridors - luxury offices, retail & unbeatable long-term gains. This is the hotspot investors love - join the winners now!",
   },
   chandigarh: {
-    title:
-      "Commercial Property in Chandigarh: Elite Spots for Serious Profits",
+    title: "Commercial Property in Chandigarh: Offices & Shops",
     description:
       "Discover premium commercial property in Chandigarh - offices, shops & high-value deals in prime sectors. Perfect for business growth & strong ROI. Claim yours today!",
   },
@@ -395,24 +376,22 @@ const COMMERCIAL_PROPERTY_CITY_METADATA = {
       "Best commercial property in Dwarka Delhi - offices, retail & profit machines with unbeatable metro access. Prime location + growth = your smartest move in 2026!",
   },
   goa: {
-    title: "Commercial Property in Goa: Double Your ROI in Tourist Hotspots",
+    title: "Commercial Property in Goa: Shops & Offices",
     description:
       "Goa commercial property that screams profits - retail, offices & hospitality gems in high-traffic tourist zones. Watch your investment explode - secure prime spots now!",
   },
   hyderabad: {
-    title:
-      "Commercial Property in Hyderabad: What Savvy Investors Are Targeting",
+    title: "Commercial Property in Hyderabad: Offices & Shops for Sale",
     description:
       "Hyderabad commercial property hot picks - IT park offices, retail & stellar returns in booming tech scene. Investors are eyeing these - don't get left behind!",
   },
   indore: {
-    title:
-      "Commercial Property in Indore: Today's Hottest Undervalued Deals",
+    title: "Commercial Property in Indore: Offices & Shops for Sale",
     description:
       "Top commercial property in Indore - offices, retail & emerging business winners with massive potential. Affordable entry, huge upside - grab these deals before they vanish!",
   },
   jaipur: {
-    title: "Commercial Property in Jaipur: Sky-High ROI Waiting to Explode",
+    title: "Commercial Property in Jaipur: Offices & Shops for Sale",
     description:
       "Jaipur commercial property gems - offices, shops & fast-growing zones packed with profit power. High ROI potential in royal city expansion - invest smart today!",
   },
@@ -427,12 +406,12 @@ const COMMERCIAL_PROPERTY_CITY_METADATA = {
       "Unlock best commercial property in Lucknow - prime offices, retail & high-return spots in key business areas. Strong demand + growth = perfect timing to buy now!",
   },
   ludhiana: {
-    title: "Commercial Property in Ludhiana: Ultimate Business Power Plays",
+    title: "Commercial Property in Ludhiana: Offices & Shops for Sale",
     description:
       "Ludhiana commercial property standouts - retail, offices & industrial-linked investments in core zones. High-potential deals investors love - jump in for big wins!",
   },
   mohali: {
-    title: "Commercial Property in Mohali: What Buyers Are Snapping Up Fast",
+    title: "Commercial Property in Mohali: Offices & Shops for Sale",
     description:
       "Mohali commercial property near Chandigarh hubs - offices, retail & profitable projects with strong connectivity. Investors are moving quick - get your piece now!",
   },
@@ -651,7 +630,7 @@ const normalizeKeywords = (keywords, slug) => {
     "apartments",
     "villas",
     "plots",
-    "BHK flats in India",
+    isUaeRouteSlug(slug) ? "BHK flats in UAE" : "BHK flats in India",
   ];
 };
 
@@ -720,6 +699,7 @@ function shouldAppendLegacyProjectTitleSuffix(project) {
 
 export async function generateMetadata({ params }) {
 const { slug } = await params;
+const titleOverride = getSeoTitleOverride(slug);
 
 if (isStaticRootSlugTypo(slug) || !mayBeValidRootCatchAllSlug(slug)) {
   notFound();
@@ -783,7 +763,7 @@ if (!response || response?.slugURL !== slug) {
       (flatsCitySlug && FLATS_CITY_KEYWORDS[flatsCitySlug]);
     const keywords = dbKeywords.length ? dbKeywords : staticKeywords;
     return {
-      title: dbTitle || cityMeta.title,
+      title: titleOverride || dbTitle || cityMeta.title,
       description: dbDescription || cityMeta.description,
       ...(keywords?.length ? { keywords } : {}),
       alternates: {
@@ -792,11 +772,19 @@ if (!response || response?.slugURL !== slug) {
     };
   }
   const listingTitle = formatSlugAsListingTitle(slug);
+  const isUaeListing = isUaeRouteSlug(slug);
+  const resolvedDbTitle =
+    isUaeListing && dbTitle
+      ? dbTitle.replace(/\s*\|\s*Flats in India$/i, " | Prices & Floor Plans")
+      : dbTitle;
+  const fallbackTitle = isUaeListing
+    ? `${listingTitle || String(slug).replace(/-/g, " ")} | Prices & Floor Plans`
+    : listingTitle
+      ? `${listingTitle} | Flats in India`
+      : `${String(slug).replace(/-/g, " ")} Flats in India`;
+
   return {
-    title: dbTitle
-      || (listingTitle
-        ? `${listingTitle} | Flats in India`
-        : `${String(slug).replace(/-/g, " ")} Flats in India`),
+    title: titleOverride || resolvedDbTitle || fallbackTitle,
     description: dbDescription
       || (listingTitle
         ? `${listingTitle} | ${META_LISTING_BROWSE_SUFFIX}`
@@ -821,7 +809,7 @@ const titleSuffix = shouldAppendLegacyProjectTitleSuffix(response)
 const title = titleSuffix ? `${baseTitle} ${titleSuffix}` : baseTitle;
 
 return {
-  title: title.trim(),
+  title: (titleOverride || title).trim(),
   description,
   keywords: normalizeKeywords(response?.metaKeyword, slug),
   alternates: {

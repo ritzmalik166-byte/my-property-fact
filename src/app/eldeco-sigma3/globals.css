@@ -1,0 +1,459 @@
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Eldeco Sigma 3 — landing-scoped styles (everything lives under .s3-root)
+   Palette: ink #33251f · forest #542b1b · gold #f9d4a1 / #ac7b47 · ivory #fcf7ee · sand #f2e5d3
+   ========================================================================== */
+
+/* —— Lenis —— */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped,
+html.s3-locked {
+  overflow: hidden;
+}
+
+/* —— Scoped reset (Tailwind preflight is not loaded on this route) —— */
+.s3-root,
+:where(.s3-root) *,
+:where(.s3-root) *::before,
+:where(.s3-root) *::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: currentColor;
+}
+.s3-root {
+  font-family: var(--font-s3), Montserrat, Helvetica, ui-sans-serif, system-ui, sans-serif;
+  background: #33251f;
+  color: #33251f;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+:where(.s3-root) h1,
+:where(.s3-root) h2,
+:where(.s3-root) h3,
+:where(.s3-root) h4,
+:where(.s3-root) p,
+:where(.s3-root) ul,
+:where(.s3-root) ol,
+:where(.s3-root) dl,
+:where(.s3-root) dd,
+:where(.s3-root) figure {
+  margin: 0;
+  padding: 0;
+}
+:where(.s3-root) ul,
+:where(.s3-root) ol {
+  list-style: none;
+}
+:where(.s3-root) a {
+  color: inherit;
+  text-decoration: none;
+}
+:where(.s3-root) button,
+:where(.s3-root) input,
+:where(.s3-root) textarea {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  margin: 0;
+}
+:where(.s3-root) button {
+  cursor: pointer;
+  padding: 0;
+}
+:where(.s3-root) img,
+:where(.s3-root) svg {
+  display: block;
+  max-width: 100%;
+}
+:where(.s3-root) ::selection {
+  background: #f9d4a1;
+  color: #33251f;
+}
+
+/* —— Typography —— */
+.s3-root .s3-display,
+.s3-root h1.s3-display,
+.s3-root h2.s3-display,
+.s3-root h3.s3-display,
+.s3-root h1,
+.s3-root h2,
+.s3-root h3,
+.s3-root h4 {
+  font-family: var(--font-s3), Montserrat, Helvetica, sans-serif !important;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.s3-root .s3-body {
+  font-family: var(--font-s3), Montserrat, Helvetica, ui-sans-serif, system-ui, sans-serif !important;
+}
+/* Accent words in headings (rust on light, warm gold on dark — as on eldeco-sigma3.com) */
+.s3-root .s3-italic {
+  font-style: normal;
+  font-weight: 300;
+  color: #a24a29;
+}
+.s3-root .s3-dark .s3-italic,
+.s3-root .s3-dark.s3-italic {
+  color: #f9d4a1;
+}
+/* Section headings on light backgrounds use the brochure rust */
+.s3-root .s3-light h2 {
+  color: #913e25;
+}
+
+/* Masked word reveal */
+.s3-split .s3-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.s3-split .s3-word-inner {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* —— Buttons —— */
+.s3-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 6px;
+  padding: 0.85rem 1.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.45s, box-shadow 0.45s;
+}
+.s3-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.s3-cta:hover::before,
+.s3-cta:focus-visible::before {
+  transform: translateY(0);
+}
+.s3-cta:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.s3-cta:focus-visible {
+  outline: 2px solid #ac7b47;
+  outline-offset: 3px;
+}
+
+.s3-cta--gold {
+  background: linear-gradient(120deg, #913e25, #97552d);
+  color: #fff;
+  box-shadow: 0 12px 30px -12px rgba(145, 62, 37, 0.65);
+}
+.s3-cta--gold::before {
+  background: #542b1b;
+}
+
+.s3-cta--dark {
+  background: #33251f;
+  color: #fcf7ee;
+}
+.s3-cta--dark::before {
+  background: #913e25;
+}
+
+.s3-cta--ghost {
+  border: 1px solid rgba(252, 247, 238, 0.35);
+  color: #fcf7ee;
+  backdrop-filter: blur(8px);
+  background: rgba(252, 247, 238, 0.06);
+}
+.s3-cta--ghost::before {
+  background: #fcf7ee;
+}
+.s3-cta--ghost:hover {
+  color: #33251f;
+}
+
+.s3-cta--outline {
+  border: 1px solid #ac7b47;
+  color: #913e25;
+}
+.s3-cta--outline::before {
+  background: #33251f;
+}
+.s3-cta--outline:hover {
+  color: #fcf7ee;
+}
+
+/* —— Surfaces —— */
+.s3-glass {
+  background: linear-gradient(135deg, rgba(252, 247, 238, 0.14), rgba(252, 247, 238, 0.04));
+  border: 1px solid rgba(252, 247, 238, 0.16);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  color: #fcf7ee;
+}
+.s3-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
+}
+.s3-noscrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.s3-noscrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* —— Navbar —— */
+.s3-nav {
+  height: 72px;
+  color: #fcf7ee;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.5s, height 0.5s, backdrop-filter 0.5s;
+}
+.s3-nav--solid {
+  height: 66px;
+  background: rgba(51, 37, 31, 0.78);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+.s3-nav--hidden {
+  transform: translateY(-100%);
+}
+.s3-navlink {
+  position: relative;
+  display: inline-block;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(252, 247, 238, 0.72);
+  transition: color 0.3s;
+}
+/* Active / hover: colour change only — no underline */
+.s3-navlink:hover,
+.s3-navlink.is-active {
+  color: #f9d4a1;
+}
+.s3-progress,
+.s3-bar,
+.s3-pre-line {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.s3-burger {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 247, 238, 0.2);
+}
+.s3-burger span {
+  position: absolute;
+  width: 18px;
+  height: 1.5px;
+  background: #fcf7ee;
+  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.s3-burger span:first-child {
+  transform: translateY(-3.5px);
+}
+.s3-burger span:last-child {
+  transform: translateY(3.5px);
+}
+.s3-burger.is-open span:first-child {
+  transform: rotate(45deg);
+}
+.s3-burger.is-open span:last-child {
+  transform: rotate(-45deg);
+}
+@media (min-width: 1024px) {
+  .s3-burger {
+    display: none;
+  }
+}
+
+/* —— Hero —— */
+.s3-hero-content {
+  text-shadow: 0 2px 24px rgba(28, 18, 13, 0.55);
+}
+.s3-hero-media,
+.s3-hero-zoom {
+  will-change: transform;
+}
+.s3-scroll-line {
+  animation: s3-scroll-line 2.2s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+}
+@keyframes s3-scroll-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+/* —— Marquee —— */
+.s3-marquee {
+  animation: s3-marquee 55s linear infinite;
+}
+.s3-marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes s3-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.s3-spin {
+  animation: s3-spin 20s linear infinite;
+  transform-origin: 50% 50%;
+}
+@keyframes s3-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* —— Forms —— */
+.s3-field {
+  position: relative;
+}
+.s3-field input {
+  width: 100%;
+  padding: 1.35rem 0 0.55rem;
+  border-bottom: 1px solid rgba(252, 247, 238, 0.2);
+  font-size: 0.95rem;
+  color: #fcf7ee;
+  outline: none;
+  transition: border-color 0.4s;
+}
+.s3-field input:focus {
+  border-color: #f9d4a1;
+}
+.s3-field input[aria-invalid="true"] {
+  border-color: #e86f5c;
+}
+.s3-field label {
+  position: absolute;
+  left: 0;
+  top: 1.25rem;
+  font-size: 0.95rem;
+  color: rgba(252, 247, 238, 0.5);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s;
+}
+.s3-field input:focus + label,
+.s3-field input:not(:placeholder-shown) + label {
+  transform: translateY(-1.15rem) scale(0.78);
+  color: #f9d4a1;
+  letter-spacing: 0.06em;
+}
+.s3-field input:-webkit-autofill {
+  -webkit-text-fill-color: #fcf7ee;
+  transition: background-color 9999s ease-in-out 0s;
+}
+.s3-form--light .s3-field input {
+  color: #33251f;
+  border-color: rgba(51, 37, 31, 0.2);
+}
+.s3-form--light .s3-field label {
+  color: rgba(51, 37, 31, 0.5);
+}
+.s3-check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+}
+.s3-check:checked {
+  background: #f9d4a1;
+  border-color: #f9d4a1;
+}
+.s3-check:checked::after {
+  content: "";
+  width: 8px;
+  height: 4px;
+  border-left: 1.5px solid #33251f;
+  border-bottom: 1.5px solid #33251f;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+/* —— Floor plan spotlight (pointer devices) —— */
+.s3-plan-spot {
+  opacity: 0;
+  transition: opacity 0.4s;
+  -webkit-mask-image: radial-gradient(circle 110px at var(--mx, 50%) var(--my, 50%), #000 60%, transparent 100%);
+  mask-image: radial-gradient(circle 110px at var(--mx, 50%) var(--my, 50%), #000 60%, transparent 100%);
+}
+@media (hover: hover) {
+  .s3-plan-frame:hover .s3-plan-spot {
+    opacity: 1;
+  }
+}
+
+/* —— Floating UI —— */
+.s3-float,
+.s3-mbar {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s;
+}
+.s3-float {
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+}
+.s3-float.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.s3-mbar {
+  transform: translateY(130%);
+}
+.s3-mbar.is-visible {
+  transform: none;
+}
+
+/* —— Reduced motion —— */
+@media (prefers-reduced-motion: reduce) {
+  .s3-marquee,
+  .s3-spin,
+  .s3-scroll-line {
+    animation: none;
+  }
+  .s3-root *,
+  .s3-root *::before,
+  .s3-root *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

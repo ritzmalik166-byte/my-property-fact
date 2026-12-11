@@ -46,8 +46,11 @@ export default function SocialFeedsOfMPF({
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   /** Only attach heavy MP4 `src` after the slide is near viewport / user interacts. */
   const [loadedVideoIndexes, setLoadedVideoIndexes] = useState(() => ({}));
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [snapCount, setSnapCount] = useState(SOCIAL_POSTS.length);
   const videoRefs = useRef([]);
   const wrapperRefs = useRef([]);
+  const swiperRef = useRef(null);
   const popupVideoSlotRef = useRef(null);
   const clickedVideoRef = useRef(null);
   const clickedWrapperRef = useRef(null);
@@ -218,13 +221,23 @@ export default function SocialFeedsOfMPF({
   }, [ensureVideoSrc, startInlinePreview]);
 
   const handleSwiperSlideChange = useCallback((swiper) => {
-    const index = swiper.realIndex;
+    const index = Number.isFinite(swiper?.activeIndex) ? swiper.activeIndex : 0;
+    setActiveSlideIndex(index);
     ensureVideoSrc(index);
     const activeVideo = videoRefs.current[index];
     if (activeVideo) {
       startInlinePreview(activeVideo, index);
     }
   }, [ensureVideoSrc, startInlinePreview]);
+
+  const syncSwiperMeta = useCallback((swiper) => {
+    if (!swiper) return;
+    const totalSnaps = Array.isArray(swiper.snapGrid) && swiper.snapGrid.length > 0
+      ? swiper.snapGrid.length
+      : SOCIAL_POSTS.length;
+    setSnapCount(totalSnaps);
+    setActiveSlideIndex(Number.isFinite(swiper.activeIndex) ? swiper.activeIndex : 0);
+  }, []);
 
   useEffect(() => {
     if (!isPopupOpen || selectedVideoIndex === null || !popupVideoSlotRef.current) return;
@@ -275,40 +288,68 @@ export default function SocialFeedsOfMPF({
 
           </div>
           <div className="container">
+            {/* <div className="social-feeds-nav" aria-label="Social feeds navigation">
+              <button
+                type="button"
+                className="social-feeds-nav-btn"
+                aria-label="Previous social feed"
+                onClick={() => swiperRef.current?.slidePrev()}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M14 6L8 12L14 18"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                className="social-feeds-nav-btn"
+                aria-label="Next social feed"
+                onClick={() => swiperRef.current?.slideNext()}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M10 6L16 12L10 18"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </button>
+            </div> */}
+
             <div className="social-feeds-swiper-wrapper">
+
               <Swiper
                 modules={[Navigation, Pagination]}
-                spaceBetween={20}
+                onSwiper={(swiper) => {
+                  swiperRef.current = swiper;
+                  syncSwiperMeta(swiper);
+                }}
+                spaceBetween={16}
                 slidesPerView={1}
                 centeredSlides={false}
-                navigation={{
-                  enabled: true,
-                  hideOnClick: false,
-                }}
-                pagination={{
-                  clickable: true,
-                  dynamicBullets: true,
-                  dynamicMainBullets: 3,
-                }}
-                loop={socialPosts.length > 1}
+                navigation={false}
+                pagination={false}
+                loop={false}
+                rewind={true}
                 grabCursor={true}
-                speed={600}
+                speed={450}
                 watchSlidesProgress={true}
+                onResize={syncSwiperMeta}
+                onBreakpoint={syncSwiperMeta}
+                onSlideChange={handleSwiperSlideChange}
                 onSlideChangeTransitionEnd={handleSwiperSlideChange}
                 breakpoints={{
-                  320: {
+                  0: {
                     slidesPerView: 1,
-                    spaceBetween: 15,
-                    centeredSlides: true,
-                  },
-                  480: {
-                    slidesPerView: 1.5,
-                    spaceBetween: 15,
-                    centeredSlides: true,
-                  },
-                  576: {
-                    slidesPerView: 2,
-                    spaceBetween: 20,
+                    spaceBetween: 16,
                     centeredSlides: false,
                   },
                   768: {
@@ -412,6 +453,28 @@ export default function SocialFeedsOfMPF({
                   </SwiperSlide>
                 ))}
               </Swiper>
+
+              {snapCount > 1 && (
+                <div className="social-feeds-dots" role="tablist" aria-label="Social feeds pagination">
+                  {Array.from({ length: snapCount }, (_, index) => {
+                    const isActive = index === activeSlideIndex;
+                    return (
+                      <button
+                        key={`feed-dot-${index}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        aria-label={`Go to feed ${index + 1}`}
+                        className={`social-feeds-dot${isActive ? " is-active" : ""}`}
+                        onClick={() => {
+                          setActiveSlideIndex(index);
+                          swiperRef.current?.slideTo(index);
+                        }}
+                      />
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
         </div>

@@ -25,6 +25,7 @@ import {
   fetchListingPageContentBySlug,
   slimListingContentForClient,
 } from "@/lib/fetchListingPageContent";
+import { getSeoTitleOverride } from "@/lib/seoTitleOverrides";
 
 export const dynamic = "force-dynamic";
 
@@ -140,8 +141,9 @@ export async function generateMetadata({ params }) {
   if (!cityData) {
     notFound();
   }
+  const titleOverride = getSeoTitleOverride(`city/${canonicalSlug}`);
   return {
-    title: toMetaText(cityData.metaTitle),
+    title: titleOverride || toMetaText(cityData.metaTitle),
     description: toMetaText(cityData.metaDescription),
     keywords: normalizeCityKeywords(
       cityData.metaKeywords,

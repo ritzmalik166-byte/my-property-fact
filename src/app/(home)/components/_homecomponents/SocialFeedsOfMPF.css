@@ -197,6 +197,78 @@
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Upper-right navigation buttons & stable mobile dots */
+.social-feeds-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.social-feeds-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  background: #ffffff;
+  color: #111827;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.1);
+  touch-action: manipulation;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.social-feeds-nav-btn:hover {
+  background: #ffffff;
+  transform: scale(1.06) translateY(-1px);
+  box-shadow: 0 10px 24px rgba(17, 24, 39, 0.14);
+}
+
+.social-feeds-nav-btn:active {
+  transform: scale(0.96);
+}
+
+.social-feeds-nav-btn:focus-visible {
+  outline: 3px solid rgba(13, 88, 52, 0.35);
+  outline-offset: 2px;
+}
+
+.social-feeds-dots {
+  position: relative;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+@media (min-width: 1200px) {
+  .social-feeds-dots {
+    display: none;
+  }
+}
+
+.social-feeds-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(13, 88, 52, 0.25);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: width 220ms ease, background-color 220ms ease, transform 220ms ease;
+}
+
+.social-feeds-dot.is-active {
+  width: 28px;
+  background: #0d5834;
+}
+
 /* Instagram Post Card - Modern Design */
 .instagram-post-card {
   position: relative;
@@ -759,7 +831,7 @@
   position: fixed;
   inset: 0;
   background: rgba(8, 8, 8, 0.96);
-  z-index: 9999;
+  z-index: 2147483645;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -871,7 +943,7 @@
   display: block;
   background: #000;
   outline: none;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 /* ── Speech-bubble cloud (right) ── */
@@ -951,49 +1023,62 @@
   border-color: rgba(255,255,255,0.28);
 }
 
-/* ══ Mobile: full-screen reel, cloud slides up as bottom sheet ══ */
+/* ══ Mobile: 9:16 reel frame so controls & profile stay inside the video ══ */
 @media (max-width: 767px) {
   .video-popup-overlay {
-    padding: 0;
-    background: #000;
-    align-items: flex-end;
+    padding: 12px;
+    background: rgba(8, 8, 8, 0.96);
+    align-items: center;
   }
 
   .video-popup-shell {
-    flex-direction: column-reverse;
-    align-items: stretch;
-    width: 100%;
-    gap: 0;
+    --popup-reel-h: min(calc(100dvh - 150px), 620px);
+    --popup-reel-w: min(calc(var(--popup-reel-h) * 9 / 16), calc(100vw - 24px));
+    flex-direction: column;
+    align-items: center;
+    width: var(--popup-reel-w);
+    max-width: calc(100vw - 24px);
+    gap: 10px;
   }
 
-  /* reel takes most of screen */
+  /* Keep exact 9:16 video box so controls and top bar stay inside video bounds */
   .video-popup-frame {
-    width: 100%;
-    height: 72vh;
-    border-radius: 0;
-    border: 0;
-    box-shadow: none;
+    width: var(--popup-reel-w);
+    height: calc(var(--popup-reel-w) * 16 / 9);
+    max-height: var(--popup-reel-h);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
   }
 
-  /* cloud becomes bottom sheet strip */
+  .video-popup-top-bar {
+    padding: 12px 50px 26px 12px;
+  }
+
+  /* cloud sits cleanly underneath matching video width */
   .video-popup-cloud-wrap {
+    width: 100%;
     padding: 0;
     animation: none;
   }
 
   .video-popup-cloud {
     width: 100%;
-    border-radius: 0;
-    border: 0;
-    border-top: 1px solid rgba(255,255,255,0.1);
-    padding: 14px 20px 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 12px 14px 14px;
     box-shadow: none;
   }
 
   .video-popup-cloud__tail { display: none; }
 
+  .video-popup-cloud__label {
+    margin-bottom: 6px;
+  }
+
   .video-popup-cloud__text {
-    font-size: 13px;
+    font-size: 12.5px;
+    line-height: 1.45;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -1003,18 +1088,19 @@
   /* close goes inside frame top-right */
   .video-popup-close {
     position: absolute;
-    top: max(12px, env(safe-area-inset-top, 12px));
-    right: 14px;
-    border: 1px solid rgba(255,255,255,0.2);
-    background: rgba(0,0,0,0.55);
+    top: 10px;
+    right: 10px;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(0,0,0,0.62);
   }
 }
 
 /* ══ Tablet: narrower frame, smaller cloud ══ */
 @media (min-width: 768px) and (max-width: 1100px) {
   .video-popup-frame {
-    height: min(78vh, 580px);
-    width: calc(min(78vh, 580px) * 9 / 16);
+    --popup-tablet-h: min(78dvh, 580px);
+    height: var(--popup-tablet-h);
+    width: min(calc(var(--popup-tablet-h) * 9 / 16), calc(100vw - 260px));
   }
 
   .video-popup-cloud {
@@ -1091,8 +1177,8 @@ body.mpf-social-reels-open .lead-form-popup-trigger--home-beside-chat {
     width: 100%;
     text-align: center;
     margin: 0 auto;
-    font-size: clamp(17px, 4.5vw, 21px);
-    line-height: 1.4;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.25;
     overflow-wrap: break-word;
   }
 
@@ -1112,10 +1198,20 @@ body.mpf-social-reels-open .lead-form-popup-trigger--home-beside-chat {
     max-width: 100% !important;
     min-width: 0;
     margin: 0 auto;
-    padding: 15px 0 30px !important;
+    padding: 15px 0 12px !important;
     overflow: hidden !important;
     position: relative;
     box-sizing: border-box;
+  }
+
+  .social-feeds-nav {
+    display: none;
+  }
+
+  .social-feeds-dots {
+    display: flex !important;
+    margin-top: 14px;
+    margin-bottom: 4px;
   }
 
   /* Swiper positioning */
@@ -1181,7 +1277,7 @@ body.mpf-social-reels-open .lead-form-popup-trigger--home-beside-chat {
   }
 
   .social-feeds-section .section-header-wrapper h2 {
-    font-size: 18px;
+    font-size: 24px;
   }
 }
 

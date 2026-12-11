@@ -306,6 +306,11 @@ const nextConfig = {
 
 
       {
+        source: "/lodha-imperial-goa",
+        destination: "/hoabl-imperial-goa",
+        permanent: true,
+      },
+      {
         source: "/__media__/js/netsoltrademark.php",
         destination: "/",
         permanent: true,

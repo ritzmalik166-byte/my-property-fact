@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "postbuild": "node scripts/generate-custom-sitemap.js && next-sitemap"
+    "postbuild": "node scripts/generate-custom-sitemap.js && next-sitemap",
+    "prebuild": "node scripts/patch-next-font-loader.js"
   },
   "dependencies": {
     "@coreui/coreui": "^5.2.0",
