@@ -2148,7 +2148,7 @@ body:has([data-lec-page]) .new-footer-design {
     justify-content: center;
     font-weight: 700;
     text-transform: uppercase;
-    font-size: 13px;
+    font-size: 16px;
     line-height: 1;
     letter-spacing: .03em;
 }
@@ -2157,6 +2157,7 @@ body:has([data-lec-page]) .new-footer-design {
     display: inline-flex;
     align-items: center;
     line-height: 1;
+    font-size: 16px;
 }
 
 .mpf-fv2__connect a:hover {
@@ -2178,8 +2179,8 @@ body:has([data-lec-page]) .new-footer-design {
 }
 
 .mpf-fv2__social a {
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     background: #fff;
     display: inline-flex;
@@ -2281,6 +2282,7 @@ body:has([data-lec-page]) .new-footer-design {
     .mpf-fv2__strip {
         flex-direction: column;
         padding-top: 22px;
+        gap: 30px;
     }
 
     .mpf-fv2__connect {
@@ -2836,6 +2838,7 @@ body:has([data-lec-page]) .new-footer-design {
     from {
         opacity: 0;
     }
+
     to {
         opacity: 1;
     }
@@ -2846,6 +2849,7 @@ body:has([data-lec-page]) .new-footer-design {
         opacity: 0;
         transform: translateY(10px) scale(0.98);
     }
+
     to {
         opacity: 1;
         transform: translateY(0) scale(1);
@@ -2889,6 +2893,7 @@ body:has([data-lec-page]) .new-footer-design {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .mpf-cl-modal__backdrop,
     .mpf-cl-modal {
         animation: none;

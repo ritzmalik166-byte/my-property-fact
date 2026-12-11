@@ -2340,7 +2340,7 @@ body:has(.mpf-home-r26) .home-right-type-rail {
 
 .mpf-home-r26 .home-projects-preview__title {
   font-family: var(--mpf-sans) !important;
-  font-size: clamp(1.35rem, 2.4vw, 1.7rem) !important;
+  font-size: clamp(24px, 3vw, 36px) !important;
   font-weight: 500 !important;
   color: var(--mpf-ink) !important;
   letter-spacing: -0.02em;
@@ -2819,7 +2819,7 @@ body:has(.mpf-home-r26) .home-right-type-rail {
   }
 
   .mpf-home-r26 .home-featured-section-title-row .home-featured-section-title {
-    font-size: clamp(1.22rem, 2.2vw, 1.5rem) !important;
+    font-size: clamp(24px, 3vw, 36px) !important;
     line-height: 1.3 !important;
   }
 
@@ -2991,7 +2991,7 @@ body:has(.mpf-home-r26) .home-right-type-rail {
 
   .mpf-home-r26 .noida-projects-section .destination-faq__title {
     height: auto;
-    font-size: clamp(1.5rem, 2.4vw, 2rem) !important;
+    font-size: clamp(24px, 3vw, 36px) !important;
     align-self: flex-start;
   }
 
@@ -3072,7 +3072,7 @@ body:has(.mpf-home-r26) .home-right-type-rail {
   }
 
   .mpf-home-r26 .home-featured-section-title-row .home-featured-section-title {
-    font-size: 1.22rem !important;
+    font-size: clamp(24px, 3vw, 36px) !important;
     line-height: 1.32 !important;
     padding-right: 4px;
   }
@@ -3176,7 +3176,7 @@ body:has(.mpf-home-r26) .home-right-type-rail {
   }
 
   .mpf-home-r26 .home-projects-preview__title {
-    font-size: 1.25rem !important;
+    font-size: clamp(24px, 3vw, 36px) !important;
     margin-bottom: 4px !important;
   }
 
@@ -3250,7 +3250,7 @@ body:has(.mpf-home-r26) .home-right-type-rail {
   }
 
   .mpf-home-r26 .home-projects-preview__title {
-    font-size: clamp(1.28rem, 2.2vw, 1.55rem) !important;
+    font-size: clamp(24px, 3vw, 36px) !important;
     margin-bottom: 0 !important;
   }
 
@@ -3374,7 +3374,7 @@ body:has(.mpf-home-r26) .home-right-type-rail {
   }
 
   .mpf-home-r26 .home-projects-preview__title {
-    font-size: clamp(1.28rem, 2.2vw, 1.55rem) !important;
+    font-size: clamp(24px, 3vw, 36px) !important;
     margin-bottom: 0 !important;
   }
 
@@ -3554,7 +3554,7 @@ body:has(.mpf-home-r26) .home-right-type-rail {
 
   .mpf-home-r26 .noida-projects-section .destination-faq__title {
     height: auto;
-    font-size: clamp(1.5rem, 2.4vw, 2rem) !important;
+    font-size: clamp(24px, 3vw, 36px) !important;
     align-self: flex-start;
   }
 
@@ -3659,10 +3659,11 @@ body:has(.mpf-home-r26) .home-right-type-rail {
   font-size: 0.72rem;
 }
 
-.mpf-home-r26 .mpf-tp__title {
+.mpf-home-r26 .mpf-tp__title,
+.mpf-home-r26 .mpf-fp .mpf-fp__title {
   font-family: var(--mpf-sans);
   font-weight: 500;
-  font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+  font-size: clamp(24px, 3vw, 36px);
   letter-spacing: -0.02em;
 }
 
@@ -3731,7 +3732,7 @@ body:has(.mpf-home-r26) .home-right-type-rail {
 .mpf-home-r26 .home-featured-section-title {
   font-family: var(--mpf-sans) !important;
   font-weight: 500 !important;
-  font-size: clamp(1.35rem, 2.4vw, 1.7rem) !important;
+  font-size: clamp(24px, 3vw, 36px) !important;
   color: var(--mpf-ink) !important;
   letter-spacing: -0.02em;
 }
@@ -3957,7 +3958,7 @@ body:has(.mpf-home-r26) .home-right-type-rail {
   font-family: var(--mpf-sans) !important;
   font-weight: 500 !important;
   color: var(--mpf-ink) !important;
-  font-size: clamp(1.35rem, 2.4vw, 1.7rem) !important;
+  font-size: clamp(24px, 3vw, 36px) !important;
   letter-spacing: -0.02em;
   text-transform: none;
 }
@@ -4006,11 +4007,12 @@ body:has(.mpf-home-r26) .home-right-type-rail {
 }
 
 .mpf-home-r26 .noida-projects-section h2,
+.mpf-home-r26 .noida-projects-section .destination-faq__title,
 .mpf-home-r26 .noida-projects-title,
 .mpf-home-r26 .home-faq-title {
   font-family: var(--mpf-sans) !important;
   font-weight: 500 !important;
-  font-size: clamp(1.35rem, 2.4vw, 1.7rem) !important;
+  font-size: clamp(24px, 3vw, 36px) !important;
   letter-spacing: -0.02em;
 }
 
@@ -4070,6 +4072,13 @@ body:has(.mpf-home-r26) .home-right-type-rail {
   padding: 1.5rem 0;
 }
 
+.mpf-home-r26 .blog-section-container h2,
+.mpf-home-r26 .social-feeds-section .section-header-wrapper h2,
+.mpf-home-r26 .mpf-lf__title {
+  font-size: clamp(24px, 3vw, 36px);
+  line-height: 1.25;
+}
+
 @media (min-width: 992px) {
   .mpf-home-r26 .social-feeds-section {
     padding: 3rem 0;
@@ -4102,7 +4111,7 @@ body:has(.mpf-home-r26) .home-right-type-rail {
 .mpf-home-r26 .popular-cities-section h2 {
   font-family: var(--mpf-sans) !important;
   font-weight: 500 !important;
-  font-size: clamp(1.35rem, 2.4vw, 1.7rem) !important;
+  font-size: clamp(24px, 3vw, 36px) !important;
   letter-spacing: -0.02em;
 }
 
@@ -4815,7 +4824,7 @@ body:has(.mpf-home-r26) .lead-form-popup-trigger__enquire-label {
 
 .mpf-home-r26 .home-projects-preview--showcase .home-projects-preview__title {
   font-family: var(--mpf-sans) !important;
-  font-size: clamp(1.7rem, 3vw, 2.35rem) !important;
+  font-size: clamp(24px, 3vw, 36px) !important;
   font-weight: 500 !important;
   letter-spacing: -0.03em;
   color: #1a1d23 !important;
@@ -5632,7 +5641,7 @@ body:has(.mpf-home-r26) .lead-form-popup-trigger__enquire-label {
 /* Builder name: give it room, truncate the title first */
 .hpc-row__top { align-items: flex-start; }
 .hpc-row__by { color: #444; font-weight: 500; padding-top: 3px; }
-.hpc-row__by::first-letter { color: #888; }
+/* .hpc-row__by::first-letter { color: #888; } */
 
 
 /* "Explore more" end-of-rail card */
