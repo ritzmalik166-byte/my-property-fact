@@ -9,7 +9,7 @@ import {
 import { normalizeBuildersResponse } from "../components/_homecomponents/topDevelopersMarqueeData";
 
 export const metadata = {
-  title: "About Us | MyPropertyFact – Real Estate Price Trends & Insights",
+  title: "About MyPropertyFact | Real Estate Insights India",
   
   description: "Discover the story behind MyPropertyFact – your trusted source for accurate real estate price trends, market insights, and property data across major Indian cities.",
 

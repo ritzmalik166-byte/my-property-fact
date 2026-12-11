@@ -1,8 +1,7 @@
 import Projects from "./projects";
 
 export const metadata = {
-  title:
-    "Explore Real Estate Projects | New & Upcoming Properties - MyPropertyFact",
+  title: "Real Estate Projects in India | MyPropertyFact",
   description:
     "Browse top residential and commercial real estate projects across India. Discover new launches, ongoing developments, and upcoming properties with MyPropertyFact.",
 
