@@ -197,6 +197,76 @@
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Upper-right navigation buttons & stable mobile dots */
+.social-feeds-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.social-feeds-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  background: #ffffff;
+  color: #111827;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.1);
+  touch-action: manipulation;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.social-feeds-nav-btn:hover {
+  background: #ffffff;
+  transform: scale(1.06) translateY(-1px);
+  box-shadow: 0 10px 24px rgba(17, 24, 39, 0.14);
+}
+
+.social-feeds-nav-btn:active {
+  transform: scale(0.96);
+}
+
+.social-feeds-nav-btn:focus-visible {
+  outline: 3px solid rgba(13, 88, 52, 0.35);
+  outline-offset: 2px;
+}
+
+.social-feeds-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+@media (min-width: 1200px) {
+  .social-feeds-dots {
+    display: none;
+  }
+}
+
+.social-feeds-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(13, 88, 52, 0.25);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: width 220ms ease, background-color 220ms ease, transform 220ms ease;
+}
+
+.social-feeds-dot.is-active {
+  width: 28px;
+  background: #0d5834;
+}
+
 /* Instagram Post Card - Modern Design */
 .instagram-post-card {
   position: relative;
@@ -1091,8 +1161,8 @@ body.mpf-social-reels-open .lead-form-popup-trigger--home-beside-chat {
     width: 100%;
     text-align: center;
     margin: 0 auto;
-    font-size: clamp(17px, 4.5vw, 21px);
-    line-height: 1.4;
+    font-size: clamp(24px, 3vw, 36px);
+    line-height: 1.25;
     overflow-wrap: break-word;
   }
 
@@ -1112,10 +1182,20 @@ body.mpf-social-reels-open .lead-form-popup-trigger--home-beside-chat {
     max-width: 100% !important;
     min-width: 0;
     margin: 0 auto;
-    padding: 15px 0 30px !important;
+    padding: 15px 0 12px !important;
     overflow: hidden !important;
     position: relative;
     box-sizing: border-box;
+  }
+
+  .social-feeds-nav {
+    display: none;
+  }
+
+  .social-feeds-dots {
+    display: flex !important;
+    margin-top: 14px;
+    margin-bottom: 4px;
   }
 
   /* Swiper positioning */
@@ -1181,7 +1261,7 @@ body.mpf-social-reels-open .lead-form-popup-trigger--home-beside-chat {
   }
 
   .social-feeds-section .section-header-wrapper h2 {
-    font-size: 18px;
+    font-size: 24px;
   }
 }
 
