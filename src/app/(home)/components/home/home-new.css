@@ -22,7 +22,12 @@ body:has(.mpf-home-r26) {
   --mpf-surface: #ffffff;
   --mpf-page: #f7f8fa;
   --mpf-display: var(--mpf-font-display, "Fraunces", Georgia, serif);
-  --mpf-sans: var(--mpf-font-sans, "Open Sans", "Segoe UI", sans-serif);
+  --mpf-font-nav: var(--font-outfit), "Outfit", sans-serif;
+  --mpf-font-heading: var(--font-outfit), "Outfit", sans-serif;
+  --mpf-font-body: var(--text-font), "Inter", sans-serif;
+  --mpf-font-ui: var(--font-open-sans), "Open Sans", sans-serif;
+  --mpf-font-sans: var(--mpf-font-body);
+  --mpf-sans: var(--mpf-font-body);
   --mpf-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -44,11 +49,16 @@ body:has(.mpf-home-r26) {
   --mpf-surface: #ffffff;
   --mpf-page: #f7f8fa;
   --mpf-display: var(--mpf-font-display, "Fraunces", Georgia, serif);
-  --mpf-sans: var(--mpf-font-sans, "Open Sans", "Segoe UI", sans-serif);
+  --mpf-font-nav: var(--font-outfit), "Outfit", sans-serif;
+  --mpf-font-heading: var(--font-outfit), "Outfit", sans-serif;
+  --mpf-font-body: var(--text-font), "Inter", sans-serif;
+  --mpf-font-ui: var(--font-open-sans), "Open Sans", sans-serif;
+  --mpf-font-sans: var(--mpf-font-body);
+  --mpf-sans: var(--mpf-font-body);
   --mpf-ease: cubic-bezier(0.22, 1, 0.36, 1);
   color: var(--mpf-ink);
   background: var(--mpf-page);
-  font-family: var(--mpf-sans);
+  font-family: var(--mpf-font-body);
 }
 
 .mpf-home-r26 * {
@@ -126,7 +136,7 @@ body:has(.mpf-home-r26) .header,
 body:has(.mpf-home-r26) .header button,
 body:has(.mpf-home-r26) .header a,
 body:has(.mpf-home-r26) .header .plus-jakarta-sans-semi-bold {
-  font-family: var(--mpf-font-sans), "Open Sans", sans-serif !important;
+  font-family: var(--mpf-font-nav) !important;
 }
 
 body:has(.mpf-home-r26) .header .header-links a,
@@ -5719,4 +5729,194 @@ body:has(.mpf-home-r26) .lead-form-popup-trigger__enquire-label {
   .hpc-row__body { padding: 12px; }
   .hpc-row__price strong { font-size: 16px; }
   .hpc-row__view { font-size: 12px; }
+}
+
+/* ==========================================================================
+   Homepage Typography Priority System
+   - Nav bar: Outfit
+   - Headings: Outfit
+   - Buttons & Tags: Open Sans
+   - Body / Inner content: Inter
+   ========================================================================== */
+
+/* 1. Body & Inner Content -> Inter */
+body:has(.mpf-home-r26) {
+  font-family: var(--mpf-font-body);
+}
+
+.mpf-home-r26,
+.mpf-home-r26 p:not(.vaastu-strip-explore__eyebrow):not(.mpf-fp__badge):not(.home-project-card__price),
+.mpf-home-r26 li,
+.mpf-home-r26 input,
+.mpf-home-r26 select,
+.mpf-home-r26 textarea,
+.mpf-home-r26 .mpf-hero-copy .headsub,
+.mpf-home-r26 .tds__desc,
+.mpf-home-r26 .home-projects-preview__sub,
+.mpf-home-r26 .hpc-row__by,
+.mpf-home-r26 .hpc-row__loc,
+.mpf-home-r26 .hpc-row__meta,
+.mpf-home-r26 .hpc-row__price,
+.mpf-home-r26 .home-project-card__by,
+.mpf-home-r26 .home-project-card__loc,
+.mpf-home-r26 .home-project-card__meta,
+.mpf-home-r26 .home-project-card__location,
+.mpf-home-r26 .home-project-card__fact-label,
+.mpf-home-r26 .home-project-card__fact-value,
+.mpf-home-r26 .home-project-card__price,
+.mpf-home-r26 .mpf-fp .mpf-fp__lede,
+.mpf-home-r26 .mpf-fp .mpf-fp__facts,
+.mpf-home-r26 .mpf-fp .mpf-fp__perks,
+.mpf-home-r26 .mpf-fp .mpf-fp__price,
+.mpf-home-r26 .expert-insights-section .expert-insights-subtitle,
+.mpf-home-r26 .expert-insights-section .expert-insights-article-copy,
+.mpf-home-r26 .expert-insights-section .expert-insights-article-readtime,
+.mpf-home-r26 .expert-insights-section .expert-insights-article-meta,
+.mpf-home-r26 .dream-city-label,
+.mpf-home-r26 .noida-projects-section .destination-faq__question,
+.mpf-home-r26 .noida-projects-section .destination-faq__answer,
+.mpf-home-r26 .noida-projects-section .destination-faq__contact-text,
+.mpf-home-r26 .home-testimonials-section .home-testimonials-subtext,
+.mpf-home-r26 .home-testimonials-section .home-testimonial-text,
+.mpf-home-r26 .home-testimonials-section .home-testimonial-role,
+.mpf-home-r26 .blog-card-text,
+.mpf-home-r26 .social-feeds-section .post-text,
+.mpf-home-r26 .mpf-lf__sub,
+.mpf-home-r26 .mpf-lf__card-text,
+.mpf-home-r26 .pc__lede,
+body:has(.mpf-home-r26) .mpf-fv2,
+body:has(.mpf-home-r26) .mpf-fv2__desc,
+body:has(.mpf-home-r26) .mpf-fv2__col a,
+body:has(.mpf-home-r26) .mpf-fv2__address p,
+body:has(.mpf-home-r26) .mpf-fv2__connect a,
+body:has(.mpf-home-r26) .mpf-fv2__disclaimer,
+body:has(.mpf-home-r26) .mpf-fv2__copy,
+body:has(.mpf-home-r26) .mpf-cl__link,
+body:has(.mpf-home-r26) .mpf-cl-modal__subtitle,
+body:has(.mpf-home-r26) .mpf-cl-modal__search,
+body:has(.mpf-home-r26) .mpf-cl-modal__item-text {
+  font-family: var(--mpf-font-body) !important;
+}
+
+/* 2. Nav bar -> Outfit */
+body:has(.mpf-home-r26) .header,
+body:has(.mpf-home-r26) .header .header-links a,
+body:has(.mpf-home-r26) .header .header-nav-dropdown-trigger,
+body:has(.mpf-home-r26) .header .mpf-header-location-pill,
+body:has(.mpf-home-r26) .header .mpf-header-phone,
+body:has(.mpf-home-r26) .header .mpf-location-dropdown-menu,
+body:has(.mpf-home-r26) .header .mpf-location-dropdown-menu a,
+body:has(.mpf-home-r26) .header .mpf-location-dropdown-menu button,
+body:has(.mpf-home-r26) .header .bigMenuList,
+body:has(.mpf-home-r26) .header .bigMenuList a,
+body:has(.mpf-home-r26) .mobile-menu-overlay,
+body:has(.mpf-home-r26) .mobile-menu-overlay a,
+body:has(.mpf-home-r26) .mobile-menu-overlay button {
+  font-family: var(--mpf-font-nav) !important;
+}
+
+/* 3. Headings -> Outfit */
+.mpf-home-r26 h1,
+.mpf-home-r26 h2,
+.mpf-home-r26 h3,
+.mpf-home-r26 h4,
+.mpf-home-r26 h5,
+.mpf-home-r26 h6,
+.mpf-home-r26 .mpf-hero-copy .headgradient,
+.mpf-home-r26 .mpf-hero-copy .headgradient--sparkle,
+.mpf-home-r26 .tds .tds__title,
+.mpf-home-r26 .home-projects-preview__title,
+.mpf-home-r26 .home-projects-preview--showcase .home-projects-preview__title,
+.mpf-home-r26 .mpf-fp .mpf-fp__title,
+.mpf-home-r26 .mpf-fp .mpf-fp__project,
+.mpf-home-r26 .mpf-tp__title,
+.mpf-home-r26 .expert-insights-section .expert-insights-title,
+.mpf-home-r26 .expert-insights-section .expert-insights-article-title,
+.mpf-home-r26 .dream-property-section .dream-property-title,
+.mpf-home-r26 .home-featured-section .home-featured-section-title,
+.mpf-home-r26 .noida-projects-section h2,
+.mpf-home-r26 .noida-projects-section .destination-faq__title,
+.mpf-home-r26 .noida-projects-section .destination-faq__contact-title,
+.mpf-home-r26 .blog-section-container h2,
+.mpf-home-r26 .home-testimonials-section .home-testimonials-main-title,
+.mpf-home-r26 .home-testimonials-section .home-testimonial-story-heading,
+.mpf-home-r26 .vaastu-strip-section .vaastu-strip-explore__title,
+.mpf-home-r26 .social-feeds-section .section-header-wrapper h2,
+.mpf-home-r26 .mpf-lf .mpf-lf__title,
+.mpf-home-r26 .mpf-lf .mpf-lf__card-title,
+.mpf-home-r26 .popular-cities-section .pc__title,
+.mpf-home-r26 .home-project-card__title,
+.mpf-home-r26 .hpc-row__title,
+.mpf-home-r26 .hpc-explore__title,
+.mpf-home-r26 .blog-card-title,
+body:has(.mpf-home-r26) .mpf-fv2__heading,
+body:has(.mpf-home-r26) .mpf-cl__title,
+body:has(.mpf-home-r26) .mpf-cl-modal__title {
+  font-family: var(--mpf-font-heading) !important;
+}
+
+/* 4. Buttons and Tags across home page -> Open Sans */
+.mpf-home-r26 button,
+.mpf-home-r26 .btn,
+.mpf-home-r26 a[class*="btn"],
+.mpf-home-r26 [role="tab"],
+.mpf-home-r26 .search-btn-home-page,
+.mpf-home-r26 .smart-search-tab,
+.mpf-home-r26 .smart-search-chip,
+.mpf-home-r26 .smart-search-sticky-buy-btn,
+.mpf-home-r26 .smart-search-sticky-buy__menu button,
+.mpf-home-r26 .mpf-hero-badge,
+.mpf-home-r26 .mpf-hero-badge__text,
+.mpf-home-r26 .mpf-hero-badge__text strong,
+.mpf-home-r26 .tds .tds__btn,
+.mpf-home-r26 .tds .tds__eyebrow,
+.mpf-home-r26 .tds-card--cta,
+.mpf-home-r26 .tds__marquee-cta,
+.mpf-home-r26 .home-projects-preview__kicker,
+.mpf-home-r26 .home-projects-preview__view-all,
+.mpf-home-r26 .home-projects-preview__alert-cta,
+.mpf-home-r26 .hpc-row__chip,
+.mpf-home-r26 .hpc-row__tag,
+.mpf-home-r26 .hpc-row__view,
+.mpf-home-r26 .hpc-explore__kicker,
+.mpf-home-r26 .home-project-card__chip,
+.mpf-home-r26 .home-project-card__tag,
+.mpf-home-r26 .home-project-card__badge,
+.mpf-home-r26 .mpf-status-ribbon,
+.mpf-home-r26 .mpf-type-tag,
+.mpf-home-r26 .mpf-lux-card__action,
+.mpf-home-r26 .mpf-fp .mpf-fp__kicker,
+.mpf-home-r26 .mpf-fp .mpf-fp__badge,
+.mpf-home-r26 .mpf-fp .mpf-fp__enquire,
+.mpf-home-r26 .mpf-fp .mpf-fp__more,
+.mpf-home-r26 .mpf-tp__cta,
+.mpf-home-r26 a.mpf-tp__explore,
+.mpf-home-r26 .expert-insights-section .expert-insights-tab,
+.mpf-home-r26 .expert-insights-section .expert-insights-article-chip,
+.mpf-home-r26 .expert-insights-section .expert-insights-cta,
+.mpf-home-r26 .dream-property-section .dream-see-all-button,
+.mpf-home-r26 .home-featured-section .home-featured-section-kicker__label,
+.mpf-home-r26 .home-featured-section .home-featured-filter-buttons .mpf-btn-primary,
+.mpf-home-r26 .projects-view-all-btn,
+.mpf-home-r26 .noida-projects-section .destination-faq__tag,
+.mpf-home-r26 .noida-projects-section .destination-faq__mail-btn,
+.mpf-home-r26 .noida-projects-section .destination-faq__contact-btn,
+.mpf-home-r26 .mpf-lf .mpf-lf__more,
+.mpf-home-r26 .popular-cities-section .pc__kicker,
+.mpf-home-r26 .popular-cities-section .pc__cta,
+body:has(.mpf-home-r26) .header .mpf-header-callback-btn,
+body:has(.mpf-home-r26) .header .mpf-header-post-property-cta,
+body:has(.mpf-home-r26) .header .mpf-header-post-property-cta .header-post-property-cta__text,
+body:has(.mpf-home-r26) .header .header-post-property-cta__badge,
+body:has(.mpf-home-r26) .lead-form-popup-trigger,
+body:has(.mpf-home-r26) .lead-form-popup-trigger--home-beside-chat,
+body:has(.mpf-home-r26) .mpf-fv2__gbtn,
+body:has(.mpf-home-r26) .mpf-fv2__address-label,
+body:has(.mpf-home-r26) .mpf-fv2__strip-label,
+body:has(.mpf-home-r26) .mpf-cl__more,
+body:has(.mpf-home-r26) .mpf-cl-modal__tab,
+body:has(.mpf-home-r26) .vaastu-reels-ig-link,
+body:has(.mpf-home-r26) .vaastu-reels-profile-link,
+body:has(.mpf-home-r26) .vaastu-reels-sound-btn {
+  font-family: var(--mpf-font-ui) !important;
 }

@@ -1,6 +1,6 @@
 import "./critical.css";
 import "./globals.css";
-import { Damion, Inter, Lato } from "next/font/google";
+import { Damion, Inter, Lato, Open_Sans, Outfit } from "next/font/google";
 import { Suspense } from "react";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
@@ -106,6 +106,20 @@ const textFont = Inter({
   display: "swap",
 });
 
+const outfitFont = Outfit({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-outfit",
+  display: "swap",
+});
+
+const openSansFont = Open_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-open-sans",
+  display: "swap",
+});
+
 export default function RootLayout({ children }) {
   const organizationJsonLdHtml = serializeJsonLd(organizationJsonLd);
   const websiteJsonLdHtml = serializeJsonLd(websiteJsonLd);
@@ -130,7 +144,7 @@ export default function RootLayout({ children }) {
         ) : null}
       </head>
       <body
-        className={`${headingFont.variable} ${textFont.variable} ${accentFont.variable}`}
+        className={`${headingFont.variable} ${textFont.variable} ${accentFont.variable} ${outfitFont.variable} ${openSansFont.variable}`}
         suppressHydrationWarning={true}
       >
         <noscript>
