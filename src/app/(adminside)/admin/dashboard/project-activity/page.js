@@ -112,6 +112,13 @@ function publicHref(path) {
   return `${publicSiteOrigin()}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+function csvCell(value) {
+  let text = value == null ? "" : String(value);
+  // Guard against spreadsheet formula injection from user-entered names.
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
 const EMPTY_FILTERS = {
   projectName: "",
   userName: "",
@@ -148,6 +155,7 @@ export default function ProjectActivityPage() {
   const [menuId, setMenuId] = useState(null);
   const [drawer, setDrawer] = useState(null);
   const [drawerLoading, setDrawerLoading] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const menuRef = useRef(null);
 
   useEffect(() => {
@@ -277,6 +285,84 @@ export default function ProjectActivityPage() {
     },
     [base, confirm, drawer, load],
   );
+
+  const downloadLinks = useCallback(async () => {
+    if (!base || downloading) return;
+    setDownloading(true);
+    try {
+      const all = [];
+      let pageIndex = 0;
+      let pages = 1;
+      do {
+        const params = new URLSearchParams();
+        params.set("date", date);
+        params.set("page", String(pageIndex));
+        params.set("size", "100");
+        if (debouncedQuery.trim()) params.set("q", debouncedQuery.trim());
+        Object.entries(debouncedFilters).forEach(([key, value]) => {
+          if (value && value !== "ALL") params.set(key, value);
+        });
+        const data = await adminFetchJson(`${base}admin/super/project-listings?${params.toString()}`);
+        const content = Array.isArray(data?.content) ? data.content : [];
+        all.push(...content);
+        pages = Math.max(1, Number(data?.totalPages || 1));
+        pageIndex += 1;
+        if (!content.length) break;
+      } while (pageIndex < pages);
+
+      const withLinks = all.filter((row) => row.publicPath);
+      if (!withLinks.length) {
+        toast.error("No public project links found for this day");
+        return;
+      }
+      const header = [
+        "Project",
+        "Link",
+        "Listing Type",
+        "Listed By",
+        "Date",
+        "Time",
+        "Location",
+        "Developer",
+        "Status",
+        "Project ID",
+      ];
+      const lines = [header, ...withLinks.map((row) => [
+        row.projectName,
+        publicHref(row.publicPath),
+        row.listingTypeLabel,
+        row.listedBy,
+        row.listedDate,
+        row.listedTime,
+        row.location,
+        row.developer,
+        row.status,
+        row.displayId || row.id,
+      ])].map((cols) => cols.map(csvCell).join(","));
+      const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const rangeName =
+        debouncedFilters.dateFrom || debouncedFilters.dateTo
+          ? `${debouncedFilters.dateFrom || "start"}_to_${debouncedFilters.dateTo || "end"}`
+          : date;
+      a.href = url;
+      a.download = `mpf-project-links-${rangeName}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      const skipped = all.length - withLinks.length;
+      toast.success(
+        `Downloaded ${withLinks.length} project link${withLinks.length === 1 ? "" : "s"}` +
+          (skipped ? ` (${skipped} without a public page skipped)` : ""),
+      );
+    } catch (e) {
+      toast.error(e?.message || "Could not download project links");
+    } finally {
+      setDownloading(false);
+    }
+  }, [base, date, debouncedQuery, debouncedFilters, downloading]);
 
   const copyId = useCallback(async (row) => {
     setMenuId(null);
@@ -446,6 +532,15 @@ export default function ProjectActivityPage() {
             onClick={() => setFiltersOpen((v) => !v)}
           >
             Filters
+          </button>
+          <button
+            type="button"
+            className="super-tracking__btn"
+            onClick={() => void downloadLinks()}
+            disabled={downloading || loading || total === 0}
+            title="Download the public links of every project listed on this day (CSV)"
+          >
+            {downloading ? "Preparing…" : "Download Links"}
           </button>
           <button type="button" className="super-tracking__btn" onClick={() => void load()} disabled={loading}>
             {loading ? "Refreshing…" : "Refresh"}
