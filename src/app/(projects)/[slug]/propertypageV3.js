@@ -1362,10 +1362,19 @@ export default function PropertyV3({
                               onError={(e) => {
                                 e.currentTarget.onerror = null;
                                 e.currentTarget.src = defaultFloorPlanImage;
+                                if (isCommercialPropertyType) {
+                                  e.currentTarget.classList.add(
+                                    "pd3-tile-img--commercial-blur",
+                                  );
+                                }
                               }}
                               alt={`${plan.planType} floor plan`}
                               title={`${plan.planType} floor plan`}
-                              className="pd3-tile-img"
+                              className={`pd3-tile-img${
+                                isCommercialPropertyType && !plan.floorPlanImage
+                                  ? " pd3-tile-img--commercial-blur"
+                                  : ""
+                              }`}
                             />
                           </div>
                           <div className="pd3-fp-card__body">
