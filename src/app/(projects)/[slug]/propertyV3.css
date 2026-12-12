@@ -1012,7 +1012,7 @@
 }
 
 .pd3-fp-card__img .pd3-tile-img--commercial-blur {
-  filter: blur(0.9px);
+  filter: blur(1.5px);
 }
 
 .pd3-fp-card__body {
