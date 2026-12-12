@@ -811,7 +811,11 @@ const addNearbyImageIcon = (benefit) => {
       plan?.image ||
       plan?.planMap ||
       "";
-    if (!imageName) return "/static/generic-floorplan.jpg";
+    if (!imageName) {
+      return String(projectDetail?.propertyTypeName || "").trim().toLowerCase() === "commercial"
+        ? "/static/Modern_Corporate_Office_Floor_Plan.png"
+        : "/static/generic-floorplan.jpg";
+    }
     if (/^https?:\/\//i.test(imageName) || imageName.startsWith("/")) return imageName
     return projectImageSrc(imageName);
   };

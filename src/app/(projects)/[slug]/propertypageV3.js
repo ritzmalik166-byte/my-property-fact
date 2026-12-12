@@ -745,6 +745,13 @@ export default function PropertyV3({
   const floorPlans = Array.isArray(projectDetail?.floorPlans)
     ? projectDetail.floorPlans
     : [];
+  const isCommercialPropertyType =
+    String(projectDetail?.propertyTypeName || "")
+      .trim()
+      .toLowerCase() === "commercial";
+  const defaultFloorPlanImage = isCommercialPropertyType
+    ? "/static/Modern_Corporate_Office_Floor_Plan.png"
+    : "/static/floor_plans.png";
   const floorPlanDescription =
     projectDetail?.floorPlanDescription || projectDetail?.floorPlanDesc || "";
   const bhkGroups = useMemo(() => {
@@ -1350,8 +1357,12 @@ export default function PropertyV3({
                               src={
                                 plan.floorPlanImage
                                   ? projectImageSrc(plan.floorPlanImage)
-                                  : "/static/floor_plans.png"
+                                  : defaultFloorPlanImage
                               }
+                              onError={(e) => {
+                                e.currentTarget.onerror = null;
+                                e.currentTarget.src = defaultFloorPlanImage;
+                              }}
                               alt={`${plan.planType} floor plan`}
                               title={`${plan.planType} floor plan`}
                               className="pd3-tile-img"
