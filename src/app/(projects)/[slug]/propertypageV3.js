@@ -1366,13 +1366,6 @@ export default function PropertyV3({
                               alt={`${plan.planType} floor plan`}
                               title={`${plan.planType} floor plan`}
                               className="pd3-tile-img"
-                              style={{
-                                position: "absolute",
-                                inset: 0,
-                                width: "100%",
-                                height: "100%",
-                                objectFit: "cover",
-                              }}
                             />
                           </div>
                           <div className="pd3-fp-card__body">
