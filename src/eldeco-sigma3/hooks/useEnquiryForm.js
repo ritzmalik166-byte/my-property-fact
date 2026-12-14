@@ -2,9 +2,12 @@
 
 import { useCallback, useState } from "react";
 import { leadConfig } from "@/eldeco-sigma3/config/content";
+import { thankYouPathFor } from "@/eldeco-sigma3/config/campaigns";
+import { useEnquiry } from "@/eldeco-sigma3/context/EnquiryContext";
 import { EnquiryValidationError, submitEnquiry } from "@/eldeco-sigma3/lib/enquirySubmit";
 
 export function useEnquiryForm() {
+  const { campaignKey } = useEnquiry();
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
@@ -25,7 +28,7 @@ export function useEnquiryForm() {
     setError("");
     setStatus("loading");
     try {
-      await submitEnquiry(form);
+      await submitEnquiry(form, campaignKey);
       try {
         window.sessionStorage.setItem(leadConfig.sessionSubmittedKey, "1");
       } catch {
@@ -34,7 +37,7 @@ export function useEnquiryForm() {
       setStatus("success");
       form.reset();
       // Hard navigation so the thank-you page (and its conversion tags) always load fresh.
-      window.location.href = leadConfig.thankYouPath;
+      window.location.href = thankYouPathFor(campaignKey);
     } catch (err) {
       if (err instanceof EnquiryValidationError) {
         setFieldErrors(err.fieldErrors);
@@ -44,7 +47,7 @@ export function useEnquiryForm() {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
       setStatus("error");
     }
-  }, []);
+  }, [campaignKey]);
 
   return {
     status,

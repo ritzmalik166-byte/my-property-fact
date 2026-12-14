@@ -89,6 +89,9 @@ export default function LazyBelowFold() {
       path.startsWith("/eldeco-7-peaks/") ||
       path === "/lp/eldeco-7-peaks" ||
       path.startsWith("/lp/eldeco-7-peaks/") ||
+      // Eldeco Sigma 3 main page, campaign pages /1 … /10 and all thank-you pages
+      path === "/eldeco-sigma3" ||
+      path.startsWith("/eldeco-sigma3/") ||
       // ads landing pages under src/app/l-p (e.g. /l-p/Eldeco-terraNsol and its thank-you page)
       path.startsWith("/l-p/");
     setIsLandingPage(hideChatbot);

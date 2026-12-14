@@ -1,11 +1,17 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { captureTracking } from "@/eldeco-sigma3/lib/leadTracking";
 
 const EnquiryContext = createContext(null);
 
-export function EnquiryProvider({ children }) {
+/** `campaignKey` ("home", "1" … "10") decides where leads go — see config/campaigns.js. */
+export function EnquiryProvider({ children, campaignKey = "home" }) {
   const [state, setState] = useState({ open: false, title: "", source: "" });
+
+  useEffect(() => {
+    captureTracking();
+  }, []);
 
   const openEnquiry = useCallback((title = "Book a Site Visit", source = "General Enquiry") => {
     setState({ open: true, title, source });
@@ -16,8 +22,8 @@ export function EnquiryProvider({ children }) {
   }, []);
 
   const value = useMemo(
-    () => ({ ...state, openEnquiry, closeEnquiry }),
-    [state, openEnquiry, closeEnquiry],
+    () => ({ ...state, campaignKey: String(campaignKey), openEnquiry, closeEnquiry }),
+    [state, campaignKey, openEnquiry, closeEnquiry],
   );
 
   return <EnquiryContext.Provider value={value}>{children}</EnquiryContext.Provider>;
