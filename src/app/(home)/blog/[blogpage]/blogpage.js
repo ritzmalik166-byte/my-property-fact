@@ -509,6 +509,7 @@ export default function BlogDetail({
                   showRecentTitle={false}
                   showLatestProperty={false}
                   initialRecentPosts={sidebarRecentPosts}
+                  excludeSlug={blogDetail?.slugUrl || ""}
                 />
 
                 <div
