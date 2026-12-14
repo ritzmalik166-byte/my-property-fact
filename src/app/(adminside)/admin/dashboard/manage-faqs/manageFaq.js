@@ -12,6 +12,7 @@ import CommonModal from "../common-model/common-model";
 import DataTable from "../common-model/data-table";
 import DashboardHeader from "../common-model/dashboardHeader";
 import ProjectSelect from "../common-model/project-select";
+import AdminSearchButton from "../common-model/admin-search-button";
 
 const DEFAULT_PAGE_SIZE = 10;
 
@@ -252,7 +253,17 @@ export default function ManageFaqs({ projectsList }) {
     ];
     return (
         <>
-            <DashboardHeader buttonName={"+Add FAQ"} functionName={openAddModel} heading={"Manage FAQs"} />
+            <DashboardHeader
+                buttonName={"+Add FAQ"}
+                functionName={openAddModel}
+                heading={"Manage FAQs"}
+                extraActions={
+                    <AdminSearchButton
+                        onSearch={handleSearchChange}
+                        placeholder="Search by project name…"
+                    />
+                }
+            />
             <div className="table-container">
                 <DataTable
                     columns={columns}
@@ -262,7 +273,7 @@ export default function ManageFaqs({ projectsList }) {
                     paginationModel={paginationModel}
                     onPaginationModelChange={setPaginationModel}
                     loading={tableLoading}
-                    onSearchChange={handleSearchChange}
+                    showQuickFilter={false}
                 />
             </div>
             <Modal size="lg" show={show} onHide={() => setShow(false)} centered>

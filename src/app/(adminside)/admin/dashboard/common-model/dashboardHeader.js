@@ -13,6 +13,7 @@ export default function DashboardHeader({
   exportDisabled = false,
   exportIconType = "download",
   pageStyle = "default",
+  extraActions,
 }) {
   const isExecutiveChrome =
     pageStyle === "executive" || pageStyle === "executivePlain";
@@ -35,6 +36,7 @@ export default function DashboardHeader({
         <h1 className="admin-dashboard-toolbar-title">{heading}</h1>
       </div>
       <div className="admin-dashboard-toolbar-actions">
+        {extraActions}
         {exportExcel && (
           <button
             type="button"

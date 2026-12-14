@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { Button, Form, Modal } from "react-bootstrap";
 import axios from "axios";
@@ -14,6 +14,7 @@ import CommonModal from "../common-model/common-model";
 import DashboardHeader from "../common-model/dashboardHeader";
 import DataTable from "../common-model/data-table";
 import ProjectSelect from "../common-model/project-select";
+import AdminSearchButton from "../common-model/admin-search-button";
 import { useRouter } from "next/navigation";
 
 const JoditEditor = dynamic(() => import("jodit-react"), { ssr: false });
@@ -32,7 +33,17 @@ export default function ManageProjectWalkthrough({ list, projectList, projectWit
     const [walkthroughId, setWalkthroughId] = useState(0);
     const [projectListOptions, setProjectListOptions] = useState([]);
     const [isDisabled, setIsDisabled] = useState(false);
+    const [search, setSearch] = useState("");
     const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+
+    const filteredList = useMemo(() => {
+        const words = search.toLowerCase().split(/\s+/).filter(Boolean);
+        if (!words.length) return list;
+        return list.filter((item) => {
+            const haystack = `${item.projectName ?? ""} ${item.walkthroughDesc ?? ""}`.toLowerCase();
+            return words.every((word) => haystack.includes(word));
+        });
+    }, [list, search]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -208,9 +219,19 @@ export default function ManageProjectWalkthrough({ list, projectList, projectWit
 
     return (
         <div className="container-fluid">
-            <DashboardHeader buttonName={'+ Add Walkthrough'} functionName={openAddModal} heading={'Manage Project Walkthrough'} />
+            <DashboardHeader
+                buttonName={'+ Add Walkthrough'}
+                functionName={openAddModal}
+                heading={'Manage Project Walkthrough'}
+                extraActions={
+                    <AdminSearchButton
+                        onSearch={setSearch}
+                        placeholder="Search walkthroughs…"
+                    />
+                }
+            />
             <div>
-                <DataTable columns={columns} list={list} />
+                <DataTable columns={columns} list={filteredList} showQuickFilter={false} />
             </div>
             <Modal show={showModal} onHide={() => setShowModal(false)} centered>
                 <Modal.Header closeButton>
