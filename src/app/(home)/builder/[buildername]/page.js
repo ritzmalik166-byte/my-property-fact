@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import BuilderPage from "./builderpage";
 import { getSeoTitleOverride } from "@/lib/seoTitleOverrides";
 import { getSeoDescriptionOverride } from "@/lib/seoDescriptionOverrides";
+import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
 
 export const revalidate = 120;
 
@@ -27,12 +28,20 @@ export async function generateMetadata({ params }) {
   }
 
   if (!response) {
+    const notFoundTitle = "Builder Not Found | My Property Fact";
+    const notFoundDescription =
+      "The requested builder page could not be found.";
     return {
-      title: "Builder Not Found | My Property Fact",
-      description: "The requested builder page could not be found.",
+      title: notFoundTitle,
+      description: notFoundDescription,
       alternates: {
         canonical: `/builder/${normalizedBuilderSlug}`,
       },
+      ...buildSocialMetadata({
+        title: notFoundTitle,
+        description: notFoundDescription,
+        path: `/builder/${normalizedBuilderSlug}`,
+      }),
     };
   }
 
@@ -40,20 +49,27 @@ export async function generateMetadata({ params }) {
   const descriptionOverride = getSeoDescriptionOverride(
     `builder/${normalizedBuilderSlug}`,
   );
+  const title =
+    titleOverride ||
+    response.metaTitle ||
+    `${response.builderName || "Builder"} | My Property Fact`;
+  const description =
+    descriptionOverride ||
+    response.metaDescription ||
+    "Explore verified builder details, projects and company information.";
 
   return {
-    title:
-      titleOverride ||
-      response.metaTitle ||
-      `${response.builderName || "Builder"} | My Property Fact`,
-    description:
-      descriptionOverride ||
-      response.metaDescription ||
-      "Explore verified builder details, projects and company information.",
+    title,
+    description,
     keywords: response.metaKeywords || [],
     alternates: {
       canonical: `/builder/${normalizedBuilderSlug}`,
     },
+    ...buildSocialMetadata({
+      title,
+      description,
+      path: `/builder/${normalizedBuilderSlug}`,
+    }),
   };
 }
 

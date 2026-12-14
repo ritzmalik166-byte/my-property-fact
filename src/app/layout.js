@@ -32,27 +32,28 @@ export const metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Best Property Deals in India | My Property Fact",
+    title: "My Property Fact | A valuable platform for buyers and sellers",
     site: "@my_propertyfact",
     description:
-      "Looking to buy or invest in property? Explore trusted listings, price trends & expert advice on My Property Fact.",
-    images: {
-      url: `${siteUrl}/logo.webp`,
-      alt: "My Property Fact",
-    },
+      "MPF provides accurate information about project and properties with verified details.",
+    images: [
+      {
+        url: `${siteUrl}/logo.webp`,
+        alt: "My Property Fact",
+      },
+    ],
   },
   openGraph: {
-    title:
-      "My Property Fact | Real Estate Insights, Property News & Investment Tips",
+    title: "My Property Fact | A valuable platform for buyers and sellers",
     siteName: "MyPropertyFact",
     url: siteUrl,
     description:
-      "Explore the latest real estate news, property trends, investment tips, and expert insights on MyPropertyFact. Your trusted guide for smart property decisions in India.",
+      "MPF provides accurate information about project and properties with verified details.",
     type: "website",
     images: [
       {
         url: `${siteUrl}/logo.webp`,
-        alt: "MyPropertyFact - Real Estate Insights Platform",
+        alt: "My Property Fact",
       },
     ],
     locale: "en_IN",

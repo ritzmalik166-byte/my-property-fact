@@ -1,5 +1,24 @@
 import Properties from "./properties";
 import { transformPublicPropertyList } from "./transformPublicProperties";
+import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
+
+const propertiesTitle =
+  "Verified Properties for Sale & Rent in India | My Property Fact";
+const propertiesDescription =
+  "Browse verified residential and commercial resale and rental properties across India on My Property Fact.";
+
+export const metadata = {
+  title: propertiesTitle,
+  description: propertiesDescription,
+  alternates: {
+    canonical: "/properties",
+  },
+  ...buildSocialMetadata({
+    title: propertiesTitle,
+    description: propertiesDescription,
+    path: "/properties",
+  }),
+};
 
 async function loadPublicProperties() {
   const raw = process.env.NEXT_PUBLIC_API_URL || "";

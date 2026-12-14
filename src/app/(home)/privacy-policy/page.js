@@ -1,11 +1,15 @@
 import CommonBreadCrum from "../components/common/breadcrum";
 import CommonHeaderBanner from "../components/common/commonheaderbanner";
 import styles from "./privacy-policy.module.css";
+import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
+
+const privacyTitle = "Privacy Policy | My Property Fact";
+const privacyDescription =
+  "Read the My Property Fact privacy policy and data handling practices.";
 
 export const metadata = {
-  title: "Privacy Policy | My Property Fact",
-  description:
-    "Read the My Property Fact privacy policy and data handling practices.",
+  title: privacyTitle,
+  description: privacyDescription,
 
     keywords: [
   "MyPropertyFact privacy policy",
@@ -23,6 +27,11 @@ export const metadata = {
   alternates: {
     canonical: `${process.env.NEXT_PUBLIC_UI_URL}/privacy-policy`,
   },
+  ...buildSocialMetadata({
+    title: privacyTitle,
+    description: privacyDescription,
+    path: "/privacy-policy",
+  }),
 };
 
 const privacySections = [

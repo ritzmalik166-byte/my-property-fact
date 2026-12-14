@@ -8,6 +8,7 @@ import Blog from "./blog";
 import JsonLdScript from "@/app/_global_components/jsonLd/JsonLdScript";
 import { buildFaqJsonLd } from "@/app/_global_components/jsonLd/buildJsonLd";
 import { BLOG_LISTING_FAQ_ITEMS } from "./blogFaqItems";
+import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
 
 export const metadata = {
   title:
@@ -31,6 +32,12 @@ export const metadata = {
   alternates: {
     canonical: "/blog",
   },
+  ...buildSocialMetadata({
+    title: "Real Estate Blogs & Property Tips | My Property Fact",
+    description:
+      "Explore real estate blogs, property investment tips, market trends and home-buying guides for India and Delhi NCR on My Property Fact. Make informed decisions.",
+    path: "/blog",
+  }),
 };
 
 export default async function BlogPage({ searchParams }) {

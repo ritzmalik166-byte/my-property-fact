@@ -4,6 +4,7 @@ import "./components/home/home-new.css";
 import JsonLdScript from "@/app/_global_components/jsonLd/JsonLdScript";
 import { buildFaqJsonLd } from "@/app/_global_components/jsonLd/buildJsonLd";
 import { HOME_FAQ_ITEMS } from "./components/home/noida-projects/homeFaqItems";
+import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
 
 /** ISR: keep homepage HTML cacheable for CDN / faster TTFB (matches project data revalidate). */
 export const revalidate = 60;
@@ -43,17 +44,12 @@ export const metadata = {
     "upcoming projects in Gurgaon",
     "upcoming projects in Noida",
   ],
-  openGraph: {
+  ...buildSocialMetadata({
     title: "Verified Properties & Real Estate in India & Delhi NCR | My Property Fact",
     description:
       "Explore verified properties, new projects and real estate opportunities across India and Delhi NCR. Find residential & commercial properties with My Property Fact",
-    url: "https://mypropertyfact.in/",
-  },
-  twitter: {
-    title: "Verified Properties & Real Estate in India & Delhi NCR | My Property Fact",
-    description:
-      "Explore verified properties, new projects and real estate opportunities across India and Delhi NCR. Find residential & commercial properties with My Property Fact",
-  },
+    path: "/",
+  }),
 };
 
 export default function Home() {

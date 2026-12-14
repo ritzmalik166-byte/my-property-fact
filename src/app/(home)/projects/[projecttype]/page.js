@@ -11,6 +11,7 @@ import {
   slimListingContentForClient,
 } from "@/lib/fetchListingPageContent";
 import { getSeoTitleOverride } from "@/lib/seoTitleOverrides";
+import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
 
 const COMMERCIAL_META = {
   title: "Top Commercial Real Estate Projects in India | MyPropertyFact",
@@ -120,41 +121,35 @@ export async function generateMetadata({ params }) {
   );
   const dbMeta = listingMetaFromContent(listingContent);
 
-  if (projecttype?.toLowerCase() === "commercial") {
-    return {
-      ...COMMERCIAL_META,
+  const mergePresetMetadata = (presetMeta) => {
+    const merged = {
+      ...presetMeta,
       ...(dbMeta.title ? { title: dbMeta.title } : {}),
       ...(titleOverride ? { title: titleOverride } : {}),
       ...(dbMeta.description ? { description: dbMeta.description } : {}),
       ...(dbMeta.keywords.length ? { keywords: dbMeta.keywords } : {}),
+    };
+    return {
+      ...merged,
       alternates: {
         canonical: `/projects/${projecttype}`,
       },
+      ...buildSocialMetadata({
+        title: merged.title,
+        description: merged.description,
+        path: `/projects/${projecttype}`,
+      }),
     };
+  };
+
+  if (projecttype?.toLowerCase() === "commercial") {
+    return mergePresetMetadata(COMMERCIAL_META);
   }
   if (projecttype?.toLowerCase() === "residential") {
-    return {
-      ...RESIDENTIAL_META,
-      ...(dbMeta.title ? { title: dbMeta.title } : {}),
-      ...(titleOverride ? { title: titleOverride } : {}),
-      ...(dbMeta.description ? { description: dbMeta.description } : {}),
-      ...(dbMeta.keywords.length ? { keywords: dbMeta.keywords } : {}),
-      alternates: {
-        canonical: `/projects/${projecttype}`,
-      },
-    };
+    return mergePresetMetadata(RESIDENTIAL_META);
   }
   if (projecttype?.toLowerCase() === "new-launches") {
-    return {
-      ...NEW_LAUNCHES_META,
-      ...(dbMeta.title ? { title: dbMeta.title } : {}),
-      ...(titleOverride ? { title: titleOverride } : {}),
-      ...(dbMeta.description ? { description: dbMeta.description } : {}),
-      ...(dbMeta.keywords.length ? { keywords: dbMeta.keywords } : {}),
-      alternates: {
-        canonical: `/projects/${projecttype}`,
-      },
-    };
+    return mergePresetMetadata(NEW_LAUNCHES_META);
   }
 
   const validSlug = await resolveValidProjectTypeSlug(projecttype);
@@ -167,13 +162,20 @@ export async function generateMetadata({ params }) {
     if (!response) {
       notFound();
     }
+    const title =
+      titleOverride || response.metaTitle || `Projects - ${projecttype}`;
+    const description = response.metaDesc || `Browse ${projecttype} projects`;
     return {
-      title:
-        titleOverride || response.metaTitle || `Projects - ${projecttype}`,
-      description: response.metaDesc || `Browse ${projecttype} projects`,
+      title,
+      description,
       alternates: {
         canonical: `/projects/${projecttype}`,
       },
+      ...buildSocialMetadata({
+        title,
+        description,
+        path: `/projects/${projecttype}`,
+      }),
     };
   } catch {
     notFound();

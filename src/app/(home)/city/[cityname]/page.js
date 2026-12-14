@@ -25,6 +25,8 @@ import {
   fetchListingPageContentBySlug,
   slimListingContentForClient,
 } from "@/lib/fetchListingPageContent";
+import { buildCityMonumentImageUrl } from "@/lib/cityMonumentImageUrl";
+import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
 import { getSeoTitleOverride } from "@/lib/seoTitleOverrides";
 
 export const dynamic = "force-dynamic";
@@ -142,9 +144,14 @@ export async function generateMetadata({ params }) {
     notFound();
   }
   const titleOverride = getSeoTitleOverride(`city/${canonicalSlug}`);
+  const title = titleOverride || toMetaText(cityData.metaTitle);
+  const description = toMetaText(cityData.metaDescription);
+  const monumentImage = cityData?.monumentImage
+    ? buildCityMonumentImageUrl(cityData.monumentImage)
+    : undefined;
   return {
-    title: titleOverride || toMetaText(cityData.metaTitle),
-    description: toMetaText(cityData.metaDescription),
+    title,
+    description,
     keywords: normalizeCityKeywords(
       cityData.metaKeywords,
       cityData.cityName,
@@ -153,6 +160,15 @@ export async function generateMetadata({ params }) {
     alternates: {
       canonical: `/city/${canonicalSlug}`,
     },
+    ...buildSocialMetadata({
+      title,
+      description,
+      path: `/city/${canonicalSlug}`,
+      image: monumentImage,
+      imageAlt: cityData?.cityName
+        ? `${cityData.cityName} Real Estate`
+        : title,
+    }),
   };
 }
 
