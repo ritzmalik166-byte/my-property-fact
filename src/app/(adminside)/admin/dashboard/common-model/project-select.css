@@ -107,6 +107,7 @@
   cursor: pointer;
 }
 
+.admin-project-select__option:hover,
 .admin-project-select__option.is-active {
   background: rgba(0, 125, 81, 0.08);
 }
@@ -149,6 +150,7 @@ html[data-admin-theme="dark"] .admin-project-select__option {
   color: #ffffff;
 }
 
+html[data-admin-theme="dark"] .admin-project-select__option:hover,
 html[data-admin-theme="dark"] .admin-project-select__option.is-active {
   background: rgba(255, 255, 255, 0.12);
 }

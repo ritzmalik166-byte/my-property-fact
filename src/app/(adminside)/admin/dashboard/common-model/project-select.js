@@ -2,8 +2,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./project-select.css";
 
-const MAX_VISIBLE = 80;
-
 /**
  * Searchable project dropdown for admin forms.
  * options: [{ id, projectName }] — hint(option) may return a short tag shown on the right.
@@ -37,7 +35,7 @@ export default function ProjectSelect({
     );
   }, [options, query]);
 
-  const visible = matches.slice(0, MAX_VISIBLE);
+  const visible = matches;
 
   useEffect(() => {
     if (!open) return undefined;
@@ -128,7 +126,6 @@ export default function ProjectSelect({
                   role="option"
                   aria-selected={isSelected}
                   className={`admin-project-select__option${index === activeIndex ? " is-active" : ""}${isSelected ? " is-selected" : ""}`}
-                  onMouseEnter={() => setActiveIndex(index)}
                   onClick={() => pick(item)}
                 >
                   <span className="admin-project-select__option-name">
@@ -146,11 +143,9 @@ export default function ProjectSelect({
               </li>
             )}
           </ul>
-          {matches.length > MAX_VISIBLE && (
-            <div className="admin-project-select__more">
-              Showing {MAX_VISIBLE} of {matches.length} — type to narrow down
-            </div>
-          )}
+          <div className="admin-project-select__more">
+            {matches.length} {matches.length === 1 ? "project" : "projects"}
+          </div>
         </div>
       )}
     </div>
