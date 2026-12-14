@@ -189,8 +189,12 @@ export async function middleware(req) {
 
   if (
     isEldecoTerraSolPath(path) ||
-    path === "/eldeco-sigma3" ||
-    path.startsWith("/eldeco-sigma3/")
+    path === "/eldeco-sigma3-backup" ||
+    path.startsWith("/eldeco-sigma3-backup/") ||
+    path === "/eldeco-sigma-3" ||
+    path.startsWith("/eldeco-sigma-3/") ||
+    path === "/eldeco-greater-noida" ||
+    path.startsWith("/eldeco-greater-noida/")
   ) {
     const requestHeaders = new Headers(req.headers);
     requestHeaders.set("x-mpf-hide-popular-promo", "1");
