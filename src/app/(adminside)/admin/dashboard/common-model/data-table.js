@@ -108,6 +108,7 @@ export default function DataTable({
   onPaginationModelChange,
   loading = false,
   onSearchChange,
+  showQuickFilter = true,
 }) {
   const [mounted, setMounted] = useState(false);
   const [clientPaginationModel, setClientPaginationModel] = useState({
@@ -196,7 +197,7 @@ export default function DataTable({
             showToolbar
               ? {
                   toolbar: {
-                    showQuickFilter: true,
+                    showQuickFilter,
                     quickFilterProps: { debounceMs: 300 },
                     csvOptions: { disableToolbarButton: false },
                     printOptions: { disableToolbarButton: true },
