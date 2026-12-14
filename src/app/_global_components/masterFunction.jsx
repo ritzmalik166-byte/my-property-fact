@@ -19,6 +19,10 @@ import {
   hasFloorListingDataInCity as hasFloorListingDataForProjects,
 } from "../../lib/listingFloorValidation";
 import { slimCityListForNav } from "../../lib/slimSiteCatalog";
+import {
+  buildProjectImageUrl,
+  DEFAULT_PROJECT_CARD_IMAGE,
+} from "../../lib/projectImageUrl";
 
 export { floorSlugToListingLabel } from "../../lib/listingFloorValidation";
 
@@ -608,16 +612,24 @@ export const fetchAllBenefits = cache(async () => {
 
 // Getting top project (weekly rotation from all projects)
 export const getWeeklyProject = (projects) => {
-  const residentialProjects = projects.filter(
-    (project) => project.propertyTypeName === "Residential",
+  const residentialProjects = (Array.isArray(projects) ? projects : []).filter(
+    (project) => {
+      if (project?.propertyTypeName !== "Residential") return false;
+      const slug = String(project?.slugURL || project?.slugUrl || "").trim();
+      if (!slug) return false;
+      const imgUrl = buildProjectImageUrl(project, { preferThumbnail: false });
+      return Boolean(imgUrl && imgUrl !== DEFAULT_PROJECT_CARD_IMAGE);
+    },
   );
   if (residentialProjects.length === 0) {
     return null;
   }
-  const now = new Date();
-  const weekNumber = Math.floor(now.getTime() / (10 * 24 * 60 * 60 * 1000));
-  const index = weekNumber % residentialProjects.length;
-  return residentialProjects[index];
+  residentialProjects.sort((a, b) => {
+    const aTime = toSortValue(a.updatedAt ?? a.createdAt ?? a.projectId ?? a.id);
+    const bTime = toSortValue(b.updatedAt ?? b.createdAt ?? b.projectId ?? b.id);
+    return bTime - aTime;
+  });
+  return residentialProjects[0];
 };
 
 const TOP_PICKS_BUILDERS = [

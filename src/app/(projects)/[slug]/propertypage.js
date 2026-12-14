@@ -1147,7 +1147,11 @@ const addNearbyImageIcon = (benefit) => {
                       width={300}
                       height={200}
                       className="img-fluid rounded-3"
-                      src="/static/generic-floorplan.jpg"
+                      src={
+                        String(projectDetail?.propertyTypeName || "").trim().toLowerCase() === "commercial"
+                          ? "/static/Modern_Corporate_Office_Floor_Plan.png"
+                          : "/static/generic-floorplan.jpg"
+                      }
                       alt="floor plan"
                       title="floor plan"
                     />
