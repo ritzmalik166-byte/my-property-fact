@@ -7,11 +7,16 @@ import {
   fetchCityData,
 } from "@/app/_global_components/masterFunction";
 import { normalizeBuildersResponse } from "../components/_homecomponents/topDevelopersMarqueeData";
+import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
+
+const aboutTitle = "About MyPropertyFact | Real Estate Insights India";
+const aboutDescription =
+  "Discover the story behind MyPropertyFact – your trusted source for accurate real estate price trends, market insights, and property data across major Indian cities.";
 
 export const metadata = {
-  title: "About MyPropertyFact | Real Estate Insights India",
-  
-  description: "Discover the story behind MyPropertyFact – your trusted source for accurate real estate price trends, market insights, and property data across major Indian cities.",
+  title: aboutTitle,
+
+  description: aboutDescription,
 
   keywords : [
    "about MyPropertyFact", "MyPropertyFact real estate portal", "property portal in Delhi NCR", "trusted real estate platform", "verified property listings", "buy flats in Noida and Gurgaon", "real estate advisory services", "property buying platform in India", "real estate company in Noida", "MyPropertyFact team and mission",
@@ -20,6 +25,11 @@ export const metadata = {
   alternates: {
     canonical: "/about-us",
   },
+  ...buildSocialMetadata({
+    title: aboutTitle,
+    description: aboutDescription,
+    path: "/about-us",
+  }),
 };
 
 export default async function AboutUsPage() {

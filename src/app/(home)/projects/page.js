@@ -1,9 +1,13 @@
 import Projects from "./projects";
+import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
+
+const projectsTitle = "Real Estate Projects in India | MyPropertyFact";
+const projectsDescription =
+  "Browse top residential and commercial real estate projects across India. Discover new launches, ongoing developments, and upcoming properties with MyPropertyFact.";
 
 export const metadata = {
-  title: "Real Estate Projects in India | MyPropertyFact",
-  description:
-    "Browse top residential and commercial real estate projects across India. Discover new launches, ongoing developments, and upcoming properties with MyPropertyFact.",
+  title: projectsTitle,
+  description: projectsDescription,
 
     keywords: [
   "new residential projects in India",
@@ -21,6 +25,11 @@ export const metadata = {
   alternates: {
     canonical: "/projects",
   },
+  ...buildSocialMetadata({
+    title: projectsTitle,
+    description: projectsDescription,
+    path: "/projects",
+  }),
 };
 
 export default function ProjectsPage() {

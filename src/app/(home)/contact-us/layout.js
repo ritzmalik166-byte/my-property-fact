@@ -1,3 +1,5 @@
+import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
+
 export const metadata = {
   title: "Contact Us | Get in Touch with MyPropertyFact",
   description: "Have questions or need assistance? Contact MyPropertyFact for inquiries about property trends, insights, or partnerships. We’re here to help!",
@@ -18,6 +20,12 @@ export const metadata = {
   alternates: {
     canonical: "/contact-us",
   },
+  ...buildSocialMetadata({
+    title: "Contact Us | Get in Touch with MyPropertyFact",
+    description:
+      "Have questions or need assistance? Contact MyPropertyFact for inquiries about property trends, insights, or partnerships. We’re here to help!",
+    path: "/contact-us",
+  }),
 };
 
 export default function ContactUsRootLayout({ children }) {

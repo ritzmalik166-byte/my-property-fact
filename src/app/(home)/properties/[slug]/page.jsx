@@ -1,9 +1,11 @@
+import { cache } from "react";
 import { notFound } from "next/navigation";
 import PropertyDetailClient from "./propertyDetailClient";
 import {
   getPropertyIdFromSlug,
   projectSlugFromPropertyName,
 } from "./propertySlugUtils";
+import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
 
 function apiRoot() {
   const u = process.env.NEXT_PUBLIC_API_URL || "";
@@ -15,6 +17,80 @@ async function fetchJson(url) {
   const res = await fetch(url, { next: { revalidate: 60 } });
   if (!res.ok) return null;
   return res.json();
+}
+
+const loadPropertyById = cache(async (propertyId) => {
+  const base = apiRoot();
+  if (!base || !propertyId) return null;
+  return fetchJson(`${base}/public/properties/${propertyId}`);
+});
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const propertyId = getPropertyIdFromSlug(slug);
+  if (!propertyId) {
+    const title = "Property Not Found | My Property Fact";
+    const description = "The requested property listing could not be found.";
+    return {
+      title,
+      description,
+      alternates: { canonical: `/properties/${slug}` },
+      ...buildSocialMetadata({
+        title,
+        description,
+        path: `/properties/${slug}`,
+      }),
+    };
+  }
+
+  const propertyRes = await loadPropertyById(propertyId);
+  const property = propertyRes?.success ? propertyRes?.property : null;
+  if (!property) {
+    const title = "Property Not Found | My Property Fact";
+    const description = "The requested property listing could not be found.";
+    return {
+      title,
+      description,
+      alternates: { canonical: `/properties/${slug}` },
+      ...buildSocialMetadata({
+        title,
+        description,
+        path: `/properties/${slug}`,
+      }),
+    };
+  }
+
+  const bedroomText = property.bedrooms ? `${property.bedrooms} BHK ` : "";
+  const rawTitle =
+    String(property.title || property.propertyTitle || property.name || "").trim() ||
+    `${bedroomText}${property.subType || "Property"} in ${property.locality || property.city || "India"}`.trim();
+  const title = `${rawTitle} | My Property Fact`;
+  const locationParts = [property.locality, property.city].filter(Boolean).join(", ");
+  const fallbackDesc = `${rawTitle}${locationParts ? ` in ${locationParts}` : ""}. Explore price, photos, amenities, and property details on My Property Fact.`;
+  const description =
+    String(property.description || "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 160) || fallbackDesc;
+  const featuredImage = Array.isArray(property.imageUrls)
+    ? property.imageUrls[0]
+    : undefined;
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `/properties/${slug}`,
+    },
+    ...buildSocialMetadata({
+      title,
+      description,
+      path: `/properties/${slug}`,
+      image: featuredImage,
+      imageAlt: rawTitle,
+    }),
+  };
 }
 
 /** Keep only catalog rows needed for this listing (shrinks RSC/HTML payload vs full get-all). */
@@ -105,7 +181,7 @@ export default async function PropertyDetailPage({ params }) {
 
   const [propertyRes, relatedRes, amenities, features, nearbyRaw] =
     await Promise.all([
-      fetchJson(`${base}/public/properties/${propertyId}`),
+      loadPropertyById(propertyId),
       fetchJson(`${base}/public/properties?limit=4`),
       fetchJson(`${base}/amenity/get-all`),
       fetchJson(`${base}/feature/get-all`),

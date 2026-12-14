@@ -26,6 +26,10 @@ import { fetchListingPageContentBySlug } from "@/lib/fetchListingPageContent";
 import { isUaeRouteSlug } from "@/lib/uaeRoutes";
 import { getSeoTitleOverride } from "@/lib/seoTitleOverrides";
 import { getSeoDescriptionOverride } from "@/lib/seoDescriptionOverrides";
+import {
+  buildSocialMetadata,
+  resolveProjectOgImage,
+} from "@/lib/seoSocialMetadata";
 
 const NEW_PROJECTS_CITY_METADATA = {
   delhi: {
@@ -764,13 +768,20 @@ if (!response || response?.slugURL !== slug) {
         COMMERCIAL_PROPERTY_CITY_KEYWORDS[commercialCitySlug]) ||
       (flatsCitySlug && FLATS_CITY_KEYWORDS[flatsCitySlug]);
     const keywords = dbKeywords.length ? dbKeywords : staticKeywords;
+    const resolvedCityTitle = titleOverride || dbTitle || cityMeta.title;
+    const resolvedCityDesc = descriptionOverride || dbDescription || cityMeta.description;
     return {
-      title: titleOverride || dbTitle || cityMeta.title,
-      description: descriptionOverride || dbDescription || cityMeta.description,
+      title: resolvedCityTitle,
+      description: resolvedCityDesc,
       ...(keywords?.length ? { keywords } : {}),
       alternates: {
         canonical: `/${slug}`,
       },
+      ...buildSocialMetadata({
+        title: resolvedCityTitle,
+        description: resolvedCityDesc,
+        path: `/${slug}`,
+      }),
     };
   }
   const listingTitle = formatSlugAsListingTitle(slug);
@@ -785,18 +796,26 @@ if (!response || response?.slugURL !== slug) {
       ? `${listingTitle} | Flats in India`
       : `${String(slug).replace(/-/g, " ")} Flats in India`;
 
+  const resolvedFallbackTitle = titleOverride || resolvedDbTitle || fallbackTitle;
+  const resolvedFallbackDesc =
+    descriptionOverride ||
+    dbDescription ||
+    (listingTitle
+      ? `${listingTitle} | ${META_LISTING_BROWSE_SUFFIX}`
+      : META_LISTING_BROWSE_SUFFIX);
+
   return {
-    title: titleOverride || resolvedDbTitle || fallbackTitle,
-    description:
-      descriptionOverride ||
-      dbDescription ||
-      (listingTitle
-        ? `${listingTitle} | ${META_LISTING_BROWSE_SUFFIX}`
-        : META_LISTING_BROWSE_SUFFIX),
+    title: resolvedFallbackTitle,
+    description: resolvedFallbackDesc,
     keywords: dbKeywords.length ? dbKeywords : normalizeKeywords("", slug),
     alternates: {
       canonical: `/${slug}`,
     },
+    ...buildSocialMetadata({
+      title: resolvedFallbackTitle,
+      description: resolvedFallbackDesc,
+      path: `/${slug}`,
+    }),
   };
 }
 
@@ -812,14 +831,28 @@ const titleSuffix = shouldAppendLegacyProjectTitleSuffix(response)
   ? PROJECT_LEGACY_TITLE_SUFFIX
   : "";
 const title = titleSuffix ? `${baseTitle} ${titleSuffix}` : baseTitle;
+const finalTitle = (titleOverride || title).trim();
+const projectImage = resolveProjectOgImage(response, slug);
+const projectImageAlt =
+  String(response?.altTag || "").trim() ||
+  (response?.projectName
+    ? `${response.projectName} — My Property Fact`
+    : finalTitle);
 
 return {
-  title: (titleOverride || title).trim(),
+  title: finalTitle,
   description,
   keywords: normalizeKeywords(response?.metaKeyword, slug),
   alternates: {
     canonical: `/${slug}`,
   },
+  ...buildSocialMetadata({
+    title: finalTitle,
+    description,
+    path: `/${slug}`,
+    image: projectImage,
+    imageAlt: projectImageAlt,
+  }),
 };
 }
 
