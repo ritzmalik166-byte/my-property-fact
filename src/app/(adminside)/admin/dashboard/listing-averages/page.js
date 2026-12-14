@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { getPublicApiBase } from "@/lib/publicApiBase";
 import { useAdminRole } from "../../_contexts/AdminRoleContext";
+import { ADMIN_PERMISSIONS } from "../../adminPermissions";
 import "../super-tracking/super-tracking.css";
 import "../project-activity/project-activity.css";
 import "./listing-averages.css";
@@ -102,7 +103,9 @@ const SORT_COLUMNS = {
 };
 
 export default function ListingAveragesPage() {
-  const { isSuperAdmin, loading: roleLoading } = useAdminRole();
+  const { hasPermission, loading: roleLoading } = useAdminRole();
+  // Super Admin, or an Admin given this page by Super Admin in Manage Users.
+  const canView = hasPermission(ADMIN_PERMISSIONS.VIEW_LISTING_AVERAGES);
   const base = useMemo(() => getPublicApiBase(), []);
 
   const [preset, setPreset] = useState("30d");
@@ -118,7 +121,7 @@ export default function ListingAveragesPage() {
   const [err, setErr] = useState("");
 
   const load = useCallback(async () => {
-    if (!base || !isSuperAdmin) return;
+    if (!base || !canView) return;
     setLoading(true);
     setErr("");
     try {
@@ -137,12 +140,12 @@ export default function ListingAveragesPage() {
     } finally {
       setLoading(false);
     }
-  }, [base, dateFrom, dateTo, isSuperAdmin, listingType, userRole]);
+  }, [base, dateFrom, dateTo, canView, listingType, userRole]);
 
   useEffect(() => {
-    if (roleLoading || !isSuperAdmin) return;
+    if (roleLoading || !canView) return;
     void load();
-  }, [load, isSuperAdmin, roleLoading]);
+  }, [load, canView, roleLoading]);
 
   const rows = useMemo(() => {
     const list = Array.isArray(report?.rows) ? report.rows : [];
@@ -197,11 +200,11 @@ export default function ListingAveragesPage() {
     return <div className="super-tracking__muted">Checking access…</div>;
   }
 
-  if (!isSuperAdmin) {
+  if (!canView) {
     return (
       <div className="super-tracking">
         <h1 className="super-tracking__title">Listing averages</h1>
-        <p className="super-tracking__note">This page is available to Super Admin only.</p>
+        <p className="super-tracking__note">You do not have access to this page. Ask a Super Admin to grant it in Manage Users.</p>
       </div>
     );
   }

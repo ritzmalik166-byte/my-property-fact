@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { getPublicApiBase } from "@/lib/publicApiBase";
 import { useAdminRole } from "../../_contexts/AdminRoleContext";
+import { ADMIN_PERMISSIONS } from "../../adminPermissions";
 import "../super-tracking/super-tracking.css";
 import "./search-reports.css";
 
@@ -80,7 +81,9 @@ function RankTable({ title, rows, emptyHint }) {
 }
 
 export default function SearchReportsPage() {
-  const { isSuperAdmin, loading: roleLoading } = useAdminRole();
+  const { hasPermission, loading: roleLoading } = useAdminRole();
+  // Super Admin, or an Admin given this page by Super Admin in Manage Users.
+  const canView = hasPermission(ADMIN_PERMISSIONS.VIEW_SEARCH_REPORTS);
   const [period, setPeriod] = useState("week");
   const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -91,7 +94,7 @@ export default function SearchReportsPage() {
   const base = useMemo(() => getPublicApiBase(), []);
 
   const load = useCallback(async () => {
-    if (!base || !isSuperAdmin) return;
+    if (!base || !canView) return;
     setLoading(true);
     setErr("");
     try {
@@ -105,13 +108,13 @@ export default function SearchReportsPage() {
     } finally {
       setLoading(false);
     }
-  }, [base, isSuperAdmin, period]);
+  }, [base, canView, period]);
 
   useEffect(() => {
     if (roleLoading) return;
-    if (!isSuperAdmin) return;
+    if (!canView) return;
     void load();
-  }, [load, isSuperAdmin, roleLoading]);
+  }, [load, canView, roleLoading]);
 
   const downloadExcel = async () => {
     if (!base) return;
@@ -151,7 +154,7 @@ export default function SearchReportsPage() {
     );
   }
 
-  if (!isSuperAdmin) {
+  if (!canView) {
     return (
       <div className="super-tracking">
         <p className="super-tracking__err">You do not have access to this page.</p>

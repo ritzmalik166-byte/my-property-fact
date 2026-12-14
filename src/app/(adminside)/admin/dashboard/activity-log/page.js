@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { getPublicApiBase } from "@/lib/publicApiBase";
 import { useAdminRole } from "../../_contexts/AdminRoleContext";
+import { ADMIN_PERMISSIONS } from "../../adminPermissions";
 import { AdminLoader } from "@/components/admin/admin-loader";
 import DashboardHeader from "../common-model/dashboardHeader";
 import "./activity-log.css";
@@ -229,7 +230,9 @@ const QUICK_FILTERS = [
 const KIND_FILTERS = new Set(["view", "change", "delete", "auth"]);
 
 export default function ActivityLogPage() {
-  const { isSuperAdmin, loading: roleLoading } = useAdminRole();
+  const { hasPermission, loading: roleLoading } = useAdminRole();
+  // Super Admin, or an Admin given this page by Super Admin in Manage Users.
+  const canView = hasPermission(ADMIN_PERMISSIONS.VIEW_ACTIVITY_LOG);
   const [rows, setRows] = useState([]);
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(false);
@@ -265,7 +268,7 @@ export default function ActivityLogPage() {
   }, [searchInput]);
 
   const load = useCallback(async () => {
-    if (!base || !isSuperAdmin) return;
+    if (!base || !canView) return;
     setLoading(true);
     setErr("");
     try {
@@ -306,13 +309,13 @@ export default function ActivityLogPage() {
     } finally {
       setLoading(false);
     }
-  }, [base, isSuperAdmin, page, resolvedFrom, resolvedTo, q, kindParam]);
+  }, [base, canView, page, resolvedFrom, resolvedTo, q, kindParam]);
 
   useEffect(() => {
-    if (!roleLoading && isSuperAdmin) {
+    if (!roleLoading && canView) {
       load();
     }
-  }, [roleLoading, isSuperAdmin, load]);
+  }, [roleLoading, canView, load]);
 
   const actorGroups = useMemo(() => groupRowsByActor(rows), [rows]);
 
@@ -370,7 +373,7 @@ export default function ActivityLogPage() {
     return <AdminLoader fullPage label="Loading activity…" size="lg" />;
   }
 
-  if (!isSuperAdmin) {
+  if (!canView) {
     return (
       <div className="activity-log admin-page-surface">
         <p className="activity-log__err">You do not have access to this page.</p>

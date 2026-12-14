@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "../../_lib/adminToast";
 import { getPublicApiBase } from "@/lib/publicApiBase";
 import { useAdminRole } from "../../_contexts/AdminRoleContext";
+import { ADMIN_PERMISSIONS } from "../../adminPermissions";
 import BackupNotificationBanner from "../BackupNotificationBanner";
 import "../backup-banner.css";
 
@@ -39,7 +40,9 @@ function BackupTimer({ startedAtIso, label }) {
 }
 
 export default function DataBackupPage() {
-  const { isSuperAdmin, roleLoading } = useAdminRole();
+  const { hasPermission, loading: roleLoading } = useAdminRole();
+  // Super Admin, or an Admin given this page by Super Admin in Manage Users.
+  const canView = hasPermission(ADMIN_PERMISSIONS.MANAGE_DATA_BACKUP);
   const [history, setHistory] = useState([]);
   const [loading, setLoading] = useState(true);
   const [excelBusy, setExcelBusy] = useState(false);
@@ -68,8 +71,8 @@ export default function DataBackupPage() {
   }, []);
 
   useEffect(() => {
-    if (!roleLoading && isSuperAdmin) loadHistory();
-  }, [roleLoading, isSuperAdmin, loadHistory]);
+    if (!roleLoading && canView) loadHistory();
+  }, [roleLoading, canView, loadHistory]);
 
   const inProgressFromHistory = history.some((r) => r.status === "IN_PROGRESS");
 
@@ -267,7 +270,7 @@ export default function DataBackupPage() {
     return <p style={{ padding: "1rem" }}>Loading…</p>;
   }
 
-  if (!isSuperAdmin) {
+  if (!canView) {
     return (
       <div style={{ padding: "1rem" }}>
         <p>You do not have access to this page.</p>

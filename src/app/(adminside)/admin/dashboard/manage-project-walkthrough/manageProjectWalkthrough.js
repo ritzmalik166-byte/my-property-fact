@@ -13,6 +13,7 @@ import { LoadingSpinner } from "@/app/_global_components/LoadingSpinner";
 import CommonModal from "../common-model/common-model";
 import DashboardHeader from "../common-model/dashboardHeader";
 import DataTable from "../common-model/data-table";
+import ProjectSelect from "../common-model/project-select";
 import { useRouter } from "next/navigation";
 
 const JoditEditor = dynamic(() => import("jodit-react"), { ssr: false });
@@ -36,7 +37,7 @@ export default function ManageProjectWalkthrough({ list, projectList, projectWit
     const handleSubmit = async (e) => {
         e.preventDefault();
         const form = e.currentTarget;
-        if (form.checkValidity() === false) {
+        if (!Number(projectId) || form.checkValidity() === false) {
             e.stopPropagation();
             setValidated(true);
             return;
@@ -45,6 +46,10 @@ export default function ManageProjectWalkthrough({ list, projectList, projectWit
         const editorHtml =
             typeof editor.current?.value === "string" ? editor.current.value : "";
         const description = (editorHtml || walkthroughDesc || "").trim();
+        if (!description.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim()) {
+            toast.error("Walkthrough description is required.");
+            return;
+        }
         const data = {
             walkthroughDesc: description,
             projectId: Number(projectId),
@@ -96,10 +101,22 @@ export default function ManageProjectWalkthrough({ list, projectList, projectWit
         setWalkthroughDesc("");
         setProjectId("");
         setWalkthroughId(0);
-        setProjectListOptions(
-            projectList.filter((project) => !projectWithWalkthrough.includes(project.id))
-        );
+        setProjectListOptions(projectList);
         setIsDisabled(false);
+    };
+
+    // Picking a project that already has a walkthrough loads it for editing
+    const handleProjectPick = (id) => {
+        const existing = list.find((item) => Number(item.projectId) === Number(id));
+        if (existing) {
+            openEditPopUp(existing, { lockProject: false });
+            return;
+        }
+        setProjectId(String(id));
+        setWalkthroughId(0);
+        setWalkthroughDesc("");
+        setTitle("Add Walkthrough");
+        setButtonName("Add");
     };
 
     const openConfirmationBox = (id) => {
@@ -107,17 +124,15 @@ export default function ManageProjectWalkthrough({ list, projectList, projectWit
         setWalkthroughId(id);
     };
 
-    const openEditPopUp = async (item) => {
+    const openEditPopUp = async (item, { lockProject = true } = {}) => {
         setValidated(false);
         setShowModal(true);
         setTitle("Update Walkthrough");
         setButtonName("Update");
         setWalkthroughId(item.id);
         setProjectId(String(item.projectId));
-        setProjectListOptions(
-            projectList.filter((project) => projectWithWalkthrough.includes(project.id))
-        );
-        setIsDisabled(true);
+        setProjectListOptions(projectList);
+        setIsDisabled(lockProject);
         setWalkthroughDesc("");
         setShowLoading(true);
 
@@ -205,27 +220,23 @@ export default function ManageProjectWalkthrough({ list, projectList, projectWit
                     <Form noValidate validated={validated} onSubmit={handleSubmit}>
                         <Form.Group controlId="selectProject">
                             <Form.Label>Select Project</Form.Label>
-                            <Form.Select
-                                aria-label="projects"
+                            <ProjectSelect
+                                options={projectListOptions}
                                 value={projectId}
-                                onChange={(e) => setProjectId(e.target.value)}
-                                required
+                                onChange={handleProjectPick}
                                 disabled={isDisabled}
-                            >
-                                <option value="">Select Project</option>
-                                {projectListOptions.map((item) => (
-                                    <option
-                                        className="text-uppercase"
-                                        key={item.id}
-                                        value={item.id}
-                                    >
-                                        {item.projectName}
-                                    </option>
-                                ))}
-                            </Form.Select>
-                            <Form.Control.Feedback type="invalid">
-                                Project is required !
-                            </Form.Control.Feedback>
+                                invalid={validated && !Number(projectId)}
+                                hint={(item) =>
+                                    projectWithWalkthrough.includes(item.id)
+                                        ? "Has walkthrough"
+                                        : ""
+                                }
+                            />
+                            {validated && !Number(projectId) && (
+                                <div className="text-danger mt-1">
+                                    Project is required !
+                                </div>
+                            )}
                         </Form.Group>
                         <Form.Group className="mb-3 mt-4" controlId="formCityName">
                             <Form.Label>Walkthrough description</Form.Label>
