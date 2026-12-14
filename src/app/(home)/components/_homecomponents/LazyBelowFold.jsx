@@ -45,8 +45,8 @@ export default function LazyBelowFold() {
     "/eldeco-echoes-of-eden/thankyou",
     "/lp/eldeco-echoes-of-eden",
     "/lp/eldeco-echoes-of-eden/thankyou",
-    "/eldeco-sigma3",
-    "/eldeco-sigma3/thank-you",
+    "/eldeco-sigma3-backup",
+    "/eldeco-sigma3-backup/thank-you",
     "/Eldeco-terra&sol",
     "/Eldeco-terra&sol/thankyou",
     "/Eldeco-terra%26sol",
@@ -89,9 +89,13 @@ export default function LazyBelowFold() {
       path.startsWith("/eldeco-7-peaks/") ||
       path === "/lp/eldeco-7-peaks" ||
       path.startsWith("/lp/eldeco-7-peaks/") ||
-      // Eldeco Sigma 3 main page, campaign pages /1 … /10 and all thank-you pages
-      path === "/eldeco-sigma3" ||
-      path.startsWith("/eldeco-sigma3/") ||
+      // Eldeco Sigma 3 backup (+ campaign pages /1 … /10), Sigma 3 green and Greater Noida pages, with thank-you pages
+      path === "/eldeco-sigma3-backup" ||
+      path.startsWith("/eldeco-sigma3-backup/") ||
+      path === "/eldeco-sigma-3" ||
+      path.startsWith("/eldeco-sigma-3/") ||
+      path === "/eldeco-greater-noida" ||
+      path.startsWith("/eldeco-greater-noida/") ||
       // ads landing pages under src/app/l-p (e.g. /l-p/Eldeco-terraNsol and its thank-you page)
       path.startsWith("/l-p/");
     setIsLandingPage(hideChatbot);

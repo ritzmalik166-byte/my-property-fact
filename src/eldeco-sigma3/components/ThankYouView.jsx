@@ -8,7 +8,7 @@ import { site } from "@/eldeco-sigma3/config/content";
 
 const REDIRECT_SECONDS = 8;
 
-export default function ThankYouView({ landingPath = "/eldeco-sigma3" }) {
+export default function ThankYouView({ landingPath = "/eldeco-sigma3-backup" }) {
   const router = useRouter();
   const [left, setLeft] = useState(REDIRECT_SECONDS);
 

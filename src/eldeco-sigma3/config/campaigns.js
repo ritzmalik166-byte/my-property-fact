@@ -3,9 +3,9 @@
  *  ELDECO SIGMA 3 — CAMPAIGN → LEAD DESTINATION MAP
  * ─────────────────────────────────────────────────────────────────────────────
  *  One entry per landing page:
- *    "home" → /eldeco-sigma3            (Google)
- *    "1"    → /eldeco-sigma3/1          (Meta)
- *    "2"    → /eldeco-sigma3/2          (Taboola)   … up to "10"
+ *    "home" → /eldeco-sigma3-backup            (Google)
+ *    "1"    → /eldeco-sigma3-backup/1          (Meta)
+ *    "2"    → /eldeco-sigma3-backup/2          (Taboola)   … up to "10"
  *
  *  Per entry:
  *    campaign   Label used in the CRM `form_name` / sheet "Campaign" column.
@@ -41,7 +41,7 @@ export const campaigns = {
   10: { campaign: "Direct / Other", platform: "direct", sheet: { sheetName: "Direct" }, crms: ["rmw"] },
 };
 
-/** Numbered page keys that get a route under /eldeco-sigma3/[variant]. */
+/** Numbered page keys that get a route under /eldeco-sigma3-backup/[variant]. */
 export const PAGE_KEYS = Object.keys(campaigns).filter((k) => k !== "home");
 
 export const isCampaignKey = (key) => Object.prototype.hasOwnProperty.call(campaigns, String(key));
@@ -52,7 +52,7 @@ export function getCampaign(key = "home") {
 }
 
 export function landingPathFor(key = "home") {
-  return String(key) === "home" ? "/eldeco-sigma3" : `/eldeco-sigma3/${key}`;
+  return String(key) === "home" ? "/eldeco-sigma3-backup" : `/eldeco-sigma3-backup/${key}`;
 }
 
 export function thankYouPathFor(key = "home") {

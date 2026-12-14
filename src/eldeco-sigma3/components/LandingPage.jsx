@@ -29,7 +29,7 @@ const jsonLd = {
     addressCountry: "IN",
     streetAddress: "Sector Sigma 3",
   },
-  url: "https://mypropertyfact.in/eldeco-sigma3",
+  url: "https://mypropertyfact.in/eldeco-sigma3-backup",
   image: "https://mypropertyfact.in/eldeco-sigma3/banner-skyline.jpg",
 };
 

@@ -18,8 +18,8 @@ export const leadConfig = {
   /** Optional Google Apps Script endpoint; leave empty to send leads to CRM only. */
   scriptUrl: "https://script.google.com/macros/s/AKfycbwNq_m4r_WuWN3jeE0O2tBokEtzqmZLn8_yJ12sk4CQzsOz9nLOn0uJjCMdgVFfrsdngQ/exec",
   sheetName: "Google",
-  landingPath: "/eldeco-sigma3",
-  thankYouPath: "/eldeco-sigma3/thank-you",
+  landingPath: "/eldeco-sigma3-backup",
+  thankYouPath: "/eldeco-sigma3-backup/thank-you",
   sessionSubmittedKey: "eldeco-sigma3-lead-submitted",
   autoPopupDelayMs: 14000,
   crm: {
