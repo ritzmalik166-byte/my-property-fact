@@ -6,6 +6,7 @@ import Link from "next/link";
 import { FiSearch } from "react-icons/fi";
 import { searchBlogsAction } from "@/app/(home)/blog/actions";
 import { trackSearchEvent } from "@/lib/trackSearchEvent";
+import { buildProjectImageUrl } from "@/lib/projectImageUrl";
 
 function blogFeaturedImageAlt(blogTitle) {
   return blogTitle?.trim()
@@ -22,6 +23,7 @@ export default function BlogSidebar({
   openBlogLinksInNewTab = false,
   initialRecentPosts = [],
   initialLatestProject = null,
+  excludeSlug = "",
 }) {
   const [query, setQuery] = useState("");
   const [latestProject, setLatestProject] = useState(initialLatestProject);
@@ -160,42 +162,45 @@ export default function BlogSidebar({
             <div className="blog-sidebar-section-title">Recent Posts</div>
           )}
           <div className="recent-posts-list">
-            {recent.map((b, i) => {
-              const recentThumbAlt = blogFeaturedImageAlt(b.blogTitle);
-              return (
-                <Link
-                  key={b?.slugUrl ?? b?.id ?? i}
-                  href={`/blog/${b.slugUrl}`}
-                  className="recent-post-item text-decoration-none"
-                  title={b.blogTitle}
-                  {...blogLinkProps}
-                >
-                  <div className="recent-thumb">
-                    {b.blogImage && (
-                      <img
-                        src={`${process.env.NEXT_PUBLIC_IMAGE_URL}blog/${b.blogImage}`}
-                        alt={recentThumbAlt}
-                        title={recentThumbAlt}
-                        width={94}
-                        height={27}
-                      />
-                    )}
-                  </div>
-                  <div className="recent-text">
-                    <div className="recent-title">
-                      {(b.blogTitle || "").length > 50
-                        ? (b.blogTitle || "").slice(0, 50) + "..."
-                        : b.blogTitle}
+            {recent
+              .filter((b) => !excludeSlug || b?.slugUrl !== excludeSlug)
+              .slice(0, 3)
+              .map((b, i) => {
+                const recentThumbAlt = blogFeaturedImageAlt(b.blogTitle);
+                return (
+                  <Link
+                    key={b?.slugUrl ?? b?.id ?? i}
+                    href={`/blog/${b.slugUrl}`}
+                    className="recent-post-item text-decoration-none"
+                    title={b.blogTitle}
+                    {...blogLinkProps}
+                  >
+                    <div className="recent-thumb">
+                      {b.blogImage && (
+                        <img
+                          src={`${process.env.NEXT_PUBLIC_IMAGE_URL}blog/${b.blogImage}`}
+                          alt={recentThumbAlt}
+                          title={recentThumbAlt}
+                          width={94}
+                          height={27}
+                        />
+                      )}
                     </div>
-                    <div className="recent-date">
-                      {new Date(b.createdAt).toLocaleString("en-US", {
-                        dateStyle: "medium",
-                      })}
+                    <div className="recent-text">
+                      <div className="recent-title">
+                        {(b.blogTitle || "").length > 50
+                          ? (b.blogTitle || "").slice(0, 50) + "..."
+                          : b.blogTitle}
+                      </div>
+                      <div className="recent-date">
+                        {new Date(b.createdAt).toLocaleString("en-US", {
+                          dateStyle: "medium",
+                        })}
+                      </div>
                     </div>
-                  </div>
-                </Link>
-              );
-            })}
+                  </Link>
+                );
+              })}
           </div>
         </div>
       )}
@@ -206,7 +211,7 @@ export default function BlogSidebar({
           <div className="latest-property-image">
             {latestProject ? (
               <Link
-                href={`/${latestProject.slugURL}`}
+                href={`/${latestProject.slugURL || latestProject.slugUrl}`}
                 className="latest-property-link-fill"
                 prefetch={false}
                 target="_blank"
@@ -218,11 +223,13 @@ export default function BlogSidebar({
                 }
               >
                 <img
-                  src={
-                    latestProject.projectBannerImage && latestProject.slugURL
-                      ? `${process.env.NEXT_PUBLIC_IMAGE_URL || ""}properties/${latestProject.slugURL}/${latestProject.projectBannerImage}`
-                      : "/static/no_image.png"
-                  }
+                  src={buildProjectImageUrl(latestProject, {
+                    preferThumbnail: false,
+                  })}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = "/static/no_image.png";
+                  }}
                   alt={
                     latestProject.projectName?.trim()
                       ? `${latestProject.projectName.trim()} — featured property on My Property Fact blog sidebar`

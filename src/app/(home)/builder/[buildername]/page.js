@@ -2,6 +2,7 @@ import { fetchBuilderDetails } from "@/app/_global_components/masterFunction";
 import { notFound } from "next/navigation";
 import BuilderPage from "./builderpage";
 import { getSeoTitleOverride } from "@/lib/seoTitleOverrides";
+import { getSeoDescriptionOverride } from "@/lib/seoDescriptionOverrides";
 
 export const revalidate = 120;
 
@@ -36,6 +37,9 @@ export async function generateMetadata({ params }) {
   }
 
   const titleOverride = getSeoTitleOverride(`builder/${normalizedBuilderSlug}`);
+  const descriptionOverride = getSeoDescriptionOverride(
+    `builder/${normalizedBuilderSlug}`,
+  );
 
   return {
     title:
@@ -43,6 +47,7 @@ export async function generateMetadata({ params }) {
       response.metaTitle ||
       `${response.builderName || "Builder"} | My Property Fact`,
     description:
+      descriptionOverride ||
       response.metaDescription ||
       "Explore verified builder details, projects and company information.",
     keywords: response.metaKeywords || [],
