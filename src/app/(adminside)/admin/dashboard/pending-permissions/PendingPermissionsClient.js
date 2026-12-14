@@ -9,6 +9,7 @@ import DashboardHeader from "../common-model/dashboardHeader";
 import { useAdminConfirm } from "../../_contexts/AdminConfirmContext";
 import { useRouter } from "next/navigation";
 import { getPublicApiBase } from "@/lib/publicApiBase";
+import { useAdminRole } from "../../_contexts/AdminRoleContext";
 import "./pending-permissions.css";
 
 
@@ -26,6 +27,8 @@ function formatWhen(iso) {
 
 export default function PendingPermissionsClient() {
   const router = useRouter();
+  // Only Super Admin may set a different password while approving a reset request.
+  const { isSuperAdmin } = useAdminRole();
   const { confirm } = useAdminConfirm();
   const [adminRows, setAdminRows] = useState([]);
   const [passwordRows, setPasswordRows] = useState([]);
@@ -313,13 +316,15 @@ export default function PendingPermissionsClient() {
                           >
                             Accept
                           </Button>
-                          <Button
-                            size="sm"
-                            variant="primary"
-                            onClick={() => openEditModal(row.id)}
-                          >
-                            Edit &amp; apply
-                          </Button>
+                          {isSuperAdmin ? (
+                            <Button
+                              size="sm"
+                              variant="primary"
+                              onClick={() => openEditModal(row.id)}
+                            >
+                              Edit &amp; apply
+                            </Button>
+                          ) : null}
                           <Button
                             size="sm"
                             variant="outline-danger"

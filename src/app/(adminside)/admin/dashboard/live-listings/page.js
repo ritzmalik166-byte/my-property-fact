@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { getPublicApiBase } from "@/lib/publicApiBase";
 import { useAdminRole } from "../../_contexts/AdminRoleContext";
+import { ADMIN_PERMISSIONS } from "../../adminPermissions";
 import "../super-tracking/super-tracking.css";
 import "./live-listings.css";
 
@@ -187,7 +188,9 @@ function EditsCell({ row, expanded, onToggle }) {
 }
 
 export default function LiveListingsPage() {
-  const { isSuperAdmin, loading: roleLoading } = useAdminRole();
+  const { hasPermission, loading: roleLoading } = useAdminRole();
+  // Super Admin, or an Admin given this page by Super Admin in Manage Users.
+  const canView = hasPermission(ADMIN_PERMISSIONS.VIEW_LIVE_LISTINGS);
   const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState("");
@@ -199,7 +202,7 @@ export default function LiveListingsPage() {
   const base = useMemo(() => getPublicApiBase(), []);
 
   const load = useCallback(async () => {
-    if (!base || !isSuperAdmin) return;
+    if (!base || !canView) return;
     setLoading(true);
     setErr("");
     try {
@@ -211,13 +214,13 @@ export default function LiveListingsPage() {
     } finally {
       setLoading(false);
     }
-  }, [base, isSuperAdmin]);
+  }, [base, canView]);
 
   useEffect(() => {
     if (roleLoading) return;
-    if (!isSuperAdmin) return;
+    if (!canView) return;
     void load();
-  }, [load, isSuperAdmin, roleLoading]);
+  }, [load, canView, roleLoading]);
 
   useEffect(() => {
     setPage(0);
@@ -275,11 +278,11 @@ export default function LiveListingsPage() {
     return <div className="super-tracking__muted">Checking access…</div>;
   }
 
-  if (!isSuperAdmin) {
+  if (!canView) {
     return (
       <div className="super-tracking">
         <h1 className="super-tracking__title">Live listings</h1>
-        <p className="super-tracking__note">This page is available to Super Admin only.</p>
+        <p className="super-tracking__note">You do not have access to this page. Ask a Super Admin to grant it in Manage Users.</p>
       </div>
     );
   }

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { getPublicApiBase } from "@/lib/publicApiBase";
 import { useAdminRole } from "../../_contexts/AdminRoleContext";
+import { ADMIN_PERMISSIONS } from "../../adminPermissions";
 import { useAdminConfirm } from "../../_contexts/AdminConfirmContext";
 import { toast } from "../../_lib/adminToast";
 import "../super-tracking/super-tracking.css";
@@ -134,7 +135,9 @@ const EMPTY_FILTERS = {
 };
 
 export default function ProjectActivityPage() {
-  const { isSuperAdmin, loading: roleLoading } = useAdminRole();
+  const { isSuperAdmin: isSuperAdminRole, hasPermission, loading: roleLoading } = useAdminRole();
+  // Super Admin, or an Admin given this page by Super Admin in Manage Users.
+  const canView = hasPermission(ADMIN_PERMISSIONS.VIEW_PROJECT_LISTINGS);
   const { confirm } = useAdminConfirm();
   const base = useMemo(() => getPublicApiBase(), []);
 
@@ -187,7 +190,7 @@ export default function ProjectActivityPage() {
   }, [date, debouncedQuery, debouncedFilters, pageSize]);
 
   const loadOptions = useCallback(async () => {
-    if (!base || !isSuperAdmin) return;
+    if (!base || !canView) return;
     try {
       const data = await adminFetchJson(`${base}admin/super/project-listings/filter-options`);
       setOptions({
@@ -197,10 +200,10 @@ export default function ProjectActivityPage() {
     } catch {
       setOptions({ developers: [], locations: [] });
     }
-  }, [base, isSuperAdmin]);
+  }, [base, canView]);
 
   const load = useCallback(async () => {
-    if (!base || !isSuperAdmin) return;
+    if (!base || !canView) return;
     setLoading(true);
     setErr("");
     try {
@@ -220,17 +223,17 @@ export default function ProjectActivityPage() {
     } finally {
       setLoading(false);
     }
-  }, [base, date, debouncedQuery, debouncedFilters, isSuperAdmin, page, pageSize]);
+  }, [base, date, debouncedQuery, debouncedFilters, canView, page, pageSize]);
 
   useEffect(() => {
-    if (roleLoading || !isSuperAdmin) return;
+    if (roleLoading || !canView) return;
     void loadOptions();
-  }, [loadOptions, isSuperAdmin, roleLoading]);
+  }, [loadOptions, canView, roleLoading]);
 
   useEffect(() => {
-    if (roleLoading || !isSuperAdmin) return;
+    if (roleLoading || !canView) return;
     void load();
-  }, [load, isSuperAdmin, roleLoading]);
+  }, [load, canView, roleLoading]);
 
   useEffect(() => {
     function onDocClick(e) {
@@ -378,11 +381,11 @@ export default function ProjectActivityPage() {
     return <div className="super-tracking__muted">Checking access…</div>;
   }
 
-  if (!isSuperAdmin) {
+  if (!canView) {
     return (
       <div className="super-tracking">
         <h1 className="super-tracking__title">Project listings</h1>
-        <p className="super-tracking__note">This page is available to Super Admin only.</p>
+        <p className="super-tracking__note">You do not have access to this page. Ask a Super Admin to grant it in Manage Users.</p>
       </div>
     );
   }
@@ -789,9 +792,11 @@ export default function ProjectActivityPage() {
                           Edit
                         </Link>
                       ) : null}
-                      <button type="button" className="pa-link pa-link--danger" onClick={() => void handleDelete(row)}>
-                        Delete
-                      </button>
+                      {isSuperAdminRole ? (
+                        <button type="button" className="pa-link pa-link--danger" onClick={() => void handleDelete(row)}>
+                          Delete
+                        </button>
+                      ) : null}
                       <div className="pa-more" ref={menuId === `${row.source}-${row.id}` ? menuRef : null}>
                         <button
                           type="button"

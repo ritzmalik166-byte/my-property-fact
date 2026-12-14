@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getPublicApiBase } from "@/lib/publicApiBase";
 import { isPortalManagedUser } from "@/lib/isPortalManagedUser";
 import { useAdminRole } from "../../_contexts/AdminRoleContext";
+import { ADMIN_PERMISSIONS } from "../../adminPermissions";
 import "../super-tracking/super-tracking.css";
 import "./portal-listing-stats.css";
 
@@ -125,7 +126,9 @@ function formatCount(n) {
 }
 
 export default function PortalListingStatsPage() {
-  const { isSuperAdmin, loading: roleLoading } = useAdminRole();
+  const { hasPermission, loading: roleLoading } = useAdminRole();
+  // Super Admin, or an Admin given this page by Super Admin in Manage Users.
+  const canView = hasPermission(ADMIN_PERMISSIONS.VIEW_PORTAL_LISTING_STATS);
   const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState("");
@@ -135,7 +138,7 @@ export default function PortalListingStatsPage() {
   const base = useMemo(() => getPublicApiBase(), []);
 
   const load = useCallback(async () => {
-    if (!base || !isSuperAdmin) return;
+    if (!base || !canView) return;
     setLoading(true);
     setErr("");
     try {
@@ -152,13 +155,13 @@ export default function PortalListingStatsPage() {
     } finally {
       setLoading(false);
     }
-  }, [base, isSuperAdmin]);
+  }, [base, canView]);
 
   useEffect(() => {
     if (roleLoading) return;
-    if (!isSuperAdmin) return;
+    if (!canView) return;
     void load();
-  }, [load, isSuperAdmin, roleLoading]);
+  }, [load, canView, roleLoading]);
 
   const rows = useMemo(() => {
     const list = Array.isArray(report?.rows) ? report.rows : [];
@@ -177,11 +180,11 @@ export default function PortalListingStatsPage() {
     return <div className="super-tracking__muted">Checking access…</div>;
   }
 
-  if (!isSuperAdmin) {
+  if (!canView) {
     return (
       <div className="super-tracking">
         <h1 className="super-tracking__title">Portal listing counts</h1>
-        <p className="super-tracking__note">This page is available to Super Admin only.</p>
+        <p className="super-tracking__note">You do not have access to this page. Ask a Super Admin to grant it in Manage Users.</p>
       </div>
     );
   }

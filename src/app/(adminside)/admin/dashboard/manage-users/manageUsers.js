@@ -31,6 +31,7 @@ import {
   ADMIN_PERMISSION_DEFINITIONS,
   DEFAULT_STAFF_ADMIN_PERMISSIONS,
   EXPLICIT_GRANT_PERMISSIONS,
+  ADVANCED_ADMIN_PERMISSIONS,
   isStaffAdminRoleName,
   roleListIncludesStaffAdmin,
   roleObjectsIncludeStaffAdmin,
@@ -207,7 +208,10 @@ export default function ManageUsers({
   portalOnly = false,
 }) {
   const router = useRouter();
-  const { isSuperAdmin, currentUserId } = useAdminRole();
+  const { isSuperAdmin, currentUserId, hasPermission } = useAdminRole();
+  // An Admin given "Manage users" can create and delete regular users; staff accounts stay with Super Admin.
+  const canCreateOrDeleteUsers =
+    isSuperAdmin || hasPermission(ADMIN_PERMISSIONS.MANAGE_USERS);
   const [users, setUsers] = useState(initialUsers || []);
   const [roles, setRoles] = useState([]);
   const [rolesLoading, setRolesLoading] = useState(true);
@@ -329,7 +333,8 @@ export default function ManageUsers({
   const assignableRoles = useMemo(
     () =>
       (roles || []).filter(
-        (r) => isSuperAdmin || String(r?.roleName || "").toUpperCase() !== "SUPERADMIN",
+        // Only Super Admin can hand out Admin / Super Admin roles (the API enforces the same rule).
+        (r) => isSuperAdmin || !String(r?.roleName || "").toUpperCase().includes("ADMIN"),
       ),
     [roles, isSuperAdmin],
   );
@@ -338,8 +343,11 @@ export default function ManageUsers({
     [roles],
   );
 
-  const { cms: cmsPermissionDefinitions, pro: proPermissionDefinitions } =
-    useMemo(
+  const {
+    cms: cmsPermissionDefinitions,
+    pro: proPermissionDefinitions,
+    advanced: advancedPermissionDefinitions,
+  } = useMemo(
       () => splitPermissionDefinitions(permissionDefinitions),
       [permissionDefinitions],
     );
@@ -396,6 +404,10 @@ export default function ManageUsers({
       toast.error(
         "Super Admin accounts cannot be edited here. Permissions are always full access.",
       );
+      return;
+    }
+    if (!isSuperAdmin && roleNames.some((n) => n.includes("ADMIN"))) {
+      toast.error("Only Super Admin can edit Admin accounts.");
       return;
     }
     setEditingUser(user);
@@ -1113,7 +1125,7 @@ export default function ManageUsers({
               </>
             ) : null}
           </span>
-          {isSuperAdmin && !portalOnly ? (
+          {canCreateOrDeleteUsers && !portalOnly ? (
             <Button
               type="button"
               className="manage-users-create-btn ms-auto"
@@ -1355,7 +1367,7 @@ export default function ManageUsers({
                               <FontAwesomeIcon icon={faCheck} />
                             </button>
                           )}
-                          {isSuperAdmin ? (
+                          {canCreateOrDeleteUsers ? (
                             <button
                               type="button"
                               className="mu-action-btn mu-action-btn--danger"
@@ -1880,6 +1892,93 @@ export default function ManageUsers({
                                     >
                                       PRO
                                     </span>
+                                    {def.description ? (
+                                      <span className="text-muted small d-block">
+                                        {def.description}
+                                      </span>
+                                    ) : null}
+                                  </span>
+                                }
+                                checked={checked}
+                                onChange={() =>
+                                  handleAdminPermissionToggle(key)
+                                }
+                              />
+                            );
+                          })}
+                        </div>
+                      </>
+                    ) : null}
+                    {advancedPermissionDefinitions.length > 0 ? (
+                      <>
+                        <div className="admin-modal-section-title mt-3">
+                          Super Admin tools
+                        </div>
+                        <Form.Text className="text-muted d-block mb-2">
+                          Left sidebar pages that are normally Super Admin
+                          only. Tick only what this Admin should see. Not
+                          included in &ldquo;Select all CMS access&rdquo;.
+                        </Form.Text>
+                        <div className="d-flex flex-wrap gap-2 mb-2">
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="outline-secondary"
+                            className="btn-admin-secondary"
+                            onClick={() => {
+                              setPermissionsTouched(true);
+                              setFormData((prev) => ({
+                                ...prev,
+                                adminPermissions: [
+                                  ...new Set([
+                                    ...(prev.adminPermissions || []),
+                                    ...advancedPermissionDefinitions.map(
+                                      (d) => d.key,
+                                    ),
+                                  ]),
+                                ],
+                              }));
+                            }}
+                          >
+                            Select all Super Admin tools
+                          </Button>
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant="outline-secondary"
+                            className="btn-admin-secondary"
+                            onClick={() => {
+                              setPermissionsTouched(true);
+                              setFormData((prev) => ({
+                                ...prev,
+                                adminPermissions: (
+                                  prev.adminPermissions || []
+                                ).filter(
+                                  (k) =>
+                                    !ADVANCED_ADMIN_PERMISSIONS.has(
+                                      String(k).toUpperCase(),
+                                    ),
+                                ),
+                              }));
+                            }}
+                          >
+                            Clear Super Admin tools
+                          </Button>
+                        </div>
+                        <div className="admin-modal-check-scroll admin-modal-check-scroll-lg">
+                          {advancedPermissionDefinitions.map((def) => {
+                            const key = def.key;
+                            const checked = (formData.adminPermissions || [])
+                              .map((x) => String(x).toUpperCase())
+                              .includes(String(key).toUpperCase());
+                            return (
+                              <Form.Check
+                                key={key}
+                                type="checkbox"
+                                id={`perm-adv-${key}`}
+                                label={
+                                  <span>
+                                    <strong>{def.label}</strong>
                                     {def.description ? (
                                       <span className="text-muted small d-block">
                                         {def.description}

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getPublicApiBase } from "@/lib/publicApiBase";
 import { useAdminRole } from "../../_contexts/AdminRoleContext";
+import { ADMIN_PERMISSIONS } from "../../adminPermissions";
 import "./super-tracking.css";
 import WebsiteTrafficOverview from "./WebsiteTrafficOverview";
 import IpTrackerOverview from "./IpTrackerOverview";
@@ -129,7 +130,9 @@ function getAuditActorParts(row) {
 }
 
 export default function SuperTrackingPage() {
-  const { isSuperAdmin, loading: roleLoading } = useAdminRole();
+  const { hasPermission, loading: roleLoading } = useAdminRole();
+  // Super Admin, or an Admin given this page by Super Admin in Manage Users.
+  const canView = hasPermission(ADMIN_PERMISSIONS.VIEW_TRAFFIC_LOGS);
   const [tab, setTab] = useState("iptrack");
 
   const [traffic, setTraffic] = useState(null);
@@ -162,7 +165,7 @@ export default function SuperTrackingPage() {
 
   const loadTraffic = useCallback(async (opts = {}) => {
     const silent = Boolean(opts.silent);
-    if (!base || !isSuperAdmin) return;
+    if (!base || !canView) return;
     if (!silent) {
       setTrafficLoading(true);
     }
@@ -181,22 +184,22 @@ export default function SuperTrackingPage() {
         setTrafficLoading(false);
       }
     }
-  }, [base, isSuperAdmin]);
+  }, [base, canView]);
 
   const loadRevealStatus = useCallback(async () => {
-    if (!base || !isSuperAdmin) return;
+    if (!base || !canView) return;
     try {
       const data = await adminFetchJson(`${base}admin/super/traffic/reveal-status`);
       setIpRevealed(Boolean(data?.revealed));
     } catch {
       /* ignore */
     }
-  }, [base, isSuperAdmin]);
+  }, [base, canView]);
 
   const loadVisits = useCallback(
     async (opts = {}) => {
       const silent = Boolean(opts.silent);
-      if (!base || !isSuperAdmin) return;
+      if (!base || !canView) return;
       if (!silent) setVisitsErr("");
       try {
         const data = await adminFetchJson(`${base}admin/super/traffic/visits?page=0&size=50`);
@@ -206,7 +209,7 @@ export default function SuperTrackingPage() {
         if (!silent) setVisitsErr(e.message || "Failed to load visits");
       }
     },
-    [base, isSuperAdmin],
+    [base, canView],
   );
 
   const unlockTrafficIp = useCallback(async () => {
@@ -244,7 +247,7 @@ export default function SuperTrackingPage() {
 
   const fetchAuditLogs = useCallback(
     async (pageIndex) => {
-      if (!base || !isSuperAdmin) return;
+      if (!base || !canView) return;
       setLogsLoading(true);
       setLogsErr("");
       try {
@@ -271,17 +274,17 @@ export default function SuperTrackingPage() {
         setLogsLoading(false);
       }
     },
-    [base, isSuperAdmin, email, success, pathContains, from, to],
+    [base, canView, email, success, pathContains, from, to],
   );
 
   useEffect(() => {
-    if (roleLoading || !isSuperAdmin) return;
+    if (roleLoading || !canView) return;
     if (tab !== "iptrack") return;
     loadRevealStatus();
-  }, [roleLoading, isSuperAdmin, tab, loadRevealStatus]);
+  }, [roleLoading, canView, tab, loadRevealStatus]);
 
   useEffect(() => {
-    if (roleLoading || !isSuperAdmin) return;
+    if (roleLoading || !canView) return;
     if (tab !== "traffic") return;
 
     let cancelled = false;
@@ -311,7 +314,7 @@ export default function SuperTrackingPage() {
         trafficPollTimeoutRef.current = null;
       }
     };
-  }, [roleLoading, isSuperAdmin, tab, loadTraffic, loadRevealStatus, loadVisits]);
+  }, [roleLoading, canView, tab, loadTraffic, loadRevealStatus, loadVisits]);
 
   useEffect(() => {
     if (tab !== "traffic") return;
@@ -322,11 +325,11 @@ export default function SuperTrackingPage() {
   }, [tab]);
 
   useEffect(() => {
-    if (roleLoading || !isSuperAdmin) return;
+    if (roleLoading || !canView) return;
     if (tab === "logs") fetchAuditLogs(page);
-  }, [roleLoading, isSuperAdmin, tab, page, fetchAuditLogs]);
+  }, [roleLoading, canView, tab, page, fetchAuditLogs]);
 
-  if (!roleLoading && !isSuperAdmin) {
+  if (!roleLoading && !canView) {
     return (
       <div className="super-tracking">
         <p className="super-tracking__err">You do not have access to this page.</p>

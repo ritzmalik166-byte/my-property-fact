@@ -75,7 +75,9 @@ function highlight(text, query) {
 }
 
 export default function AdminTopBar() {
-  const { displayName, roleLabel, loading, isSuperAdmin } = useAdminRole();
+  const { displayName, roleLabel, loading, hasPermission } = useAdminRole();
+  // Super Admin, or an Admin given "Pending permissions" by Super Admin.
+  const canSeePending = hasPermission("MANAGE_PENDING_PERMISSIONS");
   const name = !loading && displayName ? displayName : loading ? "…" : "Administrator";
   const role = !loading && roleLabel ? roleLabel : "Staff";
   const router = useRouter();
@@ -93,7 +95,7 @@ export default function AdminTopBar() {
   const [pendingPassword, setPendingPassword] = useState(0);
 
   const fetchPendingCounts = useCallback(async () => {
-    if (!isSuperAdmin) return;
+    if (!canSeePending) return;
     const base = getPublicApiBase();
     if (!base) return;
     try {
@@ -109,10 +111,10 @@ export default function AdminTopBar() {
       setPendingAdmin(0);
       setPendingPassword(0);
     }
-  }, [isSuperAdmin]);
+  }, [canSeePending]);
 
   useEffect(() => {
-    if (!isSuperAdmin || loading) return;
+    if (!canSeePending || loading) return;
     fetchPendingCounts();
     const t = setInterval(fetchPendingCounts, 60000);
     const onFocus = () => fetchPendingCounts();
@@ -121,7 +123,7 @@ export default function AdminTopBar() {
       clearInterval(t);
       window.removeEventListener("focus", onFocus);
     };
-  }, [isSuperAdmin, loading, fetchPendingCounts]);
+  }, [canSeePending, loading, fetchPendingCounts]);
 
   const results = query.trim().length > 0
     ? NAV_INDEX.filter((item) => {
@@ -239,7 +241,7 @@ export default function AdminTopBar() {
             aria-expanded={notifyOpen}
             onClick={() => {
               setNotifyOpen((v) => !v);
-              if (isSuperAdmin) fetchPendingCounts();
+              if (canSeePending) fetchPendingCounts();
             }}
           >
             <img
@@ -248,7 +250,7 @@ export default function AdminTopBar() {
               alt="Notification" title="Notification"
               style={{ width: "22px", height: "auto" }}
             />
-            {isSuperAdmin && pendingTotal > 0 ? (
+            {canSeePending && pendingTotal > 0 ? (
               <span className="admin-topbar-notify-badge" aria-hidden>
                 {pendingTotal > 9 ? "9+" : pendingTotal}
               </span>
@@ -256,7 +258,7 @@ export default function AdminTopBar() {
           </button>
           {notifyOpen ? (
             <div className="admin-topbar-notify-dropdown" role="region" aria-label="Notifications">
-              {isSuperAdmin ? (
+              {canSeePending ? (
                 pendingTotal > 0 ? (
                   <>
                     <p className="admin-topbar-notify-dropdown__title">Pending permissions</p>
