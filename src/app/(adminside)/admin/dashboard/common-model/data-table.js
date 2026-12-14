@@ -107,6 +107,7 @@ export default function DataTable({
   paginationModel: paginationModelProp,
   onPaginationModelChange,
   loading = false,
+  onSearchChange,
 }) {
   const [mounted, setMounted] = useState(false);
   const [clientPaginationModel, setClientPaginationModel] = useState({
@@ -172,6 +173,13 @@ export default function DataTable({
           paginationModel={paginationModel}
           onPaginationModelChange={handlePaginationModelChange}
           loading={loading}
+          filterMode={onSearchChange ? "server" : "client"}
+          onFilterModelChange={
+            onSearchChange
+              ? (model) =>
+                  onSearchChange((model?.quickFilterValues ?? []).join(" ").trim())
+              : undefined
+          }
           pageSizeOptions={[10, 15, 20, 50]}
           rowHeight={gridRowHeight}
           getRowHeight={getRowHeight}

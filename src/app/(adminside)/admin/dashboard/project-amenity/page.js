@@ -38,12 +38,11 @@ export default async function ProjectsAmenityPage() {
     fetchAmenityList(),
     fetchPrjectsAmenity(),
   ]);
-  const projectIdsWithAmenity = projectsWithAmenity.map((item) => item.projectId);
   return (
     <ProjectsAmenity
       projectList={projectsList}
       amenityList={amenityList}
-      projectIdsWithAmenity={projectIdsWithAmenity}
+      projectsWithAmenity={projectsWithAmenity}
     />
   );
 }

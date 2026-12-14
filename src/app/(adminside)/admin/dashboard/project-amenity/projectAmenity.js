@@ -1,7 +1,7 @@
 "use client";
-import { adminApiWithAuth, adminFetchHeaders } from "../../_lib/adminApiAuth";
+import { adminApiWithAuth } from "../../_lib/adminApiAuth";
 import axios from "axios";
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import { Button, Form, Modal } from "react-bootstrap";
 import { toast } from "../../_lib/adminToast";
 import Multiselect from "multiselect-react-dropdown";
@@ -14,13 +14,14 @@ import CommonModal from "../common-model/common-model";
 import { useRouter } from "next/navigation";
 import DashboardHeader from "../common-model/dashboardHeader";
 import DataTable from "../common-model/data-table";
+import ProjectSelect from "../common-model/project-select";
 
 
 
 export default function ProjectsAmenity({
   projectList,
   amenityList,
-  projectIdsWithAmenity = [],
+  projectsWithAmenity = [],
 }) {
   const router = useRouter();
   const [showModal, setShowModal] = useState(false);
@@ -34,16 +35,12 @@ export default function ProjectsAmenity({
   const [showAmenityError, setShowAmenityError] = useState(false);
   const [projectListOptions, setProjectListOptions] = useState([]);
   const [isDisabled, setIsDisabled] = useState(false);
-  const [amenitiesName, setAmenitiesName] = useState("");
+  const [loadingAmenities, setLoadingAmenities] = useState(false);
 
-  useEffect(() => {
-    projectList
-      .filter((item) => projectIdsWithAmenity.includes(item.id))
-      .forEach(async (item) => {
-        const amenities = await fetchProjectAmenities(item.id);
-        item.amenitiesName = amenities.map((item) => item.title).join(", ");
-      });
-  }, [projectList, projectIdsWithAmenity]);
+  const projectIdsWithAmenity = useMemo(
+    () => new Set(projectsWithAmenity.map((item) => item.projectId)),
+    [projectsWithAmenity],
+  );
 
   // Handler for selecting an option
   const onSelect = (selectedList) => {
@@ -67,11 +64,9 @@ export default function ProjectsAmenity({
     setProjectId("");
     setSelectedValue([]);
     setProjectListOptions(
-      projectList
-        .filter((item) => !projectIdsWithAmenity.includes(item.id))
-        .sort((a, b) =>
-          (a.projectName ?? "").localeCompare(b.projectName ?? ""),
-        ),
+      [...projectList].sort((a, b) =>
+        (a.projectName ?? "").localeCompare(b.projectName ?? ""),
+      ),
     );
     setValidated(false);
     setShowAmenityError(false);
@@ -88,7 +83,11 @@ export default function ProjectsAmenity({
       amenityList: selectedValue,
       projectId: projectId,
     };
-    if (form.checkValidity() === false || selectedValue.length === 0) {
+    if (
+      !Number(projectId) ||
+      form.checkValidity() === false ||
+      selectedValue.length === 0
+    ) {
       e.stopPropagation();
       if (selectedValue.length === 0) {
         setShowAmenityError(true);
@@ -119,7 +118,7 @@ export default function ProjectsAmenity({
         toast.error(message);
       } finally {
         setShowLoading(false);
-        setButtonName("Add");
+        setButtonName(projectIdsWithAmenity.has(Number(projectId)) ? "Update" : "Add");
       }
     }
     setValidated(true);
@@ -132,15 +131,48 @@ export default function ProjectsAmenity({
     );
     return response.data;
   };
+  const loadProjectAmenities = async (id) => {
+    setLoadingAmenities(true);
+    try {
+      const amenities = await fetchProjectAmenities(id);
+      setSelectedValue(Array.isArray(amenities) ? amenities : []);
+    } catch (error) {
+      setSelectedValue([]);
+      toast.error(
+        error?.response?.data?.message ||
+          "Could not load this project's amenities.",
+      );
+    } finally {
+      setLoadingAmenities(false);
+    }
+  };
+
   const openEditPopUp = async (item) => {
-    const amenities = await fetchProjectAmenities(item.id);
-    setSelectedValue(amenities);
+    setSelectedValue([]);
     setProjectListOptions(projectList);
     setIsDisabled(true);
+    setValidated(false);
+    setShowAmenityError(false);
     setShowModal(true);
     setTitle("Update Project Amenity");
     setButtonName("Update");
     setProjectId(item.id);
+    await loadProjectAmenities(item.id);
+  };
+
+  // Picking a project that already has amenities loads them for editing
+  const handleProjectPick = async (id) => {
+    setProjectId(id);
+    setShowAmenityError(false);
+    if (projectIdsWithAmenity.has(Number(id))) {
+      setTitle("Update Project Amenity");
+      setButtonName("Update");
+      await loadProjectAmenities(id);
+    } else {
+      setTitle("Add Project Amenity");
+      setButtonName("Add");
+      setSelectedValue([]);
+    }
   };
 
   const openConfirmationBox = (id) => {
@@ -148,9 +180,12 @@ export default function ProjectsAmenity({
     setConfirmBox(true);
   };
 
-  const projectsWithAmenities = projectList
-    .filter((item) => projectIdsWithAmenity.includes(item.id))
-    .map((item, index) => ({ ...item, index: index + 1 }));
+  const projectsWithAmenities = projectsWithAmenity.map((item, index) => ({
+    id: item.projectId,
+    projectName: item.projectName,
+    amenitiesName: item.amenities ?? "",
+    index: index + 1,
+  }));
 
   //Defining table columns
   const columns = [
@@ -161,7 +196,19 @@ export default function ProjectsAmenity({
       cellClassName: "centered-cell",
     },
     { field: "projectName", headerName: "Project Name", flex: 1 },
-    { field: "amenitiesName", headerName: "Amenities", flex: 1 },
+    {
+      field: "amenitiesName",
+      headerName: "Amenities",
+      flex: 2,
+      renderCell: (params) => (
+        <span
+          title={params.value}
+          style={{ overflow: "hidden", textOverflow: "ellipsis" }}
+        >
+          {params.value}
+        </span>
+      ),
+    },
     {
       field: "action",
       headerName: "Action",
@@ -209,27 +256,19 @@ export default function ProjectsAmenity({
               <Form.Label>
                 <b>Select Project</b>
               </Form.Label>
-              <Form.Select
-                aria-label="Default select example"
-                onChange={(e) => setProjectId(e.target.value)}
+              <ProjectSelect
+                options={projectListOptions}
                 value={projectId}
-                required
+                onChange={handleProjectPick}
                 disabled={isDisabled}
-              >
-                <option value="">Select Project</option>
-                {projectListOptions.map((item) => (
-                  <option
-                    className="text-capitalize"
-                    key={item.id}
-                    value={item.id}
-                  >
-                    {item.projectName}
-                  </option>
-                ))}
-              </Form.Select>
-              <Form.Control.Feedback type="invalid">
-                Project is required !
-              </Form.Control.Feedback>
+                invalid={validated && !Number(projectId)}
+                hint={(item) =>
+                  projectIdsWithAmenity.has(item.id) ? "Has amenities" : ""
+                }
+              />
+              {validated && !Number(projectId) && (
+                <div className="text-danger mt-1">Project is required !</div>
+              )}
             </Form.Group>
             <Form.Group className="mt-3">
               <Form.Label>
@@ -248,6 +287,9 @@ export default function ProjectsAmenity({
                   className={`admin-amenity-multiselect${showAmenityError ? " is-invalid" : ""}`}
                 />
               </div>
+              {loadingAmenities && (
+                <div className="text-muted mt-1">Loading current amenities…</div>
+              )}
               {showAmenityError && (
                 <div className="text-danger mt-1">
                   At least one amenity is required!
@@ -257,7 +299,7 @@ export default function ProjectsAmenity({
             <Button
               className="mt-3 btn btn-success"
               type="submit"
-              disabled={showLoading}
+              disabled={showLoading || loadingAmenities}
             >
               {buttonName} <LoadingSpinner show={showLoading} />
             </Button>

@@ -11,6 +11,7 @@ import { toast } from "../../_lib/adminToast";
 import CommonModal from "../common-model/common-model";
 import DataTable from "../common-model/data-table";
 import DashboardHeader from "../common-model/dashboardHeader";
+import ProjectSelect from "../common-model/project-select";
 
 const DEFAULT_PAGE_SIZE = 10;
 
@@ -31,6 +32,7 @@ export default function ManageFaqs({ projectsList }) {
     const [list, setList] = useState([]);
     const [tableLoading, setTableLoading] = useState(true);
     const [rowCount, setRowCount] = useState(0);
+    const [search, setSearch] = useState("");
     const [paginationModel, setPaginationModel] = useState({
         page: 0,
         pageSize: DEFAULT_PAGE_SIZE,
@@ -53,13 +55,17 @@ export default function ManageFaqs({ projectsList }) {
         }));
     }, []);
 
-    const fetchFaqs = useCallback(async (page, pageSize) => {
+    const fetchFaqs = useCallback(async (page, pageSize, searchTerm = "") => {
         setTableLoading(true);
         try {
             const response = await axios.get(
                 `${process.env.NEXT_PUBLIC_API_URL}project-faqs/get-all`,
                 {
-                    params: { page, size: pageSize },
+                    params: {
+                        page,
+                        size: pageSize,
+                        ...(searchTerm ? { search: searchTerm } : {}),
+                    },
                 }
             );
             const data = response.data ?? {};
@@ -83,7 +89,8 @@ export default function ManageFaqs({ projectsList }) {
     const refreshFaqTable = useCallback(async () => {
         const rows = await fetchFaqs(
             paginationModel.page,
-            paginationModel.pageSize
+            paginationModel.pageSize,
+            search
         );
         if (showFaqList && projectId) {
             const updatedProject = rows.find(
@@ -101,12 +108,21 @@ export default function ManageFaqs({ projectsList }) {
         paginationModel.page,
         paginationModel.pageSize,
         projectId,
+        search,
         showFaqList,
     ]);
 
     useEffect(() => {
-        fetchFaqs(paginationModel.page, paginationModel.pageSize);
-    }, [fetchFaqs, paginationModel.page, paginationModel.pageSize]);
+        fetchFaqs(paginationModel.page, paginationModel.pageSize, search);
+    }, [fetchFaqs, paginationModel.page, paginationModel.pageSize, search]);
+
+    // Search runs on the server so it covers every project, not only the visible page
+    const handleSearchChange = useCallback((term) => {
+        setSearch(term);
+        setPaginationModel((prev) =>
+            prev.page === 0 ? prev : { ...prev, page: 0 }
+        );
+    }, []);
 
     //Handling submitting form
     const handleSubmit = async (e) => {
@@ -116,13 +132,13 @@ export default function ManageFaqs({ projectsList }) {
         const normalizedAnswer = answer.trim();
         const normalizedProjectId = Number(projectId);
 
-        if (form.checkValidity() === false) {
-            e.stopPropagation();
+        if (!normalizedProjectId || Number.isNaN(normalizedProjectId)) {
+            toast.error("Please select a project");
             setValidated(true);
             return;
         }
-        if (!normalizedProjectId || Number.isNaN(normalizedProjectId)) {
-            toast.error("Please select a valid project");
+        if (form.checkValidity() === false) {
+            e.stopPropagation();
             setValidated(true);
             return;
         }
@@ -153,7 +169,7 @@ export default function ManageFaqs({ projectsList }) {
                 );
                 if (response.data.isSuccess === 1) {
                     toast.success(response.data.message);
-                    await fetchFaqs(paginationModel.page, paginationModel.pageSize);
+                    await fetchFaqs(paginationModel.page, paginationModel.pageSize, search);
                     setShow(false);
                     setShowFaqList(false);
                 } else {
@@ -188,6 +204,7 @@ export default function ManageFaqs({ projectsList }) {
     };
     //Handle edit FAQ
     const openEditModel = (item) => {
+        setValidated(false);
         setShow(true);
         setTitle("Update FAQ");
         setButtonName("Update");
@@ -245,6 +262,7 @@ export default function ManageFaqs({ projectsList }) {
                     paginationModel={paginationModel}
                     onPaginationModelChange={setPaginationModel}
                     loading={tableLoading}
+                    onSearchChange={handleSearchChange}
                 />
             </div>
             <Modal size="lg" show={show} onHide={() => setShow(false)} centered>
@@ -255,33 +273,18 @@ export default function ManageFaqs({ projectsList }) {
                     <Form noValidate validated={validated} onSubmit={handleSubmit}>
                         <Form.Group controlId="selectProject">
                             <Form.Label>Select Project</Form.Label>
-                            <Form.Select
-                                aria-label="Default select example"
-                                onChange={(e) => setProjectId(e.target.value)}
+                            <ProjectSelect
+                                options={projetOption}
                                 value={projectId}
-                                required
+                                onChange={(id) => setProjectId(id)}
                                 disabled={faqId > 0}
-                            >
-                                <option value="">
-                                    {projetOption.length
-                                        ? "Select Project"
-                                        : "No projects loaded"}
-                                </option>
-                                {projetOption
-                                    .map((item) => (
-                                        <option
-                                            className="text-uppercase"
-                                            key={item.id}
-                                            value={item.id}
-                                        >
-                                            {item.projectName}
-                                        </option>
-                                    ))
-                                }
-                            </Form.Select>
-                            <Form.Control.Feedback type="invalid">
-                                Project is required !
-                            </Form.Control.Feedback>
+                                invalid={validated && !Number(projectId)}
+                            />
+                            {validated && !Number(projectId) && (
+                                <div className="text-danger mt-1">
+                                    Project is required !
+                                </div>
+                            )}
                         </Form.Group>
                         <Form.Group controlId="question">
                             <Form.Label>Question</Form.Label>
