@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import ThankYouView from "@/eldeco-greater-noida/components/ThankYouView";
-import ThankYouAnalytics from "@/eldeco-greater-noida/components/ThankYouAnalytics";
-import { PAGE_KEYS, isCampaignKey, landingPathFor } from "@/eldeco-greater-noida/config/campaigns";
+import ThankYouView from "@/eld-g-noida/components/ThankYouView";
+import ThankYouAnalytics from "@/eld-g-noida/components/ThankYouAnalytics";
+import { PAGE_KEYS, isCampaignKey, landingPathFor } from "@/eld-g-noida/config/campaigns";
 
 export const dynamicParams = false;
 
@@ -9,7 +9,10 @@ export function generateStaticParams() {
   return PAGE_KEYS.map((variant) => ({ variant }));
 }
 
-export const metadata = { robots: { index: false, follow: false } };
+export const metadata = {
+  title: "Thank You | Eldeco Greater Noida",
+  robots: { index: false, follow: false },
+};
 
 /** Per-campaign thank-you page — its tags come from config/thankYouScripts.js[variant]. */
 export default async function EldecoGreaterNoidaCampaignThankYou({ params }) {
