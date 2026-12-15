@@ -2,7 +2,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  *  ELDECO GREATER NOIDA — THANK-YOU PAGE ANALYTICS MAP
  * ─────────────────────────────────────────────────────────────────────────────
- *  Keyed exactly like config/campaigns.js ("home", "1" … "10"). Each thank-you
+ *  Keyed exactly like config/campaigns.js ("home", "2" … "10"). Each thank-you
  *  page (/eldeco-greater-noida[/n]/thank-you) loads only the tags for its key:
  *
  *    google: [{ id: "AW-123456789", sendTo: "AW-123456789/AbCdEfGh" }]
@@ -20,16 +20,16 @@
 
 export const thankYouScripts = {
   home: { google: [{ id: "AW-17892647835", sendTo: "AW-17892647835/2I5OCMPd98wdEJvH8NNC" }] },
-  1: { meta: [{ pixelId: "", event: "Lead" }] },
-  2: { taboola: [{ id: "", event: "lead" }] },
-  3: { google: [{ id: "", sendTo: "" }] },
-  4: { meta: [{ pixelId: "", event: "Lead" }] },
-  5: { google: [{ id: "", sendTo: "" }] },
-  6: { google: [{ id: "", sendTo: "" }] },
-  7: { google: [{ id: "", sendTo: "" }], meta: [{ pixelId: "", event: "Lead" }] },
-  8: { google: [{ id: "", sendTo: "" }] },
-  9: { meta: [{ pixelId: "", event: "Lead" }] },
-  10: { google: [{ id: "", sendTo: "" }], meta: [{ pixelId: "", event: "Lead" }] },
+  // Fill in each channel's conversion ids; empty ids load nothing.
+  2: { google: [{ id: "", sendTo: "" }] }, // YouTube
+  3: { google: [{ id: "", sendTo: "" }] }, // Google Display
+  4: { google: [{ id: "", sendTo: "" }] }, // Performance Max
+  5: { google: [{ id: "", sendTo: "" }] }, // LinkedIn
+  6: { taboola: [{ id: "", event: "lead" }] }, // Taboola
+  7: { google: [{ id: "", sendTo: "" }] }, // HT
+  8: { google: [{ id: "", sendTo: "" }] }, // TOI
+  9: { google: [{ id: "", sendTo: "" }] }, // Zepto
+  10: { google: [{ id: "", sendTo: "" }] }, // Moneycontrol
 };
 
 export function getThankYouScripts(key = "home") {

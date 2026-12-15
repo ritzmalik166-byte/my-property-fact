@@ -2,10 +2,19 @@
  * ─────────────────────────────────────────────────────────────────────────────
  *  ELDECO GREATER NOIDA — CAMPAIGN → LEAD DESTINATION MAP
  * ─────────────────────────────────────────────────────────────────────────────
- *  One entry per landing page (same plan as /eldeco-sigma3-backup):
- *    "home" → /eldeco-greater-noida          (Google)
- *    "1"    → /eldeco-greater-noida/1        (Meta)
- *    "2"    → /eldeco-greater-noida/2        (Taboola)   … up to "10"
+ *  One entry per landing page. Every page uses the same enquiry API, the same
+ *  Google Sheet tab and the same CRMs (RMW + Eldeco); only the source changes:
+ *    "home" → /eldeco-greater-noida      PPC (Google Search)
+ *    /eldeco-greater-noida/1 redirects to /eldeco-greater-noida (it IS page 1)
+ *    "2"    → /eldeco-greater-noida/2    YouTube
+ *    "3"    → /eldeco-greater-noida/3    Google Display
+ *    "4"    → /eldeco-greater-noida/4    Performance Max
+ *    "5"    → /eldeco-greater-noida/5    LinkedIn
+ *    "6"    → /eldeco-greater-noida/6    Taboola
+ *    "7"    → /eldeco-greater-noida/7    HT (Hindustan Times)
+ *    "8"    → /eldeco-greater-noida/8    TOI (Times of India)
+ *    "9"    → /eldeco-greater-noida/9    Zepto
+ *    "10"   → /eldeco-greater-noida/10   Moneycontrol
  *
  *  Per entry:
  *    campaign   Label used in the CRM `form_name` / sheet "Campaign" column.
@@ -30,33 +39,31 @@ export const SHEET_SCRIPT_URL =
 
 export const BASE_PATH = "/eldeco-greater-noida";
 
-/**
- * Campaign pages /1 … /10 are built but not live yet. While this is false they
- * (and their thank-you pages) return 404, and every lead is routed as "home".
- * Flip to true to publish them.
- */
-export const VARIANTS_LIVE = false;
+/** Every lead goes to the same sheet tab and both CRMs as the main page. */
+const SHEET = { sheetName: "Google" };
+const CRMS = ["rmw", "eldeco"];
 
 export const campaigns = {
-  home: { campaign: "Google PPC", source: "google-ppc", platform: "google", sheet: { sheetName: "Google" }, crms: ["rmw", "eldeco"] },
-  1: { campaign: "Meta", platform: "meta", sheet: { sheetName: "Meta" }, crms: ["rmw"] },
-  2: { campaign: "Taboola", platform: "taboola", sheet: { sheetName: "Taboola" }, crms: ["rmw"] },
-  3: { campaign: "Outbrain", platform: "outbrain", sheet: { sheetName: "Outbrain" }, crms: ["rmw"] },
-  4: { campaign: "LinkedIn", platform: "linkedin", sheet: { sheetName: "LinkedIn" }, crms: ["rmw"] },
-  5: { campaign: "YouTube", platform: "youtube", sheet: { sheetName: "YouTube" }, crms: ["rmw"] },
-  6: { campaign: "Bing", platform: "bing", sheet: { sheetName: "Bing" }, crms: ["rmw"] },
-  7: { campaign: "Programmatic", platform: "programmatic", sheet: { sheetName: "Programmatic" }, crms: ["rmw"] },
-  8: { campaign: "Email / SMS", platform: "email", sheet: { sheetName: "Email-SMS" }, crms: ["rmw"] },
-  9: { campaign: "Affiliate", platform: "affiliate", sheet: { sheetName: "Affiliate" }, crms: ["rmw"] },
-  10: { campaign: "Direct / Other", platform: "direct", sheet: { sheetName: "Direct" }, crms: ["rmw"] },
+  home: { campaign: "Google PPC", source: "google-ppc", platform: "google", sheet: SHEET, crms: CRMS },
+  2: { campaign: "YouTube", source: "youtube", platform: "youtube", sheet: SHEET, crms: CRMS },
+  3: { campaign: "Google Display", source: "google-display", platform: "google", sheet: SHEET, crms: CRMS },
+  4: { campaign: "Performance Max", source: "pmax", platform: "google", sheet: SHEET, crms: CRMS },
+  5: { campaign: "LinkedIn", source: "linkedin", platform: "linkedin", sheet: SHEET, crms: CRMS },
+  6: { campaign: "Taboola", source: "taboola", platform: "taboola", sheet: SHEET, crms: CRMS },
+  7: { campaign: "HT", source: "ht", platform: "ht", sheet: SHEET, crms: CRMS },
+  8: { campaign: "TOI", source: "toi", platform: "toi", sheet: SHEET, crms: CRMS },
+  9: { campaign: "Zepto", source: "zepto", platform: "zepto", sheet: SHEET, crms: CRMS },
+  10: { campaign: "Moneycontrol", source: "moneycontrol", platform: "moneycontrol", sheet: SHEET, crms: CRMS },
 };
 
-/** Numbered page keys that get a route under /eldeco-greater-noida/[variant] (empty while VARIANTS_LIVE is false). */
-export const PAGE_KEYS = VARIANTS_LIVE ? Object.keys(campaigns).filter((k) => k !== "home") : [];
+/** /eldeco-greater-noida/1 is the main page itself: it redirects there. */
+export const MAIN_PAGE_ALIAS = "1";
 
-/** True for "home" and, once VARIANTS_LIVE is on, "1" … "10". */
-export const isCampaignKey = (key) =>
-  Object.prototype.hasOwnProperty.call(campaigns, String(key)) && (VARIANTS_LIVE || String(key) === "home");
+/** Numbered page keys that get a route under /eldeco-greater-noida/[variant] ("2" … "10"). */
+export const PAGE_KEYS = Object.keys(campaigns).filter((k) => k !== "home");
+
+/** True for "home" and "2" … "10". */
+export const isCampaignKey = (key) => Object.prototype.hasOwnProperty.call(campaigns, String(key));
 
 /** Unknown keys fall back to "home". */
 export function getCampaign(key = "home") {
