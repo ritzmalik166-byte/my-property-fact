@@ -5,10 +5,24 @@
  */
 export const leadConfig = {
   project: "Eldeco Greater Noida",
+  /** Project name sent to the Eldeco CRM, RMW CRM and Google Sheet. */
+  crmProject: "Eldeco Sigma 3",
   city: "Greater Noida",
   location: "Greater Noida",
   apiPath: "/eldeco-greater-noida/api/enquiry",
   submittedKey: "eldeco-greater-noida-lead-submitted",
+};
+
+/**
+ * Eldeco 4eRealty CRM — called directly (server-side) so this page can send its
+ * own project / source without changing the shared /api/crm-lead route.
+ * Same credentials as that route.
+ */
+export const ELDECO_CRM = {
+  endpoint: "https://eldeco.4erealty.com/WebCreate.aspx",
+  uid: process.env.CRM_RITZ_UID ?? "fourqt",
+  pwd: process.env.CRM_RITZ_PWD ?? "wn9mxO76f34=",
+  channel: "RGA",
 };
 
 export const RMW_CRM = {

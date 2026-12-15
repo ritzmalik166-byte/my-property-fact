@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { assets, hero, site } from "@/eld-g-noida/config/content";
 import { Leaf } from "@/eld-g-noida/components/ui/primitives";
+import { downloadBrochure, wasBrochureRequested } from "@/eld-g-noida/lib/brochure";
 
 const REDIRECT_SECONDS = 10;
 
@@ -15,6 +16,10 @@ export default function ThankYouView({ landingPath = site.landingPath }) {
   const router = useRouter();
   const [left, setLeft] = useState(REDIRECT_SECONDS);
   const cardRef = useRef(null);
+  const [showBrochure, setShowBrochure] = useState(false);
+
+  // Lead asked for the brochure: offer it again in case the browser blocked the automatic download.
+  useEffect(() => setShowBrochure(wasBrochureRequested()), []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
@@ -66,7 +71,16 @@ export default function ThankYouView({ landingPath = site.landingPath }) {
           and our property expert will reach out to you shortly with prices, floor plans and the latest offers.
         </p>
 
-        <div data-ty className="mt-8 flex justify-center">
+        <div data-ty className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          {showBrochure && (
+            <button
+              type="button"
+              onClick={downloadBrochure}
+              className="inline-flex items-center justify-center rounded-full bg-[#d6eae2] px-6 py-3 text-[15px] font-medium tracking-[0.2px] text-[#05381a] transition-colors duration-300 hover:bg-[#c9e3d8]"
+            >
+              Download Brochure
+            </button>
+          )}
           <Link
             href={landingPath}
             className="inline-flex items-center justify-center rounded-full bg-[#147b58] px-6 py-3 text-[15px] font-medium tracking-[0.2px] text-white transition-colors duration-300 hover:bg-[#0f6a4b]"

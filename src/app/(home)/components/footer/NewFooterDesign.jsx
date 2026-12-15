@@ -184,7 +184,11 @@ export default function NewFooterDesign({
               className="mpf-fv2__map-link"
               aria-label="Open My Property Fact on Google Maps"
               title="View My Property Fact on Google Maps"
-            />
+            >
+              <span className="mpf-sr-only">
+                View My Property Fact Noida office on Google Maps
+              </span>
+            </a>
           </div>
         </div>
 

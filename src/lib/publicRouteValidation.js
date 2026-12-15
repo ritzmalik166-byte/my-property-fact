@@ -86,7 +86,7 @@ const SKIP_PATH_PREFIXES = [
   "/favicon",
 ];
 
-const SKIP_PATH_EXTENSIONS = /\.(svg|png|jpe?g|gif|webp|ico|css|js|woff2?|txt|xml|json|map)$/i;
+const SKIP_PATH_EXTENSIONS = /\.(svg|png|jpe?g|gif|webp|ico|css|js|woff2?|txt|xml|json|map|pdf)$/i;
 
 export const NOT_FOUND_TRIGGER_PATH = "/not-found-trigger";
 
