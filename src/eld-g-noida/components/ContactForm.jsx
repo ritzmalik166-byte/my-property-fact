@@ -1,7 +1,6 @@
 "use client";
 
 import { useId } from "react";
-import { assets } from "@/eld-g-noida/config/content";
 import { useEnquiryForm } from "@/eld-g-noida/hooks/useEnquiryForm";
 import { cx } from "@/eld-g-noida/components/ui/primitives";
 
@@ -104,27 +103,6 @@ export default function ContactForm() {
           className={cx(field("message"), "h-[88px] resize-none py-[10px] leading-[22px]")}
         />
         {fieldErrors.message && <p className={err}>{fieldErrors.message}</p>}
-      </div>
-
-      <div className="flex flex-col gap-1">
-        <label className="flex cursor-pointer items-start gap-[10px]">
-          <span className="relative mt-[2px] grid size-[18px] shrink-0 place-items-center">
-            <input
-              type="checkbox"
-              name="consent"
-              defaultChecked
-              onChange={() => clearFieldError("consent")}
-              className="peer absolute inset-0 size-full cursor-pointer appearance-none rounded-[8px] border border-[#ffffff66] bg-transparent checked:border-transparent checked:bg-[#d6eae2]"
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={assets.check} alt="" width={16} height={16} className="pointer-events-none relative hidden peer-checked:block" />
-          </span>
-          <span className="text-[13px] leading-[22px] tracking-[0.1px] text-[#ffffffcc] sm:text-[14px]">
-            I authorize company representatives to Call, SMS, Email or WhatsApp me about its products and offers. This consent
-            overrides any registration for DNC/NDNC.
-          </span>
-        </label>
-        {fieldErrors.consent && <p className={err}>{fieldErrors.consent}</p>}
       </div>
 
       {error && (

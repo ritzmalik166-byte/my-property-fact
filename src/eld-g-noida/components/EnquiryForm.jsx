@@ -122,23 +122,6 @@ export default function EnquiryForm({ source = "Enquiry Form", submitLabel = "Su
         {fieldErrors.message && <p className={errorCls}>{fieldErrors.message}</p>}
       </div>
 
-      <div>
-        <label className="flex cursor-pointer items-start gap-3">
-          <input
-            type="checkbox"
-            name="consent"
-            defaultChecked
-            onChange={() => clearFieldError("consent")}
-            className="mt-[3px] size-4 shrink-0 cursor-pointer accent-[#147b58]"
-          />
-          <span className={cx("text-[12px] leading-[18px]", dark ? "text-[#ffffffb3]" : "text-[#1d1c16b3]")}>
-            I authorise Eldeco and its representatives to contact me via call, SMS, email or WhatsApp. This overrides any
-            DND/NDNC registration.
-          </span>
-        </label>
-        {fieldErrors.consent && <p className={errorCls}>{fieldErrors.consent}</p>}
-      </div>
-
       {error && (
         <p role="alert" className={cx("rounded-[8px] px-3 py-2 text-[13px]", dark ? "bg-[#ffffff14] text-[#ffb4a8]" : "bg-[#fdecea] text-[#c0392b]")}>
           {error}

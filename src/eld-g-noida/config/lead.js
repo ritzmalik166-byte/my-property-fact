@@ -14,9 +14,9 @@ export const leadConfig = {
 };
 
 /**
- * Eldeco 4eRealty CRM — called directly (server-side) so this page can send its
- * own project / source without changing the shared /api/crm-lead route.
- * Same credentials as that route.
+ * Eldeco 4eRealty CRM — called directly (server-side) with the same endpoint,
+ * login and channel as the shared /api/crm-lead route, so this page can send its
+ * own source ("google-ppc") without changing the route other pages use.
  */
 export const ELDECO_CRM = {
   endpoint: "https://eldeco.4erealty.com/WebCreate.aspx",
@@ -34,5 +34,5 @@ export const RMW_CRM = {
 export const TRACK_KEYS = [
   "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "source", "medium", "campaign",
   "gclid", "gbraid", "wbraid", "dclid", "fbclid", "msclkid", "tblci", "obclid", "dicbo", "ttclid",
-  "li_fat_id", "twclid", "ScCid", "epik", "rdt_cid", "qclid",
+  "li_fat_id", "twclid", "ScCid", "epik", "rdt_cid", "qclid", "utm_keyword",
 ];

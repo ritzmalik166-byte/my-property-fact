@@ -98,20 +98,20 @@ export default function EnquiryModal() {
             <div className="flex flex-col gap-3">
               <span className="flex items-center gap-2">
                 <Leaf size={16} />
-                <span className="text-[13px] font-medium uppercase tracking-[1.3px] text-[#d6eae2]">EOI Offer</span>
+                <span className="text-[13px] font-medium uppercase tracking-[1.3px] text-[#d6eae2]">{hero.cards.center.eyebrow}</span>
               </span>
               <p className="font-['SG_Outfit'] text-[32px] font-semibold leading-[38px] tracking-[-0.5px] text-white">
                 {hero.cards.center.title}
               </p>
               <p className="text-[14px] leading-[22px] text-[#ffffffd9]">{hero.cards.center.text}</p>
-              <ul className="mt-3 flex flex-col gap-2 border-t border-[#fef9f033] pt-4">
-                {["3 & 4 BHK · 1,700 – 2,700 Sq.Ft.", "Starting ₹ 1.95 Cr*", "8-acre podium sanctuary"].map((t) => (
-                  <li key={t} className="flex items-center gap-2 text-[14px] text-white">
-                    <span className="size-[6px] rounded-full bg-[#f9d4a1]" aria-hidden="true" />
-                    {t}
-                  </li>
+              <dl className="mt-3 grid grid-cols-2 gap-4 border-t border-[#fef9f033] pt-4">
+                {[hero.cards.left, hero.cards.right].map((c) => (
+                  <div key={c.title} className="flex flex-col gap-1">
+                    <dt className="font-['SG_Outfit'] text-[22px] font-semibold leading-[28px] text-white">{c.title}</dt>
+                    <dd className="text-[13px] leading-[19px] text-[#ffffffd9]">{c.text}</dd>
+                  </div>
                 ))}
-              </ul>
+              </dl>
             </div>
           </div>
         </div>

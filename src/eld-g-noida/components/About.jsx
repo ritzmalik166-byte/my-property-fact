@@ -15,12 +15,13 @@ function Photo({ photo, className = "", position = "50% 50%", sizes }) {
   );
 }
 
-function Stat({ stat, dark }) {
+function Stat({ stat, dark, className = "" }) {
   return (
     <div
       className={cx(
         "flex h-[140px] shrink-0 flex-col justify-between gap-1 p-6 lg:h-[160px] lg:p-7",
         dark ? "bg-[#0b4d36] text-white" : "bg-[#d6eae2] text-black",
+        className,
       )}
     >
       <p className="font-['SG_Outfit'] text-[30px] font-semibold leading-[38px] tracking-[-0.5px] lg:text-[36px] lg:leading-[44px]">
@@ -62,13 +63,14 @@ export default function About() {
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:h-[420px] lg:h-[480px]">
           <Photo photo={photos.living} className="h-[360px] md:h-full" sizes={colSizes} />
-          <div className="flex flex-col gap-5">
-            <Stat stat={stats[0]} dark />
+          {/* Mobile: wrappers dissolve (contents) and both stats move to the end, 7.5 above 4.42 */}
+          <div className="contents md:flex md:flex-col md:gap-5">
+            <Stat stat={stats[0]} dark className="order-1 md:order-none" />
             <Photo photo={photos.bedroom} className="h-[260px] md:h-auto md:flex-1" sizes={colSizes} />
           </div>
-          <div className="flex flex-col gap-5">
+          <div className="contents md:flex md:flex-col md:gap-5">
             <Photo photo={photos.lounge} className="h-[260px] md:h-auto md:flex-1" sizes={colSizes} position="51% 50%" />
-            <Stat stat={stats[1]} />
+            <Stat stat={stats[1]} className="order-1 md:order-none" />
           </div>
         </div>
       </Container>

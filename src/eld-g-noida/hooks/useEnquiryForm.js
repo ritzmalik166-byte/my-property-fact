@@ -14,7 +14,6 @@ function precheck(values) {
   if (v.name) errors.name = v.name;
   if (v.phone) errors.phone = v.phone;
   if (v.email) errors.email = v.email;
-  if (!values.consent) errors.consent = "Please accept the consent to continue";
   return errors;
 }
 

@@ -27,7 +27,6 @@ export function createEnquiry(body = {}) {
     phone: str(body.phone, 20),
     message: str(body.message, 500),
     source: str(body.source, 80),
-    consent: body.consent === true,
     // Unknown page keys fall back to the main (Google) page.
     campaignKey: getCampaign(str(body.campaignKey, 10)).key,
     pageUrl: str(body.pageUrl, 500),
@@ -46,7 +45,6 @@ export function validateEnquiry(enquiry) {
     errors.message = "Please use letters, numbers and basic punctuation only";
   }
   if (enquiry.source && !SAFE_TEXT.test(enquiry.source)) errors.source = "Invalid form source";
-  if (!enquiry.consent) errors.consent = "Please accept the consent to continue";
   return errors;
 }
 
@@ -81,8 +79,8 @@ async function sendToRmwCrm(e, campaign) {
 }
 
 /**
- * Eldeco 4eRealty CRM — same endpoint and fields as the shared /api/crm-lead
- * route, but with this page's project ("Eldeco Sigma 3") and source ("Google PPC").
+ * Eldeco 4eRealty CRM — same request as the shared /api/crm-lead route (and
+ * /lp/eldeco-7-peaks), except `Src` is this page's source ("google-ppc").
  */
 async function sendToEldecoCrm(e, campaign) {
   const mob = normalizeIndianPhone(e.phone).replace(/\D/g, "");
@@ -97,13 +95,13 @@ async function sendToEldecoCrm(e, campaign) {
     UID: ELDECO_CRM.uid,
     PWD: ELDECO_CRM.pwd,
     Channel: ELDECO_CRM.channel,
-    Src: campaign.source || campaign.campaign,
+    Src: campaign.source || campaign.platform,
     ISD: "91",
     Mob: mob,
     Email: e.email,
     name: e.name,
-    City: leadConfig.city,
-    Location: leadConfig.location,
+    City: "",
+    Location: "",
     Project: leadConfig.crmProject,
     Remark: remarkOf(e),
     url,
@@ -111,13 +109,15 @@ async function sendToEldecoCrm(e, campaign) {
     fld1: e.tracking.utm_source ?? "",
     fld2: e.tracking.utm_campaign ?? "",
     fld3: e.tracking.utm_medium ?? "",
-    fld4: e.tracking.utm_term ?? "",
+    fld4: e.tracking.utm_term ?? e.tracking.utm_keyword ?? "",
   });
   const res = await fetch(`${ELDECO_CRM.endpoint}?${params.toString()}`, {
     method: "POST",
     cache: "no-store",
     headers: { Accept: "*/*" },
   });
+  const reply = (await res.text().catch(() => "")).trim().slice(0, 300);
+  console.info(`[eldeco-greater-noida] Eldeco CRM ${res.status} (Src="${params.get("Src")}"):`, reply || "(empty reply)");
   if (!res.ok) throw new Error(`Eldeco CRM responded with ${res.status}`);
 }
 

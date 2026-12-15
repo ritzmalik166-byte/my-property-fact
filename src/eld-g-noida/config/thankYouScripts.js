@@ -19,7 +19,7 @@
  */
 
 export const thankYouScripts = {
-  home: { google: [{ id: "", sendTo: "" }] },
+  home: { google: [{ id: "AW-17892647835", sendTo: "AW-17892647835/2I5OCMPd98wdEJvH8NNC" }] },
   1: { meta: [{ pixelId: "", event: "Lead" }] },
   2: { taboola: [{ id: "", event: "lead" }] },
   3: { google: [{ id: "", sendTo: "" }] },

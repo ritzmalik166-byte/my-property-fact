@@ -15,6 +15,8 @@ const description =
   "Eldeco Sigma 3 — 3 & 4 BHK luxury residences in Sector Sigma 3, Greater Noida. 7 towers (G+30), 8-acre community, approx. 1,00,000 sq.ft. clubhouse. EOI: 3 BHK ₹5 Lakh, 4 BHK ₹7 Lakh. Prices from ₹1.95 Cr*.";
 
 export const metadata = {
+  /** Not for search engines — keeps this page (and everything under it) out of Google. */
+  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   title,
   description,
   keywords: [
