@@ -1,0 +1,451 @@
+'use client';
+
+import { useState } from 'react';
+import { X } from 'lucide-react';
+import { MpfModalWrapper } from './MpfMotion';
+import { CITIES, asset } from '../data/mpfData';
+
+export default function InteractiveModals({
+  modalState,
+  onClose,
+  allProperties,
+  comparedIds,
+  onToggleCompare,
+  savedIds,
+}) {
+  const [loanAmount, setLoanAmount] = useState(12000000);
+  const [rate, setRate] = useState(8.5);
+  const [tenureYears, setTenureYears] = useState(20);
+  const [submittedNotice, setSubmittedNotice] = useState('');
+  const [chatInput, setChatInput] = useState('');
+  const [chatLog, setChatLog] = useState([
+    {
+      sender: 'bot',
+      text: 'Hello! Ask me about RERA-verified projects in Noida, Greater Noida, Dwarka, or Gurugram.',
+    },
+  ]);
+
+  if (!modalState) return null;
+
+  // EMI calculation helper
+  const monthlyRate = rate / 12 / 100;
+  const totalMonths = tenureYears * 12;
+  const emi =
+    monthlyRate === 0
+      ? loanAmount / totalMonths
+      : (loanAmount * monthlyRate * Math.pow(1 + monthlyRate, totalMonths)) /
+        (Math.pow(1 + monthlyRate, totalMonths) - 1);
+
+  const handleClose = () => {
+    setSubmittedNotice('');
+    onClose();
+  };
+
+  const handleLeadSubmit = (e) => {
+    e.preventDefault();
+    setSubmittedNotice(
+      'Thank you! A verified My Property Fact advisor will reach out within 15 minutes.'
+    );
+  };
+
+  const handleChatSend = (e) => {
+    e.preventDefault();
+    if (!chatInput.trim()) return;
+    const q = chatInput.trim();
+    setChatLog((prev) => [
+      ...prev,
+      { sender: 'user', text: q },
+      {
+        sender: 'bot',
+        text: `Showing verified RERA options matching "${q}": Eldeco 7 Peaks Residences (₹2.2 Cr*) and The Omaxe State Dwarka (₹66L*) have active site visits this week.`,
+      },
+    ]);
+    setChatInput('');
+  };
+
+  return (
+    <MpfModalWrapper
+      isOpen={Boolean(modalState)}
+      onClose={handleClose}
+      label={modalState.title || 'My Property Fact Dialog'}
+    >
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+        <h3 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: '#12382c' }}>
+          {modalState.title}
+        </h3>
+        <button
+          type="button"
+          onClick={handleClose}
+          aria-label="Close dialog"
+          style={{
+            width: 34,
+            height: 34,
+            borderRadius: 999,
+            border: '1px solid #e2e8f0',
+            background: '#f8fafc',
+            display: 'grid',
+            placeItems: 'center',
+            cursor: 'pointer',
+          }}
+        >
+          <X size={16} />
+        </button>
+      </div>
+
+      {modalState.type === 'property' && modalState.property && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <img
+            src={modalState.property.image}
+            alt={modalState.property.title}
+            style={{ width: '100%', height: 220, objectFit: 'cover', borderRadius: 12 }}
+          />
+          <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+            <span style={{ fontSize: 13, color: '#475569' }}>
+              {modalState.property.developer} • {modalState.property.location}
+            </span>
+            <strong style={{ color: '#2d791c', fontSize: 18 }}>
+              {modalState.property.price || `${modalState.property.pricePrefix} ${modalState.property.priceSuffix}`}
+            </strong>
+          </div>
+          <div
+            style={{
+              background: '#e8f0ed',
+              padding: '10px 14px',
+              borderRadius: 10,
+              fontSize: 13,
+              color: '#12382c',
+            }}
+          >
+            <strong>RERA Verified:</strong> {modalState.property.rera || 'UPRERAPRJ708214'}
+          </div>
+          {modalState.property.description && (
+            <p style={{ margin: 0, fontSize: 14, color: '#334155', lineHeight: 1.6 }}>
+              {modalState.property.description}
+            </p>
+          )}
+          <button
+            type="button"
+            className="mpf-btn-primary"
+            onClick={() =>
+              setSubmittedNotice(`Site visit callback requested for ${modalState.property.title}.`)
+            }
+          >
+            Book Priority Site Visit
+          </button>
+          {submittedNotice && (
+            <p style={{ margin: 0, fontSize: 13, color: '#2d791c', fontWeight: 600 }}>
+              {submittedNotice}
+            </p>
+          )}
+        </div>
+      )}
+
+      {modalState.type === 'tool' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          {modalState.toolId === 'compare-properties' ? (
+            <>
+              <p style={{ margin: 0, fontSize: 14, color: '#475569' }}>
+                {comparedIds.length === 0
+                  ? 'Select up to 3 properties using the compare button on any property card. Here are our top benchmark listings:'
+                  : `Comparing ${comparedIds.length} shortlisted properties side by side:`}
+              </p>
+              <div style={{ display: 'grid', gap: 10 }}>
+                {(comparedIds.length > 0
+                  ? allProperties.filter((p) => comparedIds.includes(p.id))
+                  : allProperties.slice(0, 3)
+                ).map((item) => (
+                  <div
+                    key={item.id}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: 12,
+                      padding: 12,
+                      borderRadius: 10,
+                      border: '1px solid #e2e8f0',
+                      background: '#f9f9f8',
+                    }}
+                  >
+                    <div>
+                      <div style={{ fontWeight: 600, fontSize: 14 }}>{item.title}</div>
+                      <div style={{ fontSize: 12, color: '#64748b' }}>
+                        {item.developer} • RERA {item.rera || 'Verified'}
+                      </div>
+                    </div>
+                    <strong style={{ color: '#2d791c', whiteSpace: 'nowrap' }}>
+                      {item.pricePrefix || item.price}
+                    </strong>
+                    {comparedIds.includes(item.id) && (
+                      <button
+                        type="button"
+                        onClick={() => onToggleCompare?.(item)}
+                        style={{
+                          border: 'none',
+                          background: 'transparent',
+                          color: '#dc2626',
+                          cursor: 'pointer',
+                          fontSize: 12,
+                        }}
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <div style={{ display: 'grid', gap: 12 }}>
+                <label style={{ fontSize: 13 }}>
+                  Loan Amount: <strong>₹{(loanAmount / 100000).toFixed(1)} Lakhs</strong>
+                  <input
+                    type="range"
+                    min={2000000}
+                    max={50000000}
+                    step={500000}
+                    value={loanAmount}
+                    onChange={(e) => setLoanAmount(Number(e.target.value))}
+                    style={{ width: '100%', accentColor: '#12382c' }}
+                  />
+                </label>
+                <label style={{ fontSize: 13 }}>
+                  Interest Rate: <strong>{rate.toFixed(2)}% p.a.</strong>
+                  <input
+                    type="range"
+                    min={7}
+                    max={11.5}
+                    step={0.1}
+                    value={rate}
+                    onChange={(e) => setRate(Number(e.target.value))}
+                    style={{ width: '100%', accentColor: '#12382c' }}
+                  />
+                </label>
+                <label style={{ fontSize: 13 }}>
+                  Tenure: <strong>{tenureYears} Years</strong>
+                  <input
+                    type="range"
+                    min={5}
+                    max={30}
+                    step={1}
+                    value={tenureYears}
+                    onChange={(e) => setTenureYears(Number(e.target.value))}
+                    style={{ width: '100%', accentColor: '#12382c' }}
+                  />
+                </label>
+              </div>
+              <div
+                style={{
+                  background: '#e8f0ed',
+                  padding: 16,
+                  borderRadius: 12,
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                }}
+              >
+                <span style={{ fontSize: 14, color: '#12382c', fontWeight: 500 }}>
+                  Estimated Monthly EMI
+                </span>
+                <strong style={{ fontSize: 22, color: '#12382c' }}>
+                  ₹{Math.round(emi).toLocaleString('en-IN')} / mo
+                </strong>
+              </div>
+            </>
+          )}
+        </div>
+      )}
+
+      {modalState.type === 'video' && modalState.video && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <img
+            src={modalState.video.image}
+            alt={modalState.video.title}
+            style={{ width: '100%', maxHeight: 320, objectFit: 'cover', borderRadius: 14 }}
+          />
+          <div style={{ fontSize: 13, color: '#846325', fontWeight: 600 }}>
+            {modalState.video.kind} • {modalState.video.duration}
+          </div>
+          <p style={{ margin: 0, fontSize: 15, color: '#1e293b', fontWeight: 600 }}>
+            {modalState.video.title}
+          </p>
+          <p style={{ margin: 0, fontSize: 13, color: '#475569' }}>
+            {modalState.video.topic ||
+              `${modalState.video.handle} (${modalState.video.views}) — Verified walkthrough by My Property Fact.`}
+          </p>
+        </div>
+      )}
+
+      {modalState.type === 'city' && modalState.cityName && (
+        <div style={{ display: 'grid', gap: 12 }}>
+          <p style={{ margin: 0, fontSize: 14, color: '#475569' }}>
+            Verified projects and locality insights available in <strong>{modalState.cityName}</strong>:
+          </p>
+          <div style={{ display: 'grid', gap: 8 }}>
+            {CITIES.filter((c) => c.name === modalState.cityName).map((city) => (
+              <div
+                key={city.name}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 12,
+                  padding: 12,
+                  borderRadius: 12,
+                  background: '#e8f0ed',
+                }}
+              >
+                <img
+                  src={city.image}
+                  alt={city.name}
+                  style={{ width: 72, height: 52, objectFit: 'cover', borderRadius: 8 }}
+                />
+                <div>
+                  <div style={{ fontWeight: 700 }}>{city.name}</div>
+                  <div style={{ fontSize: 13, color: '#12382c' }}>{city.count}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <a
+            href="#explore-projects"
+            className="mpf-btn-primary"
+            style={{ textAlign: 'center' }}
+            onClick={handleClose}
+          >
+            Jump to Project Listings
+          </a>
+        </div>
+      )}
+
+      {modalState.type === 'profile' && (
+        <div style={{ display: 'grid', gap: 12 }}>
+          <p style={{ margin: 0, fontSize: 14, color: '#475569' }}>
+            Shortlisted properties: <strong>{savedIds.length}</strong> • Comparing:{' '}
+            <strong>{comparedIds.length}</strong>
+          </p>
+          {savedIds.length === 0 ? (
+            <div style={{ padding: 16, borderRadius: 12, background: '#f6f3ec', fontSize: 13 }}>
+              Tap the heart icon on any property card to save it to your shortlist.
+            </div>
+          ) : (
+            allProperties
+              .filter((p) => savedIds.includes(p.id))
+              .map((p) => (
+                <div
+                  key={p.id}
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    padding: 12,
+                    borderRadius: 10,
+                    border: '1px solid #e2e8f0',
+                  }}
+                >
+                  <span style={{ fontWeight: 600, fontSize: 14 }}>{p.title}</span>
+                  <strong style={{ color: '#2d791c' }}>{p.pricePrefix || p.price}</strong>
+                </div>
+              ))
+          )}
+        </div>
+      )}
+
+      {modalState.type === 'chatbot' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+            <img src={asset('169e8b75a45c575a.png')} alt="" width={40} height={40} />
+            <span style={{ fontSize: 13, color: '#475569' }}>
+              Instant RERA & Locality Guidance
+            </span>
+          </div>
+          <div
+            style={{
+              background: '#f8fafc',
+              borderRadius: 12,
+              padding: 12,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 8,
+              maxHeight: 240,
+              overflowY: 'auto',
+            }}
+          >
+            {chatLog.map((entry, idx) => (
+              <div
+                key={idx}
+                style={{
+                  alignSelf: entry.sender === 'user' ? 'flex-end' : 'flex-start',
+                  background: entry.sender === 'user' ? '#12382c' : '#e8f0ed',
+                  color: entry.sender === 'user' ? '#ffffff' : '#0f172a',
+                  padding: '8px 12px',
+                  borderRadius: 10,
+                  fontSize: 13,
+                  maxWidth: '85%',
+                }}
+              >
+                {entry.text}
+              </div>
+            ))}
+          </div>
+          <form onSubmit={handleChatSend} style={{ display: 'flex', gap: 8 }}>
+            <input
+              type="text"
+              value={chatInput}
+              onChange={(e) => setChatInput(e.target.value)}
+              placeholder="Ask about price, RERA, or site visits..."
+              style={{
+                flex: 1,
+                border: '1px solid #cbd5e1',
+                borderRadius: 10,
+                padding: '10px 12px',
+                fontSize: 14,
+              }}
+            />
+            <button type="submit" className="mpf-btn-primary" style={{ borderRadius: 10 }}>
+              Send
+            </button>
+          </form>
+        </div>
+      )}
+
+      {(modalState.type === 'lead' || modalState.type === 'post') && (
+        <form onSubmit={handleLeadSubmit} style={{ display: 'grid', gap: 12 }}>
+          <p style={{ margin: 0, fontSize: 13, color: '#475569' }}>
+            {modalState.type === 'post'
+              ? 'List your verified residential or commercial property with My Property Fact.'
+              : 'Share your contact details for an unbiased advisor callback.'}
+          </p>
+          <input
+            type="text"
+            required
+            placeholder="Full Name"
+            style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid #cbd5e1' }}
+          />
+          <input
+            type="tel"
+            required
+            placeholder="Phone Number (+91)"
+            style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid #cbd5e1' }}
+          />
+          <input
+            type="text"
+            placeholder={
+              modalState.type === 'post'
+                ? 'Project Name & City'
+                : 'Preferred Location or Project'
+            }
+            style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid #cbd5e1' }}
+          />
+          <button type="submit" className="mpf-btn-primary">
+            {modalState.type === 'post' ? 'Submit Property Listing' : 'Request Advisor Callback'}
+          </button>
+          {submittedNotice && (
+            <p style={{ margin: 0, fontSize: 13, color: '#2d791c', fontWeight: 600 }}>
+              {submittedNotice}
+            </p>
+          )}
+        </form>
+      )}
+    </MpfModalWrapper>
+  );
+}
