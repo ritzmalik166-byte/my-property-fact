@@ -198,6 +198,7 @@ const isProjectTypeRoute =
   const [headerVisible, setHeaderVisible] = useState(true); // hide on scroll down, show on scroll up
   // Project search state
   const [projectSearchInput, setProjectSearchInput] = useState("");
+  const [builderSearchQuery, setBuilderSearchQuery] = useState("");
   const [projectSearchQuery, setProjectSearchQuery] = useState("");
   const [projectSearchResults, setProjectSearchResults] = useState([]);
   const [isSearchingProjects, setIsSearchingProjects] = useState(false);
@@ -207,6 +208,7 @@ const isProjectTypeRoute =
   const projectsDropdownRef = useRef(null);
   const scrollPositionRef = useRef(0);
   const lastScrollYRef = useRef(0);
+  const builderSearchInputRef = useRef(null);
   const projectSearchInputRef = useRef(null);
   const mobileProjectSearchInputRef = useRef(null);
 
@@ -240,17 +242,43 @@ const isProjectTypeRoute =
   const handleNavDropdownLinkClick = () => {
     setIsNavDropdownDismissed(true);
     setIsDropdownHovered(false);
+    setBuilderSearchQuery("");
   };
 
   const handleNavDropdownMouseLeave = () => {
     setIsNavDropdownDismissed(false);
     setIsDropdownHovered(false);
+    setBuilderSearchQuery("");
   };
 
   useEffect(() => {
     setIsNavDropdownDismissed(true);
     setIsDropdownHovered(false);
+    setBuilderSearchQuery("");
   }, [pathname]);
+
+  const normalizedBuilderSearch = builderSearchQuery.trim().toLowerCase();
+  const filteredBuilderList = normalizedBuilderSearch
+    ? builderList.filter((builder) => {
+        const name = String(builder?.builderName || "").toLowerCase();
+        const slug = String(builder?.slugUrl || "").toLowerCase();
+        return (
+          name.includes(normalizedBuilderSearch) ||
+          slug.includes(normalizedBuilderSearch)
+        );
+      })
+    : builderList;
+
+  const handleBuilderSearchSubmit = (e) => {
+    e.preventDefault();
+    if (filteredBuilderList.length === 1 && normalizedBuilderSearch) {
+      const target = filteredBuilderList[0];
+      handleNavDropdownLinkClick();
+      router.push(`/builder/${target.slugUrl}`);
+      return;
+    }
+    builderSearchInputRef.current?.focus();
+  };
 
   //Hadling header fixed - only when mobile menu is not open
   useEffect(() => {
@@ -1265,21 +1293,27 @@ const isProjectTypeRoute =
                             </Link>
                           </div>
                           <ul className="list-inline city-dropdown-right">
-                            {builderList?.map((builder) => (
-                              <li key={builder.id}>
-                                <Link
-                                  href={`/builder/${builder.slugUrl}`}
-                                  onClick={handleNavDropdownLinkClick}
-                                  className={`text-light text-decoration-none plus-jakarta-sans-semi-bold ${pathname === "/builder/" + builder.slugUrl
-                                    ? "header-link-active"
-                                    : ""
-                                    }`}
-                                  title={`${builder.builderName} projects`}
-                                >
-                                  {builder.builderName.toLowerCase()}
-                                </Link>
+                            {filteredBuilderList.length === 0 ? (
+                              <li className="builder-dropdown-empty">
+                                No builders found matching &ldquo;{builderSearchQuery.trim()}&rdquo;
                               </li>
-                            ))}
+                            ) : (
+                              filteredBuilderList.map((builder) => (
+                                <li key={builder.id}>
+                                  <Link
+                                    href={`/builder/${builder.slugUrl}`}
+                                    onClick={handleNavDropdownLinkClick}
+                                    className={`text-light text-decoration-none plus-jakarta-sans-semi-bold ${pathname === "/builder/" + builder.slugUrl
+                                      ? "header-link-active"
+                                      : ""
+                                      }`}
+                                    title={`${builder.builderName} projects`}
+                                  >
+                                    {builder.builderName.toLowerCase()}
+                                  </Link>
+                                </li>
+                              ))
+                            )}
                           </ul>
                         </div>
                         <div className="dropdown-footer-bar">
@@ -1305,6 +1339,43 @@ const isProjectTypeRoute =
                               Email us at{" "}
                               <span className="dropdown-footer-email">social@mypropertyfact.com</span>
                             </a>
+                            <form
+                              className="builder-dropdown-search-form"
+                              onSubmit={handleBuilderSearchSubmit}
+                              role="search"
+                            >
+                              <input
+                                ref={builderSearchInputRef}
+                                type="text"
+                                className="builder-dropdown-search-input"
+                                value={builderSearchQuery}
+                                onChange={(e) => setBuilderSearchQuery(e.target.value)}
+                                placeholder="Search builders..."
+                                aria-label="Search builders"
+                              />
+                              {builderSearchQuery ? (
+                                <button
+                                  type="button"
+                                  className="builder-dropdown-search-clear"
+                                  onClick={() => {
+                                    setBuilderSearchQuery("");
+                                    builderSearchInputRef.current?.focus();
+                                  }}
+                                  aria-label="Clear builder search"
+                                  title="Clear search"
+                                >
+                                  &times;
+                                </button>
+                              ) : null}
+                              <button
+                                type="submit"
+                                className="builder-dropdown-search-btn"
+                                aria-label="Search builders"
+                                title="Search builders"
+                              >
+                                <FontAwesomeIcon icon={faSearch} />
+                              </button>
+                            </form>
                           </div>
                         </div>
                       </>
