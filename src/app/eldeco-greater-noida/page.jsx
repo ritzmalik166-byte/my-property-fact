@@ -1,6 +1,5 @@
-import LandingPage from "@/eldeco-greater-noida/components/LandingPage";
+import LandingPage from "@/eld-g-noida/components/LandingPage";
 
-/** Main landing page — Google campaign ("home" in config/campaigns.js). */
 export default function EldecoGreaterNoidaPage() {
-  return <LandingPage campaignKey="home" />;
+  return <LandingPage />;
 }
