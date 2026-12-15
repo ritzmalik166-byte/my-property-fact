@@ -47,7 +47,7 @@ export default function About() {
               <button
                 type="button"
                 className={cx(pill.solid, "gap-2")}
-                onClick={() => openEnquiry("Download Brochure", "About - Download Brochure")}
+                onClick={() => openEnquiry("Download Brochure", "About - Download Brochure", { brochure: true })}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={assets.download} alt="" width={16} height={16} />

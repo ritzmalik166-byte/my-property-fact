@@ -9,10 +9,11 @@ import { cx } from "@/eld-g-noida/components/ui/primitives";
  * useEnquiryForm hook, which posts to the controller and redirects to the
  * thank-you page on success.
  *
- *  tone  "light" (white card / modal) or "dark" (forest-green panels)
+ *  tone      "light" (white card / modal) or "dark" (forest-green panels)
+ *  brochure  download the brochure PDF after a successful enquiry
  */
-export default function EnquiryForm({ source = "Enquiry Form", submitLabel = "Submit Enquiry", tone = "light", className = "" }) {
-  const { isSubmitting, error, fieldErrors, clearFieldError, handleSubmit } = useEnquiryForm();
+export default function EnquiryForm({ source = "Enquiry Form", submitLabel = "Submit Enquiry", tone = "light", className = "", brochure = false }) {
+  const { isSubmitting, error, fieldErrors, clearFieldError, handleSubmit } = useEnquiryForm({ brochure });
   const id = useId();
   const dark = tone === "dark";
 
@@ -102,6 +103,23 @@ export default function EnquiryForm({ source = "Enquiry Form", submitLabel = "Su
           className={fieldCls("email")}
         />
         {fieldErrors.email && <p className={errorCls}>{fieldErrors.email}</p>}
+      </div>
+
+      <div>
+        <label htmlFor={`${id}-message`} className="sr-only">
+          Message (optional)
+        </label>
+        <textarea
+          id={`${id}-message`}
+          name="message"
+          rows={2}
+          placeholder="Message (optional)"
+          maxLength={500}
+          aria-invalid={!!fieldErrors.message}
+          onChange={() => clearFieldError("message")}
+          className={cx(fieldCls("message"), "h-[76px] resize-none py-[10px]")}
+        />
+        {fieldErrors.message && <p className={errorCls}>{fieldErrors.message}</p>}
       </div>
 
       <div>

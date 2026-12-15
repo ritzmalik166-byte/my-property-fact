@@ -17,6 +17,12 @@ export const assets = {
   arrowBrown: `${ICON}/arrow-right-brown.svg`,
 };
 
+/** Brochure downloaded after a "Download Brochure" enquiry succeeds. */
+export const brochure = {
+  href: "/ref-pdf/Eldeco_New_Launch_Greater_Noida.pdf",
+  fileName: "Eldeco-New-Launch-Greater-Noida-Brochure.pdf",
+};
+
 export const site = {
   name: "Eldeco Greater Noida",
   landingPath: "/eldeco-greater-noida",
@@ -236,7 +242,6 @@ export const location = {
     sub: "Greater Noida, Uttar Pradesh",
     image: `${IMG}/location-map.png`,
     alt: "Google Maps view of the Eldeco new launch in Greater Noida",
-    href: "https://www.google.com/maps/search/?api=1&query=Eldeco+Greater+Noida",
   },
 };
 
