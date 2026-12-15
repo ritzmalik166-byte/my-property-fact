@@ -57,28 +57,35 @@ export default function Location() {
           data-reveal
           className="flex flex-col gap-4 rounded-[24px] border border-[#d6eae2] bg-white p-4 shadow-[0_1px_2px_rgba(0,0,0,0.05)] sm:p-6"
         >
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex min-w-0 flex-col">
-              <h3 className="font-['SG_Outfit'] text-[18px] font-medium leading-[26px] text-black sm:text-[20px] sm:leading-[28px]">{map.title}</h3>
-              <p className="text-[13px] font-medium leading-[18px] tracking-[0.4px] text-[#00000080]">{map.sub}</p>
-            </div>
-            <button
-              type="button"
-              onClick={() => openEnquiry("Get the Exact Location", "Location - Open in Maps")}
-              className="inline-flex shrink-0 items-center gap-[6px] rounded-full border border-[#d6eae280] bg-[#d6eae2] px-4 py-2 text-[13px] font-medium leading-[18px] tracking-[0.4px] text-[#0b4d36] transition-colors duration-300 hover:bg-[#c5e2d6]"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={assets.map} alt="" width={16} height={16} />
-              Open in Maps
-            </button>
+          <div className="flex min-w-0 flex-col">
+            <h3 className="font-['SG_Outfit'] text-[18px] font-medium leading-[26px] text-black sm:text-[20px] sm:leading-[28px]">{map.title}</h3>
+            <p className="text-[13px] font-medium leading-[18px] tracking-[0.4px] text-[#00000080]">{map.sub}</p>
           </div>
+
+          {/* Blurred map preview — the exact location is shared after an enquiry. */}
           <button
             type="button"
-            onClick={() => openEnquiry("Get the Exact Location", "Location - Map")}
-            aria-label="Enquire for the exact project location"
-            className="relative block w-full h-[320px] overflow-hidden sm:h-[420px] lg:h-auto lg:flex-1"
+            onClick={() => openEnquiry("Get the Exact Location", "Location - Open in Map")}
+            aria-label="Open in Map — enquire for the exact project location"
+            className="group relative block h-[320px] w-full overflow-hidden rounded-[8px] sm:h-[420px] lg:h-auto lg:flex-1"
           >
-            <Image src={map.image} alt={map.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" style={{ objectPosition: "50% 48%" }} />
+            <Image
+              src={map.image}
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              className="scale-110 object-cover blur-[6px]"
+              style={{ objectPosition: "50% 48%" }}
+            />
+            <span aria-hidden="true" className="absolute inset-0 bg-[#f8fffe4d]" />
+            <span className="absolute inset-0 grid place-items-center p-4">
+              <span className="inline-flex items-center gap-2 rounded-[8px] bg-[#147b58] px-5 py-3 text-[15px] font-medium leading-[20px] tracking-[0.2px] text-white shadow-[0_10px_30px_-8px_rgba(5,56,26,0.55)] transition-colors duration-300 group-hover:bg-[#0b4d36]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={assets.map} alt="" width={18} height={18} className="brightness-0 invert" />
+                Open in Map
+              </span>
+            </span>
           </button>
         </div>
       </Container>

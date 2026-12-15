@@ -15,6 +15,8 @@ const description =
   "A new address of elevated living by Eldeco Group, unveiling soon in Greater Noida. Inspired by the 5 elements: spacious 3 & 4 BR homes in 7 standalone towers across 7.5 acres, all corner residences, 4 residences per floor and 4.42 acres of greens. Starting ₹1.89 Cr*.";
 
 export const metadata = {
+  /** Not for search engines — keeps this page (and everything under it) out of Google. */
+  robots: { index: false, follow: false, googleBot: { index: false, follow: false } },
   title,
   description,
   keywords: [

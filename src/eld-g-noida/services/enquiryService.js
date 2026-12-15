@@ -21,7 +21,6 @@ export function readEnquiryForm(form) {
     message: get("message"),
     source: get("source"),
     website: get("website"),
-    consent: data.get("consent") === "on",
   };
 }
 

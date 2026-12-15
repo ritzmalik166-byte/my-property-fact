@@ -16,7 +16,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#0b4d36] pb-[30px] pt-[45px]">
+    <footer className="bg-[#0b4d36] pb-[88px] pt-[45px]">
       <Container className="flex flex-col gap-8">
         <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
           <a href="#top" aria-label="Eldeco Greater Noida — back to top" className="rounded-[16px] bg-white px-4 py-[18px] lg:pl-[18px]">
