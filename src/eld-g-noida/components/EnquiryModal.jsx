@@ -138,13 +138,12 @@ export default function EnquiryModal() {
           </h2>
           <p className="mb-6 mt-2 text-[14px] leading-[22px] text-[#1d1c16b3]">
             {brochure
-              ? "Share your details and the brochure will download instantly. Our property expert will also call you back with prices and offers."
+              ? "Share your details and our property expert will call you back with the brochure, prices and offers."
               : "Share your details and our property expert will call you back with prices, floor plans and offers."}
           </p>
           <EnquiryForm
             source={source || title || "Popup"}
-            submitLabel={brochure ? "Download Brochure" : "Get a Call Back"}
-            brochure={brochure}
+            submitLabel={brochure ? "Request Brochure" : "Get a Call Back"}
           />
         </div>
       </div>

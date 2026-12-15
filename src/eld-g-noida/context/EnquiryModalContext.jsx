@@ -15,7 +15,7 @@ export function EnquiryModalProvider({ children, campaignKey = "home" }) {
 
   /**
    * `title` is the modal heading; `source` tells the CRM which button opened it.
-   * `{ brochure: true }` downloads the brochure PDF once the enquiry succeeds.
+   * `{ brochure: true }` only changes the modal copy for brochure requests (no file is downloaded).
    */
   const openEnquiry = useCallback((title = "Enquire Now", source = title, { brochure = false } = {}) => {
     setState({ open: true, title, source, brochure });
