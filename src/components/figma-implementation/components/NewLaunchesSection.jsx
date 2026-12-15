@@ -1,10 +1,12 @@
 'use client';
 
+import { useRef } from 'react';
 import Split from './MpfSplit';
 import PropertyCard from './PropertyCard';
+import MpfScrollNav from './MpfScrollNav';
 import { NEW_LAUNCHES, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateSectionCards } from '../animations/scrollAnimations';
+import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function NewLaunchesSection({
@@ -14,8 +16,11 @@ export default function NewLaunchesSection({
   onToggleCompare,
   onViewDetails,
 }) {
+  const scrollRef = useRef(null);
+
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
+    animateSectionHeader(el);
     animateSectionCards(el, '.mpf-anim-card', 0.08);
   }, []);
 
@@ -43,22 +48,24 @@ export default function NewLaunchesSection({
             </span>
           </a>
         </div>
-
-        <div className="mpf-cards-scroll-row">
-          {NEW_LAUNCHES.map((property) => (
-            <PropertyCard
-              key={property.id}
-              property={property}
-              variant="horizontal"
-              isSaved={savedIds.includes(property.id)}
-              isCompared={comparedIds.includes(property.id)}
-              onToggleSave={onToggleSave}
-              onToggleCompare={onToggleCompare}
-              onViewDetails={onViewDetails}
-            />
-          ))}
-        </div>
       </div>
+
+      <div ref={scrollRef} className="mpf-cards-scroll-row">
+        {NEW_LAUNCHES.map((property) => (
+          <PropertyCard
+            key={property.id}
+            property={property}
+            variant="horizontal"
+            isSaved={savedIds.includes(property.id)}
+            isCompared={comparedIds.includes(property.id)}
+            onToggleSave={onToggleSave}
+            onToggleCompare={onToggleCompare}
+            onViewDetails={onViewDetails}
+          />
+        ))}
+      </div>
+
+      <MpfScrollNav scrollRef={scrollRef} step={560} label="New Property Launches" />
     </section>
   );
 }

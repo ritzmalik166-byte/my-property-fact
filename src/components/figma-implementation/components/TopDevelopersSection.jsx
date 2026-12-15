@@ -1,19 +1,40 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import Split from './MpfSplit';
 import { DEVELOPER_HEXES } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateDeveloperHoneycomb } from '../animations/scrollAnimations';
+import { animateDeveloperHoneycomb, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
-function HexColumn({ items, middle = false }) {
+function HexWing({ items, side }) {
+  const rows = [0, 1, 2].map((r) =>
+    items
+      .filter((x) => x.row === r)
+      .sort((a, b) => a.col - b.col)
+  );
+
   return (
-    <div className={`mpf-hex-col ${middle ? 'mpf-hex-col--middle' : ''}`}>
-      {items.map((item) => (
-        <div key={item.name + item.row + item.col} className="mpf-hex-wrap">
-          <div className="mpf-hex-item" title={item.name}>
-            <img src={item.image} alt={item.name} />
-          </div>
+    <div
+      className={`mpf-hex-wing mpf-hex-wing--${side}`}
+      aria-label={side === 'left' ? 'Featured developer partners' : 'Additional developer partners'}
+    >
+      {rows.map((rowItems, rIdx) => (
+        <div
+          key={`${side}-row-${rIdx}`}
+          className={`mpf-hex-row ${rIdx === 1 ? `mpf-hex-row--stagger-${side}` : ''}`}
+        >
+          {rowItems.map((item) => (
+            <motion.div
+              key={item.name + item.row + item.col}
+              className="mpf-hex-item"
+              title={item.name}
+              whileHover={{ y: -5, scale: 1.06 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 24 }}
+            >
+              <img src={item.image} alt={item.name} />
+            </motion.div>
+          ))}
         </div>
       ))}
     </div>
@@ -23,11 +44,9 @@ function HexColumn({ items, middle = false }) {
 export default function TopDevelopersSection() {
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
+    animateSectionHeader(el);
     animateDeveloperHoneycomb(el);
   }, []);
-
-  const leftCols = [0, 1, 2].map((col) => DEVELOPER_HEXES.left.filter((x) => x.col === col));
-  const rightCols = [0, 1, 2].map((col) => DEVELOPER_HEXES.right.filter((x) => x.col === col));
 
   return (
     <section ref={sectionRef} className="mpf-developers" id="top-developers">
@@ -45,23 +64,27 @@ export default function TopDevelopersSection() {
         </div>
 
         <div className="mpf-honeycomb-stage">
-          <div className="mpf-hex-wing" aria-label="Featured developer partners">
-            {leftCols.map((colItems, idx) => (
-              <HexColumn key={`left-${idx}`} items={colItems} middle={idx === 1} />
-            ))}
-          </div>
+          <HexWing items={DEVELOPER_HEXES.left} side="left" />
 
           <div className="mpf-hex-center-wrap">
-            <div className="mpf-hex-center">
-              <img src={DEVELOPER_HEXES.center.logo} alt={DEVELOPER_HEXES.center.name} />
-            </div>
+            <motion.div
+              className="mpf-hex-center"
+              whileHover={{ scale: 1.04, rotate: 1.5 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+            >
+              <img
+                src={DEVELOPER_HEXES.center.hexBg}
+                alt=""
+                aria-hidden="true"
+                className="mpf-hex-center-bg"
+              />
+              <div className="mpf-hex-center-crest">
+                <img src={DEVELOPER_HEXES.center.logo} alt={DEVELOPER_HEXES.center.name} />
+              </div>
+            </motion.div>
           </div>
 
-          <div className="mpf-hex-wing" aria-label="Additional developer partners">
-            {rightCols.map((colItems, idx) => (
-              <HexColumn key={`right-${idx}`} items={colItems} middle={idx === 1} />
-            ))}
-          </div>
+          <HexWing items={DEVELOPER_HEXES.right} side="right" />
         </div>
       </div>
     </section>

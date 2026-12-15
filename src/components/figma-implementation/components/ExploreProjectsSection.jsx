@@ -1,11 +1,13 @@
 'use client';
 
+import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import Split from './MpfSplit';
 import PropertyCard from './PropertyCard';
+import MpfScrollNav from './MpfScrollNav';
 import { EXPLORE_PROJECTS, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateSectionCards } from '../animations/scrollAnimations';
+import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
 const FILTER_TABS = ['All', 'Residential', 'Commercial'];
@@ -21,8 +23,11 @@ export default function ExploreProjectsSection({
   onToggleCompare,
   onViewDetails,
 }) {
+  const scrollRef = useRef(null);
+
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
+    animateSectionHeader(el);
     animateSectionCards(el, '.mpf-anim-card', 0.08);
   }, [activeCategory, searchQuery]);
 
@@ -112,22 +117,24 @@ export default function ExploreProjectsSection({
             </span>
           </a>
         </div>
-
-        <div className="mpf-cards-grid-4">
-          {visibleProjects.slice(0, 4).map((property) => (
-            <PropertyCard
-              key={property.id}
-              property={property}
-              variant="vertical"
-              isSaved={savedIds.includes(property.id)}
-              isCompared={comparedIds.includes(property.id)}
-              onToggleSave={onToggleSave}
-              onToggleCompare={onToggleCompare}
-              onViewDetails={onViewDetails}
-            />
-          ))}
-        </div>
       </div>
+
+      <div ref={scrollRef} className="mpf-explore-scroll-row">
+        {visibleProjects.map((property) => (
+          <PropertyCard
+            key={property.id}
+            property={property}
+            variant="vertical"
+            isSaved={savedIds.includes(property.id)}
+            isCompared={comparedIds.includes(property.id)}
+            onToggleSave={onToggleSave}
+            onToggleCompare={onToggleCompare}
+            onViewDetails={onViewDetails}
+          />
+        ))}
+      </div>
+
+      <MpfScrollNav scrollRef={scrollRef} step={340} label="Premier Projects" />
     </section>
   );
 }

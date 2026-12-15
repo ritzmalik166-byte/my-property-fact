@@ -1,10 +1,12 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import Split from './MpfSplit';
+import MpfScrollNav from './MpfScrollNav';
 import { SOCIAL_FEEDS, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateSectionCards } from '../animations/scrollAnimations';
+import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
 const SOCIAL_TABS = [
@@ -15,9 +17,11 @@ const SOCIAL_TABS = [
 
 export default function SocialFeedSection({ onOpenVideo }) {
   const [platformFilter, setPlatformFilter] = useState('all');
+  const scrollRef = useRef(null);
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
+    animateSectionHeader(el);
     animateSectionCards(el, '.mpf-social-card', 0.06);
   }, [platformFilter]);
 
@@ -44,49 +48,70 @@ export default function SocialFeedSection({ onOpenVideo }) {
 
           <div className="mpf-social-links">
             <a
-              href="https://www.instagram.com/mypropertyfact/"
+              href="https://www.instagram.com/my.property.fact/"
               target="_blank"
               rel="noreferrer"
               className="mpf-social-handle-btn"
             >
-              <img src={asset('2a8d5ffadfe8c98c.svg')} alt="" width={18} height={18} />
+              <span className="mpf-social-brand-box mpf-social-brand-box--ig" aria-hidden="true">
+                <img src={asset('2a8d5ffadfe8c98c.svg')} alt="" width={14} height={14} />
+              </span>
               <span>@mypropertyfact</span>
             </a>
             <a
-              href="https://www.youtube.com/@mypropertyfact"
+              href="https://www.youtube.com/@my.propertyfact/"
               target="_blank"
               rel="noreferrer"
               className="mpf-social-handle-btn"
             >
-              <img src={asset('d13f653d8c9d2e68.svg')} alt="" width={18} height={18} />
+              <span className="mpf-social-brand-box mpf-social-brand-box--yt" aria-hidden="true">
+                <img src={asset('d13f653d8c9d2e68.svg')} alt="" width={14} height={14} />
+              </span>
               <span>@mypropertyfact</span>
             </a>
           </div>
         </div>
 
         <div className="mpf-social-filters" role="tablist" aria-label="Social Media Formats">
-          {SOCIAL_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              role="tab"
-              aria-selected={platformFilter === tab.id}
-              className={`mpf-pill-tab ${
-                platformFilter === tab.id ? 'mpf-pill-tab--active' : ''
-              }`}
-              onClick={() => setPlatformFilter(tab.id)}
-            >
-              {tab.label}
-            </button>
-          ))}
+          {SOCIAL_TABS.map((tab) => {
+            const isActive = platformFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`mpf-pill-tab ${isActive ? 'mpf-pill-tab--active' : ''}`}
+                onClick={() => setPlatformFilter(tab.id)}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="mpf-social-filter-bg"
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      borderRadius: 999,
+                      background: '#12382c',
+                      zIndex: 0,
+                    }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                  />
+                )}
+                <span style={{ position: 'relative', zIndex: 1 }}>{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
 
-        <div className="mpf-social-grid">
+        <div ref={scrollRef} className="mpf-social-grid mpf-mobile-hscroll">
           {items.map((item) => (
-            <button
+            <motion.button
               key={item.id}
               type="button"
               className="mpf-social-card"
+              whileHover={{ y: -6 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ type: 'spring', stiffness: 340, damping: 25 }}
               onClick={() =>
                 onOpenVideo?.({
                   ...item,
@@ -122,7 +147,9 @@ export default function SocialFeedSection({ onOpenVideo }) {
               </div>
 
               <span className="mpf-play-orb" aria-hidden="true">
-                <img src={asset('7c14038694649835.svg')} alt="" width={14} height={14} />
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5.5 3.5L16.5 10L5.5 16.5V3.5Z" fill="currentColor" />
+                </svg>
               </span>
 
               <div className="mpf-social-footer">
@@ -132,10 +159,18 @@ export default function SocialFeedSection({ onOpenVideo }) {
                   <span>{item.views}</span>
                 </div>
               </div>
-            </button>
+            </motion.button>
           ))}
         </div>
       </div>
+
+      <MpfScrollNav
+        scrollRef={scrollRef}
+        step={260}
+        label="Social feeds"
+        mobileOnly
+        watchKey={platformFilter}
+      />
     </section>
   );
 }

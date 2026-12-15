@@ -1,13 +1,17 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import Split from './MpfSplit';
 import { asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { animateBannerParallax, animateSectionCards } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function VerifiedPropertySection({ onViewVerified }) {
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
+    animateBannerParallax(el, '.mpf-verified-bg');
+    animateSectionCards(el, '.mpf-verified-head, .mpf-verified-btn', 0.1);
   }, []);
 
   return (

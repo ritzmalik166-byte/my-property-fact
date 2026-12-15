@@ -3,13 +3,15 @@
 import Split from './MpfSplit';
 import { TESTIMONIALS, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateSectionCards } from '../animations/scrollAnimations';
+import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function TestimonialsSection() {
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
+    animateSectionHeader(el);
     animateSectionCards(el, '.mpf-testimonial-col', 0.08);
+    animateSectionCards(el, '.mpf-rating-summary', 0.05);
   }, []);
 
   return (
@@ -34,8 +36,8 @@ export default function TestimonialsSection() {
                   key={i}
                   src={asset('b5f10c662fb7e539.svg')}
                   alt=""
-                  width={20}
-                  height={20}
+                  width={22}
+                  height={22}
                 />
               ))}
             </div>
@@ -44,9 +46,22 @@ export default function TestimonialsSection() {
 
           {TESTIMONIALS.map((item) => (
             <article key={item.name} className="mpf-testimonial-col">
+              <img
+                src={asset('8ada0da5cf4f3e30.svg')}
+                alt=""
+                aria-hidden="true"
+                className="mpf-testimonial-divider"
+              />
               <p className="mpf-testimonial-quote">{item.quote}</p>
               <div className="mpf-testimonial-author">
-                <img src={item.avatarDot} alt="" width={34} height={34} />
+                <span
+                  className="mpf-testimonial-avatar"
+                  style={{ backgroundColor: item.avatarColor || '#12382c' }}
+                  title={item.email || item.name}
+                  aria-hidden="true"
+                >
+                  {(item.email || item.name).trim().charAt(0).toUpperCase()}
+                </span>
                 <div>
                   <div className="mpf-testimonial-author-name">{item.name}</div>
                   <div className="mpf-testimonial-author-proj">{item.project}</div>

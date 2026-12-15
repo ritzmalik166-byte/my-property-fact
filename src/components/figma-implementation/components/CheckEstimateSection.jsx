@@ -2,8 +2,10 @@
 
 import { useState } from 'react';
 import Split from './MpfSplit';
+import MpfSelect from './MpfSelect';
 import { ESTIMATE_POPULAR_CHIPS, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { animateBannerParallax, animateSectionCards } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function CheckEstimateSection({ onBookAdvisory }) {
@@ -14,6 +16,8 @@ export default function CheckEstimateSection({ onBookAdvisory }) {
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
+    animateBannerParallax(el, '.mpf-estimate-bg');
+    animateSectionCards(el, '.mpf-estimate-head, .mpf-estimate-bar, .mpf-estimate-popular', 0.08);
   }, []);
 
   const handleChipClick = (chip) => {
@@ -44,13 +48,14 @@ export default function CheckEstimateSection({ onBookAdvisory }) {
 
   return (
     <section ref={sectionRef} className="mpf-estimate" id="check-estimate">
-      <img
-        src={asset('83c6d719d645da71.png')}
-        alt=""
-        aria-hidden="true"
-        className="mpf-estimate-bg"
-      />
-      <div className="mpf-estimate-scrim" aria-hidden="true" />
+      <div className="mpf-estimate-bg-wrap" aria-hidden="true">
+        <img
+          src={asset('83c6d719d645da71.png')}
+          alt=""
+          className="mpf-estimate-bg"
+        />
+        <div className="mpf-estimate-scrim" />
+      </div>
 
       <div className="mpf-container">
         <div className="mpf-estimate-inner">
@@ -87,17 +92,18 @@ export default function CheckEstimateSection({ onBookAdvisory }) {
               />
             </div>
 
-            <select
-              className="mpf-estimate-type-select"
-              aria-label="Property valuation type"
+            <MpfSelect
+              ariaLabel="Property valuation type"
+              variant="inline"
               value={propType}
-              onChange={(e) => setPropType(e.target.value)}
-            >
-              <option value="All Types">All Types</option>
-              <option value="Residential">Residential</option>
-              <option value="Commercial">Commercial</option>
-              <option value="Plots">Plots / SCO</option>
-            </select>
+              options={[
+                { value: 'All Types', label: 'All Types' },
+                { value: 'Residential', label: 'Residential' },
+                { value: 'Commercial', label: 'Commercial' },
+                { value: 'Plots', label: 'Plots / SCO' },
+              ]}
+              onChange={setPropType}
+            />
 
             <button type="submit" className="mpf-estimate-submit">
               <span>Check Price</span>
@@ -109,19 +115,21 @@ export default function CheckEstimateSection({ onBookAdvisory }) {
 
           <div className="mpf-estimate-popular">
             <span className="mpf-estimate-popular-label">Popular:</span>
-            {ESTIMATE_POPULAR_CHIPS.map((chip) => {
-              const isActive = selectedChip.label === chip.label;
-              return (
-                <button
-                  key={chip.label}
-                  type="button"
-                  className={`mpf-estimate-chip ${isActive ? 'mpf-estimate-chip--active' : ''}`}
-                  onClick={() => handleChipClick(chip)}
-                >
-                  {chip.label}
-                </button>
-              );
-            })}
+            <div className="mpf-estimate-popular-chips">
+              {ESTIMATE_POPULAR_CHIPS.map((chip) => {
+                const isActive = selectedChip.label === chip.label;
+                return (
+                  <button
+                    key={chip.label}
+                    type="button"
+                    className={`mpf-estimate-chip ${isActive ? 'mpf-estimate-chip--active' : ''}`}
+                    onClick={() => handleChipClick(chip)}
+                  >
+                    {chip.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {showEstimateResult && (

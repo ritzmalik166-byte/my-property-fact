@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { FOOTER_COMPANY_LINKS, FOOTER_RESOURCE_LINKS, asset } from '../data/mpfData';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { animateSectionCards } from '../animations/scrollAnimations';
 
 function FooterLink({ item }) {
   return item.href.startsWith('#') ? (
@@ -12,8 +14,12 @@ function FooterLink({ item }) {
 }
 
 export default function FooterSection() {
+  const sectionRef = useScrollAnimation((el) => {
+    animateSectionCards(el, '.mpf-footer-anim', 0.08);
+  }, []);
+
   return (
-    <footer className="mpf-footer" id="mpf-footer">
+    <footer ref={sectionRef} className="mpf-footer" id="mpf-footer">
       <img
         src={asset('870cd592cceca6e0.png')}
         alt=""
@@ -24,41 +30,43 @@ export default function FooterSection() {
 
       <div className="mpf-container mpf-footer-inner">
         <div className="mpf-footer-grid">
-          <div>
-            <img
-              src={asset('d5856b2503334d00.png')}
-              alt="My Property Fact"
-              width={109}
-              height={86}
-              style={{ objectFit: 'contain' }}
-            />
-            <p className="mpf-footer-desc">
-              My Property Fact is your trusted platform for discovering the perfect real estate opportunities across India. We bring together verified properties, transparent data, smart tools to help you make informed decisions whether you&apos;re buying or investing.
-            </p>
+          <div className="mpf-footer-col-left">
+            <div className="mpf-footer-area-brand mpf-footer-anim">
+              <img
+                src={asset('d5856b2503334d00.png')}
+                alt="My Property Fact"
+                width={109}
+                height={86}
+                style={{ objectFit: 'contain' }}
+              />
+              <p className="mpf-footer-desc">
+                My Property Fact is your trusted platform for discovering the perfect real estate opportunities across India. We bring together verified properties, transparent data, smart tools to help you make informed decisions whether you&apos;re buying or investing.
+              </p>
 
-            <a
-              href="https://www.google.com/search?q=mypropertyfact"
-              target="_blank"
-              rel="noreferrer"
-              className="mpf-google-source-btn"
-            >
-              <span>Add as a preferred source on Google</span>
-              <span
-                style={{
-                  width: 30,
-                  height: 30,
-                  borderRadius: 999,
-                  background: '#ffffff',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
+              <a
+                href="https://www.google.com/search?q=mypropertyfact"
+                target="_blank"
+                rel="noreferrer"
+                className="mpf-google-source-btn"
               >
-                <img src={asset('9b3a11817d28f9a1.svg')} alt="" width={15} height={15} />
-              </span>
-            </a>
+                <span>Add as a preferred source on Google</span>
+                <span
+                  style={{
+                    width: 30,
+                    height: 30,
+                    borderRadius: 999,
+                    background: '#ffffff',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <img src={asset('9b3a11817d28f9a1.svg')} alt="" width={15} height={15} />
+                </span>
+              </a>
+            </div>
 
-            <div>
+            <div className="mpf-footer-area-follow mpf-footer-anim">
               <div className="mpf-follow-label">FOLLOW US</div>
               <div className="mpf-social-circles">
                 <a
@@ -101,17 +109,19 @@ export default function FooterSection() {
             </div>
           </div>
 
-          <div>
-            <h3 className="mpf-footer-col-title">Company</h3>
-            <ul className="mpf-footer-links">
-              {FOOTER_COMPANY_LINKS.map((item) => (
-                <li key={item.label}>
-                  <FooterLink item={item} />
-                </li>
-              ))}
-            </ul>
+          <div className="mpf-footer-col-company">
+            <div className="mpf-footer-area-company mpf-footer-anim">
+              <h3 className="mpf-footer-col-title">Company</h3>
+              <ul className="mpf-footer-links">
+                {FOOTER_COMPANY_LINKS.map((item) => (
+                  <li key={item.label}>
+                    <FooterLink item={item} />
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-            <div className="mpf-footer-connect">
+            <div className="mpf-footer-connect mpf-footer-area-connect mpf-footer-anim">
               <h3 className="mpf-footer-col-title">Connect Us</h3>
               <a href="mailto:social@mypropertyfact.com" className="mpf-connect-row">
                 <span className="mpf-connect-icon">
@@ -128,7 +138,7 @@ export default function FooterSection() {
             </div>
           </div>
 
-          <div>
+          <div className="mpf-footer-area-resources mpf-footer-anim">
             <h3 className="mpf-footer-col-title">Resources</h3>
             <ul className="mpf-footer-links">
               {FOOTER_RESOURCE_LINKS.map((item) => (
@@ -139,7 +149,7 @@ export default function FooterSection() {
             </ul>
           </div>
 
-          <div className="mpf-address-card">
+          <div className="mpf-address-card mpf-footer-area-address mpf-footer-anim">
             <div className="mpf-address-head">
               <div
                 style={{

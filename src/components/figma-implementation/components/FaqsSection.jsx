@@ -3,9 +3,10 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Split from './MpfSplit';
-import { FAQ_TOPICS, FAQS } from '../data/mpfData';
+import { FAQ_TOPICS, FAQS, asset } from '../data/mpfData';
 import { MpfAccordionBody } from './MpfMotion';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { animateSectionCards, animateSectionHeader, animateRowsStagger } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function FaqsSection() {
@@ -14,6 +15,9 @@ export default function FaqsSection() {
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
+    animateSectionHeader(el);
+    animateSectionCards(el, '.mpf-faq-advisory-card', 0.1);
+    animateRowsStagger(el, '.mpf-faq-item');
   }, []);
 
   const visibleFaqs =
@@ -75,7 +79,12 @@ export default function FaqsSection() {
                       className={`mpf-faq-toggle ${isOpen ? 'mpf-faq-toggle--open' : ''}`}
                       aria-hidden="true"
                     >
-                      +
+                      <img
+                        src={asset(isOpen ? '7fafebf1d9956d68.svg' : '1edafb70dde30278.svg')}
+                        alt=""
+                        width={16}
+                        height={16}
+                      />
                     </span>
                   </button>
 

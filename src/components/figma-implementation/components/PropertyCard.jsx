@@ -1,6 +1,6 @@
 'use client';
 
-import { Heart } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { asset } from '../data/mpfData';
 
 export default function PropertyCard({
@@ -15,50 +15,61 @@ export default function PropertyCard({
   const isHorizontal = variant === 'horizontal';
 
   return (
-    <article
+    <motion.article
       className={`mpf-prop-card mpf-anim-card ${
         isHorizontal ? 'mpf-prop-card--horizontal' : ''
       }`}
+      whileHover={{ y: -6 }}
+      transition={{ type: 'spring', stiffness: 340, damping: 25 }}
     >
       <div className="mpf-prop-media">
         <img src={property.image} alt={property.title} />
 
         <div className="mpf-prop-badge">
-          <span className="mpf-prop-badge-star" aria-hidden="true">
-            ★
-          </span>
+          <img
+            src={asset('f803ad1000f98e4d.svg')}
+            alt=""
+            width={12}
+            height={12}
+          />
           <span>{property.badge}</span>
         </div>
 
         <div className="mpf-prop-floating-btns">
-          <button
+          <motion.button
             type="button"
             className={`mpf-card-icon-btn ${isCompared ? 'mpf-card-icon-btn--active' : ''}`}
             aria-label={`Compare ${property.title}`}
             title="Compare property"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.92 }}
             onClick={() => onToggleCompare?.(property)}
           >
             <img
-              src={asset('f803ad1000f98e4d.svg')}
+              src={asset('2614e438e57fb42b.svg')}
               alt=""
-              width={14}
-              height={14}
+              width={16}
+              height={16}
               style={{ filter: isCompared ? 'brightness(0) invert(1)' : 'none' }}
             />
-          </button>
-          <button
+          </motion.button>
+          <motion.button
             type="button"
             className={`mpf-card-icon-btn ${isSaved ? 'mpf-card-icon-btn--active' : ''}`}
             aria-label={`Save ${property.title}`}
             title="Shortlist property"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.92 }}
             onClick={() => onToggleSave?.(property)}
           >
-            <Heart
-              size={14}
-              fill={isSaved ? 'currentColor' : 'none'}
-              strokeWidth={2}
+            <img
+              src={asset('183155249a8c7a88.svg')}
+              alt=""
+              width={16}
+              height={16}
+              style={{ filter: isSaved ? 'brightness(0) invert(1)' : 'none' }}
             />
-          </button>
+          </motion.button>
         </div>
       </div>
 
@@ -70,11 +81,11 @@ export default function PropertyCard({
 
         <div className="mpf-prop-specs">
           <span className="mpf-prop-spec">
-            <img src={asset('183155249a8c7a88.svg')} alt="" width={14} height={14} />
+            <img src={asset('f43da23a3758a86d.svg')} alt="" width={14} height={14} />
             <span>{property.spec1}</span>
           </span>
           <span className="mpf-prop-spec">
-            <img src={asset('f43da23a3758a86d.svg')} alt="" width={14} height={14} />
+            <img src={asset('1d4ce4064024fe47.svg')} alt="" width={14} height={14} />
             <span>{property.spec2}</span>
           </span>
         </div>
@@ -85,20 +96,22 @@ export default function PropertyCard({
             <span>{property.priceSuffix}</span>
           </div>
           <div className="mpf-prop-rating">
-            <img src={asset('1d4ce4064024fe47.svg')} alt="" width={13} height={13} />
+            <img src={asset('fb85ee8cc664c5de.svg')} alt="" width={14} height={14} />
             <strong>{property.rating}</strong>
             <span>{property.ratingOut}</span>
           </div>
         </div>
 
-        <button
+        <motion.button
           type="button"
           className="mpf-card-cta-btn"
+          whileHover={{ scale: 1.015 }}
+          whileTap={{ scale: 0.985 }}
           onClick={() => onViewDetails?.(property)}
         >
           View Property Details
-        </button>
+        </motion.button>
       </div>
-    </article>
+    </motion.article>
   );
 }

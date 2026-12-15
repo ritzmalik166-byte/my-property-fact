@@ -1,14 +1,19 @@
 'use client';
 
+import { useRef } from 'react';
 import Split from './MpfSplit';
+import MpfScrollNav from './MpfScrollNav';
 import { CATEGORIES, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateSectionCards } from '../animations/scrollAnimations';
+import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function CategoriesSection({ onSelectCategory }) {
+  const scrollRef = useRef(null);
+
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
+    animateSectionHeader(el);
     animateSectionCards(el, '.mpf-category-card', 0.08);
   }, []);
 
@@ -35,7 +40,7 @@ export default function CategoriesSection({ onSelectCategory }) {
           </div>
         </div>
 
-        <div className="mpf-categories-grid">
+        <div ref={scrollRef} className="mpf-categories-grid mpf-mobile-hscroll">
           {CATEGORIES.map((cat) => (
             <button
               key={cat.id}
@@ -60,6 +65,8 @@ export default function CategoriesSection({ onSelectCategory }) {
           ))}
         </div>
       </div>
+
+      <MpfScrollNav scrollRef={scrollRef} step={300} label="Property categories" mobileOnly />
     </section>
   );
 }

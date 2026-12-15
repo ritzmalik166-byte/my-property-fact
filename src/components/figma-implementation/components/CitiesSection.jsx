@@ -1,14 +1,19 @@
 'use client';
 
+import { useRef } from 'react';
 import Split from './MpfSplit';
+import MpfScrollNav from './MpfScrollNav';
 import { CITIES, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateSectionCards } from '../animations/scrollAnimations';
+import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function CitiesSection({ onSelectCity }) {
+  const scrollRef = useRef(null);
+
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
+    animateSectionHeader(el);
     animateSectionCards(el, '.mpf-city-card', 0.055);
   }, []);
 
@@ -39,7 +44,7 @@ export default function CitiesSection({ onSelectCity }) {
           </a>
         </div>
 
-        <div className="mpf-cities-grid">
+        <div ref={scrollRef} className="mpf-cities-grid mpf-mobile-hscroll">
           {CITIES.map((city) => (
             <button
               key={city.name}
@@ -62,6 +67,8 @@ export default function CitiesSection({ onSelectCity }) {
           ))}
         </div>
       </div>
+
+      <MpfScrollNav scrollRef={scrollRef} step={290} label="Cities" mobileOnly />
     </section>
   );
 }

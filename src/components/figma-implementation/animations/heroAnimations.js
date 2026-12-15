@@ -6,58 +6,94 @@ export function runHeroAnimations(container) {
   const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
   tl.from('.mpf-hero-bg-img', {
-    scale: 1.07,
-    duration: 1.35,
+    scale: 1.1,
+    duration: 1.45,
     ease: 'power2.out',
     clearProps: 'transform',
   })
     .from(
       '.mpf-navbar',
       {
-        y: -22,
+        y: -26,
         opacity: 0,
-        duration: 0.7,
+        duration: 0.72,
         clearProps: 'transform,opacity',
       },
-      0.1
+      0.08
+    )
+    .from(
+      '.mpf-nav-link, .mpf-nav-actions > button',
+      {
+        y: -12,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.04,
+        clearProps: 'transform,opacity',
+      },
+      0.22
     )
     .from(
       '.mpf-hero-search-card',
       {
-        y: 34,
+        y: 44,
+        scale: 0.97,
         opacity: 0,
-        duration: 0.8,
+        duration: 0.85,
+        ease: 'power3.out',
         clearProps: 'transform,opacity',
       },
-      0.24
+      0.22
     )
     .from(
       '.mpf-hero-stagger',
       {
-        y: 14,
+        y: 16,
         opacity: 0,
-        duration: 0.45,
-        stagger: 0.055,
+        duration: 0.5,
+        stagger: 0.07,
         clearProps: 'transform,opacity',
       },
-      0.42
+      0.38
+    )
+    .from(
+      '.mpf-hero-filters-row > *',
+      {
+        y: 14,
+        opacity: 0,
+        duration: 0.42,
+        stagger: 0.045,
+        clearProps: 'transform,opacity',
+      },
+      0.46
     )
     .from(
       '.mpf-hero-chatbot',
       {
-        scale: 0.78,
-        y: 18,
+        scale: 0.68,
+        y: 24,
+        rotation: -8,
         opacity: 0,
-        duration: 0.65,
-        ease: 'back.out(1.6)',
+        duration: 0.7,
+        ease: 'back.out(1.7)',
         clearProps: 'transform,opacity',
       },
-      0.6
+      0.56
     );
 
-  // Subtle ambient background scroll parallax
+  // Subtle ambient float on chatbot badge
+  gsap.to('.mpf-hero-chatbot', {
+    y: -6,
+    duration: 2.4,
+    repeat: -1,
+    yoyo: true,
+    ease: 'sine.inOut',
+    delay: 1.3,
+  });
+
+  // Scroll-linked parallax on hero backdrop
   gsap.to('.mpf-hero-bg-img', {
-    yPercent: 10,
+    yPercent: 12,
+    scale: 1.04,
     ease: 'none',
     scrollTrigger: {
       trigger: container,

@@ -8,6 +8,9 @@ import { NAV_LINKS, asset } from '../data/mpfData';
 
 export default function Navbar({ onPostProperty, onOpenContact, onOpenProfile, savedCount = 0 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeLabel, setActiveLabel] = useState(
+    () => NAV_LINKS.find((item) => item.active)?.label || 'Home'
+  );
 
   return (
     <header className="mpf-navbar-wrap">
@@ -20,13 +23,24 @@ export default function Navbar({ onPostProperty, onOpenContact, onOpenProfile, s
           <nav className="mpf-nav-pill" aria-label="Primary Navigation">
             {NAV_LINKS.map((item) => {
               const isExternalOrHash = item.href.startsWith('#');
-              const cls = `mpf-nav-link ${item.active ? 'mpf-nav-link--active' : ''}`;
+              const isActive = activeLabel === item.label;
+              const cls = `mpf-nav-link ${isActive ? 'mpf-nav-link--active' : ''}`;
               return isExternalOrHash ? (
-                <a key={item.label} href={item.href} className={cls}>
+                <a
+                  key={item.label}
+                  href={item.href}
+                  className={cls}
+                  onClick={() => setActiveLabel(item.label)}
+                >
                   {item.label}
                 </a>
               ) : (
-                <Link key={item.label} href={item.href} className={cls}>
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className={cls}
+                  onClick={() => setActiveLabel(item.label)}
+                >
                   {item.label}
                 </Link>
               );

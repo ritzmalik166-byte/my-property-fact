@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Navbar from './Navbar';
+import MpfSelect from './MpfSelect';
 import {
   HERO_TABS,
   HERO_LOCATIONS,
@@ -112,50 +113,26 @@ export default function HeroSection({
             </div>
 
             <div className="mpf-hero-filters-row mpf-hero-stagger">
-              <label className="mpf-select-box">
-                <span className="mpf-select-label">Location</span>
-                <select
-                  className="mpf-select-control"
-                  value={location}
-                  onChange={(e) => setLocation(e.target.value)}
-                >
-                  {HERO_LOCATIONS.map((loc) => (
-                    <option key={loc} value={loc}>
-                      {loc}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <MpfSelect
+                label="Location"
+                value={location}
+                options={HERO_LOCATIONS}
+                onChange={setLocation}
+              />
 
-              <label className="mpf-select-box">
-                <span className="mpf-select-label">Property Type</span>
-                <select
-                  className="mpf-select-control"
-                  value={propertyType}
-                  onChange={(e) => setPropertyType(e.target.value)}
-                >
-                  {HERO_PROPERTY_TYPES.map((type) => (
-                    <option key={type} value={type}>
-                      {type}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <MpfSelect
+                label="Property Type"
+                value={propertyType}
+                options={HERO_PROPERTY_TYPES}
+                onChange={setPropertyType}
+              />
 
-              <label className="mpf-select-box">
-                <span className="mpf-select-label">Budget</span>
-                <select
-                  className="mpf-select-control"
-                  value={budget}
-                  onChange={(e) => setBudget(e.target.value)}
-                >
-                  {HERO_BUDGETS.map((b) => (
-                    <option key={b} value={b}>
-                      {b}
-                    </option>
-                  ))}
-                </select>
-              </label>
+              <MpfSelect
+                label="Budget"
+                value={budget}
+                options={HERO_BUDGETS}
+                onChange={setBudget}
+              />
 
               <button
                 type="button"

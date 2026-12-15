@@ -1,10 +1,12 @@
 'use client';
 
+import { useRef } from 'react';
 import Split from './MpfSplit';
 import PropertyCard from './PropertyCard';
+import MpfScrollNav from './MpfScrollNav';
 import { POPULAR_PROJECTS, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateSectionCards } from '../animations/scrollAnimations';
+import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function PopularProjectsSection({
@@ -14,8 +16,11 @@ export default function PopularProjectsSection({
   onToggleCompare,
   onViewDetails,
 }) {
+  const scrollRef = useRef(null);
+
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
+    animateSectionHeader(el);
     animateSectionCards(el, '.mpf-anim-card', 0.08);
   }, []);
 
@@ -44,7 +49,7 @@ export default function PopularProjectsSection({
           </a>
         </div>
 
-        <div className="mpf-cards-grid-3">
+        <div ref={scrollRef} className="mpf-cards-grid-3 mpf-mobile-hscroll">
           {POPULAR_PROJECTS.map((property) => (
             <PropertyCard
               key={property.id}
@@ -59,6 +64,8 @@ export default function PopularProjectsSection({
           ))}
         </div>
       </div>
+
+      <MpfScrollNav scrollRef={scrollRef} step={310} label="Popular projects" mobileOnly />
     </section>
   );
 }

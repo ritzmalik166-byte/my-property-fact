@@ -4,21 +4,75 @@ import { useState } from 'react';
 import Split from './MpfSplit';
 import { PLATFORM_TOOLS, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateSectionCards, animateToolCalloutPins } from '../animations/scrollAnimations';
+import {
+  animateSectionCards,
+  animateSectionHeader,
+  animateToolCalloutPins,
+} from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
+
+const TOOL_ARROW_ASSETS = {
+  'home-loan': '424dd2c31d7c861b.svg',
+  'locate-score': 'aa832568f7dfd9ac.svg',
+  'emi-calculator': '0a4ebb70a00388b1.svg',
+  'compare-properties': '23226271ea547527.svg',
+};
 
 export default function ToolsSection({ onOpenTool }) {
   const [activeToolId, setActiveToolId] = useState('emi-calculator');
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
-    animateSectionCards(el, '.mpf-tool-card', 0.08);
+    animateSectionHeader(el);
+    animateSectionCards(el, '.mpf-tool-card', 0.09);
     animateToolCalloutPins(el);
   }, []);
 
   const handleSelectTool = (tool) => {
     setActiveToolId(tool.id);
     onOpenTool?.(tool);
+  };
+
+  const leftTools = [
+    PLATFORM_TOOLS.find((t) => t.id === 'home-loan'),
+    PLATFORM_TOOLS.find((t) => t.id === 'locate-score'),
+  ].filter(Boolean);
+
+  const rightTools = [
+    PLATFORM_TOOLS.find((t) => t.id === 'emi-calculator'),
+    PLATFORM_TOOLS.find((t) => t.id === 'compare-properties'),
+  ].filter(Boolean);
+
+  const renderToolCard = (tool) => {
+    const isMint = tool.variant === 'mint';
+    const isActive = activeToolId === tool.id;
+    const isTall = !isMint;
+    return (
+      <button
+        key={tool.id}
+        type="button"
+        className={`mpf-tool-card ${
+          isMint ? 'mpf-tool-card--mint' : 'mpf-tool-card--sand'
+        } ${isTall ? 'mpf-tool-card--tall' : ''} ${
+          isActive ? 'mpf-tool-card--active' : ''
+        }`}
+        onMouseEnter={() => setActiveToolId(tool.id)}
+        onClick={() => handleSelectTool(tool)}
+      >
+        <div className="mpf-tool-card-top">
+          <h3 className="mpf-tool-card-title">{tool.title}</h3>
+          <span className="mpf-tool-card-arrow" aria-hidden="true">
+            <img
+              src={asset(TOOL_ARROW_ASSETS[tool.id] || '424dd2c31d7c861b.svg')}
+              alt=""
+              width={16}
+              height={16}
+            />
+          </span>
+        </div>
+        <p className="mpf-tool-card-desc">{tool.description}</p>
+      </button>
+    );
   };
 
   return (
@@ -36,35 +90,9 @@ export default function ToolsSection({ onOpenTool }) {
               Expert resources to help you navigate your next big move with confidence.
             </p>
 
-            <div className="mpf-tools-grid">
-              {PLATFORM_TOOLS.map((tool) => {
-                const isMint = tool.variant === 'mint';
-                const isActive = activeToolId === tool.id;
-                return (
-                  <button
-                    key={tool.id}
-                    type="button"
-                    className={`mpf-tool-card ${
-                      isMint ? 'mpf-tool-card--mint' : 'mpf-tool-card--sand'
-                    } ${isActive ? 'mpf-tool-card--active' : ''}`}
-                    onMouseEnter={() => setActiveToolId(tool.id)}
-                    onClick={() => handleSelectTool(tool)}
-                  >
-                    <div className="mpf-tool-card-top">
-                      <h3 className="mpf-tool-card-title">{tool.title}</h3>
-                      <span className="mpf-tool-card-arrow" aria-hidden="true">
-                        <img
-                          src={asset(isMint ? '424dd2c31d7c861b.svg' : 'aa832568f7dfd9ac.svg')}
-                          alt=""
-                          width={13}
-                          height={13}
-                        />
-                      </span>
-                    </div>
-                    <p className="mpf-tool-card-desc">{tool.description}</p>
-                  </button>
-                );
-              })}
+            <div className="mpf-tools-masonry">
+              <div className="mpf-tools-col">{leftTools.map(renderToolCard)}</div>
+              <div className="mpf-tools-col">{rightTools.map(renderToolCard)}</div>
             </div>
           </div>
 

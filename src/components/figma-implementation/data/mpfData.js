@@ -513,21 +513,27 @@ export const TESTIMONIALS = [
     quote:
       '"Provided step-by-step guidance from builder verification to RERA checks. Best real estate advisory for first-time buyers"',
     name: 'Rahul Sharma',
+    email: 'rahul.sharma@gmail.com',
     project: '3C Lotus 300',
+    avatarColor: '#A10202',
     avatarDot: asset('ecd1bc074324bd06.svg'),
   },
   {
     quote:
       '"Their insights and price trend analysis helped me identify high-appreciation properties in Noida and Gurgaon."',
     name: 'Vikram Malhotra',
+    email: 'vikram.malhotra@gmail.com',
     project: 'DLF One Midtown',
+    avatarColor: '#2B6904',
     avatarDot: asset('3ba203a423e80991.svg'),
   },
   {
     quote:
       '"They helped us find our dream 3BHK home in Gurgaon through project filtering and builder checks."',
     name: 'Priya & Ankit Verma',
+    email: 'priya.verma@gmail.com',
     project: 'Emaar Gurgaon Greens',
+    avatarColor: '#070C6E',
     avatarDot: asset('3fb51eec030971c4.svg'),
   },
 ];

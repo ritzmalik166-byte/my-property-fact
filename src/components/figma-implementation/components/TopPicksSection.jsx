@@ -1,15 +1,17 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import Split from './MpfSplit';
 import { TOP_PICK, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateSectionCards } from '../animations/scrollAnimations';
+import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function TopPicksSection({ onViewDetails, onScheduleVisit }) {
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
-    animateSectionCards(el, '.mpf-top-pick-card', 0.1);
+    animateSectionHeader(el);
+    animateSectionCards(el, '.mpf-top-pick-card, .mpf-metric-box, .mpf-tag-chip', 0.06);
   }, []);
 
   return (
@@ -24,20 +26,28 @@ export default function TopPicksSection({ onViewDetails, onScheduleVisit }) {
           style={{ marginBottom: 30 }}
         />
 
-        <article className="mpf-top-pick-card">
+        <motion.article
+          className="mpf-top-pick-card"
+          whileHover={{ y: -4 }}
+          transition={{ type: 'spring', stiffness: 330, damping: 25 }}
+        >
           <div className="mpf-top-pick-media">
             <img src={TOP_PICK.image} alt={TOP_PICK.title} />
-            <div className="mpf-prestige-badge">
-              <img src={asset('644bc4c2b4192652.svg')} alt="" width={16} height={16} />
+            <motion.div
+              className="mpf-prestige-badge"
+              whileHover={{ scale: 1.04, y: -1 }}
+              transition={{ type: 'spring', stiffness: 400, damping: 24 }}
+            >
+              <img src={asset('644bc4c2b4192652.svg')} alt="" width={11} height={14} />
               <span>{TOP_PICK.badge}</span>
-            </div>
+            </motion.div>
           </div>
 
           <div className="mpf-top-pick-body">
             <div className="mpf-top-pick-head">
               <div>
                 <div className="mpf-top-pick-loc">
-                  <img src={asset('501e71a589f043e9.svg')} alt="" width={13} height={13} />
+                  <img src={asset('501e71a589f043e9.svg')} alt="" width={10} height={13} />
                   <span>{TOP_PICK.location}</span>
                 </div>
                 <h3 className="mpf-top-pick-name">{TOP_PICK.title}</h3>
@@ -65,32 +75,41 @@ export default function TopPicksSection({ onViewDetails, onScheduleVisit }) {
 
             <div className="mpf-tag-chips">
               {TOP_PICK.tags.map((tag) => (
-                <span key={tag} className="mpf-tag-chip">
+                <motion.span
+                  key={tag}
+                  className="mpf-tag-chip"
+                  whileHover={{ y: -2, scale: 1.03 }}
+                  transition={{ type: 'spring', stiffness: 420, damping: 24 }}
+                >
                   {tag}
-                </span>
+                </motion.span>
               ))}
             </div>
 
             <div className="mpf-divider-subtle" />
 
             <div className="mpf-top-pick-actions">
-              <button
+              <motion.button
                 type="button"
                 className="mpf-btn-primary"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => onViewDetails(TOP_PICK)}
               >
                 View Property Details
-              </button>
-              <button
+              </motion.button>
+              <motion.button
                 type="button"
                 className="mpf-btn-outline"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => onScheduleVisit(`Schedule Visit: ${TOP_PICK.title}`)}
               >
                 Schedule a Visit
-              </button>
+              </motion.button>
             </div>
           </div>
-        </article>
+        </motion.article>
       </div>
     </section>
   );
