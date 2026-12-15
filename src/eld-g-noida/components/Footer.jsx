@@ -56,9 +56,7 @@ export default function Footer() {
 
         <div className="flex flex-col gap-2 text-[14px] leading-[22px] tracking-[0.1px] text-[#ffffffa6] sm:flex-row sm:items-center sm:justify-between">
           <p>{footer.copyright}</p>
-          <button type="button" onClick={() => !full && toggle()} className="text-left transition-colors duration-300 hover:text-white">
-            Disclaimer &amp; Privacy Policy
-          </button>
+          <p className="cursor-default">Disclaimer &amp; Privacy Policy</p>
         </div>
       </Container>
     </footer>

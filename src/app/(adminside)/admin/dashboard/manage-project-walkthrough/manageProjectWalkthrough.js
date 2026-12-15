@@ -19,7 +19,7 @@ import { useRouter } from "next/navigation";
 
 const JoditEditor = dynamic(() => import("jodit-react"), { ssr: false });
 
-export default function ManageProjectWalkthrough({ list, projectList, projectWithWalkthrough }) {
+export default function ManageProjectWalkthrough({ list, projectList }) {
     const editor = useRef(null);
     const router = useRouter();
     const [walkthroughDesc, setWalkthroughDesc] = useState("");
@@ -36,31 +36,48 @@ export default function ManageProjectWalkthrough({ list, projectList, projectWit
     const [search, setSearch] = useState("");
     const apiUrl = process.env.NEXT_PUBLIC_API_URL;
 
+    const walkthroughProjectIds = useMemo(
+        () => new Set(list.map((item) => Number(item.projectId))),
+        [list],
+    );
+
+    // Projects that have no walkthrough yet — always listed (on top) so they
+    // can be added manually.
+    const missingRows = useMemo(
+        () =>
+            (projectList ?? [])
+                .filter((project) => !walkthroughProjectIds.has(Number(project.id)))
+                .map((project) => ({
+                    id: `no-walkthrough-${project.id}`,
+                    projectId: project.id,
+                    projectName: project.projectName,
+                    walkthroughDesc: "No walkthrough added yet",
+                    isMissing: true,
+                })),
+        [projectList, walkthroughProjectIds],
+    );
+
+    // Dropdown order: projects without a walkthrough first.
+    const sortedProjectOptions = useMemo(() => {
+        const all = projectList ?? [];
+        return [
+            ...all.filter((project) => !walkthroughProjectIds.has(Number(project.id))),
+            ...all.filter((project) => walkthroughProjectIds.has(Number(project.id))),
+        ];
+    }, [projectList, walkthroughProjectIds]);
+
     const filteredList = useMemo(() => {
         const words = search.toLowerCase().split(/\s+/).filter(Boolean);
-        if (!words.length) return list;
-        const matched = list.filter((item) => {
-            const haystack = `${item.projectName ?? ""} ${item.walkthroughDesc ?? ""}`.toLowerCase();
-            return words.every((word) => haystack.includes(word));
-        });
-        // Projects that match the search but have no walkthrough yet, so a
-        // searched project never silently disappears from the results.
-        const withWalkthrough = new Set(list.map((item) => Number(item.projectId)));
-        const missing = (projectList ?? [])
-            .filter((project) => {
-                if (withWalkthrough.has(Number(project.id))) return false;
-                const name = (project.projectName ?? "").toLowerCase();
-                return words.every((word) => name.includes(word));
-            })
-            .map((project) => ({
-                id: `no-walkthrough-${project.id}`,
-                projectId: project.id,
-                projectName: project.projectName,
-                walkthroughDesc: "No walkthrough added yet",
-                isMissing: true,
-            }));
-        return [...matched, ...missing].map((item, i) => ({ ...item, index: i + 1 }));
-    }, [list, projectList, search]);
+        const matches = (item, text) =>
+            words.every((word) => text.toLowerCase().includes(word));
+        const rows = [
+            ...missingRows.filter((item) => matches(item, item.projectName ?? "")),
+            ...list.filter((item) =>
+                matches(item, `${item.projectName ?? ""} ${item.walkthroughDesc ?? ""}`),
+            ),
+        ];
+        return rows.map((item, i) => ({ ...item, index: i + 1 }));
+    }, [list, missingRows, search]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -129,7 +146,7 @@ export default function ManageProjectWalkthrough({ list, projectList, projectWit
         setWalkthroughDesc("");
         setProjectId("");
         setWalkthroughId(0);
-        setProjectListOptions(projectList);
+        setProjectListOptions(sortedProjectOptions);
         setIsDisabled(false);
     };
 
@@ -164,7 +181,7 @@ export default function ManageProjectWalkthrough({ list, projectList, projectWit
         setButtonName("Update");
         setWalkthroughId(item.id);
         setProjectId(String(item.projectId));
-        setProjectListOptions(projectList);
+        setProjectListOptions(sortedProjectOptions);
         setIsDisabled(lockProject);
         setWalkthroughDesc("");
         setShowLoading(true);
@@ -288,9 +305,9 @@ export default function ManageProjectWalkthrough({ list, projectList, projectWit
                                 disabled={isDisabled}
                                 invalid={validated && !Number(projectId)}
                                 hint={(item) =>
-                                    projectWithWalkthrough.includes(item.id)
+                                    walkthroughProjectIds.has(Number(item.id))
                                         ? "Has walkthrough"
-                                        : ""
+                                        : "No walkthrough"
                                 }
                             />
                             {validated && !Number(projectId) && (
