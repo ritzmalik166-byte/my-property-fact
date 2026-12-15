@@ -2,11 +2,16 @@
 
 import Image from "next/image";
 import { assets, location } from "@/eld-g-noida/config/content";
+import { useEnquiryModal } from "@/eld-g-noida/context/EnquiryModalContext";
 import { Container, Eyebrow, Heading2, Section, cx } from "@/eld-g-noida/components/ui/primitives";
 
-/** 8. LOCATION ADVANTAGES — connectivity list (6 cols) + Google Maps card (6 cols). */
+/**
+ * 8. LOCATION ADVANTAGES — connectivity list (6 cols) + map card (6 cols).
+ * The map does not link out: the button and the map image open the enquiry popup.
+ */
 export default function Location() {
   const { map } = location;
+  const { openEnquiry } = useEnquiryModal();
 
   return (
     <Section id="location" className="bg-[#f8fffe]">
@@ -57,26 +62,24 @@ export default function Location() {
               <h3 className="font-['SG_Outfit'] text-[18px] font-medium leading-[26px] text-black sm:text-[20px] sm:leading-[28px]">{map.title}</h3>
               <p className="text-[13px] font-medium leading-[18px] tracking-[0.4px] text-[#00000080]">{map.sub}</p>
             </div>
-            <a
-              href={map.href}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => openEnquiry("Get the Exact Location", "Location - Open in Maps")}
               className="inline-flex shrink-0 items-center gap-[6px] rounded-full border border-[#d6eae280] bg-[#d6eae2] px-4 py-2 text-[13px] font-medium leading-[18px] tracking-[0.4px] text-[#0b4d36] transition-colors duration-300 hover:bg-[#c5e2d6]"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={assets.map} alt="" width={16} height={16} />
               Open in Maps
-            </a>
+            </button>
           </div>
-          <a
-            href={map.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Open the project location in Google Maps"
-            className="relative block h-[320px] overflow-hidden sm:h-[420px] lg:h-auto lg:flex-1"
+          <button
+            type="button"
+            onClick={() => openEnquiry("Get the Exact Location", "Location - Map")}
+            aria-label="Enquire for the exact project location"
+            className="relative block w-full h-[320px] overflow-hidden sm:h-[420px] lg:h-auto lg:flex-1"
           >
             <Image src={map.image} alt={map.alt} fill sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" style={{ objectPosition: "50% 48%" }} />
-          </a>
+          </button>
         </div>
       </Container>
     </Section>

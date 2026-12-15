@@ -52,7 +52,7 @@ export default function Hero() {
             <button type="button" className={pill.solid} onClick={() => openEnquiry("Book A Site Visit", "Hero - Book A Site Visit")}>
               Book A Site Visit
             </button>
-            <button type="button" className={pill.ghostDark} onClick={() => openEnquiry("Download Brochure", "Hero - Download Brochure")}>
+            <button type="button" className={pill.ghostDark} onClick={() => openEnquiry("Download Brochure", "Hero - Download Brochure", { brochure: true })}>
               Download Brochure
             </button>
           </div>

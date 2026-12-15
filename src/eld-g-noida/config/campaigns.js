@@ -9,13 +9,14 @@
  *
  *  Per entry:
  *    campaign   Label used in the CRM `form_name` / sheet "Campaign" column.
- *    platform   Fallback `source` sent to the CRM when the URL has no utm_source.
+ *    source     Lead source sent to the RMW CRM, Eldeco CRM (`Src`) and sheet.
+ *    platform   Platform name (sent as `platform` to the RMW CRM).
  *    sheet      Google Sheet target. `sheetName` = tab the Apps Script writes to.
  *               `scriptUrl` (optional) overrides SHEET_SCRIPT_URL for that page.
  *               Set `sheet: null` to skip the sheet for that page.
  *    crms       Which CRMs receive the lead, in any combination:
  *                 "rmw"    → RMW CRM (crm.ritzmediaworld.com)
- *                 "eldeco" → Eldeco 4eRealty CRM (shared /api/crm-lead handler)
+ *                 "eldeco" → Eldeco 4eRealty CRM (config/lead.js → ELDECO_CRM)
  *
  *  Each page's thank-you page is <page>/thank-you; its conversion tags live in
  *  config/thankYouScripts.js under the same key.
@@ -29,8 +30,15 @@ export const SHEET_SCRIPT_URL =
 
 export const BASE_PATH = "/eldeco-greater-noida";
 
+/**
+ * Campaign pages /1 … /10 are built but not live yet. While this is false they
+ * (and their thank-you pages) return 404, and every lead is routed as "home".
+ * Flip to true to publish them.
+ */
+export const VARIANTS_LIVE = false;
+
 export const campaigns = {
-  home: { campaign: "Google", platform: "google", sheet: { sheetName: "Google" }, crms: ["rmw", "eldeco"] },
+  home: { campaign: "Google PPC", source: "Google PPC", platform: "google", sheet: { sheetName: "Google" }, crms: ["rmw", "eldeco"] },
   1: { campaign: "Meta", platform: "meta", sheet: { sheetName: "Meta" }, crms: ["rmw"] },
   2: { campaign: "Taboola", platform: "taboola", sheet: { sheetName: "Taboola" }, crms: ["rmw"] },
   3: { campaign: "Outbrain", platform: "outbrain", sheet: { sheetName: "Outbrain" }, crms: ["rmw"] },
@@ -43,10 +51,12 @@ export const campaigns = {
   10: { campaign: "Direct / Other", platform: "direct", sheet: { sheetName: "Direct" }, crms: ["rmw"] },
 };
 
-/** Numbered page keys that get a route under /eldeco-greater-noida/[variant]. */
-export const PAGE_KEYS = Object.keys(campaigns).filter((k) => k !== "home");
+/** Numbered page keys that get a route under /eldeco-greater-noida/[variant] (empty while VARIANTS_LIVE is false). */
+export const PAGE_KEYS = VARIANTS_LIVE ? Object.keys(campaigns).filter((k) => k !== "home") : [];
 
-export const isCampaignKey = (key) => Object.prototype.hasOwnProperty.call(campaigns, String(key));
+/** True for "home" and, once VARIANTS_LIVE is on, "1" … "10". */
+export const isCampaignKey = (key) =>
+  Object.prototype.hasOwnProperty.call(campaigns, String(key)) && (VARIANTS_LIVE || String(key) === "home");
 
 /** Unknown keys fall back to "home". */
 export function getCampaign(key = "home") {

@@ -14,7 +14,7 @@ import { Leaf } from "@/eld-g-noida/components/ui/primitives";
  * useEnquiryModal().openEnquiry(title, source).
  */
 export default function EnquiryModal() {
-  const { open, title, source, closeEnquiry } = useEnquiryModal();
+  const { open, title, source, brochure, closeEnquiry } = useEnquiryModal();
   const [mounted, setMounted] = useState(false);
   const overlayRef = useRef(null);
   const panelRef = useRef(null);
@@ -137,9 +137,15 @@ export default function EnquiryModal() {
             {title || "Enquire Now"}
           </h2>
           <p className="mb-6 mt-2 text-[14px] leading-[22px] text-[#1d1c16b3]">
-            Share your details and our property expert will call you back with prices, floor plans and offers.
+            {brochure
+              ? "Share your details and the brochure will download instantly. Our property expert will also call you back with prices and offers."
+              : "Share your details and our property expert will call you back with prices, floor plans and offers."}
           </p>
-          <EnquiryForm source={source || title || "Popup"} submitLabel="Get a Call Back" />
+          <EnquiryForm
+            source={source || title || "Popup"}
+            submitLabel={brochure ? "Download Brochure" : "Get a Call Back"}
+            brochure={brochure}
+          />
         </div>
       </div>
     </div>

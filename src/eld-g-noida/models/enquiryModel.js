@@ -4,8 +4,7 @@
  * Runs on the server only (called from controllers/enquiryController.js).
  */
 import { normalizeIndianPhone, validateLeadFields } from "@/lib/leadValidation";
-import { POST as eldecoCrmHandler } from "@/app/api/crm-lead/route";
-import { RMW_CRM, TRACK_KEYS, leadConfig } from "@/eld-g-noida/config/lead";
+import { ELDECO_CRM, RMW_CRM, TRACK_KEYS, leadConfig } from "@/eld-g-noida/config/lead";
 import { SHEET_SCRIPT_URL, getCampaign, landingPathFor } from "@/eld-g-noida/config/campaigns";
 
 const SAFE_TEXT = /^[\p{L}\p{N}\s.,!?'"&()\-/:@#+;]+$/u;
@@ -60,11 +59,15 @@ async function sendToRmwCrm(e, campaign) {
     email: e.email,
     phone: normalizeIndianPhone(e.phone),
     message: remarkOf(e),
+    project: leadConfig.crmProject,
     api_key: RMW_CRM.apiKey,
-    form_name: `${leadConfig.project} - ${campaign.campaign} (${landingPathFor(campaign.key)})`,
+    form_name: `${leadConfig.crmProject} - ${campaign.campaign} (${landingPathFor(campaign.key)})`,
     page_url: e.pageUrl,
+    platform: campaign.platform,
   };
-  if (!payload.source) payload.source = campaign.platform;
+  // The page's fixed lead source (e.g. "Google PPC") wins; otherwise the URL's utm_source / platform.
+  if (campaign.source) payload.source = campaign.source;
+  else if (!payload.source) payload.source = payload.utm_source || campaign.platform;
   if (!payload.campaign) payload.campaign = campaign.campaign;
 
   const res = await fetch(RMW_CRM.endpoint, {
@@ -77,8 +80,12 @@ async function sendToRmwCrm(e, campaign) {
   if (!res.ok || !data.success) throw new Error(data.message || `RMW CRM responded with ${res.status}`);
 }
 
-/** Reuses the shared Eldeco 4eRealty handler so its credentials live in one place. */
-async function sendToEldecoCrm(e) {
+/**
+ * Eldeco 4eRealty CRM — same endpoint and fields as the shared /api/crm-lead
+ * route, but with this page's project ("Eldeco Sigma 3") and source ("Google PPC").
+ */
+async function sendToEldecoCrm(e, campaign) {
+  const mob = normalizeIndianPhone(e.phone).replace(/\D/g, "");
   let url = "";
   try {
     const u = new URL(e.pageUrl);
@@ -86,30 +93,32 @@ async function sendToEldecoCrm(e) {
   } catch {
     /* keep empty */
   }
-  const req = new Request("http://internal/api/crm-lead", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      mob: normalizeIndianPhone(e.phone),
-      email: e.email,
-      name: e.name,
-      city: leadConfig.city,
-      location: leadConfig.location,
-      project: leadConfig.project,
-      remark: remarkOf(e),
-      url,
-      uniqueId: `${Date.now()}${Math.floor(Math.random() * 9000 + 1000)}`,
-      fld1: e.tracking.utm_source ?? "",
-      fld2: e.tracking.utm_campaign ?? "",
-      fld3: e.tracking.utm_medium ?? "",
-      fld4: e.tracking.utm_term ?? "",
-    }),
+  const params = new URLSearchParams({
+    UID: ELDECO_CRM.uid,
+    PWD: ELDECO_CRM.pwd,
+    Channel: ELDECO_CRM.channel,
+    Src: campaign.source || campaign.campaign,
+    ISD: "91",
+    Mob: mob,
+    Email: e.email,
+    name: e.name,
+    City: leadConfig.city,
+    Location: leadConfig.location,
+    Project: leadConfig.crmProject,
+    Remark: remarkOf(e),
+    url,
+    UniqueId: `${Date.now()}${Math.floor(Math.random() * 9000 + 1000)}`,
+    fld1: e.tracking.utm_source ?? "",
+    fld2: e.tracking.utm_campaign ?? "",
+    fld3: e.tracking.utm_medium ?? "",
+    fld4: e.tracking.utm_term ?? "",
   });
-  const res = await eldecoCrmHandler(req);
-  if (!res.ok) {
-    const data = await res.json().catch(() => ({}));
-    throw new Error(data.error || `Eldeco CRM responded with ${res.status}`);
-  }
+  const res = await fetch(`${ELDECO_CRM.endpoint}?${params.toString()}`, {
+    method: "POST",
+    cache: "no-store",
+    headers: { Accept: "*/*" },
+  });
+  if (!res.ok) throw new Error(`Eldeco CRM responded with ${res.status}`);
 }
 
 /** Google Sheet copy (same Apps Script as /eldeco-sigma3-backup) — never decides success. */
@@ -125,6 +134,8 @@ async function sendToSheet(e, campaign) {
     Phone: normalizeIndianPhone(e.phone),
     Message: e.message,
     Form: e.source,
+    Project: leadConfig.crmProject,
+    Source: campaign.source || campaign.platform,
     Campaign: campaign.campaign,
     Page: landingPathFor(campaign.key),
     utm_source: e.tracking.utm_source ?? "",

@@ -22,11 +22,26 @@ export function refreshScroll() {
   requestAnimationFrame(() => ScrollTrigger.refresh());
 }
 
-/** Smooth-scrolls to a section id like "#price". */
-export function scrollToHash(hash) {
-  if (typeof window === "undefined") return;
-  const target = hash === "#" || hash === "#top" ? 0 : document.querySelector(hash);
+/**
+ * Smooth-scrolls to a section id like "#price" and shows it in the address bar
+ * (/eldeco-greater-noida#price). The query string (UTM tags) is kept, and the
+ * history entry is replaced so Back still leaves the page.
+ */
+export function scrollToHash(hash, { updateUrl = true } = {}) {
+  if (typeof window === "undefined" || !hash?.startsWith("#")) return;
+  let target = 0;
+  if (hash !== "#" && hash !== "#top") {
+    try {
+      target = document.querySelector(hash);
+    } catch {
+      return; // not a valid selector
+    }
+  }
   if (target === null) return;
+  if (updateUrl && hash !== "#" && window.location.hash !== hash) {
+    const { pathname, search } = window.location;
+    window.history.replaceState(window.history.state, "", `${pathname}${search}${hash}`);
+  }
   const lenis = window.__sgLenis;
   if (lenis) lenis.scrollTo(target, { offset: target === 0 ? 0 : HEADER_OFFSET, duration: 1.3 });
   else if (target === 0) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -140,8 +155,13 @@ export default function SmoothScroll({ children }) {
     window.addEventListener("load", refresh);
     const raf = requestAnimationFrame(refresh);
 
+    // Opened with a section link (e.g. /eldeco-greater-noida#price): land on it below the fixed header.
+    const initialHash = window.location.hash;
+    const hashTimer = initialHash ? window.setTimeout(() => scrollToHash(initialHash, { updateUrl: false }), 400) : 0;
+
     return () => {
       cancelAnimationFrame(raf);
+      window.clearTimeout(hashTimer);
       window.removeEventListener("load", refresh);
       window.removeEventListener("sg:lock", onLock);
       window.removeEventListener("sg:unlock", onUnlock);
