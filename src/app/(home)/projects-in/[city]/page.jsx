@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fetchAllProjects } from "@/app/_global_components/masterFunction";
 import { slimProjectForListing } from "@/lib/slimProjectListing";
+import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
 import AbroadProjectsClient from "./AbroadProjectsClient";
 import { formatPrice } from "./ProjectCard";
 import "./abroad-projects.css";
@@ -149,10 +150,20 @@ export async function generateMetadata({ params }) {
   const { placeName, countryShort, isCountryPage, projects } = await resolvePageData(slug);
   const where = isCountryPage || !countryShort ? placeName : `${placeName} & ${countryShort}`;
 
+  const title = `Projects in ${where} | My Property Fact`;
+  const description = `Explore ${projects.length}+ new launch, under construction and ready to move projects in ${where}. Compare locations, configurations and starting prices on My Property Fact.`;
+
   return {
-    title: `Projects in ${where} | My Property Fact`,
-    description: `Explore ${projects.length}+ new launch, under construction and ready to move projects in ${where}. Compare locations, configurations and starting prices on My Property Fact.`,
+    title,
+    description,
     alternates: { canonical: `/projects-in-${slug}` },
+    ...buildSocialMetadata({
+      title,
+      description,
+      path: `/projects-in-${slug}`,
+      image: "/static/banners/uae-projects-banner.webp",
+      imageAlt: `Projects in ${where}`,
+    }),
   };
 }
 

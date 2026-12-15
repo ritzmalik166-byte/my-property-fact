@@ -1,14 +1,24 @@
 import CommonHeaderBanner from "../components/common/commonheaderbanner";
 import locateScoreData from "./LocateScore.json";
 import NewLocateScore from "./NewLocateScore";
+import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
+
+const locateScoreTitle =
+  "LOCATE Score Tool: Analyze Real Estate Locations, Trends & Demand";
+const locateScoreDescription =
+  "Discover top property insights, LOCATE scores, expert tips, and trends to make smarter real estate decisions across India. Trusted by investors.";
 
 export const metadata = {
-  title:
-    "LOCATE Score Tool: Analyze Real Estate Locations, Trends & Demand",
+  title: locateScoreTitle,
   alternates: {
     canonical: "https://mypropertyfact.in/locate-score",
   },
-  description:"Discover top property insights, LOCATE scores, expert tips, and trends to make smarter real estate decisions across India. Trusted by investors."
+  description: locateScoreDescription,
+  ...buildSocialMetadata({
+    title: locateScoreTitle,
+    description: locateScoreDescription,
+    path: "/locate-score",
+  }),
 };
 
 // Extract cities from JSON data

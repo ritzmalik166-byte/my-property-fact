@@ -1,6 +1,25 @@
 import axios from "axios";
 import MarketAnalysis from "./marketAnalysis";
 import { fetchBlogs } from "@/app/_global_components/masterFunction";
+import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
+
+const marketAnalysisTitle =
+  "Real Estate Market Analysis & Locality Insights | My Property Fact";
+const marketAnalysisDescription =
+  "Explore real estate market analysis, city and locality trends, and property investment insights across India on My Property Fact.";
+
+export const metadata = {
+  title: marketAnalysisTitle,
+  description: marketAnalysisDescription,
+  alternates: {
+    canonical: "/market-analysis",
+  },
+  ...buildSocialMetadata({
+    title: marketAnalysisTitle,
+    description: marketAnalysisDescription,
+    path: "/market-analysis",
+  }),
+};
 
 // fetch all localities
 const fetchAllLocalities = async () => {

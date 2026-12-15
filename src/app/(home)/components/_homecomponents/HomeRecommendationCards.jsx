@@ -257,10 +257,29 @@ const TILE_WIDTH = 511;
 const TILE_GAP = 20;
 const TILE_IMAGE_WIDTH = 190;
 const TILE_IMAGE_HEIGHT = 220;
+const DESKTOP_VISIBLE_CARDS = 2.55;
 
-function tilesThatFit(width) {
-  if (!width || width < TILE_WIDTH) return 1;
-  return Math.max(1, Math.floor((width + TILE_GAP) / (TILE_WIDTH + TILE_GAP)));
+function getTileRailLayout(width) {
+  if (!width) {
+    return { tileWidth: TILE_WIDTH, visibleCount: 2 };
+  }
+  if (width >= 1024) {
+    const fittedWidth = Math.floor((width - TILE_GAP * 2) / DESKTOP_VISIBLE_CARDS);
+    return {
+      tileWidth: Math.max(400, Math.min(TILE_WIDTH + 20, fittedWidth)),
+      visibleCount: 2,
+    };
+  }
+  if (width >= 680) {
+    return {
+      tileWidth: Math.floor(Math.min(TILE_WIDTH, width * 0.62)),
+      visibleCount: 1,
+    };
+  }
+  return {
+    tileWidth: Math.floor(Math.min(TILE_WIDTH, width * 0.88)),
+    visibleCount: 1,
+  };
 }
 
 function getViewAllLabel(kind) {
@@ -464,13 +483,7 @@ export default function HomeRecommendationCards({
   const wheelSnapTimerRef = useRef(null);
 
   const [viewportWidth, setViewportWidth] = useState(0);
-  // Stretch tiles so the visible ones fill the row exactly (no dead space on the right).
-  // On narrow screens show one card at ~88% so the next one peeks in.
-  const tileWidth = !viewportWidth
-    ? TILE_WIDTH
-    : visibleCount <= 1
-      ? Math.floor(Math.min(TILE_WIDTH, viewportWidth * 0.88))
-      : Math.floor((viewportWidth - TILE_GAP * (visibleCount - 1)) / visibleCount);
+  const { tileWidth } = getTileRailLayout(viewportWidth);
   const tileStep = tileWidth + TILE_GAP;
   const isFewLayout =
     Boolean(cityHref) &&
@@ -479,10 +492,24 @@ export default function HomeRecommendationCards({
     safeItems.length < visibleCount;
   const showExploreCard = !loading && safeItems.length > 0 && !isFewLayout;
   const slideCount = safeItems.length + (showExploreCard ? 1 : 0);
-  const maxStartIndex = Math.max(0, slideCount - visibleCount);
-  const canSlide = slideCount > visibleCount;
+  const maxTranslatePx =
+    viewportWidth > 0
+      ? Math.max(0, slideCount * tileStep - TILE_GAP - viewportWidth)
+      : Math.max(0, (slideCount - visibleCount) * tileStep);
+  const maxStartIndex =
+    viewportWidth > 0
+      ? maxTranslatePx > 2
+        ? Math.ceil(maxTranslatePx / tileStep)
+        : 0
+      : Math.max(0, slideCount - visibleCount);
+  const canSlide = maxStartIndex > 0;
+  const baseTranslatePx = Math.min(startIndex * tileStep, maxTranslatePx);
+  const currentTranslatePx = Math.max(
+    0,
+    Math.min(maxTranslatePx, baseTranslatePx - dragOffset),
+  );
   const trackStyle = {
-    transform: `translateX(-${startIndex * tileStep - dragOffset}px)`,
+    transform: `translateX(-${currentTranslatePx}px)`,
     transition: isDragging ? "none" : undefined,
     "--preview-visible": visibleCount,
     "--tile-width": `${tileWidth}px`,
@@ -505,7 +532,7 @@ export default function HomeRecommendationCards({
     const update = () => {
       const width = el?.clientWidth || window.innerWidth - 360;
       setViewportWidth(el?.clientWidth || 0);
-      setVisibleCount(tilesThatFit(width));
+      setVisibleCount(getTileRailLayout(width).visibleCount);
     };
     update();
     const ro =
@@ -524,9 +551,9 @@ export default function HomeRecommendationCards({
 
   useEffect(() => {
     if (!isDragging) {
-      scrollPxRef.current = startIndex * tileStep;
+      scrollPxRef.current = Math.min(startIndex * tileStep, maxTranslatePx);
     }
-  }, [isDragging, startIndex, tileStep]);
+  }, [isDragging, startIndex, tileStep, maxTranslatePx]);
 
   const scrollRailBy = useCallback((direction) => {
     const viewport = viewportRef.current;
@@ -571,18 +598,16 @@ export default function HomeRecommendationCards({
   const finishDrag = useCallback(
     (clientX) => {
       const delta = clientX - dragStartRef.current.x;
-      const nextPx = Math.max(
-        0,
-        Math.min(maxStartIndex * tileStep, startIndex * tileStep - delta),
-      );
-      const nextIndex = Math.round(nextPx / tileStep);
-      scrollPxRef.current = nextIndex * tileStep;
+      const basePx = Math.min(startIndex * tileStep, maxTranslatePx);
+      const nextPx = Math.max(0, Math.min(maxTranslatePx, basePx - delta));
+      const nextIndex = Math.min(maxStartIndex, Math.round(nextPx / tileStep));
+      scrollPxRef.current = Math.min(nextIndex * tileStep, maxTranslatePx);
       setStartIndex(nextIndex);
       setDragOffset(0);
       setIsDragging(false);
       dragStartRef.current.pointerId = null;
     },
-    [maxStartIndex, startIndex, tileStep],
+    [maxStartIndex, maxTranslatePx, startIndex, tileStep],
   );
 
   const handleViewportPointerDown = (event) => {
@@ -686,13 +711,12 @@ export default function HomeRecommendationCards({
     };
 
     const applyScrollPx = (px, snap) => {
-      const maxPx = maxStartIndex * tileStep;
-      const clamped = Math.max(0, Math.min(maxPx, px));
+      const clamped = Math.max(0, Math.min(maxTranslatePx, px));
       scrollPxRef.current = clamped;
 
       if (snap) {
-        const nextIndex = Math.round(clamped / tileStep);
-        const snappedPx = nextIndex * tileStep;
+        const nextIndex = Math.min(maxStartIndex, Math.round(clamped / tileStep));
+        const snappedPx = Math.min(nextIndex * tileStep, maxTranslatePx);
         scrollPxRef.current = snappedPx;
         setStartIndex(nextIndex);
         setDragOffset(0);
@@ -701,7 +725,7 @@ export default function HomeRecommendationCards({
 
       const baseIndex = Math.min(maxStartIndex, Math.floor(clamped / tileStep));
       setStartIndex(baseIndex);
-      setDragOffset(baseIndex * tileStep - clamped);
+      setDragOffset(Math.min(baseIndex * tileStep, maxTranslatePx) - clamped);
     };
 
     const scheduleSnap = () => {

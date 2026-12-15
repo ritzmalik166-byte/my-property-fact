@@ -6,6 +6,7 @@ import {
   resolveCitySlug,
 } from "@/app/_global_components/cityAliasUtils";
 import { isKnownCitySlug } from "@/app/_global_components/masterFunction";
+import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
 export const dynamic = 'force-dynamic';
 // fetching all cities
 const fetchAllCities = async () => {
@@ -14,6 +15,34 @@ const fetchAllCities = async () => {
     });
     if (!response.ok) return [];
     return response.json();
+}
+
+export async function generateMetadata({ params }) {
+    const { city } = await params;
+    const canonicalCity = resolveCitySlug(city);
+    const cityForPage = canonicalCity || city;
+    if (!(await isKnownCitySlug(cityForPage))) {
+        notFound();
+    }
+    const displayCity = cityForPage
+        .split("-")
+        .filter(Boolean)
+        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+        .join(" ");
+    const title = `${displayCity} Property Rates & Price Trends | My Property Fact`;
+    const description = `Explore property rates, micromarket average prices, top localities, and real estate price trends in ${displayCity} on My Property Fact.`;
+    return {
+        title,
+        description,
+        alternates: {
+            canonical: `/property-rate-and-trend/${cityForPage}`,
+        },
+        ...buildSocialMetadata({
+            title,
+            description,
+            path: `/property-rate-and-trend/${cityForPage}`,
+        }),
+    };
 }
 export default async function PropertyRateAndTrendByCityPage({ params }) {
     const allCities = getDisplayCityList(await fetchAllCities());

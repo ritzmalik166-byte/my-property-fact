@@ -2,6 +2,7 @@ import Calculator from "./calculator";
 import JsonLdScript from "@/app/_global_components/jsonLd/JsonLdScript";
 import { buildFaqJsonLd } from "@/app/_global_components/jsonLd/buildJsonLd";
 import { EMI_CALCULATOR_FAQ_ITEMS } from "./emiCalculatorFaqItems";
+import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
 
 export const metadata = {
     title: "Loan & EMI Calculator: Calculate Home Loan EMI Online India",
@@ -27,6 +28,11 @@ export const metadata = {
     alternates: {
         canonical: "https://mypropertyfact.in/emi-calculator",
     },
+    ...buildSocialMetadata({
+        title: "Loan & EMI Calculator: Calculate Home Loan EMI Online India",
+        description: "Calculate your home loan EMI easily with our Loan & EMI Calculator. Enter loan amount, interest rate, and tenure to plan your finances smartly.",
+        path: "/emi-calculator",
+    }),
 };
 
 export default function EmiCalculator() {
