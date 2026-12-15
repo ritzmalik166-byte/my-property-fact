@@ -1,12 +1,14 @@
 import Script from "next/script";
-import { thankYouScripts } from "@/eld-g-noida/config/lead";
+import { getThankYouScripts } from "@/eld-g-noida/config/thankYouScripts";
 
 /**
- * Fires the Google Ads / Meta Pixel conversion tags configured in
- * config/lead.js → thankYouScripts. Renders nothing while no ids are set.
+ * Fires the Google Ads / Meta Pixel / Taboola tags mapped for this page in
+ * config/thankYouScripts.js (keyed "home", "1" … "10"). Renders nothing while
+ * no ids are set.
  */
-export default function ThankYouAnalytics() {
-  const { google, meta } = thankYouScripts;
+export default function ThankYouAnalytics({ campaignKey = "home" }) {
+  const { google, meta, taboola } = getThankYouScripts(campaignKey);
+  const id = `egn-ty-${campaignKey}`;
 
   const gtagBody = google.length
     ? `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=window.gtag||gtag;
@@ -25,19 +27,31 @@ fbq('track','PageView');
 ${meta.map((m) => `fbq('trackSingle',${JSON.stringify(m.pixelId)},${JSON.stringify(m.event || "Lead")});`).join("\n")}`
     : "";
 
+  const taboolaBody = taboola.length
+    ? `window._tfa=window._tfa||[];
+${taboola.map((t) => `window._tfa.push({notify:'event',name:'page_view',id:${JSON.stringify(t.id)}});`).join("\n")}
+!function(t,f,a,x){if(!document.getElementById(x)){t.async=1;t.src=a;t.id=x;f.parentNode.insertBefore(t,f);}}(document.createElement('script'),document.getElementsByTagName('script')[0],${JSON.stringify(`//cdn.taboola.com/libtrc/unip/${taboola[0]?.id}/tfa.js`)},'tb_tfa_script');
+${taboola.map((t) => `window._tfa.push({notify:'event',name:${JSON.stringify(t.event || "lead")},id:${JSON.stringify(t.id)}});`).join("\n")}`
+    : "";
+
   return (
     <>
       {google.length ? (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${google[0].id}`} strategy="afterInteractive" />
-          <Script id="sg-ty-gtag" strategy="afterInteractive">
+          <Script id={`${id}-gtag`} strategy="afterInteractive">
             {gtagBody}
           </Script>
         </>
       ) : null}
       {meta.length ? (
-        <Script id="sg-ty-pixel" strategy="afterInteractive">
+        <Script id={`${id}-pixel`} strategy="afterInteractive">
           {pixelBody}
+        </Script>
+      ) : null}
+      {taboola.length ? (
+        <Script id={`${id}-taboola`} strategy="afterInteractive">
+          {taboolaBody}
         </Script>
       ) : null}
     </>

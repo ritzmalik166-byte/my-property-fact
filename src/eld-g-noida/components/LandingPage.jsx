@@ -20,9 +20,10 @@ import EnquiryModal from "@/eld-g-noida/components/EnquiryModal";
  * Eldeco New Launch, Greater Noida — green theme landing page.
  * Section order follows the design.
  */
-export default function LandingPage() {
+/** Every route (main + /1 … /10) renders this; only `campaignKey` changes lead routing. */
+export default function LandingPage({ campaignKey = "home" }) {
   return (
-    <EnquiryModalProvider>
+    <EnquiryModalProvider campaignKey={campaignKey}>
       <SmoothScroll>
         <Header />
         <main>

@@ -8,7 +8,7 @@
  */
 import { NextResponse } from "next/server";
 import { createEnquiry, saveEnquiry, validateEnquiry } from "@/eld-g-noida/models/enquiryModel";
-import { leadConfig } from "@/eld-g-noida/config/lead";
+import { thankYouPathFor } from "@/eld-g-noida/config/campaigns";
 
 export async function submitEnquiry(request) {
   let body;
@@ -18,12 +18,14 @@ export async function submitEnquiry(request) {
     return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
 
+  const enquiry = createEnquiry(body);
+  const redirect = thankYouPathFor(enquiry.campaignKey);
+
   // Honeypot: bots fill hidden fields. Pretend success so they move on.
   if (body?.website) {
-    return NextResponse.json({ ok: true, redirect: leadConfig.thankYouPath });
+    return NextResponse.json({ ok: true, redirect });
   }
 
-  const enquiry = createEnquiry(body);
   const fieldErrors = validateEnquiry(enquiry);
   if (Object.keys(fieldErrors).length) {
     return NextResponse.json({ ok: false, fieldErrors }, { status: 422 });
@@ -38,5 +40,5 @@ export async function submitEnquiry(request) {
     );
   }
 
-  return NextResponse.json({ ok: true, redirect: leadConfig.thankYouPath });
+  return NextResponse.json({ ok: true, redirect });
 }

@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import { validateLeadFields } from "@/lib/leadValidation";
 import { leadConfig } from "@/eld-g-noida/config/lead";
+import { useEnquiryModal } from "@/eld-g-noida/context/EnquiryModalContext";
 import { EnquiryFieldError, postEnquiry, readEnquiryForm } from "@/eld-g-noida/services/enquiryService";
 
 /** Instant client-side checks (the controller re-validates on the server). */
@@ -21,6 +22,7 @@ function precheck(values) {
  * the thank-you page with a full navigation, so its conversion tags load fresh.
  */
 export function useEnquiryForm() {
+  const { campaignKey } = useEnquiryModal();
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
@@ -46,7 +48,7 @@ export function useEnquiryForm() {
 
     setStatus("loading");
     try {
-      const redirect = await postEnquiry(values);
+      const redirect = await postEnquiry(values, campaignKey);
       try {
         sessionStorage.setItem(leadConfig.submittedKey, "1");
       } catch {
@@ -63,7 +65,7 @@ export function useEnquiryForm() {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
       setStatus("error");
     }
-  }, []);
+  }, [campaignKey]);
 
   return {
     status,

@@ -41,9 +41,9 @@ export const hero = {
   /** Campaign creatives — text is baked into the artwork, so they are shown uncropped. */
   banners: {
     alt: "Eldeco — Wellness in its purest essence. 3 & 4 BR life-rich homes starting ₹ 1.89 Cr*. Unveiling soon in Greater Noida.",
-    mobile: { src: `${BANNER}/mobile-eldeco-greater-noida.jpeg`, width: 2813, height: 5000 },
-    tablet: { src: `${BANNER}/tab-eldeco-greater-noida.jpeg`, width: 5000, height: 5000 },
-    desktop: { src: `${BANNER}/desktop-eldeco-greater-noida.jpeg`, width: 5003, height: 2618 },
+    mobile: { src: `${BANNER}/Mobile-Ad-Set2_Joy-01.jpg`, width: 2813, height: 5000 },
+    tablet: { src: `${BANNER}/Tab-Ad-Set2_Joy-02.jpg`, width: 5000, height: 5000 },
+    desktop: { src: `${BANNER}/Desktop-Ad-Set2_Joy-03.jpg`, width: 5003, height: 2618 },
   },
   eyebrow: "Unveiling Soon in Greater Noida",
   title: "New Launch by Eldeco Group",

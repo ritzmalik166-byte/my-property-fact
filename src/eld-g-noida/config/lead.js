@@ -1,26 +1,13 @@
 /**
- * Lead routing for the Eldeco Greater Noida landing page.
- *
- *  crms     Which CRMs receive each lead:
- *             "rmw"    → RMW CRM (crm.ritzmediaworld.com)
- *             "eldeco" → Eldeco 4eRealty CRM (via the shared /api/crm-lead handler)
- *  sheet    Optional Google Apps Script web-app. Leave `scriptUrl` empty to skip.
- *
- * A lead counts as submitted when at least one CRM accepts it.
+ * Lead settings shared by every Eldeco Greater Noida page. Per-page routing
+ * (campaign label, CRMs, Google Sheet tab, thank-you path) lives in
+ * config/campaigns.js; thank-you conversion tags in config/thankYouScripts.js.
  */
 export const leadConfig = {
   project: "Eldeco Greater Noida",
   city: "Greater Noida",
   location: "Greater Noida",
-  campaign: "Eldeco Greater Noida LP",
-  platform: "google",
-  crms: ["rmw", "eldeco"],
-  sheet: {
-    scriptUrl: process.env.S3G_SHEET_SCRIPT_URL || "",
-    sheetName: "Eldeco Greater Noida",
-  },
   apiPath: "/eldeco-greater-noida/api/enquiry",
-  thankYouPath: "/eldeco-greater-noida/thank-you",
   submittedKey: "eldeco-greater-noida-lead-submitted",
 };
 
@@ -35,13 +22,3 @@ export const TRACK_KEYS = [
   "gclid", "gbraid", "wbraid", "dclid", "fbclid", "msclkid", "tblci", "obclid", "dicbo", "ttclid",
   "li_fat_id", "twclid", "ScCid", "epik", "rdt_cid", "qclid",
 ];
-
-/**
- * Conversion tags fired on the thank-you page. Add ids to switch them on, e.g.
- *   google: [{ id: "AW-XXXX", sendTo: "AW-XXXX/abc" }]
- *   meta:   [{ pixelId: "1234567890", event: "Lead" }]
- */
-export const thankYouScripts = {
-  google: [],
-  meta: [],
-};

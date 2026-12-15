@@ -5,7 +5,8 @@ import { captureTracking } from "@/eld-g-noida/lib/tracking";
 
 const EnquiryModalContext = createContext(null);
 
-export function EnquiryModalProvider({ children }) {
+/** `campaignKey` ("home", "1" … "10") decides where leads go — see config/campaigns.js. */
+export function EnquiryModalProvider({ children, campaignKey = "home" }) {
   const [state, setState] = useState({ open: false, title: "", source: "" });
 
   useEffect(() => {
@@ -19,7 +20,10 @@ export function EnquiryModalProvider({ children }) {
 
   const closeEnquiry = useCallback(() => setState((s) => ({ ...s, open: false })), []);
 
-  const value = useMemo(() => ({ ...state, openEnquiry, closeEnquiry }), [state, openEnquiry, closeEnquiry]);
+  const value = useMemo(
+    () => ({ ...state, campaignKey: String(campaignKey), openEnquiry, closeEnquiry }),
+    [state, campaignKey, openEnquiry, closeEnquiry],
+  );
 
   return <EnquiryModalContext.Provider value={value}>{children}</EnquiryModalContext.Provider>;
 }

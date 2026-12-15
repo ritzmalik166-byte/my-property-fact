@@ -10,8 +10,8 @@ import { Leaf } from "@/eld-g-noida/components/ui/primitives";
 
 const REDIRECT_SECONDS = 10;
 
-/** Greeting shown after a successful enquiry; returns to the landing page on its own. */
-export default function ThankYouView() {
+/** Greeting shown after a successful enquiry; returns to the page the lead came from. */
+export default function ThankYouView({ landingPath = site.landingPath }) {
   const router = useRouter();
   const [left, setLeft] = useState(REDIRECT_SECONDS);
   const cardRef = useRef(null);
@@ -27,12 +27,12 @@ export default function ThankYouView() {
 
   useEffect(() => {
     if (left <= 0) {
-      router.replace(site.landingPath);
+      router.replace(landingPath);
       return undefined;
     }
     const t = window.setTimeout(() => setLeft((v) => v - 1), 1000);
     return () => window.clearTimeout(t);
-  }, [left, router]);
+  }, [left, router, landingPath]);
 
   return (
     <main className="relative isolate grid min-h-[100svh] place-items-center overflow-hidden bg-[#0b4d36] px-5 py-16">
@@ -68,7 +68,7 @@ export default function ThankYouView() {
 
         <div data-ty className="mt-8 flex justify-center">
           <Link
-            href={site.landingPath}
+            href={landingPath}
             className="inline-flex items-center justify-center rounded-full bg-[#147b58] px-6 py-3 text-[15px] font-medium tracking-[0.2px] text-white transition-colors duration-300 hover:bg-[#0f6a4b]"
           >
             Back to {site.name}
