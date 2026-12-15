@@ -9,7 +9,7 @@
  *
  *  Per entry:
  *    campaign   Label used in the CRM `form_name` / sheet "Campaign" column.
- *    source     Lead source sent to the RMW CRM, Eldeco CRM (`Src`) and sheet.
+ *    source     Lead source sent to the RMW CRM, the sheet and the Eldeco CRM (`Src`).
  *    platform   Platform name (sent as `platform` to the RMW CRM).
  *    sheet      Google Sheet target. `sheetName` = tab the Apps Script writes to.
  *               `scriptUrl` (optional) overrides SHEET_SCRIPT_URL for that page.
@@ -38,7 +38,7 @@ export const BASE_PATH = "/eldeco-greater-noida";
 export const VARIANTS_LIVE = false;
 
 export const campaigns = {
-  home: { campaign: "Google PPC", source: "Google PPC", platform: "google", sheet: { sheetName: "Google" }, crms: ["rmw", "eldeco"] },
+  home: { campaign: "Google PPC", source: "google-ppc", platform: "google", sheet: { sheetName: "Google" }, crms: ["rmw", "eldeco"] },
   1: { campaign: "Meta", platform: "meta", sheet: { sheetName: "Meta" }, crms: ["rmw"] },
   2: { campaign: "Taboola", platform: "taboola", sheet: { sheetName: "Taboola" }, crms: ["rmw"] },
   3: { campaign: "Outbrain", platform: "outbrain", sheet: { sheetName: "Outbrain" }, crms: ["rmw"] },

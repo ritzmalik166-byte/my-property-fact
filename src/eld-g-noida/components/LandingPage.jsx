@@ -15,6 +15,7 @@ import Location from "@/eld-g-noida/components/Location";
 import Contact from "@/eld-g-noida/components/Contact";
 import Footer from "@/eld-g-noida/components/Footer";
 import EnquiryModal from "@/eld-g-noida/components/EnquiryModal";
+import FloatingEnquiry from "@/eld-g-noida/components/FloatingEnquiry";
 
 /**
  * Eldeco New Launch, Greater Noida — green theme landing page.
@@ -40,6 +41,7 @@ export default function LandingPage({ campaignKey = "home" }) {
         </main>
         <Footer />
       </SmoothScroll>
+      <FloatingEnquiry />
       <EnquiryModal />
     </EnquiryModalProvider>
   );
