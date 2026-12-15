@@ -14,6 +14,7 @@ import {
   QuickActionsCard,
   RecentActivityCard,
   LeadsOverviewCard,
+  TodaysListingsCard,
 } from "@/components/admin/dashboard/dashboard-stats";
 import { Activity } from "lucide-react";
 
@@ -58,6 +59,8 @@ export default function Dashboard({
   const [recentTasks, setRecentTasks] = useState([]);
   const [recentLoading, setRecentLoading] = useState(false);
 
+  const [todaysListings, setTodaysListings] = useState(null);
+  const [todaysLoading, setTodaysLoading] = useState(true);
   const [trafficLive, setTrafficLive] = useState(null);
   const [trafficLiveErr, setTrafficLiveErr] = useState("");
   const [trafficLiveLoading, setTrafficLiveLoading] = useState(false);
@@ -65,6 +68,39 @@ export default function Dashboard({
   const [trafficToday, setTrafficToday] = useState(null);
   const [trafficTodayErr, setTrafficTodayErr] = useState("");
   const [trafficTodayLoading, setTrafficTodayLoading] = useState(false);
+
+  // Today's new projects, including the ones created by the Claude automation.
+  useEffect(() => {
+    if (roleLoading) return;
+    if (!isSuperAdmin && !isAdmin) {
+      setTodaysListings(null);
+      setTodaysLoading(false);
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      setTodaysLoading(true);
+      try {
+        const apiBase = getPublicApiBase();
+        const res = apiBase
+          ? await fetch(`${apiBase}admin/dashboard/todays-projects`, {
+              credentials: "include",
+              headers: adminFetchHeaders(),
+              cache: "no-store",
+            })
+          : null;
+        const result = res && res.ok ? await res.json() : null;
+        if (!cancelled) setTodaysListings(result && result.success ? result : null);
+      } catch {
+        if (!cancelled) setTodaysListings(null);
+      } finally {
+        if (!cancelled) setTodaysLoading(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [roleLoading, isSuperAdmin, isAdmin]);
 
   useEffect(() => {
     if (roleLoading) return;
@@ -262,6 +298,8 @@ export default function Dashboard({
         canManageOptions={canManageOptions}
         canManageAmenities={canManageAmenities}
       />
+
+      <TodaysListingsCard data={todaysListings} loading={todaysLoading} />
 
       <div className="mpf-split mpf-split--2-1">
         <section className="mpf-panel mpf-panel--growth">

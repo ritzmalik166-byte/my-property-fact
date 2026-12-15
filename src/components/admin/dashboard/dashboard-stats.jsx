@@ -15,6 +15,8 @@ import {
   ArrowRight,
   CheckCircle2,
   Image as ImageIcon,
+  Bot,
+  UserRound,
 } from "lucide-react";
 
 function StatCard({
@@ -333,6 +335,111 @@ export function LeadsOverviewCard({
       </div>
     </section>
   );
+}
+
+/**
+ * Projects created today: how many, how many are live, and which ones the Claude
+ * import automation made. `data` is the admin/dashboard/todays-projects payload;
+ * null means the backend does not offer it yet, and the card is not rendered.
+ */
+export function TodaysListingsCard({ data, loading }) {
+  if (!loading && !data) return null;
+  const projects = Array.isArray(data?.projects) ? data.projects : [];
+  const figures = [
+    { label: "Added today", value: data?.total ?? 0 },
+    { label: "Published", value: data?.published ?? 0 },
+    { label: "Drafts", value: data?.drafts ?? 0 },
+    { label: "By Claude automation", value: data?.automation ?? 0 },
+  ];
+
+  return (
+    <section className="mpf-panel mpf-panel--today">
+      <div className="mpf-panel__head">
+        <div>
+          <h2 className="mpf-panel__title">Today&rsquo;s Listings</h2>
+          <p className="mpf-panel__sub">
+            Projects added today, by admins and by the Claude automation
+          </p>
+        </div>
+        <div className="mpf-panel__head-right">
+          <Link href="/admin/dashboard/manage-projects" className="mpf-panel__link">
+            Manage projects
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </div>
+      <div className="mpf-panel__body">
+        {loading ? (
+          <div className="mpf-activity">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="mpf-activity__item">
+                <div style={{ flex: 1 }}>
+                  <div className="mpf-skel-line" style={{ height: "0.85rem", width: "60%", marginBottom: "0.4rem" }} />
+                  <div className="mpf-skel-line" style={{ height: "0.7rem", width: "35%" }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <>
+            <div className="mpf-today__figures">
+              {figures.map((f) => (
+                <div key={f.label} className="mpf-today__figure">
+                  <span className="mpf-today__value">{Number(f.value).toLocaleString()}</span>
+                  <span className="mpf-today__label">{f.label}</span>
+                </div>
+              ))}
+            </div>
+            <p className="mpf-today__alltime">
+              <Bot className="h-3.5 w-3.5" aria-hidden />
+              Claude automation, all time:{" "}
+              <strong>{Number(data?.automationPublishedAllTime ?? 0).toLocaleString()}</strong> published of{" "}
+              <strong>{Number(data?.automationAllTime ?? 0).toLocaleString()}</strong> created
+            </p>
+
+            {projects.length > 0 ? (
+              <ul className="mpf-today__list">
+                {projects.map((project) => (
+                  <li key={project.id} className="mpf-today__row">
+                    <div className="min-w-0 flex-1">
+                      {project.published && project.slugURL ? (
+                        <a href={`/${project.slugURL}`} target="_blank" rel="noopener" className="mpf-today__name">
+                          {project.projectName}
+                        </a>
+                      ) : (
+                        <span className="mpf-today__name">{project.projectName}</span>
+                      )}
+                      <p className="mpf-activity__meta">
+                        {[project.builderName, project.cityName].filter(Boolean).join(" · ")}
+                        {project.createdAt ? ` · ${formatClockTime(project.createdAt)}` : ""}
+                      </p>
+                    </div>
+                    <span className={`mpf-tag ${project.automation ? "mpf-tag--auto" : "mpf-tag--admin"}`}>
+                      {project.automation ? <Bot className="h-3 w-3" aria-hidden /> : <UserRound className="h-3 w-3" aria-hidden />}
+                      {project.automation ? "Claude" : "Admin"}
+                    </span>
+                    <span className={`mpf-tag ${project.published ? "mpf-tag--live" : "mpf-tag--draft"}`}>
+                      {project.published ? "Published" : "Draft"}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mpf-today__none">No projects have been added today.</p>
+            )}
+          </>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function formatClockTime(iso) {
+  try {
+    return new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  } catch {
+    return "";
+  }
 }
 
 function formatRelativeTime(iso) {

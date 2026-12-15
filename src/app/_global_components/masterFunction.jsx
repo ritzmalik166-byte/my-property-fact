@@ -41,6 +41,21 @@ export async function checkIfProjectSlug(slug) {
   }
 }
 
+// ~350 KB per page, well under the 2 MB data-cache limit.
+const PROJECTS_PAGE_SIZE = 500;
+const PROJECTS_PARALLEL_PAGES = 4;
+const PROJECTS_MAX_PAGES = 40; // safety stop: 20,000 projects
+
+async function fetchProjectsPage(apiUrl, page) {
+  const res = await fetch(
+    `${apiUrl}projects/get-projects-in-parts?page=${page}&size=${PROJECTS_PAGE_SIZE}`,
+    { next: { revalidate: 60 } },
+  );
+  if (!res.ok) throw new Error("Failed to fetch projects");
+  const data = await res.json();
+  return Array.isArray(data) ? data : [];
+}
+
 //Fetching all projects
 export const fetchAllProjects = cache(async () => {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
@@ -49,12 +64,30 @@ export const fetchAllProjects = cache(async () => {
     return [];
   }
   try {
-    const res = await fetch(`${apiUrl}projects`, {
-      next: { revalidate: 60 },
-    });
-    if (!res.ok) throw new Error("Failed to fetch projects");
-    const data = await res.json();
-    return filterHiddenProjects(Array.isArray(data) ? data : []);
+    // The full `projects` response is now over 1.5 MB. Next.js refuses to store
+    // fetch results above 2 MB in its data cache (the body is base64-encoded, so
+    // ~1.5 MB raw is already too big) and then keeps serving the last entry it
+    // managed to save — the list silently froze and new projects never appeared.
+    // Load it in pages instead, so every cached entry stays small.
+    const projects = [];
+    const seen = new Set();
+    for (let page = 0; page < PROJECTS_MAX_PAGES; page += PROJECTS_PARALLEL_PAGES) {
+      const batch = await Promise.all(
+        Array.from({ length: PROJECTS_PARALLEL_PAGES }, (_, i) =>
+          fetchProjectsPage(apiUrl, page + i),
+        ),
+      );
+      for (const rows of batch) {
+        for (const row of rows) {
+          // Pages are cached separately, so a project can briefly sit on two of them.
+          if (row?.id != null && seen.has(row.id)) continue;
+          if (row?.id != null) seen.add(row.id);
+          projects.push(row);
+        }
+      }
+      if (batch.some((rows) => rows.length < PROJECTS_PAGE_SIZE)) break;
+    }
+    return filterHiddenProjects(projects);
   } catch (error) {
     console.error("Error fetching projects:", error);
     return [];
