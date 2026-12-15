@@ -209,6 +209,7 @@ const isProjectTypeRoute =
   const scrollPositionRef = useRef(0);
   const lastScrollYRef = useRef(0);
   const builderSearchInputRef = useRef(null);
+  const mobileBuilderSearchInputRef = useRef(null);
   const projectSearchInputRef = useRef(null);
   const mobileProjectSearchInputRef = useRef(null);
 
@@ -236,7 +237,11 @@ const isProjectTypeRoute =
     setImageErrors((prev) => ({ ...prev, [projectId]: true }));
   };
   const openMenuMobile = (dropdown) => {
-    setActiveDropdown(activeDropdown === dropdown ? null : dropdown);
+    const nextDropdown = activeDropdown === dropdown ? null : dropdown;
+    if (nextDropdown !== "builder") {
+      setBuilderSearchQuery("");
+    }
+    setActiveDropdown(nextDropdown);
   };
 
   const handleNavDropdownLinkClick = () => {
@@ -278,6 +283,18 @@ const isProjectTypeRoute =
       return;
     }
     builderSearchInputRef.current?.focus();
+  };
+
+  const handleMobileBuilderSearchSubmit = (e) => {
+    e.preventDefault();
+    if (filteredBuilderList.length === 1 && normalizedBuilderSearch) {
+      const target = filteredBuilderList[0];
+      setBuilderSearchQuery("");
+      openMenu();
+      router.push(`/builder/${target.slugUrl}`);
+      return;
+    }
+    mobileBuilderSearchInputRef.current?.focus();
   };
 
   //Hadling header fixed - only when mobile menu is not open
@@ -2145,19 +2162,67 @@ const isProjectTypeRoute =
                       }`}
                   >
                     <ul className="list-inline list-unstyled">
-                      {(isMounted ? builderList : [])?.map((builder) => (
-                        <li key={builder.id}>
-                          <Link
-                            className={`text-decoration-none builder-link${pathname === `/builder/${builder.slugUrl}` ? " header-link-active" : ""}`}
-                            href={`/builder/${builder.slugUrl}`}
-                            onClick={openMenu}
-                            title={`${builder.builderName} projects`}
-                          >
-                            {builder.builderName}
-                          </Link>
+                      {!isMounted ? null : filteredBuilderList.length === 0 ? (
+                        <li className="mobile-builder-empty">
+                          No builders found matching &ldquo;{builderSearchQuery.trim()}&rdquo;
                         </li>
-                      ))}
+                      ) : (
+                        filteredBuilderList.map((builder) => (
+                          <li key={builder.id}>
+                            <Link
+                              className={`text-decoration-none builder-link${pathname === `/builder/${builder.slugUrl}` ? " header-link-active" : ""}`}
+                              href={`/builder/${builder.slugUrl}`}
+                              onClick={() => {
+                                setBuilderSearchQuery("");
+                                openMenu();
+                              }}
+                              title={`${builder.builderName} projects`}
+                            >
+                              {builder.builderName}
+                            </Link>
+                          </li>
+                        ))
+                      )}
                     </ul>
+                    {activeDropdown === "builder" ? (
+                      <form
+                        className="mobile-builder-search-form"
+                        onSubmit={handleMobileBuilderSearchSubmit}
+                        role="search"
+                      >
+                        <input
+                          ref={mobileBuilderSearchInputRef}
+                          type="text"
+                          className="mobile-builder-search-input"
+                          value={builderSearchQuery}
+                          onChange={(e) => setBuilderSearchQuery(e.target.value)}
+                          placeholder="Search builders..."
+                          aria-label="Search builders"
+                        />
+                        {builderSearchQuery ? (
+                          <button
+                            type="button"
+                            className="mobile-builder-search-clear"
+                            onClick={() => {
+                              setBuilderSearchQuery("");
+                              mobileBuilderSearchInputRef.current?.focus();
+                            }}
+                            aria-label="Clear builder search"
+                            title="Clear search"
+                          >
+                            &times;
+                          </button>
+                        ) : null}
+                        <button
+                          type="submit"
+                          className="mobile-builder-search-btn"
+                          aria-label="Search builders"
+                          title="Search builders"
+                        >
+                          <FontAwesomeIcon icon={faSearch} />
+                        </button>
+                      </form>
+                    ) : null}
                   </div>
                 </li>
                 <li>
