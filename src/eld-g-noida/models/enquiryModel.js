@@ -6,6 +6,7 @@
 import { normalizeIndianPhone, validateLeadFields } from "@/lib/leadValidation";
 import { POST as eldecoCrmHandler } from "@/app/api/crm-lead/route";
 import { RMW_CRM, TRACK_KEYS, leadConfig } from "@/eld-g-noida/config/lead";
+import { SHEET_SCRIPT_URL, getCampaign, landingPathFor } from "@/eld-g-noida/config/campaigns";
 
 const SAFE_TEXT = /^[\p{L}\p{N}\s.,!?'"&()\-/:@#+;]+$/u;
 const MAX_FIELD = 200;
@@ -28,6 +29,8 @@ export function createEnquiry(body = {}) {
     message: str(body.message, 500),
     source: str(body.source, 80),
     consent: body.consent === true,
+    // Unknown page keys fall back to the main (Google) page.
+    campaignKey: getCampaign(str(body.campaignKey, 10)).key,
     pageUrl: str(body.pageUrl, 500),
     tracking,
   };
@@ -50,7 +53,7 @@ export function validateEnquiry(enquiry) {
 
 const remarkOf = (e) => [e.source, e.message].filter(Boolean).join(" | ");
 
-async function sendToRmwCrm(e) {
+async function sendToRmwCrm(e, campaign) {
   const payload = {
     ...e.tracking,
     name: e.name,
@@ -58,11 +61,11 @@ async function sendToRmwCrm(e) {
     phone: normalizeIndianPhone(e.phone),
     message: remarkOf(e),
     api_key: RMW_CRM.apiKey,
-    form_name: `${leadConfig.project} - ${leadConfig.campaign} (/eldeco-greater-noida)`,
+    form_name: `${leadConfig.project} - ${campaign.campaign} (${landingPathFor(campaign.key)})`,
     page_url: e.pageUrl,
   };
-  if (!payload.source) payload.source = leadConfig.platform;
-  if (!payload.campaign) payload.campaign = leadConfig.campaign;
+  if (!payload.source) payload.source = campaign.platform;
+  if (!payload.campaign) payload.campaign = campaign.campaign;
 
   const res = await fetch(RMW_CRM.endpoint, {
     method: "POST",
@@ -109,25 +112,27 @@ async function sendToEldecoCrm(e) {
   }
 }
 
-/** Optional Google Sheet copy — never decides success. */
-async function sendToSheet(e) {
-  const { scriptUrl, sheetName } = leadConfig.sheet ?? {};
-  if (!scriptUrl) return;
+/** Google Sheet copy (same Apps Script as /eldeco-sigma3-backup) — never decides success. */
+async function sendToSheet(e, campaign) {
+  const scriptUrl = campaign.sheet?.scriptUrl || SHEET_SCRIPT_URL;
+  if (!campaign.sheet || !scriptUrl) return;
+  const t = e.tracking;
   const now = new Date();
   const body = new URLSearchParams({
-    sheetName,
+    sheetName: campaign.sheet.sheetName || "Sheet1",
     Name: e.name,
     Email: e.email,
     Phone: normalizeIndianPhone(e.phone),
     Message: e.message,
     Form: e.source,
-    Campaign: leadConfig.campaign,
-    Page: "/eldeco-greater-noida",
+    Campaign: campaign.campaign,
+    Page: landingPathFor(campaign.key),
     utm_source: e.tracking.utm_source ?? "",
     utm_medium: e.tracking.utm_medium ?? "",
     utm_campaign: e.tracking.utm_campaign ?? "",
     utm_term: e.tracking.utm_term ?? "",
     utm_content: e.tracking.utm_content ?? "",
+    "Click ID": t.gclid || t.fbclid || t.tblci || t.obclid || t.msclkid || t.ttclid || t.li_fat_id || "",
     "Page URL": e.pageUrl,
     Time: now.toLocaleTimeString("en-IN", { hour12: true, timeZone: "Asia/Kolkata" }),
     Date: now.toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" }),
@@ -138,14 +143,15 @@ async function sendToSheet(e) {
 const SENDERS = { rmw: sendToRmwCrm, eldeco: sendToEldecoCrm };
 
 /**
- * Delivers the lead to every configured CRM (and the sheet, if set).
+ * Delivers the lead to the sheet + every CRM mapped for its page (config/campaigns.js).
  * Resolves when at least one CRM accepts it; otherwise throws.
  */
 export async function saveEnquiry(enquiry) {
-  const names = leadConfig.crms.filter((c) => SENDERS[c]);
+  const campaign = getCampaign(enquiry.campaignKey);
+  const names = (campaign.crms ?? []).filter((c) => SENDERS[c]);
   const [, ...results] = await Promise.allSettled([
-    sendToSheet(enquiry),
-    ...names.map((c) => SENDERS[c](enquiry)),
+    sendToSheet(enquiry, campaign),
+    ...names.map((c) => SENDERS[c](enquiry, campaign)),
   ]);
 
   results.forEach((r, i) => {

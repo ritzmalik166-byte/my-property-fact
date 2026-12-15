@@ -39,11 +39,28 @@ export default function ManageProjectWalkthrough({ list, projectList, projectWit
     const filteredList = useMemo(() => {
         const words = search.toLowerCase().split(/\s+/).filter(Boolean);
         if (!words.length) return list;
-        return list.filter((item) => {
+        const matched = list.filter((item) => {
             const haystack = `${item.projectName ?? ""} ${item.walkthroughDesc ?? ""}`.toLowerCase();
             return words.every((word) => haystack.includes(word));
         });
-    }, [list, search]);
+        // Projects that match the search but have no walkthrough yet, so a
+        // searched project never silently disappears from the results.
+        const withWalkthrough = new Set(list.map((item) => Number(item.projectId)));
+        const missing = (projectList ?? [])
+            .filter((project) => {
+                if (withWalkthrough.has(Number(project.id))) return false;
+                const name = (project.projectName ?? "").toLowerCase();
+                return words.every((word) => name.includes(word));
+            })
+            .map((project) => ({
+                id: `no-walkthrough-${project.id}`,
+                projectId: project.id,
+                projectName: project.projectName,
+                walkthroughDesc: "No walkthrough added yet",
+                isMissing: true,
+            }));
+        return [...matched, ...missing].map((item, i) => ({ ...item, index: i + 1 }));
+    }, [list, projectList, search]);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -114,6 +131,11 @@ export default function ManageProjectWalkthrough({ list, projectList, projectWit
         setWalkthroughId(0);
         setProjectListOptions(projectList);
         setIsDisabled(false);
+    };
+
+    const openAddModalForProject = (id) => {
+        openAddModal();
+        setProjectId(String(id));
     };
 
     // Picking a project that already has a walkthrough loads it for editing
@@ -189,12 +211,30 @@ export default function ManageProjectWalkthrough({ list, projectList, projectWit
     const columns = [
         { field: "index", headerName: "S.no", width: 100 },
         { field: "projectName", headerName: "Project Name", flex: 1 },
-        { field: "walkthroughDesc", headerName: "Walkthrough Description", flex: 1 },
+        {
+            field: "walkthroughDesc",
+            headerName: "Walkthrough Description",
+            flex: 1,
+            renderCell: (params) =>
+                params.row.isMissing ? (
+                    <span className="text-muted fst-italic">{params.value}</span>
+                ) : (
+                    params.value
+                ),
+        },
         {
             field: "action",
             headerName: "Action",
             width: 120,
-            renderCell: (params) => (
+            renderCell: (params) => params.row.isMissing ? (
+                <Button
+                    size="sm"
+                    variant="success"
+                    onClick={() => openAddModalForProject(params.row.projectId)}
+                >
+                    + Add
+                </Button>
+            ) : (
                 <div className="d-flex align-items-center gap-2">
                     <span
                         className="d-inline-flex"
