@@ -4,7 +4,6 @@ import { useCallback, useState } from "react";
 import { validateLeadFields } from "@/lib/leadValidation";
 import { leadConfig } from "@/eld-g-noida/config/lead";
 import { useEnquiryModal } from "@/eld-g-noida/context/EnquiryModalContext";
-import { downloadBrochure, markBrochureRequested } from "@/eld-g-noida/lib/brochure";
 import { EnquiryFieldError, postEnquiry, readEnquiryForm } from "@/eld-g-noida/services/enquiryService";
 
 /** Instant client-side checks (the controller re-validates on the server). */
@@ -17,15 +16,11 @@ function precheck(values) {
   return errors;
 }
 
-/** Gives the browser time to start the PDF download before the page changes. */
-const DOWNLOAD_HEAD_START_MS = 900;
-
 /**
  * Form state for any enquiry form on the page. On success the user is sent to
  * the thank-you page with a full navigation, so its conversion tags load fresh.
- * With `brochure`, the brochure PDF downloads first.
  */
-export function useEnquiryForm({ brochure = false } = {}) {
+export function useEnquiryForm() {
   const { campaignKey } = useEnquiryModal();
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
@@ -59,11 +54,6 @@ export function useEnquiryForm({ brochure = false } = {}) {
         /* private mode */
       }
       setStatus("success");
-      if (brochure) {
-        markBrochureRequested();
-        downloadBrochure();
-        await new Promise((r) => setTimeout(r, DOWNLOAD_HEAD_START_MS));
-      }
       window.location.assign(redirect);
     } catch (err) {
       if (err instanceof EnquiryFieldError) {
@@ -74,7 +64,7 @@ export function useEnquiryForm({ brochure = false } = {}) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
       setStatus("error");
     }
-  }, [campaignKey, brochure]);
+  }, [campaignKey]);
 
   return {
     status,

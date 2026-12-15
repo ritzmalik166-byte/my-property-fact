@@ -10,10 +10,9 @@ import { cx } from "@/eld-g-noida/components/ui/primitives";
  * thank-you page on success.
  *
  *  tone      "light" (white card / modal) or "dark" (forest-green panels)
- *  brochure  download the brochure PDF after a successful enquiry
  */
-export default function EnquiryForm({ source = "Enquiry Form", submitLabel = "Submit Enquiry", tone = "light", className = "", brochure = false }) {
-  const { isSubmitting, error, fieldErrors, clearFieldError, handleSubmit } = useEnquiryForm({ brochure });
+export default function EnquiryForm({ source = "Enquiry Form", submitLabel = "Submit Enquiry", tone = "light", className = "" }) {
+  const { isSubmitting, error, fieldErrors, clearFieldError, handleSubmit } = useEnquiryForm();
   const id = useId();
   const dark = tone === "dark";
 

@@ -17,12 +17,6 @@ export const assets = {
   arrowBrown: `${ICON}/arrow-right-brown.svg`,
 };
 
-/** Brochure downloaded after a "Download Brochure" enquiry succeeds. */
-export const brochure = {
-  href: "/ref-pdf/Eldeco_New_Launch_Greater_Noida.pdf",
-  fileName: "Eldeco-New-Launch-Greater-Noida-Brochure.pdf",
-};
-
 export const site = {
   name: "Eldeco Greater Noida",
   landingPath: "/eldeco-greater-noida",
