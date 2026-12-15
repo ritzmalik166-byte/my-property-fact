@@ -20,7 +20,7 @@ function Tile({ image, index, onOpen, className = "", sizes }) {
           alt={image.alt}
           fill
           sizes={sizes}
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          className="object-cover transition-transform duration-700 ease-out [@media(hover:hover)]:group-hover:scale-[1.04]"
           style={{ objectPosition: image.pos }}
         />
       </span>
@@ -51,8 +51,8 @@ export default function Gallery() {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,725fr)_minmax(0,511fr)]">
           <Tile image={imgs[0]} index={0} onOpen={setIndex} className="h-[280px] sm:h-[380px] md:h-[400px] lg:h-[480px]" sizes="(min-width: 768px) 55vw, 100vw" />
           <div className="grid grid-cols-2 gap-4 md:grid-cols-1 md:grid-rows-2 md:gap-6">
-            <Tile image={imgs[1]} index={1} onOpen={setIndex} className="h-[160px] sm:h-[200px] md:h-full md:py-[1.5px]" sizes="(min-width: 768px) 40vw, 50vw" />
-            <Tile image={imgs[2]} index={2} onOpen={setIndex} className="h-[160px] sm:h-[200px] md:h-full md:py-[1.5px]" sizes="(min-width: 768px) 40vw, 50vw" />
+            <Tile image={imgs[1]} index={1} onOpen={setIndex} className="h-[160px] sm:h-[200px] md:h-full" sizes="(min-width: 768px) 40vw, 50vw" />
+            <Tile image={imgs[2]} index={2} onOpen={setIndex} className="h-[160px] sm:h-[200px] md:h-full" sizes="(min-width: 768px) 40vw, 50vw" />
           </div>
         </div>
 
