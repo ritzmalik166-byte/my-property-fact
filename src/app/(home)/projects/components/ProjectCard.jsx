@@ -62,6 +62,14 @@ function ProjectCardSlider({
 }) {
   const swipe = useRef({ x: 0, y: 0, swiped: false });
 
+  // Must keep a stable identity: next/image re-assigns img.src whenever the
+  // onError prop changes, so a new function on every render re-requests a
+  // broken image endlessly.
+  const handleSlideError = useCallback(
+    () => onImageError(activeSlide),
+    [onImageError, activeSlide],
+  );
+
   const onTouchStart = (event) => {
     const touch = event.changedTouches?.[0];
     if (!touch) return;
@@ -101,7 +109,7 @@ function ProjectCardSlider({
           priority={Boolean(imagePriority && activeSlide === 0)}
           loading={imagePriority && activeSlide === 0 ? undefined : "lazy"}
           className={`${imageClassName} is-active`}
-          onError={() => onImageError(activeSlide)}
+          onError={handleSlideError}
         />
       ) : null}
 
@@ -397,7 +405,9 @@ export default function ProjectCard({
   );
 
   const handleImageError = useCallback((index) => {
-    setImageErrors((prev) => ({ ...prev, [index]: true }));
+    // Returning the same object when already flagged stops the re-render loop
+    // if the fallback image itself fails to load.
+    setImageErrors((prev) => (prev[index] ? prev : { ...prev, [index]: true }));
   }, []);
 
   const nearbyItems = useMemo(() => {
