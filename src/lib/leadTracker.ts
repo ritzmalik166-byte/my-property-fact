@@ -290,9 +290,18 @@ function readCachedGps(): GpsLocation | null {
   return readJson<GpsLocation | null>(STORAGE.gps, null);
 }
 
+/** Landing pages that must never ask the visitor for their location. */
+const NO_LOCATION_PATHS = ["/eldeco-greater-noida"];
+
+function isLocationBlockedPage(): boolean {
+  if (typeof window === "undefined") return false;
+  const path = window.location.pathname;
+  return NO_LOCATION_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
+}
+
 /** Request device GPS. Browser will show Allow/Block — cannot be skipped. */
 export function requestLiveLocation(): Promise<GpsLocation | null> {
-  if (typeof navigator === "undefined" || !navigator.geolocation) {
+  if (typeof navigator === "undefined" || !navigator.geolocation || isLocationBlockedPage()) {
     return Promise.resolve(null);
   }
 
