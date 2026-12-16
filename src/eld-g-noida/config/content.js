@@ -36,7 +36,6 @@ export const navLinks = [
   { label: "Specifications", href: "#specifications" },
   { label: "Amenities", href: "#amenities" },
   { label: "Floor Plans", href: "#floor-plans" },
-  { label: "Gallery", href: "#gallery" },
   { label: "Location", href: "#location" },
 ];
 
@@ -266,7 +265,6 @@ export const footer = {
     { label: "Price List", href: "#price" },
     { label: "Amenities", href: "#amenities" },
     { label: "Floor Plans", href: "#floor-plans" },
-    { label: "Gallery", href: "#gallery" },
     { label: "Location", href: "#location" },
     { label: "Contact Us", href: "#contact" },
   ],
