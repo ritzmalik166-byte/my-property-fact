@@ -21,9 +21,10 @@ PROJECT NAME (the same on every page and in all 3 destinations):
     NOT sent anywhere.)
 
 LEAD SOURCE: one fixed value per page (campaigns.js -> `source`).
-The same value goes to the Google Sheet ("Source" column), the RMW CRM
-(`source`) and the Eldeco CRM (`Src`). UTM tags in the URL do NOT
-change it.
+It goes to the Google Sheet ("Source" column), the RMW CRM (`source`) and
+the Eldeco CRM (start of `Remark`, e.g. "Source: youtube | Hero - Banner").
+The Eldeco CRM `Src` field is "Ritz Google" (a name registered in the
+Eldeco CRM; see section 6). UTM tags in the URL do NOT change the source.
 
 Every page sends each lead to all three destinations:
     Google Sheet (one tab per source) + RMW CRM + Eldeco 4eRealty CRM
@@ -32,7 +33,7 @@ Every page sends each lead to all three destinations:
 ---------------------------------------------------------------------
 2. PAGE-BY-PAGE TABLE (main page to page 10)
 ---------------------------------------------------------------------
- Page URL                    Key   Project         Source (Sheet / RMW / Eldeco Src)   Campaign label    RMW platform   Sheet tab
+ Page URL                    Key   Project         Source (Sheet / RMW / Eldeco Remark)   Campaign label    RMW platform   Sheet tab
  --------------------------  ----  --------------  ----------------------------------  ----------------  -------------  ---------
  /eldeco-greater-noida       home  Eldeco Sigma 3  google-ppc                          Google PPC        google         google-ppc
  /eldeco-greater-noida/1     -     (no form of its own: permanent redirect to the main page, so it counts as google-ppc)
@@ -122,15 +123,19 @@ Columns sent:
 6. ELDECO 4eREALTY CRM (eldeco.4erealty.com/WebCreate.aspx, query-string POST)
 ---------------------------------------------------------------------
   Project  = "Eldeco Sigma 3"
-  Src      = page source (google-ppc, youtube, ... see table)
+  Src      = page's `eldecoSrc` (campaigns.js), otherwise "Ritz Google".
+             The Eldeco CRM only keeps Src values that exist in its own source
+             list; "google-ppc" / "youtube" were sent before and were NOT stored.
+             When Eldeco/4eRealty creates names such as "Ritz YouTube", add
+             eldecoSrc: "Ritz YouTube" to that page in campaigns.js.
   Channel  = "RGA" (the same for every page)
   UID/PWD  = CRM_RITZ_UID / CRM_RITZ_PWD env vars (hard-coded fallback in config/lead.js)
   ISD=91, Mob (digits only), Email, name, City="", Location=""
-  Remark   = "<Form button> | <visitor message>"
+  Remark   = "Source: <page source> | <Form button> | <visitor message>"
   url      = host + path (for example mpf-domain/eldeco-greater-noida/4)
   UniqueId = timestamp + random number
   fld1 = utm_source, fld2 = utm_campaign, fld3 = utm_medium, fld4 = utm_term (or utm_keyword)
-The server log prints: [eldeco-greater-noida] Eldeco CRM <status> (Src="...")
+The server log prints: [eldeco-greater-noida] Eldeco CRM <status> (Src="...", source="...")
 
 
 ---------------------------------------------------------------------

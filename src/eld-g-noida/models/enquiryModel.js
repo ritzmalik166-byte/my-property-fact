@@ -79,8 +79,11 @@ async function sendToRmwCrm(e, campaign) {
 }
 
 /**
- * Eldeco 4eRealty CRM — same request as the shared /api/crm-lead route (and
- * /lp/eldeco-7-peaks), except `Src` is this page's source ("google-ppc").
+ * Eldeco 4eRealty CRM — same request as the shared /api/crm-lead route.
+ * `Src` must be a source name that exists in the Eldeco CRM (the shared route
+ * sends "Ritz Google"); a free value like "youtube" is not stored by the CRM.
+ * So `Src` comes from the page's `eldecoSrc` (config/campaigns.js) and the
+ * page's own source ("google-ppc", "youtube", …) goes at the start of `Remark`.
  */
 async function sendToEldecoCrm(e, campaign) {
   const mob = normalizeIndianPhone(e.phone).replace(/\D/g, "");
@@ -95,7 +98,7 @@ async function sendToEldecoCrm(e, campaign) {
     UID: ELDECO_CRM.uid,
     PWD: ELDECO_CRM.pwd,
     Channel: ELDECO_CRM.channel,
-    Src: campaign.source || campaign.platform,
+    Src: campaign.eldecoSrc || ELDECO_CRM.defaultSrc,
     ISD: "91",
     Mob: mob,
     Email: e.email,
@@ -103,7 +106,7 @@ async function sendToEldecoCrm(e, campaign) {
     City: "",
     Location: "",
     Project: leadConfig.crmProject,
-    Remark: remarkOf(e),
+    Remark: [`Source: ${campaign.source}`, remarkOf(e)].filter(Boolean).join(" | "),
     url,
     UniqueId: `${Date.now()}${Math.floor(Math.random() * 9000 + 1000)}`,
     fld1: e.tracking.utm_source ?? "",
@@ -117,7 +120,7 @@ async function sendToEldecoCrm(e, campaign) {
     headers: { Accept: "*/*" },
   });
   const reply = (await res.text().catch(() => "")).trim().slice(0, 300);
-  console.info(`[eldeco-greater-noida] Eldeco CRM ${res.status} (Src="${params.get("Src")}"):`, reply || "(empty reply)");
+  console.info(`[eldeco-greater-noida] Eldeco CRM ${res.status} (Src="${params.get("Src")}", source="${campaign.source}"):`, reply || "(empty reply)");
   if (!res.ok) throw new Error(`Eldeco CRM responded with ${res.status}`);
 }
 

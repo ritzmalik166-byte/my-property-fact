@@ -20,7 +20,12 @@
  *
  *  Per entry:
  *    campaign   Label used in the CRM `form_name` / sheet "Campaign" column.
- *    source     Lead source sent to the RMW CRM, the sheet and the Eldeco CRM (`Src`).
+ *    source     Lead source sent to the RMW CRM (`source`), the sheet (`Source`)
+ *               and the Eldeco CRM (start of `Remark`: "Source: youtube | …").
+ *    eldecoSrc  Optional Eldeco CRM `Src`. It must be a source name that already
+ *               exists in the Eldeco 4eRealty CRM, or the CRM ignores it. Empty
+ *               → ELDECO_CRM.defaultSrc ("Ritz Google", as in /api/crm-lead).
+ *               When Eldeco adds names like "Ritz YouTube", set them here.
  *    platform   Platform name (sent as `platform` to the RMW CRM).
  *    sheet      Google Sheet target. `sheetName` = tab the Apps Script writes to.
  *               `scriptUrl` (optional) overrides SHEET_SCRIPT_URL for that page.
