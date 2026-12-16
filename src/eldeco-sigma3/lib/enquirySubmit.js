@@ -41,13 +41,14 @@ export function validateEnquiry(values) {
   return errors;
 }
 
-function getUtm() {
+function getUtm(campaign) {
   if (typeof window === "undefined") return {};
   const t = readTracking();
   return {
-    fld1: t.utm_source ?? "",
-    fld2: t.utm_campaign ?? "",
-    fld3: t.utm_medium ?? "",
+    // Fall back when the URL has no UTMs (e.g. gclid-only auto-tagging), so 4QT never gets an empty source.
+    fld1: t.utm_source || t.source || campaign?.platform || "",
+    fld2: t.utm_campaign || t.campaign || campaign?.campaign || "",
+    fld3: t.utm_medium || t.medium || (t.gclid || t.gbraid || t.wbraid ? "cpc" : ""),
     fld4: t.utm_term ?? new URLSearchParams(window.location.search).get("utm_keyword") ?? "",
   };
 }
@@ -109,7 +110,7 @@ async function submitToRmwCrm(values, campaign) {
 }
 
 /** Eldeco 4eRealty CRM via the existing server route. */
-async function submitToEldecoCrm(values) {
+async function submitToEldecoCrm(values, campaign) {
   const res = await fetch("/api/crm-lead", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -123,7 +124,7 @@ async function submitToEldecoCrm(values) {
       remark: [values.source, values.message].filter(Boolean).join(" | "),
       url: `${window.location.host}${window.location.pathname}`,
       uniqueId: `${Date.now()}${Math.floor(Math.random() * 9000 + 1000)}`,
-      ...getUtm(),
+      ...getUtm(campaign),
     }),
   });
   const data = await res.json().catch(() => ({}));
