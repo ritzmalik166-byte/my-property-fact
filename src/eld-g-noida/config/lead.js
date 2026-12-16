@@ -23,6 +23,8 @@ export const ELDECO_CRM = {
   uid: process.env.CRM_RITZ_UID ?? "fourqt",
   pwd: process.env.CRM_RITZ_PWD ?? "wn9mxO76f34=",
   channel: "RGA",
+  /** Source name registered in the Eldeco CRM (same as /api/crm-lead). Used when a page has no `eldecoSrc`. */
+  defaultSrc: "Ritz Google",
 };
 
 export const RMW_CRM = {
