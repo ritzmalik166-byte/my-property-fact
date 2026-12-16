@@ -1,15 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { assets, navLinks } from "@/eld-g-noida/config/content";
 import { useEnquiryModal } from "@/eld-g-noida/context/EnquiryModalContext";
 import { lockScroll, scrollToHash } from "@/eld-g-noida/components/SmoothScroll";
 import { cx } from "@/eld-g-noida/components/ui/primitives";
 
 /**
- * "Transparent Overlay Header" from the design — 80px tall with a hairline
- * cream border. Turns solid forest green once the page scrolls.
+ * Site header — 80px tall, always solid #133b2d (main page and /2–/10).
+ * Gains a shadow once the page scrolls.
  */
 export default function Header() {
   const { openEnquiry } = useEnquiryModal();
@@ -61,10 +61,10 @@ export default function Header() {
   return (
     <header
       className={cx(
-        "fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,box-shadow] duration-500",
+        "fixed inset-x-0 top-0 z-50 border-b bg-[#133b2d] transition-[border-color,box-shadow] duration-500",
         solid || menuOpen
-          ? "border-[#ffffff14] bg-[#0b4d36f2] shadow-[0_8px_30px_rgba(5,56,26,0.18)] backdrop-blur-[12px]"
-          : "border-[#fef9f033] bg-transparent",
+          ? "border-[#ffffff14] shadow-[0_8px_30px_rgba(5,56,26,0.18)]"
+          : "border-[#fef9f033]",
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-[1536px] items-center justify-between px-5 sm:px-8 md:px-10 lg:h-20 lg:px-12 xl:px-[90px]">

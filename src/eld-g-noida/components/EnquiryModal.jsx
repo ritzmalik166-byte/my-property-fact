@@ -90,9 +90,7 @@ export default function EnquiryModal() {
         className="relative grid max-h-[92svh] w-full max-w-[880px] overflow-y-auto rounded-t-[24px] bg-white shadow-[0_30px_80px_-20px_rgba(5,56,26,0.55)] sm:rounded-[24px] md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]"
       >
         {/* Visual side */}
-        <div className="relative hidden overflow-hidden md:block">
-          <Image src={hero.image} alt="" fill sizes="360px" className="object-cover" style={{ objectPosition: "50% 21%" }} />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0b4d36cc] via-[#0b4d3699] to-[#05381af2]" />
+        <div className="relative hidden overflow-hidden bg-[#0b4d36] md:block">
           <div className="relative flex h-full flex-col justify-between p-8">
             {/* Top: logo only */}
             <Image src={assets.logo} alt="Eldeco" width={140} height={28} className="h-7 w-auto self-start" />

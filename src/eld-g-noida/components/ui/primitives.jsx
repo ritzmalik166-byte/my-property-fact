@@ -3,6 +3,8 @@
  * Type scale and spacing follow the Figma frame (1440 wide, 90px gutters).
  */
 
+import { ICON_VERSION } from "@/eld-g-noida/config/content";
+
 const cx = (...c) => c.filter(Boolean).join(" ");
 
 /** 1440 design: max-w 1536, 90px side gutters at xl; tighter below. */
@@ -86,7 +88,7 @@ export function Leaf({ size = 20, className = "" }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/eld-g-noida/icons/leaf.png"
+      src={`/eld-g-noida/icons/leaf.png${ICON_VERSION}`}
       alt=""
       aria-hidden="true"
       width={size}

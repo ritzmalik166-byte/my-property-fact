@@ -21,11 +21,10 @@
  *  Per entry:
  *    campaign   Label used in the CRM `form_name` / sheet "Campaign" column.
  *    source     Lead source sent to the RMW CRM (`source`), the sheet (`Source`)
- *               and the Eldeco CRM (start of `Remark`: "Source: youtube | …").
- *    eldecoSrc  Optional Eldeco CRM `Src`. It must be a source name that already
- *               exists in the Eldeco 4eRealty CRM, or the CRM ignores it. Empty
- *               → ELDECO_CRM.defaultSrc ("Ritz Google", as in /api/crm-lead).
- *               When Eldeco adds names like "Ritz YouTube", set them here.
+ *               (the Eldeco CRM gets `eldecoSrc` instead).
+ *    eldecoSrc  Eldeco CRM `Src` for that page ("Ritz Youtube", "Ritz HT", …).
+ *               Empty → ELDECO_CRM.defaultSrc ("Ritz Google").
+ *    eldecoRemark  Optional Eldeco CRM `Remark`. Empty → "Branding".
  *    platform   Platform name (sent as `platform` to the RMW CRM).
  *    sheet      Google Sheet target. `sheetName` = tab the Apps Script writes to.
  *               `scriptUrl` (optional) overrides SHEET_SCRIPT_URL for that page.
@@ -50,16 +49,16 @@ export const BASE_PATH = "/eldeco-greater-noida";
 const CRMS = ["rmw", "eldeco"];
 
 export const campaigns = {
-  home: { campaign: "Google PPC", source: "google-ppc", platform: "google", sheet: { sheetName: "google-ppc" }, crms: CRMS },
-  2: { campaign: "YouTube", source: "youtube", platform: "youtube", sheet: { sheetName: "youtube" }, crms: CRMS },
-  3: { campaign: "Google Display", source: "google-display", platform: "google", sheet: { sheetName: "google-display" }, crms: CRMS },
-  4: { campaign: "Performance Max", source: "pmax", platform: "google", sheet: { sheetName: "pmax" }, crms: CRMS },
-  5: { campaign: "LinkedIn", source: "linkedin", platform: "linkedin", sheet: { sheetName: "linkedin" }, crms: CRMS },
-  6: { campaign: "Taboola", source: "taboola", platform: "taboola", sheet: { sheetName: "taboola" }, crms: CRMS },
-  7: { campaign: "HT", source: "ht", platform: "ht", sheet: { sheetName: "ht" }, crms: CRMS },
-  8: { campaign: "TOI", source: "toi", platform: "toi", sheet: { sheetName: "toi" }, crms: CRMS },
-  9: { campaign: "Zepto", source: "zepto", platform: "zepto", sheet: { sheetName: "zepto" }, crms: CRMS },
-  10: { campaign: "Moneycontrol", source: "moneycontrol", platform: "moneycontrol", sheet: { sheetName: "moneycontrol" }, crms: CRMS },
+  home: { campaign: "Google PPC", source: "google-ppc", platform: "google", sheet: { sheetName: "google-ppc" }, eldecoSrc: "Ritz Google", eldecoRemark: "PPC", crms: CRMS },
+  2: { campaign: "YouTube", source: "youtube", platform: "youtube", sheet: { sheetName: "youtube" }, eldecoSrc: "Ritz Youtube", crms: CRMS },
+  3: { campaign: "Google Display", source: "google-display", platform: "google", sheet: { sheetName: "google-display" }, eldecoSrc: "Ritz Google Display", crms: CRMS },
+  4: { campaign: "Performance Max", source: "pmax", platform: "google", sheet: { sheetName: "pmax" }, eldecoSrc: "Ritz P Max", crms: CRMS },
+  5: { campaign: "LinkedIn", source: "linkedin", platform: "linkedin", sheet: { sheetName: "linkedin" }, eldecoSrc: "Ritz Linkedin", crms: CRMS },
+  6: { campaign: "Taboola", source: "taboola", platform: "taboola", sheet: { sheetName: "taboola" }, eldecoSrc: "Ritz Taboola", crms: CRMS },
+  7: { campaign: "HT", source: "ht", platform: "ht", sheet: { sheetName: "ht" }, eldecoSrc: "Ritz HT", crms: CRMS },
+  8: { campaign: "TOI", source: "toi", platform: "toi", sheet: { sheetName: "toi" }, eldecoSrc: "Ritz Toi", crms: CRMS },
+  9: { campaign: "Zepto", source: "zepto", platform: "zepto", sheet: { sheetName: "zepto" }, eldecoSrc: "Ritz Zepto", crms: CRMS },
+  10: { campaign: "Moneycontrol", source: "moneycontrol", platform: "moneycontrol", sheet: { sheetName: "moneycontrol" }, eldecoSrc: "Ritz Money Control", crms: CRMS },
 };
 
 /** /eldeco-greater-noida/1 is the main page itself: it redirects there. */

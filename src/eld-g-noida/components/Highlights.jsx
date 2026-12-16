@@ -31,9 +31,11 @@ const TONES = {
 /**
  * 3. HIGHLIGHTS — editorial header, compact list (7 cols) and an
  * architectural visual (5 cols) with crisp square edges. Also used for the
- * Specifications section (`light` tone, image on the left).
+ * Specifications section (`light` tone, image on the left). `locked` blurs the
+ * image behind an "Unlock" card that opens the enquiry popup; the image is
+ * never revealed — a submitted enquiry goes to the thank-you page.
  */
-export default function Highlights({ id = "highlights", data = highlights, tone = "dark", label = "Highlights", reverse = false }) {
+export default function Highlights({ id = "highlights", data = highlights, tone = "dark", label = "Highlights", reverse = false, locked = false }) {
   const { openEnquiry } = useEnquiryModal();
   const t = TONES[tone];
   const last = data.items.length - 1;
@@ -84,15 +86,35 @@ export default function Highlights({ id = "highlights", data = highlights, tone 
           </ul>
 
           <div className={cx("overflow-hidden self-center lg:col-span-5", reverse && "lg:order-1")}>
-            <div data-reveal-img className="relative h-[260px] w-full sm:h-[340px] lg:h-[400px]">
+            <div data-reveal-img className="relative isolate h-[260px] w-full overflow-hidden sm:h-[340px] lg:h-[400px]">
               <Image
                 src={data.image}
-                alt={data.imageAlt}
+                alt={locked ? `${data.imageAlt} (preview)` : data.imageAlt}
                 fill
                 sizes="(min-width: 1024px) 40vw, 100vw"
-                className="object-cover"
+                className={cx("object-cover", locked && "scale-[1.06] blur-[8px]")}
                 style={{ objectPosition: "91% 50%" }}
               />
+              {locked && (
+                <div className="absolute inset-0 flex items-center justify-center bg-[#32302b33] p-6 backdrop-blur-[8px]">
+                  <button
+                    type="button"
+                    onClick={() => openEnquiry(`Unlock ${data.title}`, `${label} - Unlock ${data.title}`)}
+                    className="flex w-full max-w-[320px] flex-col items-center gap-2 rounded-[24px] border border-[#ffffffcc] bg-[#ffffffbf] px-7 py-5 text-center shadow-[0_10px_15px_-3px_rgba(0,0,0,0.1),0_4px_6px_-4px_rgba(0,0,0,0.1)] backdrop-blur-[24px] transition-colors duration-300 hover:bg-[#ffffffe6]"
+                  >
+                    <span className="grid size-10 place-items-center rounded-full bg-[#147b5826]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={assets.lock} alt="" width={20} height={20} />
+                    </span>
+                    <span className="font-['SG_Outfit'] text-[16px] font-medium leading-[24px] text-black">
+                      Unlock {data.title}
+                    </span>
+                    <span className="text-[14px] leading-[22px] tracking-[0.1px] text-[#00000099]">
+                      Share your details to get the complete specifications.
+                    </span>
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>

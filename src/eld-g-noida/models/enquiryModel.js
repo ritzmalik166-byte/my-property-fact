@@ -80,11 +80,11 @@ async function sendToRmwCrm(e, campaign) {
 
 /**
  * Eldeco 4eRealty CRM — same request as the shared /api/crm-lead route.
- * `Src` must be a source name that exists in the Eldeco CRM (the shared route
- * sends "Ritz Google"); a free value like "youtube" is not stored by the CRM.
- * So `Src` comes from the page's `eldecoSrc` (config/campaigns.js) and the
- * page's own source ("google-ppc", "youtube", …) goes at the start of `Remark`.
+ * `Src` is the page's `eldecoSrc` (config/campaigns.js), e.g. "Ritz Youtube" on /2.
+ * `Remark` is the page's `eldecoRemark` ("PPC" on the main page), else "Branding".
  */
+const ELDECO_REMARK = "Branding";
+
 async function sendToEldecoCrm(e, campaign) {
   const mob = normalizeIndianPhone(e.phone).replace(/\D/g, "");
   let url = "";
@@ -106,7 +106,7 @@ async function sendToEldecoCrm(e, campaign) {
     City: "",
     Location: "",
     Project: leadConfig.crmProject,
-    Remark: [`Source: ${campaign.source}`, remarkOf(e)].filter(Boolean).join(" | "),
+    Remark: campaign.eldecoRemark || ELDECO_REMARK,
     url,
     UniqueId: `${Date.now()}${Math.floor(Math.random() * 9000 + 1000)}`,
     fld1: e.tracking.utm_source ?? "",
@@ -114,6 +114,8 @@ async function sendToEldecoCrm(e, campaign) {
     fld3: e.tracking.utm_medium ?? "",
     fld4: e.tracking.utm_term ?? e.tracking.utm_keyword ?? "",
   });
+  // Payload table in the server terminal (password hidden).
+  console.table(Object.fromEntries([...params].map(([k, v]) => [k, k === "PWD" ? "******" : v])));
   const res = await fetch(`${ELDECO_CRM.endpoint}?${params.toString()}`, {
     method: "POST",
     cache: "no-store",
