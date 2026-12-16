@@ -20,7 +20,6 @@ export function readEnquiryForm(form) {
     phone: get("phone"),
     message: get("message"),
     source: get("source"),
-    website: get("website"),
   };
 }
 

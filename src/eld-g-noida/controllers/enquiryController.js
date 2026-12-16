@@ -21,11 +21,6 @@ export async function submitEnquiry(request) {
   const enquiry = createEnquiry(body);
   const redirect = thankYouPathFor(enquiry.campaignKey);
 
-  // Honeypot: bots fill hidden fields. Pretend success so they move on.
-  if (body?.website) {
-    return NextResponse.json({ ok: true, redirect });
-  }
-
   const fieldErrors = validateEnquiry(enquiry);
   if (Object.keys(fieldErrors).length) {
     return NextResponse.json({ ok: false, fieldErrors }, { status: 422 });
