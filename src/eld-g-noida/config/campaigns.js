@@ -78,3 +78,13 @@ export function landingPathFor(key = "home") {
 export function thankYouPathFor(key = "home") {
   return `${landingPathFor(key)}/thank-you`;
 }
+
+/**
+ * Google Tag Manager runs only on the main Google PPC thank-you page (/eldeco-greater-noida/thank-you).
+ * True for every other Eldeco Greater Noida page: the main landing page, /2 … /10 and their thank-you pages.
+ */
+export function isGtmExcludedPath(pathname = "") {
+  const path = String(pathname || "").replace(/\/+$/, "");
+  if (path === thankYouPathFor("home")) return false;
+  return path === BASE_PATH || path.startsWith(`${BASE_PATH}/`);
+}
