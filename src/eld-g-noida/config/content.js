@@ -273,5 +273,5 @@ export const footer = {
     "The content provided on this website is for information purposes only and does not constitute an offer to avail any service. The prices mentioned are subject to change without prior notice, and the availability of properties mentioned is not guaranteed.",
   disclaimerFull:
     "The images displayed on the website are for representation purposes only and may not reflect the actual properties accurately. Please note that this is an informational property enquiry website. We may share data with Real Estate Regulatory Authority (RERA) registered brokers/companies for further processing as required. We may also send updates and information to the mobile number or email ID registered with us. All rights reserved. The content, design, and information on this website are protected by copyright and other intellectual property rights. Any unauthorized use or reproduction of the content may violate applicable laws. For accurate and up-to-date information regarding services, pricing, availability, and any other details, it is advisable to contact us directly through the provided contact information on this website.",
-  copyright: "© 2026 Eldeco Greater Noida. All rights reserved.",
+  copyright: "Copyright 2026 Eldeco Group. All Rights Reserved",
 };
