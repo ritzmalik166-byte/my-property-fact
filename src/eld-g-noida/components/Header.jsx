@@ -8,7 +8,7 @@ import { lockScroll, scrollToHash } from "@/eld-g-noida/components/SmoothScroll"
 import { cx } from "@/eld-g-noida/components/ui/primitives";
 
 /**
- * Site header — 80px tall, always solid #133b2d (main page and /2–/10).
+ * Site header — 80px tall, always solid rgb(250 247 237) with black links (active link dark green) (main page and /2–/10).
  * Gains a shadow once the page scrolls.
  */
 export default function Header() {
@@ -61,10 +61,10 @@ export default function Header() {
   return (
     <header
       className={cx(
-        "fixed inset-x-0 top-0 z-50 border-b bg-[#133b2d] transition-[border-color,box-shadow] duration-500",
+        "fixed inset-x-0 top-0 z-50 bg-[rgb(250,247,237)]",
         solid || menuOpen
-          ? "border-[#ffffff14] shadow-[0_8px_30px_rgba(5,56,26,0.18)]"
-          : "border-[#fef9f033]",
+          ? "border-[#0b4d3626] shadow-[0_8px_30px_rgba(5,56,26,0.18)]"
+          : "border-[#0b4d361a]",
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-[1536px] items-center justify-between px-5 sm:px-8 md:px-10 lg:h-20 lg:px-12 xl:px-[90px]">
@@ -79,7 +79,7 @@ export default function Header() {
               href={l.href}
               className={cx(
                 "whitespace-nowrap text-[14px] font-medium leading-[20px] tracking-[0.2px] transition-colors duration-300 xl:text-[15px]",
-                active === l.href ? "text-[#f9d4a1]" : "text-white hover:text-[#d6eae2]",
+                active === l.href ? "text-[#0b4d36] font-semibold" : "text-black hover:text-[#0b4d36]",
               )}
             >
               {l.label}
@@ -100,7 +100,7 @@ export default function Header() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
-            className="grid size-10 place-items-center rounded-full border border-[#fef9f033] text-white lg:hidden"
+            className="grid size-10 place-items-center rounded-full border border-[#0b4d3640] text-black lg:hidden"
           >
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
               {menuOpen ? (
@@ -127,7 +127,7 @@ export default function Header() {
                 key={l.href}
                 type="button"
                 onClick={() => goMobile(l.href)}
-                className="border-b border-[#fef9f01f] py-[14px] text-left text-[16px] font-medium text-white"
+                className="border-b border-[#0b4d361f] py-[14px] text-left text-[16px] font-medium text-black"
               >
                 {l.label}
               </button>
