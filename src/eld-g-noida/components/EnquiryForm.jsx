@@ -30,11 +30,6 @@ export default function EnquiryForm({ source = "Enquiry Form", submitLabel = "Su
   return (
     <form noValidate onSubmit={handleSubmit} className={cx("flex flex-col gap-4", className)}>
       <input type="hidden" name="source" value={source} />
-      {/* Honeypot — hidden from people, filled by bots */}
-      <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
-        <label htmlFor={`${id}-website`}>Website</label>
-        <input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
 
       <div>
         <label htmlFor={`${id}-name`} className="sr-only">
