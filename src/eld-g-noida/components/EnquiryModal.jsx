@@ -94,17 +94,15 @@ export default function EnquiryModal() {
           <Image src={hero.image} alt="" fill sizes="360px" className="object-cover" style={{ objectPosition: "50% 21%" }} />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0b4d36cc] via-[#0b4d3699] to-[#05381af2]" />
           <div className="relative flex h-full flex-col justify-between p-8">
+            {/* Top: logo only */}
             <Image src={assets.logo} alt="Eldeco" width={140} height={28} className="h-7 w-auto self-start" />
+            {/* Bottom: New Launch, configuration + starting price, All Corner Homes */}
             <div className="flex flex-col gap-3">
               <span className="flex items-center gap-2">
                 <Leaf size={16} />
                 <span className="text-[13px] font-medium uppercase tracking-[1.3px] text-[#d6eae2]">{hero.cards.center.eyebrow}</span>
               </span>
-              <p className="font-['SG_Outfit'] text-[32px] font-semibold leading-[38px] tracking-[-0.5px] text-white">
-                {hero.cards.center.title}
-              </p>
-              <p className="text-[14px] leading-[22px] text-[#ffffffd9]">{hero.cards.center.text}</p>
-              <dl className="mt-3 grid grid-cols-2 gap-4 border-t border-[#fef9f033] pt-4">
+              <dl className="grid grid-cols-2 gap-4 border-b border-[#fef9f033] pb-4">
                 {[hero.cards.left, hero.cards.right].map((c) => (
                   <div key={c.title} className="flex flex-col gap-1">
                     <dt className="font-['SG_Outfit'] text-[22px] font-semibold leading-[28px] text-white">{c.title}</dt>
@@ -112,6 +110,10 @@ export default function EnquiryModal() {
                   </div>
                 ))}
               </dl>
+              <p className="mt-1 font-['SG_Outfit'] text-[32px] font-semibold leading-[38px] tracking-[-0.5px] text-white">
+                {hero.cards.center.title}
+              </p>
+              <p className="text-[14px] leading-[22px] text-[#ffffffd9]">{hero.cards.center.text}</p>
             </div>
           </div>
         </div>
