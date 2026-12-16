@@ -111,7 +111,8 @@ export default function BulkProjectUploadModal({ show, onHide, onFinished }) {
       setProgress(result);
       setStage("done");
       const problems = result.rowErrors.length + plan.invalidRows.length;
-      if (result.stopped) toast.warning("Import stopped. You can resume it later.");
+      if (result.batchErrors.length) toast.error("Import stopped. See the batch error below.");
+      else if (result.stopped) toast.warning("Import stopped. You can resume it later.");
       else if (problems) toast.warning(`Import finished with ${problems} row problem(s). Download the report for details.`);
       else toast.success("All projects imported.");
       onFinished?.();
@@ -140,6 +141,7 @@ export default function BulkProjectUploadModal({ show, onHide, onFinished }) {
   const stageText = () => {
     if (!p) return "Starting…";
     if (p.stage === "preparing") return "Shrinking images for this batch…";
+    if (p.stage === "uploading" && p.uploadPct >= 1) return "File sent. Waiting for server confirmation…";
     if (p.stage === "uploading") return `Uploading… ${Math.round(p.uploadPct * 100)}%`;
     if (p.stage === "saving" && p.job) {
       return p.job.phase === "images"
@@ -356,11 +358,11 @@ export default function BulkProjectUploadModal({ show, onHide, onFinished }) {
             </Table>
             {p?.batchErrors.length > 0 && (
               <Alert variant="danger" className="small">
-                {p.batchErrors.length} batch(es) failed after retries. Run the upload again with the
-                same files: projects already saved are updated, not duplicated.
+                Batch {p.batchErrors[0].batch} failed. {p.batchErrors[0].message}
+                {" "}Choose the same files to retry from this batch.
               </Alert>
             )}
-            {stage === "done" && p?.stopped && (
+            {stage === "done" && p?.stopped && !p.batchErrors.length && (
               <Alert variant="info" className="small">
                 Stopped after batch {p.batchIndex} of {p.totalBatches}. Choose the same files again
                 and you will be offered to resume.
