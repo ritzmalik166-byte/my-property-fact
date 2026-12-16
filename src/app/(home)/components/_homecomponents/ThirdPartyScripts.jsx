@@ -1,13 +1,19 @@
 "use client";
 import Script from "next/script";
+import { usePathname } from "next/navigation";
+import { isGtmExcludedPath } from "@/eld-g-noida/config/campaigns";
 
 export default function ThirdPartyScripts() {
     const GA_MEASUREMENT_ID = 'G-QCFJENDW3M';
     const FACEBOOK_PIXEL_ID = '994098169297958';
     const GOOGLE_TAG_MANAGER_ID = 'GTM-WL4BBZM8';
+    // Eldeco Greater Noida: GTM loads only on the main Google PPC thank-you page
+    // (/eldeco-greater-noida/thank-you), not on the landing pages or the /2 … /10 thank-you pages.
+    const loadGtm = !isGtmExcludedPath(usePathname());
     return (
         <>
             {/* Start of google tag manager script  */}
+            {loadGtm && (
             <Script id="google-tag-manager" strategy="afterInteractive">
                 {`
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -17,6 +23,7 @@ export default function ThirdPartyScripts() {
             })(window,document,'script','dataLayer','${GOOGLE_TAG_MANAGER_ID}');
           `}
             </Script>
+            )}
             {/* End Google Tag Manager */}
 
             {/* Meta Pixel — afterInteractive so it runs once loader mounts (post-idle), not during hydration */}
