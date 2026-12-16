@@ -26,7 +26,7 @@ The same value goes to the Google Sheet ("Source" column), the RMW CRM
 change it.
 
 Every page sends each lead to all three destinations:
-    Google Sheet (tab "Google") + RMW CRM + Eldeco 4eRealty CRM
+    Google Sheet (one tab per source) + RMW CRM + Eldeco 4eRealty CRM
 
 
 ---------------------------------------------------------------------
@@ -34,17 +34,17 @@ Every page sends each lead to all three destinations:
 ---------------------------------------------------------------------
  Page URL                    Key   Project         Source (Sheet / RMW / Eldeco Src)   Campaign label    RMW platform   Sheet tab
  --------------------------  ----  --------------  ----------------------------------  ----------------  -------------  ---------
- /eldeco-greater-noida       home  Eldeco Sigma 3  google-ppc                          Google PPC        google         Google
+ /eldeco-greater-noida       home  Eldeco Sigma 3  google-ppc                          Google PPC        google         google-ppc
  /eldeco-greater-noida/1     -     (no form of its own: permanent redirect to the main page, so it counts as google-ppc)
- /eldeco-greater-noida/2     2     Eldeco Sigma 3  youtube                             YouTube           youtube        Google
- /eldeco-greater-noida/3     3     Eldeco Sigma 3  google-display                      Google Display    google         Google
- /eldeco-greater-noida/4     4     Eldeco Sigma 3  pmax                                Performance Max   google         Google
- /eldeco-greater-noida/5     5     Eldeco Sigma 3  linkedin                            LinkedIn          linkedin       Google
- /eldeco-greater-noida/6     6     Eldeco Sigma 3  taboola                             Taboola           taboola        Google
- /eldeco-greater-noida/7     7     Eldeco Sigma 3  ht                                  HT                ht             Google
- /eldeco-greater-noida/8     8     Eldeco Sigma 3  toi                                 TOI               toi            Google
- /eldeco-greater-noida/9     9     Eldeco Sigma 3  zepto                               Zepto             zepto          Google
- /eldeco-greater-noida/10    10    Eldeco Sigma 3  moneycontrol                        Moneycontrol      moneycontrol   Google
+ /eldeco-greater-noida/2     2     Eldeco Sigma 3  youtube                             YouTube           youtube        youtube
+ /eldeco-greater-noida/3     3     Eldeco Sigma 3  google-display                      Google Display    google         google-display
+ /eldeco-greater-noida/4     4     Eldeco Sigma 3  pmax                                Performance Max   google         pmax
+ /eldeco-greater-noida/5     5     Eldeco Sigma 3  linkedin                            LinkedIn          linkedin       linkedin
+ /eldeco-greater-noida/6     6     Eldeco Sigma 3  taboola                             Taboola           taboola        taboola
+ /eldeco-greater-noida/7     7     Eldeco Sigma 3  ht                                  HT                ht             ht
+ /eldeco-greater-noida/8     8     Eldeco Sigma 3  toi                                 TOI               toi            toi
+ /eldeco-greater-noida/9     9     Eldeco Sigma 3  zepto                               Zepto             zepto          zepto
+ /eldeco-greater-noida/10    10    Eldeco Sigma 3  moneycontrol                        Moneycontrol      moneycontrol   moneycontrol
 
 Thank-you pages: <page>/thank-you, for example /eldeco-greater-noida/5/thank-you.
 Any other number (/11, /abc, /home) returns 404.
@@ -85,8 +85,10 @@ RMW CRM `form_name` per page = "Eldeco Sigma 3 - <Campaign label> (<page path>)"
 ---------------------------------------------------------------------
 URL: NEXT_PUBLIC_S3_SHEET_SCRIPT_URL, otherwise the hard-coded script
      .../AKfycbwNq_m4r_.../exec (the same one /eldeco-sigma3-backup uses).
-Tab: sheetName = "Google" for ALL pages (including YouTube, LinkedIn,
-     Taboola, HT, TOI, Zepto and Moneycontrol).
+Tab: sheetName = the page's source, so each source has its own tab:
+     google-ppc, youtube, google-display, pmax, linkedin, taboola, ht, toi,
+     zepto, moneycontrol. The Apps Script creates a tab (with headers) on the
+     first lead from that page. Older main-page leads stay in the "Google" tab.
 
 Columns sent:
   Name, Email, Phone (normalised), Message
@@ -153,10 +155,9 @@ and at the start of the RMW `message` and the Eldeco `Remark`:
 a) The project name is "Eldeco Sigma 3" everywhere, not "Eldeco Greater
    Noida". If the CRMs expect a different project name, change
    crmProject in src/eld-g-noida/config/lead.js.
-b) The Sheet tab is "Google" for all 10 pages. Non-Google traffic
-   (YouTube, LinkedIn, Taboola, HT, TOI, Zepto, Moneycontrol) lands in the
-   same tab. Filter it by the "Source" or "Page" column. To use separate
-   tabs, change `sheet` per page in campaigns.js.
+b) Each page writes to its own Sheet tab, named after its source (see
+   section 4). The Apps Script HEADERS list must include "Source" and
+   "Project", or those two values are dropped from the sheet rows.
 c) Page /1 has no separate source. It redirects to the main page, so
    its leads are google-ppc.
 d) Inside each destination, the lead source cannot be told apart by UTM

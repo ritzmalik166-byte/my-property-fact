@@ -3,7 +3,9 @@
  *  ELDECO GREATER NOIDA — CAMPAIGN → LEAD DESTINATION MAP
  * ─────────────────────────────────────────────────────────────────────────────
  *  One entry per landing page. Every page uses the same enquiry API, the same
- *  Google Sheet tab and the same CRMs (RMW + Eldeco); only the source changes:
+ *  Google Sheet file and the same CRMs (RMW + Eldeco). The source changes per
+ *  page, and each source gets its own sheet tab (tab name = source, e.g.
+ *  "youtube"); the Apps Script creates the tab on that page's first lead:
  *    "home" → /eldeco-greater-noida      PPC (Google Search)
  *    /eldeco-greater-noida/1 redirects to /eldeco-greater-noida (it IS page 1)
  *    "2"    → /eldeco-greater-noida/2    YouTube
@@ -39,21 +41,20 @@ export const SHEET_SCRIPT_URL =
 
 export const BASE_PATH = "/eldeco-greater-noida";
 
-/** Every lead goes to the same sheet tab and both CRMs as the main page. */
-const SHEET = { sheetName: "Google" };
+/** Every page sends leads to both CRMs. */
 const CRMS = ["rmw", "eldeco"];
 
 export const campaigns = {
-  home: { campaign: "Google PPC", source: "google-ppc", platform: "google", sheet: SHEET, crms: CRMS },
-  2: { campaign: "YouTube", source: "youtube", platform: "youtube", sheet: SHEET, crms: CRMS },
-  3: { campaign: "Google Display", source: "google-display", platform: "google", sheet: SHEET, crms: CRMS },
-  4: { campaign: "Performance Max", source: "pmax", platform: "google", sheet: SHEET, crms: CRMS },
-  5: { campaign: "LinkedIn", source: "linkedin", platform: "linkedin", sheet: SHEET, crms: CRMS },
-  6: { campaign: "Taboola", source: "taboola", platform: "taboola", sheet: SHEET, crms: CRMS },
-  7: { campaign: "HT", source: "ht", platform: "ht", sheet: SHEET, crms: CRMS },
-  8: { campaign: "TOI", source: "toi", platform: "toi", sheet: SHEET, crms: CRMS },
-  9: { campaign: "Zepto", source: "zepto", platform: "zepto", sheet: SHEET, crms: CRMS },
-  10: { campaign: "Moneycontrol", source: "moneycontrol", platform: "moneycontrol", sheet: SHEET, crms: CRMS },
+  home: { campaign: "Google PPC", source: "google-ppc", platform: "google", sheet: { sheetName: "google-ppc" }, crms: CRMS },
+  2: { campaign: "YouTube", source: "youtube", platform: "youtube", sheet: { sheetName: "youtube" }, crms: CRMS },
+  3: { campaign: "Google Display", source: "google-display", platform: "google", sheet: { sheetName: "google-display" }, crms: CRMS },
+  4: { campaign: "Performance Max", source: "pmax", platform: "google", sheet: { sheetName: "pmax" }, crms: CRMS },
+  5: { campaign: "LinkedIn", source: "linkedin", platform: "linkedin", sheet: { sheetName: "linkedin" }, crms: CRMS },
+  6: { campaign: "Taboola", source: "taboola", platform: "taboola", sheet: { sheetName: "taboola" }, crms: CRMS },
+  7: { campaign: "HT", source: "ht", platform: "ht", sheet: { sheetName: "ht" }, crms: CRMS },
+  8: { campaign: "TOI", source: "toi", platform: "toi", sheet: { sheetName: "toi" }, crms: CRMS },
+  9: { campaign: "Zepto", source: "zepto", platform: "zepto", sheet: { sheetName: "zepto" }, crms: CRMS },
+  10: { campaign: "Moneycontrol", source: "moneycontrol", platform: "moneycontrol", sheet: { sheetName: "moneycontrol" }, crms: CRMS },
 };
 
 /** /eldeco-greater-noida/1 is the main page itself: it redirects there. */
