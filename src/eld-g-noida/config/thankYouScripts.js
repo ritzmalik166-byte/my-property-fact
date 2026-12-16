@@ -23,7 +23,7 @@ export const thankYouScripts = {
   // Fill in each channel's conversion ids; empty ids load nothing.
   2: { google: [{ id: "", sendTo: "" }] }, // YouTube
   3: { google: [{ id: "", sendTo: "" }] }, // Google Display
-  4: { google: [{ id: "", sendTo: "" }] }, // Performance Max
+  4: { google: [{ id: "AW-17892647835", sendTo: "AW-17892647835/rBKqCMXtvc0dEJvH8NNC" }] }, // Performance Max
   5: { google: [{ id: "", sendTo: "" }] }, // LinkedIn
   6: { taboola: [{ id: "", event: "lead" }] }, // Taboola
   7: { google: [{ id: "", sendTo: "" }] }, // HT
