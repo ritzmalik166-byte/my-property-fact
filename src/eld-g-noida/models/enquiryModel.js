@@ -80,8 +80,8 @@ async function sendToRmwCrm(e, campaign) {
 
 /**
  * Eldeco 4eRealty CRM — same request as the shared /api/crm-lead route.
- * `Src` is the page's `eldecoSrc` (config/campaigns.js), e.g. "Ritz Youtube" on /2.
- * `Remark` is the page's `eldecoRemark` ("PPC" on the main page), else "Branding".
+ * `Src` is the page's `eldecoSrc` (config/campaigns.js): "Ritz Google" on the main page, "Ritz Branding" on /2–/10.
+ * `Remark` is the page's `eldecoRemark`: "PPC" on the main page, the source ("ht", "taboola", …) on /2–/10.
  */
 const ELDECO_REMARK = "Branding";
 
