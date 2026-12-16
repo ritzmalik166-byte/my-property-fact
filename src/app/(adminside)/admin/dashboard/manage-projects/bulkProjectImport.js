@@ -431,7 +431,7 @@ async function sendBatch(prepared, apiUrl, onJob, onUploadPct) {
   try {
     ({ data: job } = await axios.post(`${apiUrl}excel-upload/projects/async`, fd, {
       withCredentials: true,
-      timeout: 120000,
+      timeout: 600000, // 10 min: server can be slow to confirm a batch
       onUploadProgress: (e) => e.total && onUploadPct(e.loaded / e.total),
     }));
   } catch (err) {
