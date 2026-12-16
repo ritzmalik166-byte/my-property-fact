@@ -80,6 +80,7 @@ async function sendToRmwCrm(e, campaign) {
 
 /**
  * Eldeco 4eRealty CRM — same request as the shared /api/crm-lead route.
+ * `Channel` is the page's `eldecoChannel` ("RBA" on /2–/10), else "RGA".
  * `Src` is the page's `eldecoSrc` (config/campaigns.js): "Ritz Google" on the main page, "Ritz Branding" on /2–/10.
  * `Remark` is the page's `eldecoRemark`: "PPC" on the main page, the source ("ht", "taboola", …) on /2–/10.
  */
@@ -97,7 +98,7 @@ async function sendToEldecoCrm(e, campaign) {
   const params = new URLSearchParams({
     UID: ELDECO_CRM.uid,
     PWD: ELDECO_CRM.pwd,
-    Channel: ELDECO_CRM.channel,
+    Channel: campaign.eldecoChannel || ELDECO_CRM.channel,
     Src: campaign.eldecoSrc || ELDECO_CRM.defaultSrc,
     ISD: "91",
     Mob: mob,
