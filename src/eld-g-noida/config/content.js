@@ -6,15 +6,21 @@
 
 const IMG = "/eld-g-noida/images";
 const ICON = "/eld-g-noida/icons";
+/**
+ * Version for icon URLs. Cloudflare once cached a maintenance page in place of
+ * these icons; changing the version makes browsers and Cloudflare fetch fresh copies.
+ * Bump it if icons ever show broken on the live site again.
+ */
+export const ICON_VERSION = "?v=20261216";
 
 export const assets = {
   logo: `${IMG}/eldeco-logo.png`,
-  leaf: `${ICON}/leaf.png`,
-  area: `${ICON}/area.svg`,
-  plus: `${ICON}/plus.svg`,
-  arrowLight: `${ICON}/arrow-right-light.svg`,
-  arrowDark: `${ICON}/arrow-right-dark.svg`,
-  arrowBrown: `${ICON}/arrow-right-brown.svg`,
+  leaf: `${ICON}/leaf.png${ICON_VERSION}`,
+  area: `${ICON}/area.svg${ICON_VERSION}`,
+  plus: `${ICON}/plus.svg${ICON_VERSION}`,
+  arrowLight: `${ICON}/arrow-right-light.svg${ICON_VERSION}`,
+  arrowDark: `${ICON}/arrow-right-dark.svg${ICON_VERSION}`,
+  arrowBrown: `${ICON}/arrow-right-brown.svg${ICON_VERSION}`,
 };
 
 export const site = {
@@ -48,10 +54,10 @@ export const hero = {
   eyebrow: "Unveiling Soon in Greater Noida",
   title: "New Launch by Eldeco Group",
   tagline: "Inspired by the 5 Elements. Designed for Life.",
-  body: "A new address of elevated living — spacious 3 & 4 BR life-rich homes in 7 standalone towers across 7.5 acres, with 4.42 acres of landscaped greens and just 4 residences per floor.",
+  body: "A new address of elevated living — 3 & 4 BR life-rich homes in 7 standalone towers across 7.5 acres, with 4.42 acres of landscaped greens and just 4 residences per floor.",
   strip: ["7.5 acres project area", "7 standalone towers", "4.42 acres landscaped greens", "4 residences per floor"],
   cards: {
-    left: { title: "3 & 4 BR", text: "Spacious Life-Rich Homes" },
+    left: { title: "3 & 4 BR", text: "Life-Rich Homes" },
     center: { eyebrow: "New Launch", title: "All Corner Homes", text: "Uninterrupted green views from every residence", cta: "Register Your Interest" },
     right: { title: "₹ 1.89 Cr*", text: "Starting Price · T&C Apply" },
   },
@@ -90,7 +96,7 @@ export const specifications = {
 
 export const pricing = {
   eyebrow: "Price List",
-  title: "Spacious 3 & 4 BR Life-Rich Homes",
+  title: "3 & 4 BR Life-Rich Homes",
   note: "Prices start at ₹ 1.89 Cr*. Configurations, areas and availability are subject to confirmation. *T&C Apply.",
   cards: [
     {
@@ -151,20 +157,20 @@ export const amenities = {
 };
 
 Object.assign(assets, {
-  download: `${ICON}/download.svg`,
-  lock: `${ICON}/lock.svg`,
-  hospital: `${ICON}/hospital.svg`,
-  metro: `${ICON}/metro.svg`,
-  car: `${ICON}/car.svg`,
-  map: `${ICON}/map.svg`,
-  pin: `${ICON}/pin.svg`,
-  check: `${ICON}/check.svg`,
+  download: `${ICON}/download.svg${ICON_VERSION}`,
+  lock: `${ICON}/lock.svg${ICON_VERSION}`,
+  hospital: `${ICON}/hospital.svg${ICON_VERSION}`,
+  metro: `${ICON}/metro.svg${ICON_VERSION}`,
+  car: `${ICON}/car.svg${ICON_VERSION}`,
+  map: `${ICON}/map.svg${ICON_VERSION}`,
+  pin: `${ICON}/pin.svg${ICON_VERSION}`,
+  check: `${ICON}/check.svg${ICON_VERSION}`,
 });
 
 export const about = {
   eyebrow: "Overview",
   title: "A New Address of Elevated Living by Eldeco Group",
-  body: "Unveiling soon in Greater Noida, Eldeco Group's new launch is inspired by the 5 elements and designed for life. Seven standalone towers rise across 7.5 acres on a 4-side open plot with a wide access road. Every home is a corner residence, with just 4 residences per floor and uninterrupted views over 4.42 acres of landscaped greens. Inside, spacious 3 & 4 BR homes offer 11 ft. clear ceiling heights, imported stone flooring and column-free bedrooms, with a full club of pools, courts, a gym and a mini theatre close at hand. Prices start at ₹ 1.89 Cr*.",
+  body: "Unveiling soon in Greater Noida, Eldeco Group's new launch is inspired by the 5 elements and designed for life. Seven standalone towers rise across 7.5 acres on a 4-side open plot with a wide access road. Every home is a corner residence, with just 4 residences per floor and uninterrupted views over 4.42 acres of landscaped greens. Inside, 3 & 4 BR homes offer 11 ft. clear ceiling heights, imported stone flooring and column-free bedrooms, with a full club of pools, courts, a gym and a mini theatre close at hand. Prices start at ₹ 1.89 Cr*.",
   photos: {
     living: { src: `${IMG}/living-room.jpg`, alt: "Spacious sunlit living room — concept visual" },
     bedroom: { src: `${IMG}/bedroom.jpg`, alt: "Column-free bedroom with a view of the greens — concept visual" },
