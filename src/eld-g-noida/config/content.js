@@ -66,7 +66,7 @@ export const hero = {
 export const highlights = {
   eyebrow: "Highlights",
   title: "Planning That Sets Us Apart",
-  image: `${IMG}/balcony.jpg`,
+  image: `/g-noida-updates/Sunlit Balcony Bliss with Tea.png`,
   imageAlt: "Sunlit balcony overlooking landscaped greens — concept visual",
   items: [
     "4-side open plot with wide access road",
@@ -172,9 +172,9 @@ export const about = {
   title: "A New Address of Elevated Living by Eldeco Group",
   body: "Unveiling soon in Greater Noida, Eldeco Group's new launch is inspired by the 5 elements and designed for life. Seven standalone towers rise across 7.5 acres on a 4-side open plot with a wide access road. Every home is a corner residence, with just 4 residences per floor and uninterrupted views over 4.42 acres of landscaped greens. Inside, 3 & 4 BR homes offer 11 ft. clear ceiling heights, imported stone flooring and column-free bedrooms, with a full club of pools, courts, a gym and a mini theatre close at hand. Prices start at ₹ 1.89 Cr*.",
   photos: {
-    living: { src: `${IMG}/living-room.jpg`, alt: "Spacious sunlit living room — concept visual" },
-    bedroom: { src: `${IMG}/bedroom.jpg`, alt: "Column-free bedroom with a view of the greens — concept visual" },
-    lounge: { src: `${IMG}/family-lounge.jpg`, alt: "Family lounge and dining interior — concept visual" },
+    living: { src: `/g-noida-updates/Joyful Stroll Through the Garden.png`, alt: "Spacious sunlit living room — concept visual" },
+    bedroom: { src: `/g-noida-updates/Joyful Garden Ball Game.png`, alt: "Column-free bedroom with a view of the greens — concept visual" },
+    lounge: { src: `/g-noida-updates/Peaceful Garden Yoga Meditation.png`, alt: "Family lounge and dining interior — concept visual" },
   },
   stats: [
     { title: "7.5 Acres", text: "7 standalone towers with green views" },
