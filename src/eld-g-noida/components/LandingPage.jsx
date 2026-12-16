@@ -32,10 +32,10 @@ export default function LandingPage({ campaignKey = "home" }) {
           <About />
           <Highlights />
           <PriceList />
-          <Highlights id="specifications" data={specifications} tone="light" label="Specifications" reverse />
+          <Highlights id="specifications" data={specifications} tone="light" label="Specifications" reverse locked />
           <Amenities />
           <FloorPlans />
-          <Gallery />
+          {/* <Gallery />  */}
           <Location />
           <Contact />
         </main>
