@@ -123,6 +123,7 @@
 
 "use client";
 
+import Image from "next/image";
 import {
   MdSecurity,
   MdOutlineElectricalServices,
@@ -167,12 +168,19 @@ export default function HighlightsSection() {
       id="highlights"
       className="position-relative py-5 px-3 text-dark"
       style={{
-        backgroundImage: `url(${bgImage.src})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
         overflow: "hidden",
       }}
     >
+      <Image
+        src={bgImage}
+        alt="Highlights background"
+        title="Highlights background"
+        fill
+        quality={70}
+        sizes="100vw"
+        aria-hidden="true"
+        style={{ objectFit: "cover", zIndex: 0 }}
+      />
       <div className="position-relative z-1 container text-center">
         <h5
           className="text-uppercase fw-semibold mb-2"
@@ -195,11 +203,14 @@ export default function HighlightsSection() {
           {/* Image */}
           <div className="col-12 col-md-6">
             <div style={{ border: "1px solid #D0B674", borderRadius: "10px" }}>
-              <img
+              <Image
                 src={highlightImg}
-                alt="Highlight" title="Highlight"
+                alt="Highlight"
+                title="Highlight"
+                quality={75}
+                sizes="(max-width: 767px) 100vw, 50vw"
                 className="img-fluid rounded shadow"
-                style={{ borderRadius: "10px" }}
+                style={{ width: "100%", height: "auto", borderRadius: "10px" }}
               />
             </div>
           </div>

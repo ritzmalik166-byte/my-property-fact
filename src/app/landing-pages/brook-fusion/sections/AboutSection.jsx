@@ -54,6 +54,7 @@
 
 "use client";
 
+import Image from "next/image";
 import bgImage from "../assets/bg.webp"; // Adjust path as needed
 
 export default function AboutSection() {
@@ -64,18 +65,25 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="position-relative d-flex justify-content-center align-items-center text-white"
+      className="position-relative overflow-hidden d-flex justify-content-center align-items-center text-white"
       style={{
-        backgroundImage: `url(${bgImage.src})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
         width: "100%",
         minHeight: "80vh", // Ensures responsiveness on smaller screens
         padding: "2rem 1rem", // Adds padding for smaller devices
       }}
     >
+      <Image
+        src={bgImage}
+        alt="The Brook background"
+        title="The Brook background"
+        fill
+        quality={70}
+        sizes="100vw"
+        aria-hidden="true"
+        style={{ objectFit: "cover", zIndex: 0 }}
+      />
       {/* Overlay */}
-      <div className="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"></div>
+      <div className="position-absolute top-0 start-0 w-100 h-100 bg-dark bg-opacity-50" style={{ zIndex: 0 }}></div>
 
       {/* Content */}
       <div className="position-relative z-1 container text-center">

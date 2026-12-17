@@ -1,11 +1,49 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const sectionPlaceholder = (minHeight) => (
   <section className="py-4" style={{ minHeight }} aria-busy="true" />
 );
+
+/**
+ * Mounts deep below-fold sections only when they approach the viewport,
+ * preventing 11 dynamic bundles from hydrating simultaneously in one TBT spike.
+ */
+function LazyViewportSection({ minHeight, children }) {
+  const hostRef = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (visible) return undefined;
+    const node = hostRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "380px 0px" },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [visible]);
+
+  if (visible) return children;
+  return (
+    <div ref={hostRef} style={{ minHeight }} aria-busy="true">
+      {sectionPlaceholder(minHeight)}
+    </div>
+  );
+}
 
 const TopPicksWithRotation = dynamic(() => import("../TopPicksWithRotation"), {
   ssr: false,
@@ -135,28 +173,34 @@ export default function HomeDeferredSections({
         )} */}
 
       <div className="position-relative">
-        {row(6, <NewInsight />)}
-        {row(7, <DreamPropertySection />)}
+        {row(6, <LazyViewportSection minHeight={520}><NewInsight /></LazyViewportSection>)}
+        {row(7, <LazyViewportSection minHeight={200}><DreamPropertySection /></LazyViewportSection>)}
         {row(
           8,
-          <Featured
-            title="Explore Our Premier Residential Projects"
-            autoPlay={true}
-            allProjects={[]}
-            badgeVariant="home-featured"
-            residentialProjects={slimResidential}
-            commercialProjects={slimCommercial}
-          />,
+          <LazyViewportSection minHeight={360}>
+            <Featured
+              title="Explore Our Premier Residential Projects"
+              autoPlay={true}
+              allProjects={[]}
+              badgeVariant="home-featured"
+              residentialProjects={slimResidential}
+              commercialProjects={slimCommercial}
+            />
+          </LazyViewportSection>,
         )}
-        {row(9, <NoidaProjectsSection cities={cityList} />)}
+        {row(9, <LazyViewportSection minHeight={400}><NoidaProjectsSection cities={cityList} /></LazyViewportSection>)}
         {row(
           10,
-          homeBlogs?.length ? <SocialFeed data={homeBlogs} /> : null,
+          homeBlogs?.length ? (
+            <LazyViewportSection minHeight={280}>
+              <SocialFeed data={homeBlogs} />
+            </LazyViewportSection>
+          ) : null,
         )}
-        {row(11, <TestimonialSection testimonials={testimonials} />)}
-        {row(12, <VaastuStripSection />)}
-        {row(13, <SocialFeedsOfMPF />)}
-        {row(14, <LookingForSection />)}
+        {row(11, <LazyViewportSection minHeight={280}><TestimonialSection testimonials={testimonials} /></LazyViewportSection>)}
+        {row(12, <LazyViewportSection minHeight={160}><VaastuStripSection /></LazyViewportSection>)}
+        {row(13, <LazyViewportSection minHeight={320}><SocialFeedsOfMPF /></LazyViewportSection>)}
+        {row(14, <LazyViewportSection minHeight={200}><LookingForSection /></LazyViewportSection>)}
       </div>
     </>
   );

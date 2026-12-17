@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import "swiper/css";
@@ -21,18 +22,18 @@ import img11 from "../assets/Gallery_5.jpg";
 import img12 from "../assets/Gallery_6.jpg";
 
 const galleryImages = [
-  img1.src,
-  img2.src,
-  img3.src,
-  img4.src,
-  img5.src,
-  img6.src,
-  img7.src,
-  img8.src,
-  img9.src,
-  img10.src,
-  img11.src,
-  img12.src,
+  img1,
+  img2,
+  img3,
+  img4,
+  img5,
+  img6,
+  img7,
+  img8,
+  img9,
+  img10,
+  img11,
+  img12,
 ];
 
 export default function Gallery() {
@@ -98,11 +99,14 @@ export default function Gallery() {
           modules={[Autoplay, Pagination, Navigation]}
           className="swiper-gallery"
         >
-          {galleryImages.map((src, index) => (
+          {galleryImages.map((imgObj, index) => (
             <SwiperSlide key={index} className="rounded overflow-hidden">
-              <img
-                src={src}
-                alt={`Gallery Image ${index + 1}`} title={`Gallery Image ${index + 1}`}
+              <Image
+                src={imgObj}
+                alt={`Gallery Image ${index + 1}`}
+                title={`Gallery Image ${index + 1}`}
+                quality={75}
+                sizes="(max-width: 575px) 100vw, (max-width: 767px) 50vw, (max-width: 991px) 33vw, 25vw"
                 className="img-fluid w-100"
                 style={{
                   height: "300px",

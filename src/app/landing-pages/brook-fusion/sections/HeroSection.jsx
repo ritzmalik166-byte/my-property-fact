@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   FaHome,
   FaRulerCombined,
@@ -29,11 +30,16 @@ export default function HeroSection() {
         className="w-100 w-md-50 position-relative"
         style={{ minHeight: "300px" }}
       >
-        <img loading="eager"
+        <Image
           src={heroImg}
-          alt="Hero Image" title="Hero Image"
-          className="object-fit-cover"
-         style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}/>
+          alt="Hero Image"
+          title="Hero Image"
+          fill
+          priority
+          quality={78}
+          sizes="(max-width: 767px) 100vw, 50vw"
+          style={{ objectFit: "cover" }}
+        />
       </div>
 
       {/* Right Content Section */}

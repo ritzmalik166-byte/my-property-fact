@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import HomePage from "./components/home/HomePage";
 import HeroLcpPreloads from "./components/_homecomponents/HeroLcpPreloads";
 import "./components/home/home-new.css";
@@ -5,6 +6,8 @@ import JsonLdScript from "@/app/_global_components/jsonLd/JsonLdScript";
 import { buildFaqJsonLd } from "@/app/_global_components/jsonLd/buildJsonLd";
 import { HOME_FAQ_ITEMS } from "./components/home/noida-projects/homeFaqItems";
 import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
+import WebsiteGateway from "@/app/_global_components/WebsiteGateway";
+import PopularProjectPromoFromRequest from "@/app/_global_components/PopularProjectPromoFromRequest";
 
 /** ISR: keep homepage HTML cacheable for CDN / faster TTFB (matches project data revalidate). */
 export const revalidate = 60;
@@ -61,6 +64,10 @@ export default function Home() {
       <div className="home-page-entrance mpf-home-r26">
         <HomePage />
       </div>
+      <WebsiteGateway />
+      <Suspense fallback={null}>
+        <PopularProjectPromoFromRequest />
+      </Suspense>
     </>
   );
 }

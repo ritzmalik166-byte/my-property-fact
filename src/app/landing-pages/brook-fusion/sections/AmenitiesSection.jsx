@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { FaSwimmingPool, FaPlayCircle } from "react-icons/fa";
 import { GiFullMotorcycleHelmet } from "react-icons/gi";
 import { MdOutlineLandscape, MdOutlineFireExtinguisher } from "react-icons/md";
@@ -42,15 +43,22 @@ export default function AmenitiesSection() {
   return (
     <section
       id="amenities"
-      className="py-6 px-3 position-relative text-dark"
+      className="py-6 px-3 position-relative overflow-hidden text-dark"
       style={{
-        backgroundImage: `url(${bgImage.src})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
         paddingTop: "6rem",
         paddingBottom: "6rem",
       }}
     >
+      <Image
+        src={bgImage}
+        alt="Amenities background"
+        title="Amenities background"
+        fill
+        quality={65}
+        sizes="100vw"
+        aria-hidden="true"
+        style={{ objectFit: "cover", zIndex: 0 }}
+      />
       <div className="container position-relative z-1 text-center text-md-start">
         <h5
           className="fw-semibold text-uppercase mb-3"
@@ -68,9 +76,12 @@ export default function AmenitiesSection() {
         <div className="row g-5 align-items-start">
           {/* Image Column */}
           <div className="col-12 col-lg-6">
-            <img
-              src={amenitiesImage.src}
-              alt="Amenities" title="Amenities"
+            <Image
+              src={amenitiesImage}
+              alt="Amenities"
+              title="Amenities"
+              quality={75}
+              sizes="(max-width: 991px) 100vw, 50vw"
               className="img-fluid rounded shadow"
               style={{
                 width: "100%",

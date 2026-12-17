@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -14,19 +15,19 @@ export default function Projects() {
   const slides = [
     {
       title: "Office Spaces",
-      image: img1.src,
+      image: img1,
       description:
         "Modern and efficient spaces with sizes starting from 526 sq ft. Curated for rapidly growing enterprises and well-established corporate enterprises. Complemented by a grand lobby, high-speed elevators, and multiple breakout zones that redefine the working experience.",
     },
     {
       title: "Retail Spaces",
-      image: img2.src,
+      image: img2,
       description:
         "Retail stores with double floor height optimized for premium footfall. Ideal for Fashion, Lifestyle, Wellness, and Anchor Brands aiming to tap into the high-income catchment.",
     },
     {
       title: "Food Court – Gourmet @ ONYX",
-      image: img3.src,
+      image: img3,
       description:
         "NOIDA’s upcoming gourmet destination blending global culinary experiences with abstract design and a climate-controlled environment — perfect for global franchise restaurants targeting elite consumers.",
     },
@@ -55,15 +56,16 @@ export default function Projects() {
         >
           {slides.map((slide, index) => (
             <SwiperSlide key={index}>
-              <div
-                className="position-relative d-flex align-items-center justify-content-center text-center text-white h-100"
-                style={{
-                  backgroundImage: `url(${slide.image})`,
-                  backgroundSize: "cover",
-                  backgroundPosition: "center",
-                  backgroundRepeat: "no-repeat",
-                }}
-              >
+              <div className="position-relative overflow-hidden d-flex align-items-center justify-content-center text-center text-white h-100">
+                <Image
+                  src={slide.image}
+                  alt={slide.title}
+                  title={slide.title}
+                  fill
+                  quality={75}
+                  sizes="90vw"
+                  style={{ objectFit: "cover", zIndex: 0 }}
+                />
                 <div
                   className="position-absolute top-0 start-0 w-100 h-100"
                   style={{

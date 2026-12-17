@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import floorplan1 from "../assets/floor1.webp";
 import floorplan2 from "../assets/floor1.webp";
@@ -47,14 +48,19 @@ const FloorPlansSection = () => {
   return (
     <section
       id="floorPlan"
-      style={{
-        backgroundImage: `url(${bgImage.src})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-      }}
+      className="position-relative overflow-hidden"
     >
-      <div className="container py-5">
+      <Image
+        src={bgImage}
+        alt="Floor plan background"
+        title="Floor plan background"
+        fill
+        quality={65}
+        sizes="100vw"
+        aria-hidden="true"
+        style={{ objectFit: "cover", zIndex: 0 }}
+      />
+      <div className="container py-5 position-relative z-1">
         <div className="text-center mb-5">
           <h4 className="text-uppercase text-secondary fw-semibold">
             Layout Options
@@ -79,11 +85,16 @@ const FloorPlansSection = () => {
                 key={openIndex} // forces re-render when openIndex changes
                 className="fade-image-wrapper position-relative rounded overflow-hidden shadow"
               >
-                <img
+                <Image
                   src={accordionData[openIndex].image}
-                  alt={accordionData[openIndex].title} title={accordionData[openIndex].title}
+                  alt={accordionData[openIndex].title}
+                  title={accordionData[openIndex].title}
+                  quality={75}
+                  sizes="(max-width: 767px) 100vw, 50vw"
                   className="img-fluid"
                   style={{
+                    width: "100%",
+                    height: "auto",
                     filter: "blur(3px) drop-shadow(0 0 3px gold)",
                   }}
                 />
