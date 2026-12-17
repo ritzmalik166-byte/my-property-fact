@@ -273,6 +273,8 @@ export default function PropertyApprovalsPage() {
                         getImageUrl(property.imageUrls[0]) || "/placeholder.jpg"
                       }
                       alt={property.title || "Property"} title={property.title || "Property"}
+                      width={400}
+                      height={260}
                       className="approval-card__image"
                      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}/>
                     {property.listingType && (

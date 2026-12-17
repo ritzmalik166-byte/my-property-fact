@@ -11,18 +11,18 @@ export const metadata = {
   title: privacyTitle,
   description: privacyDescription,
 
-    keywords: [
-  "MyPropertyFact privacy policy",
-  "real estate portal privacy policy",
-  "user data protection policy",
-  "personal information security",
-  "data collection and usage policy",
-  "cookie policy",
-  "terms and privacy",
-  "user consent and data sharing",
-  "information security practices",
-  "MyPropertyFact legal policies",
-],
+  keywords: [
+    "MyPropertyFact privacy policy",
+    "real estate portal privacy policy",
+    "user data protection policy",
+    "personal information security",
+    "data collection and usage policy",
+    "cookie policy",
+    "terms and privacy",
+    "user consent and data sharing",
+    "information security practices",
+    "MyPropertyFact legal policies",
+  ],
 
   alternates: {
     canonical: `${process.env.NEXT_PUBLIC_UI_URL}/privacy-policy`,
@@ -39,13 +39,13 @@ const privacySections = [
     id: "1",
     title: "Scope and Roles",
     content:
-      "This policy applies to personal data collected through our website/app, APIs, WhatsApp and phone interactions, marketing campaigns, events, and offline forms later digitized by MPF. MPF acts as Data Fiduciary where it determines purpose and means, and selected vendors act as Data Processors under contract.",
+      "This policy applies to personal data collected through our website/app, APIs, WhatsApp and phone interactions, marketing campaigns, events, and offline forms later digitized by MPF. MPF acts as a Data Fiduciary where it determines purpose and means, and selected vendors act as Data Processors under contract.",
   },
   {
     id: "2",
     title: "Data We Collect",
     content:
-      "We may collect identity and contact details, role/professional details, listing and inquiry details, usage and technical data, communication records, marketing attribution data, and payment/KYC metadata where applicable.",
+      "We may collect identity and contact details, role/professional details, listing and enquiry details, usage and technical data, communication records, marketing attribution data, and payment/KYC metadata where applicable.",
   },
   {
     id: "3",
@@ -105,7 +105,7 @@ export default function PrivacyPolicyPage() {
         headerText={"Privacy Policy"}
         pageName={"Privacy Policy"}
       />
-      <CommonBreadCrum firstPage={"privacy-policy"} pageName={"Privacy Policy"} />
+      <CommonBreadCrum pageName={"Privacy Policy"} />
 
       <section className={styles.privacySection}>
         <div className="container">

@@ -1554,12 +1554,16 @@ export default function ManageBlogs({ list, categoryList, cityList }) {
                         <img
                           src={newImagePreviewUrl}
                           alt="New blog featured image preview" title="New blog featured image preview"
+                          width={320}
+                          height={180}
                           className={styles.imagePreview}
                         />
                       ) : previousBlogImage ? (
                         <img
                           src={`${process.env.NEXT_PUBLIC_IMAGE_URL}blog/${previousBlogImage}`}
                           alt="Current blog featured image" title="Current blog featured image"
+                          width={320}
+                          height={180}
                           className={styles.imagePreview}
                         />
                       ) : (

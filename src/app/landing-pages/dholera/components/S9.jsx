@@ -278,8 +278,7 @@ function S9() {
                 width: "100%",
                 objectFit: "cover",
               }}
-              alt="Developer Image" title="Developer Image"
-            />
+              alt="Developer Image" title="Developer Image" width={2048} height={1365} />
           </div>
 
           {/* Absolute Center Right Align Div  */}
@@ -560,8 +559,7 @@ function S9() {
               bottom: 0,
               zIndex: 0,
             }}
-            alt="Decorative Image" title="Decorative Image"
-          />
+            alt="Decorative Image" title="Decorative Image" width={447} height={181} />
         </div>
       </div>
 

@@ -102,42 +102,42 @@ export default function Footer({ cityList = [], projectTypes = [] }) {
           <div className="row">
             <div className="col-12 col-md-6 col-lg-3 col-xl-3">
               {/* <ul> */}
-                <CityList prefix={"Apartments in "} cityList={cityList.filter((item) => !["Karnal"].includes(item.cityName))} cat={"apartments"}/>
+              <CityList prefix={"Apartments in "} cityList={cityList.filter((item) => !["Karnal"].includes(item.cityName))} cat={"apartments"} />
               {/* </ul> */}
             </div>
             <div className="col-12 col-md-6 col-lg-3 col-xl-3">
               {/* <ul> */}
-                <CityList prefix={"New Projects in "} cityList={cityList.filter(item => !["Agra"].includes(item.cityName))} cat={"new-projects"}/>
+              <CityList prefix={"New Projects in "} cityList={cityList.filter(item => !["Agra"].includes(item.cityName))} cat={"new-projects"} />
               {/* </ul> */}
             </div>
             <div className="col-12 col-md-6 col-lg-3 col-xl-3">
               {/* <ul> */}
-                <CityList prefix={"Flats in "} cityList={cityList} cat={"flats"}/>
+              <CityList prefix={"Flats in "} cityList={cityList} cat={"flats"} />
               {/* </ul> */}
             </div>
 
             <div className="col-12 col-md-6 col-lg-3 col-xl-3">
               {/* <ul> */}
-                <CityList
-                  prefix={"Commercial Property in "}
-                  cityList={cityList.filter(
-                    (item) =>
-                      ![
-                        "Agra",
-                        "Bareilly",
-                        "Chennai",
-                        "Dehradun",
-                        "Kochi",
-                        "Thiruvananthapuram",
-                        "Vrindavan",
-                        "Sonipat",
-                        "Panipat",
-                        "Karnal",
-                        "Meerut",
-                      ].includes(item.cityName),
-                  )}
-                  cat={"commercial"}
-                />
+              <CityList
+                prefix={"Commercial Property in "}
+                cityList={cityList.filter(
+                  (item) =>
+                    ![
+                      "Agra",
+                      "Bareilly",
+                      "Chennai",
+                      "Dehradun",
+                      "Kochi",
+                      "Thiruvananthapuram",
+                      "Vrindavan",
+                      "Sonipat",
+                      "Panipat",
+                      "Karnal",
+                      "Meerut",
+                    ].includes(item.cityName),
+                )}
+                cat={"commercial"}
+              />
               {/* </ul> */}
             </div>
           </div>
@@ -297,8 +297,7 @@ export default function Footer({ cityList = [], projectTypes = [] }) {
         <p className="pb-3 footer-text text-center m-0">
           The content and data are for informative purposes only and may be
           prone to inaccuracy and inconsistency. We do not take any
-          responsibility for data mismatches and strongly advise the viewers to
-          conduct their detailed research before making any investment or
+          responsibility for data mismatches and strongly advise viewers to do their own detailed research before making any investment or
           purchase-related decisions.
         </p>
         <div className="text-center pb-3">

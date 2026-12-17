@@ -216,6 +216,8 @@ export default function Home() {
               <img
                 src={assets.hero.mobile}
                 alt="Eldeco 7 Peaks Residences" title="Eldeco 7 Peaks Residences"
+                width={1280}
+                height={1280}
                 className="block h-auto w-full"
                 fetchPriority="high"
               />
@@ -341,6 +343,8 @@ export default function Home() {
             <img
               src={assets.sitePlan}
               alt="Eldeco 7 Peaks site plan" title="Eldeco 7 Peaks site plan"
+              width={2160}
+              height={1193}
               className="block h-auto w-full"
             />
           </section>
@@ -379,8 +383,7 @@ export default function Home() {
                   <img
                     src="/eldeco-7-peak/location.png"
                     alt="Eldeco 7 Peaks Residences Location" title="Eldeco 7 Peaks Residences Location"
-                    className="h-6 w-6 object-contain"
-                  />
+                    className="h-6 w-6 object-contain" width={24} height={24} />
                   <div>
                     <strong className="block whitespace-nowrap text-base font-bold">
                       Eldeco 7 Peaks Residences, Greater Noida
@@ -398,8 +401,7 @@ export default function Home() {
                   <img
                     src="/eldeco-7-peak/download.png"
                     alt="Download Location Map" title="Download Location Map"
-                    className="h-5 w-5 object-contain transition-[filter] duration-[450ms] ease-[ease]"
-                  />
+                    className="h-5 w-5 object-contain transition-[filter] duration-[450ms] ease-[ease]" width={20} height={20} />
                   Get Location Map
                 </CtaButton>
               </div>
@@ -522,8 +524,7 @@ export default function Home() {
               src="/eldeco-7-peak/gallery-bg.jpg"
               alt="Eldeco 7 Peaks Gallery Background" title="Eldeco 7 Peaks Gallery Background"
               aria-hidden="true"
-              className="pointer-events-none absolute left-0 top-0 z-0 h-auto w-full"
-            />
+              className="pointer-events-none absolute left-0 top-0 z-0 h-auto w-full" width={2160} height={968} />
             <div className="relative z-10 w-full pb-16 pl-[303px] pt-[152px] max-[1100px]:pl-12 max-[800px]:px-6 max-[800px]:py-20">
               <div className="w-full max-w-[1681px]">
                 <h2 className="mb-[68px] mt-0 text-[36px] font-normal uppercase leading-[41px] underline decoration-black decoration-[1.8px] underline-offset-[10px] max-[1100px]:text-center">

@@ -255,6 +255,8 @@ export default function BlogPreviewModal({ blog, onClose }) {
                   <img
                     src={heroSrc}
                     alt={blog.blogTitle || "Blog image"} title={blog.blogTitle || "Blog image"}
+                    width={800}
+                    height={450}
                     className={styles.hero}
                   />
                 </div>

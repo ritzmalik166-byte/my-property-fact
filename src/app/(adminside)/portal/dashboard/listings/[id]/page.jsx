@@ -292,7 +292,9 @@ export default function ListingDetailPage() {
                           <img
                             src={fullImageUrl}
                             alt={`Property image ${index + 1}`} title={`Property image ${index + 1}`}
-                            style={{ objectFit: "cover" }}
+                            width={400}
+                            height={200}
+                            style={{ width: "100%", height: "100%", objectFit: "cover" }}
                             onError={(e) => {
                               console.error("Image load error:", fullImageUrl);
                               e.target.style.display = "none";

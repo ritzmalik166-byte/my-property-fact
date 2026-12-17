@@ -826,12 +826,17 @@ const description =
   descriptionOverride ??
   response?.metaDescription ??
   "Get project details, floor plan, brochure, location map and pricing.";
+const formatExtensionDisplay = (value) =>
+  typeof value === "string"
+    ? value.replace(/\bNoida\s+extension\b/gi, "Noida Extension")
+    : value;
 const baseTitle = [titlePrefix, projectAddress].filter(Boolean).join(" ");
 const titleSuffix = shouldAppendLegacyProjectTitleSuffix(response)
   ? PROJECT_LEGACY_TITLE_SUFFIX
   : "";
 const title = titleSuffix ? `${baseTitle} ${titleSuffix}` : baseTitle;
-const finalTitle = (titleOverride || title).trim();
+const finalTitle = formatExtensionDisplay((titleOverride || title).trim());
+const finalDescription = formatExtensionDisplay(description);
 const projectImage = resolveProjectOgImage(response, slug);
 const projectImageAlt =
   String(response?.altTag || "").trim() ||
@@ -841,14 +846,14 @@ const projectImageAlt =
 
 return {
   title: finalTitle,
-  description,
+  description: finalDescription,
   keywords: normalizeKeywords(response?.metaKeyword, slug),
   alternates: {
     canonical: `/${slug}`,
   },
   ...buildSocialMetadata({
     title: finalTitle,
-    description,
+    description: finalDescription,
     path: `/${slug}`,
     image: projectImage,
     imageAlt: projectImageAlt,

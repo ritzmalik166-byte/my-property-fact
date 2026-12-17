@@ -172,21 +172,21 @@ const HeaderComponent = () => {
   }, []);
 
   // Check if the pathname starts with /city/
-const isCityRoute = pathname.startsWith("/city");
-const isBuilderRoute = pathname.startsWith("/builder");
-const isBlogTypeRoute = pathname.startsWith("/blog");
+  const isCityRoute = pathname.startsWith("/city");
+  const isBuilderRoute = pathname.startsWith("/builder");
+  const isBlogTypeRoute = pathname.startsWith("/blog");
 
-const isProjectTypeRoute =
-  !isBlogTypeRoute &&
-  (
-    pathname.startsWith("/projects") ||
-    pathname.includes("-in-") ||
-    pathname.startsWith("/apartments-in-") ||
-    pathname.startsWith("/flats-in-") ||
-    pathname.startsWith("/new-projects-in-") ||
-    pathname.startsWith("/commercial-property-in-") ||
-    pathname.startsWith("/offices-and-shop-in-")
-  );
+  const isProjectTypeRoute =
+    !isBlogTypeRoute &&
+    (
+      pathname.startsWith("/projects") ||
+      pathname.includes("-in-") ||
+      pathname.startsWith("/apartments-in-") ||
+      pathname.startsWith("/flats-in-") ||
+      pathname.startsWith("/new-projects-in-") ||
+      pathname.startsWith("/commercial-property-in-") ||
+      pathname.startsWith("/offices-and-shop-in-")
+    );
   const isPropertiesRoute = pathname === "/properties";
   const isAboutUsRoute = pathname === "/about-us";
   const isHomePage = pathname === "/";
@@ -265,13 +265,13 @@ const isProjectTypeRoute =
   const normalizedBuilderSearch = builderSearchQuery.trim().toLowerCase();
   const filteredBuilderList = normalizedBuilderSearch
     ? builderList.filter((builder) => {
-        const name = String(builder?.builderName || "").toLowerCase();
-        const slug = String(builder?.slugUrl || "").toLowerCase();
-        return (
-          name.includes(normalizedBuilderSearch) ||
-          slug.includes(normalizedBuilderSearch)
-        );
-      })
+      const name = String(builder?.builderName || "").toLowerCase();
+      const slug = String(builder?.slugUrl || "").toLowerCase();
+      return (
+        name.includes(normalizedBuilderSearch) ||
+        slug.includes(normalizedBuilderSearch)
+      );
+    })
     : builderList;
 
   const handleBuilderSearchSubmit = (e) => {
@@ -1005,34 +1005,34 @@ const isProjectTypeRoute =
     showLocationMenu && isMounted
       ? isCompactLocationUi
         ? createPortal(
-            <>
-              <button
-                type="button"
-                className="mpf-location-dropdown-backdrop"
-                aria-label="Close location menu"
-                onClick={() => setShowLocationMenu(false)}
-              />
-              <div
-                ref={locationMenuRef}
-                className="mpf-location-dropdown-menu mpf-location-dropdown-menu--sheet"
-                role="listbox"
-                aria-label="Choose location"
-              >
-                {locationMenuContent}
-              </div>
-            </>,
-            document.body,
-          )
-        : (
+          <>
+            <button
+              type="button"
+              className="mpf-location-dropdown-backdrop"
+              aria-label="Close location menu"
+              onClick={() => setShowLocationMenu(false)}
+            />
             <div
               ref={locationMenuRef}
-              className="mpf-location-dropdown-menu"
+              className="mpf-location-dropdown-menu mpf-location-dropdown-menu--sheet"
               role="listbox"
               aria-label="Choose location"
             >
               {locationMenuContent}
             </div>
-          )
+          </>,
+          document.body,
+        )
+        : (
+          <div
+            ref={locationMenuRef}
+            className="mpf-location-dropdown-menu"
+            role="listbox"
+            aria-label="Choose location"
+          >
+            {locationMenuContent}
+          </div>
+        )
       : null;
 
   return (
@@ -1229,7 +1229,7 @@ const isProjectTypeRoute =
                               aria-label="Call My Property Fact at +91 8920024793"
                               title="+91 8920024793"
                             >
-                              <img src="/static/icon/Vector (1).svg" alt="Phone Icon" title="Phone Icon" className="dropdown-footer-phone-icon" />
+                              <img src="/static/icon/Vector (1).svg" alt="Phone Icon" title="Phone Icon" width={18} height={18} className="dropdown-footer-phone-icon" />
                               +91 8920024793
                             </a>
                           </div>
@@ -1342,7 +1342,7 @@ const isProjectTypeRoute =
                               aria-label="Call My Property Fact at +91 8920024793"
                               title="+91 8920024793"
                             >
-                              <img src="/static/icon/Vector (1).svg" alt="Phone Icon" title="Phone Icon" className="dropdown-footer-phone-icon" />
+                              <img src="/static/icon/Vector (1).svg" alt="Phone Icon" title="Phone Icon" width={18} height={18} className="dropdown-footer-phone-icon" />
                               +91 8920024793
                             </a>
                           </div>
@@ -1701,7 +1701,7 @@ const isProjectTypeRoute =
                                 aria-label="Call My Property Fact at +91 8920024793"
                                 title="+91 8920024793"
                               >
-                                <img src="/static/icon/Vector (1).svg" alt="Phone Icon" title="Phone Icon" className="dropdown-footer-phone-icon" />
+                                <img src="/static/icon/Vector (1).svg" alt="Phone Icon" title="Phone Icon" width={18} height={18} className="dropdown-footer-phone-icon" />
                                 +91 8920024793
                               </a>
                             </div>
@@ -2315,7 +2315,7 @@ const isProjectTypeRoute =
                     onClick={openMenu}
                     title="Contact Us"
                   >
-                    Contact us
+                    Contact Us
                   </Link>
                 </li>
               </ul>

@@ -29,6 +29,7 @@ import { buildCityMonumentImageUrl } from "@/lib/cityMonumentImageUrl";
 import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
 import { getSeoTitleOverride } from "@/lib/seoTitleOverrides";
 import { getSeoDescriptionOverride } from "@/lib/seoDescriptionOverrides";
+import { formatNoidaExtensionText } from "@/lib/slimSiteCatalog";
 
 export const dynamic = "force-dynamic";
 
@@ -146,8 +147,10 @@ export async function generateMetadata({ params }) {
   }
   const titleOverride = getSeoTitleOverride(`city/${canonicalSlug}`);
   const descriptionOverride = getSeoDescriptionOverride(`city/${canonicalSlug}`);
-  const title = titleOverride || toMetaText(cityData.metaTitle);
-  const description = descriptionOverride || toMetaText(cityData.metaDescription);
+  const title = formatNoidaExtensionText(titleOverride || toMetaText(cityData.metaTitle));
+  const description = formatNoidaExtensionText(
+    descriptionOverride || toMetaText(cityData.metaDescription),
+  );
   const monumentImage = cityData?.monumentImage
     ? buildCityMonumentImageUrl(cityData.monumentImage)
     : undefined;

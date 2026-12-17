@@ -121,6 +121,8 @@ export function RegisterForm({ className }) {
               src="/images/admin/logo.svg"
               alt="My Property Fact"
               title="My Property Fact"
+              width={102}
+              height={85}
               className="mpf-zoho-login__logo"
             />
             <span className="mpf-zoho-login__pill">
@@ -330,6 +332,8 @@ export function RegisterForm({ className }) {
               src="/images/admin/login-building.png"
               alt="Modern property building"
               title="Modern property building"
+              width={800}
+              height={800}
               className="mpf-zoho-login__building-img"
             />
           </div>

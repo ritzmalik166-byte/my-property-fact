@@ -4606,7 +4606,11 @@ function MediaContactStep({
                       <img
                         src={imageData.preview}
                         alt={`Property image ${index + 1}`} title={`Property image ${index + 1}`}
+                        width={200}
+                        height={100}
                         style={{
+                          width: "100%",
+                          height: "100%",
                           objectFit: "cover",
                         }}
                       />

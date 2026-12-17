@@ -57,8 +57,7 @@ export default function App() {
                 height: "100px",
               }}
               src="/dolera/s4/dol-s4-i1.png"
-              alt="infrastructure & connectivity" title="infrastructure & connectivity"
-            />
+              alt="infrastructure & connectivity" title="infrastructure & connectivity" width={100} height={100} />
             <p
               style={{
                 fontWeight: 400,
@@ -88,8 +87,7 @@ export default function App() {
                 height: "100px",
               }}
               src="/dolera/s4/dol-s4-i2.png"
-              alt="International & Domestic Markets" title="International & Domestic Markets"
-            />
+              alt="International & Domestic Markets" title="International & Domestic Markets" width={100} height={100} />
             <p
               style={{
                 fontWeight: 400,
@@ -119,8 +117,7 @@ export default function App() {
                 height: "100px",
               }}
               src="/dolera/s4/dol-s4-i3.png"
-              alt="Benefit of the sea coast" title="Benefit of the sea coast"
-            />
+              alt="Benefit of the sea coast" title="Benefit of the sea coast" width={100} height={100} />
             <p
               style={{
                 fontWeight: 400,

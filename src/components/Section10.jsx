@@ -80,8 +80,7 @@ function Section10({ project }) {
               src="/eld-imgs/s10/s10-nimg.jpg"
               alt="Luxury apartment balcony"
               title="Luxury apartment balcony"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
+              className="absolute inset-0 h-full w-full object-cover" width={389} height={791} />
           </div>
         </div>
 

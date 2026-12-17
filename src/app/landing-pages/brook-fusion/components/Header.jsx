@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import parentLogo from "../assets/fusion-logo.webp";
 import mainLogo from "../assets/BrookLogo.png";
 
@@ -49,20 +50,18 @@ export default function Header() {
           <div className="d-flex align-items-center">
             {/* Desktop Logo */}
             <div className="d-none d-md-block">
-              <img
+              <Image
                 src={isScrolled ? mainLogo : parentLogo}
                 alt="Logo" title="Logo"
-                height={isScrolled ? 80 : 40}
-                style={{ width: "auto" }}
+                style={{ width: "auto", height: isScrolled ? 80 : 40 }}
               />
             </div>
             {/* Mobile Logo */}
             <div className="d-md-none d-flex align-items-center">
-              <img
+              <Image
                 src={isScrolled ? mainLogo : parentLogo}
                 alt="Mobile Logo" title="Mobile Logo"
-                height={isScrolled ? 60 : 40}
-                style={{ width: "auto" }}
+                style={{ width: "auto", height: isScrolled ? 60 : 40 }}
               />
             </div>
           </div>

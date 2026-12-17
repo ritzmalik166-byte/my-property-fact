@@ -45,6 +45,8 @@ export default function LeadFormSplitLayout({
         <img
           src={imageSrc}
           alt={imageAlt} title={imageAlt}
+          width={600}
+          height={560}
           quality={70}
           className="lead-form-split__media-img"
           loading="lazy"

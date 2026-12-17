@@ -91,6 +91,8 @@ useEffect(() => {
             <img
               src={card.image}
               className="w-100 h-auto h-lg-408"
+              width={598}
+              height={396}
               alt={card.text} title={card.text}
               style={{ objectFit: "cover" }}
             />

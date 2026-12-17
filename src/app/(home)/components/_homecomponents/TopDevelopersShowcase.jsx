@@ -23,6 +23,8 @@ function LogoCard({ item, className = "", tabIndex }) {
       src={item.src}
       alt={logoLabel}
       title={logoLabel}
+      width={160}
+      height={64}
       loading="lazy"
       decoding="async"
     />

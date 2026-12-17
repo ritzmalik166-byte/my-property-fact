@@ -770,7 +770,7 @@ gsap.ticker.lagSmoothing(0);
               </button>
 
               <div className={`${styles.logoWrapper} logo`}>
-                <img src="/images/eldecoLogo-removebg-preview.png" alt="eledeco_logo" title="eledeco_logo" />
+                <img src="/images/eldecoLogo-removebg-preview.png" alt="eledeco_logo" title="eledeco_logo" width={526} height={104} />
               </div>
 
               <ul className={`nav_ul ${styles.navList}`}>
@@ -806,13 +806,11 @@ gsap.ticker.lagSmoothing(0);
             <img
               className={`${styles.desktopBanner} img-fluid`}
               src="/images/up-banner.jpg"
-              alt="Eldeco Banner Desktop" title="Eldeco Banner Desktop"
-            />
+              alt="Eldeco Banner Desktop" title="Eldeco Banner Desktop" width={1366} height={768} />
             <img
               className={`${styles.mobileBanner} img-fluid`}
               src="/images/banner-for-mobiles-with-logos.jpg"
-              alt="Eldeco Banner Mobile" title="Eldeco Banner Mobile"
-            />
+              alt="Eldeco Banner Mobile" title="Eldeco Banner Mobile" width={810} height={1080} />
           </div>
         </main>
       </section>
@@ -826,13 +824,11 @@ gsap.ticker.lagSmoothing(0);
             <img
               src="/images/s3/s3.png"
               alt="Idea Image Desktop" title="Idea Image Desktop"
-              className={`${styles.ideaImageDesktop} img-fluid`}
-            />
+              className={`${styles.ideaImageDesktop} img-fluid`} width={603} height={846} />
             <img
               src="/images/eldeco-mb.jpg"
               alt="Idea Image Mobile" title="Idea Image Mobile"
-              className={`${styles.ideaImageMobile} img-fluid`}
-            />
+              className={`${styles.ideaImageMobile} img-fluid`} width={1184} height={672} />
           </div>
 
           <div className={styles.ideaDetails}>
@@ -859,8 +855,7 @@ gsap.ticker.lagSmoothing(0);
                 <img
                   src="/images/s3/s3icn1.png"
                   alt="icon" title="icon"
-                  className={styles.ideaFeatureIcon}
-                />
+                  className={styles.ideaFeatureIcon} width={51} height={50} />
                 <p className={styles.ideaFeatureText}>
                   G+32 towers | Podium-level living
                 </p>
@@ -870,8 +865,7 @@ gsap.ticker.lagSmoothing(0);
                 <img
                   src="/images/s3/s3icn2.png"
                   alt="icon" title="icon"
-                  className={styles.ideaFeatureIcon}
-                />
+                  className={styles.ideaFeatureIcon} width={51} height={50} />
                 <p className={styles.ideaFeatureText}>
                   Spacious 3 BHK formats &amp; limited duplexes
                 </p>
@@ -881,8 +875,7 @@ gsap.ticker.lagSmoothing(0);
                 <img
                   src="/images/s3/s3icn3.png"
                   alt="icon" title="icon"
-                  className={styles.ideaFeatureIcon}
-                />
+                  className={styles.ideaFeatureIcon} width={512} height={512} />
                 <p className={styles.ideaFeatureText}>
                   Modern construction tech for superior finish &amp; speed
                 </p>
@@ -892,8 +885,7 @@ gsap.ticker.lagSmoothing(0);
                 <img
                   src="/images/s3/s3icn4.png"
                   alt="icon" title="icon"
-                  className={styles.ideaFeatureIcon}
-                />
+                  className={styles.ideaFeatureIcon} width={512} height={512} />
                 <p className={styles.ideaFeatureText}>
                   Clubhouse with pool, courts, fitness &amp; co-working zones
                 </p>
@@ -903,8 +895,7 @@ gsap.ticker.lagSmoothing(0);
                 <img
                   src="/images/s3/s3icn5.png"
                   alt="icon" title="icon"
-                  className={styles.ideaFeatureIcon}
-                />
+                  className={styles.ideaFeatureIcon} width={512} height={512} />
                 <p className={styles.ideaFeatureText}>
                   Secure, access-controlled community with 24×7 services
                 </p>
@@ -914,8 +905,7 @@ gsap.ticker.lagSmoothing(0);
                 <img
                   src="/images/s3/s3icn6.png"
                   alt="icon" title="icon"
-                  className={styles.ideaFeatureIcon}
-                />
+                  className={styles.ideaFeatureIcon} width={512} height={512} />
                 <p className={styles.ideaFeatureText}>
                   Excellent connectivity via Yamuna Expressway; quick access to key
                   employment &amp; lifestyle hubs
@@ -931,8 +921,7 @@ gsap.ticker.lagSmoothing(0);
                   <img
                     src="/images/s3/s3btn.png"
                     alt="button" title="button"
-                    className={styles.ideaCtaImage}
-                  />
+                    className={styles.ideaCtaImage} width={210} height={22} />
                 </div>
               </div>
             </div>
@@ -950,8 +939,7 @@ gsap.ticker.lagSmoothing(0);
             src="/images/elAbout.jpg"
             alt="About image" title="About image"
             className={styles.aboutImage}
-            style={{ transformOrigin: "center center" }}
-          />
+            style={{ transformOrigin: "center center" }} width={1024} height={683} />
         </div>
 
         <div className={styles.aboutContent}>
@@ -1043,8 +1031,7 @@ gsap.ticker.lagSmoothing(0);
               <img
                 src="/images/eldecoPlan.jpg"
                 alt="3 BHK with 2 Toilets Floor Plan" title="3 BHK with 2 Toilets Floor Plan"
-                className={styles.floorImage}
-              />
+                className={styles.floorImage} width={500} height={300} />
             </div>
             <div className={styles.floorContent}>
               <div>
@@ -1066,8 +1053,7 @@ gsap.ticker.lagSmoothing(0);
               <img
                 src="/images/eldecoPlan.jpg"
                 alt="3 BHK with 3 Toilets Floor Plan" title="3 BHK with 3 Toilets Floor Plan"
-                className={styles.floorImage}
-              />
+                className={styles.floorImage} width={500} height={300} />
             </div>
             <div className={styles.floorContent}>
               <div>
@@ -1137,8 +1123,7 @@ gsap.ticker.lagSmoothing(0);
             <img
               src="/images/eldecoLocation.jpg"
               alt="Eldeco Location Map" title="Eldeco Location Map"
-              className={styles.locationMapImage}
-            />
+              className={styles.locationMapImage} width={1080} height={1080} />
           </div>
         </div>
       </section>
@@ -1159,8 +1144,7 @@ gsap.ticker.lagSmoothing(0);
               src="/images/eldecoContract.jpg"
               alt="Contact Visual"
               title="Contact Visual"
-              className={styles.contactImage}
-            />
+              className={styles.contactImage} width={1080} height={1080} />
           </div>
 
           <div id="contact-form" className={styles.contactFormWrapper}>
@@ -1232,8 +1216,7 @@ gsap.ticker.lagSmoothing(0);
               src="/images/eldecoLogo-removebg-preview.png"
               alt="Logo"
               title="Logo"
-              className={styles.footerLogo}
-            />
+              className={styles.footerLogo} width={526} height={104} />
             <p className={styles.footerText}>
               Discover luxury living in the heart of Yamuna Expressway. Premium units,
               world-class amenities, and unmatched connectivity await you at our exclusive

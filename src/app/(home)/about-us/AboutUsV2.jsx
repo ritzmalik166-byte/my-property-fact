@@ -156,8 +156,8 @@ export default function AboutUsV2({ platformStats }) {
                 <img
                   src="/static/about-us/about_us_section.jpg"
                   alt="My Property Fact — team and research overview" title="My Property Fact — team and research overview"
-                  width={666}
-                  height={440}
+                  width={515}
+                  height={441}
                   className="about-v2-image"
                   loading="lazy"
                   decoding="async"

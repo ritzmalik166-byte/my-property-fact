@@ -822,6 +822,8 @@ export default function PropertyDetailClient({
                 <img
                   src={currentGallery}
                   alt={property.title || "Property"} title={property.title || "Property"}
+                  width={800}
+                  height={460}
                   onClick={() => openLightbox(galleryIndex)}
                 />
                 <div className="pdp99-carousel__pills">
@@ -1065,7 +1067,7 @@ export default function PropertyDetailClient({
                   <div className="pdp99-avatar">
                     {property.userAvatar ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={property.userAvatar} alt="Owner Avatar" title="Owner Avatar" />
+                      <img src={property.userAvatar} alt="Owner Avatar" title="Owner Avatar" width={52} height={52} />
                     ) : (
                       ownerInitials || (isBroker ? "B" : "O")
                     )}
@@ -1130,7 +1132,7 @@ export default function PropertyDetailClient({
                           <div key={amenity.id || index} className="pdp99-amenity">
                             {imageUrl ? (
                               // eslint-disable-next-line @next/next/no-img-element
-                              <img src={imageUrl} alt={amenity.title || "Amenity"} title={amenity.title || "Amenity"} />
+                              <img src={imageUrl} alt={amenity.title || "Amenity"} title={amenity.title || "Amenity"} width={36} height={36} />
                             ) : (
                               <span className="pdp99-amenity-ico">
                                 <FontAwesomeIcon icon={faCheck} />
@@ -1168,7 +1170,7 @@ export default function PropertyDetailClient({
                           <div key={feature.id || index} className="pdp99-amenity">
                             {imageUrl ? (
                               // eslint-disable-next-line @next/next/no-img-element
-                              <img src={imageUrl} alt={feature.title || "Feature"} title={feature.title || "Feature"} />
+                              <img src={imageUrl} alt={feature.title || "Feature"} title={feature.title || "Feature"} width={36} height={36} />
                             ) : (
                               <span className="pdp99-amenity-ico">
                                 <FontAwesomeIcon icon={faCheck} />
@@ -1290,7 +1292,7 @@ export default function PropertyDetailClient({
                       <div key={benefit.id || index} className="pdp99-amenity">
                         {imageUrl ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={imageUrl} alt={benefitName} title={benefitName} />
+                          <img src={imageUrl} alt={benefitName} title={benefitName} width={36} height={36} />
                         ) : (
                           <span className="pdp99-amenity-ico">
                             <FontAwesomeIcon icon={faMapMarkerAlt} />
@@ -1331,6 +1333,8 @@ export default function PropertyDetailClient({
                           src={relatedImageUrl}
                           alt={relatedTitle}
                           title={relatedTitle}
+                          width={72}
+                          height={54}
                         />
                       ) : (
                         <div className="pdp99-aside-ph" />
@@ -1674,6 +1678,8 @@ export default function PropertyDetailClient({
                 <img
                   src={allImageUrls[lightboxImageIndex]}
                   alt={`${property?.title || "Property"} - Image ${lightboxImageIndex + 1}`} title={`${property?.title || "Property"} - Image ${lightboxImageIndex + 1}`}
+                  width={1200}
+                  height={800}
                   className="property-lightbox-img-normal"
                 />
               </div>

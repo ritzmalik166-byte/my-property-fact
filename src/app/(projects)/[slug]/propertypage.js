@@ -868,6 +868,8 @@ const addNearbyImageIcon = (benefit) => {
                     src={projectImageSrc(item.desktopImage)}
                     alt={getBannerAltText(item, index)}
                     title={getBannerAltText(item, index)}
+                    width={1920}
+                    height={700}
                     fetchPriority={index === 0 ? "high" : "low"}
                     className="slick-banner-img"
                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}/>
@@ -1205,6 +1207,8 @@ const addNearbyImageIcon = (benefit) => {
                         src={projectImageSrc(item.imageName)}
                         alt={item.altTag || "Gallery Image"}
                         title={item.altTag || "Gallery Image"}
+                        width={600}
+                        height={400}
                         className="img-fluid rounded-5 object-fit-cover px-2 "
                        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}/>
                     </div>
@@ -1295,6 +1299,8 @@ const addNearbyImageIcon = (benefit) => {
                   src={projectImageSrc(projectDetail.locationMap)}
                   alt="Project Location Map"
                   title="Project Location Map"
+                  width={640}
+                  height={350}
                   className="object-fit-cover"
                  style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}/>
 

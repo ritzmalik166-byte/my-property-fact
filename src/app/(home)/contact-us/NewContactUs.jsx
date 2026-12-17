@@ -279,8 +279,7 @@ export default function NewContactUs() {
               Talk To A Property Expert
             </h2>
             <p className="contact-expert-subtitle">
-              Tell Us What You&apos;re Looking For, And We&apos;ll Help You Find
-              The Right Property Faster.
+              Tell us what you&apos;re looking for, and we&apos;ll help you find the right property faster.
             </p>
           </header>
 

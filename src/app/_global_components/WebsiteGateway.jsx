@@ -156,8 +156,8 @@ export default function WebsiteGateway() {
           <img loading="eager"
             src="/static/icon/mpf 1.png"
             alt="My Property Fact Logo" title="My Property Fact Logo"
-            width={88}
-            height={88}
+            width={102}
+            height={68}
             className="mpf-gateway-loader__logo"
           />
           <span className="mpf-gateway-loader__percent">{progress}%</span>

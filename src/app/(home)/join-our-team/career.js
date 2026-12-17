@@ -183,6 +183,12 @@ export default function Career({ jobsArr = [] }) {
     setOpenJobId((prev) => (prev === id ? null : id));
   };
 
+  const totalRoles = jobsArr.length;
+  const totalOpenings = jobsArr.reduce((sum, job) => {
+    const count = Number(job?.noOfVacencies);
+    return sum + (Number.isFinite(count) && count > 0 ? count : 0);
+  }, 0);
+
   return (
     <div className="career-v2">
       {/* Hero */}
@@ -274,16 +280,25 @@ export default function Career({ jobsArr = [] }) {
             </p>
           </div>
 
-          {jobsArr.length > 0 ? (
+          {totalRoles > 0 ? (
             <>
               <div className="career-v2-openings__count plus-jakarta-sans-semi-bold">
-                {jobsArr.length} {jobsArr.length === 1 ? "position" : "positions"} available
+                {totalRoles} {totalRoles === 1 ? "role" : "roles"}
+                {totalOpenings > 0
+                  ? ` · ${totalOpenings} ${totalOpenings === 1 ? "opening" : "openings"}`
+                  : " available"}
               </div>
               <div className="career-v2-job-list">
                 {jobsArr.map((job, index) => {
                   const isOpen = openJobId === job.id;
                   const roleLabel = job.postName?.trim() || "Open position";
-                  return (
+                  const totalRoles = jobsArr.length;
+  const totalOpenings = jobsArr.reduce((sum, job) => {
+    const count = Number(job?.noOfVacencies);
+    return sum + (Number.isFinite(count) && count > 0 ? count : 0);
+  }, 0);
+
+  return (
                     <article
                       key={job.id}
                       className={`career-v2-job${isOpen ? " career-v2-job--open" : ""}`}

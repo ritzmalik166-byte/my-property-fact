@@ -25,8 +25,7 @@ function Section5() {
         src="/eld-imgs/s5/s5-bg.png"
         alt="Our Price Background"
         title="Our Price Background"
-        className="absolute inset-0 -z-20 h-full w-full object-cover lg:object-fill "
-      />
+        className="absolute inset-0 -z-20 h-full w-full object-cover lg:object-fill " width={2049} height={969} />
       <div className="absolute inset-0 -z-10 bg-black/20" />
 
       <div className="mx-auto  w-full max-w-[1024px]">

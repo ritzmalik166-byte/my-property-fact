@@ -228,11 +228,10 @@ export default function NewFooterDesign({
           <p className="mpf-fv2__disclaimer">
             The content and data are for informative purposes only and may be
             prone to inaccuracy and inconsistency. We do not take any
-            responsibility for data mismatches and strongly advise the viewers
-            to conduct their detailed research before making any investment or
+            responsibility for data mismatches and strongly advise viewers to do their own detailed research before making any investment or
             purchase-related decisions.
           </p>
-          <p className="mpf-fv2__copy">© 2026 – mypropertyfact. All rights reserved.</p>
+          <p className="mpf-fv2__copy">© 2026 My Property Fact. All rights reserved.</p>
         </div>
       </footer>
     </div>
