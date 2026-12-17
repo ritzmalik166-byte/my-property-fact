@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import overviewImg from "../assets/An_Icon_Image_ONYX.png";
 
 export default function Overview() {
@@ -26,12 +27,14 @@ export default function Overview() {
               maxWidth: "500px",
             }}
           >
-            <img
+            <Image
               src={overviewImg}
               alt="Overview Image"
               title="Overview Image"
               width={400}
               height={400}
+              quality={75}
+              sizes="(max-width: 991px) 90vw, 400px"
               style={{
                 width: "100%",
                 maxWidth: "400px",

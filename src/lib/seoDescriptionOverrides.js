@@ -170,6 +170,54 @@ export const SEO_DESCRIPTION_OVERRIDES = {
     "Sikka Karmic Greens in Sector 78, Noida offers 2 and 3 BHK apartments with modern amenities. View price list and floor plans.",
   "aditya-city-apartments":
     "Aditya City Apartments on NH 24, Ghaziabad offers 1, 2 and 3 BHK homes with lifestyle amenities. View price list and floor plans.",
+  "prateek-grand-begonia":
+    "Explore Prateek Grand Begonia in Sector 117, Noida: spacious 2 & 3 BHK apartments, landscaped gardens, pool, clubhouse, gym & sports facilities. Check price!",
+  "fairfox-eon":
+    "Fairfox EON, Sector 140A Noida: premium IT-ITES & retail hub with lockable offices, shops, food court, power backup & 24x7 security. Check price now!",
+  "apex-the-florus":
+    "Discover Apex The Florus in Vasundhara, Ghaziabad: spacious 2 & 3 BHK apartments (1412-2414 sq.ft.) with premium amenities. Check price & floor plans!",
+  "ekdant-dronagiri":
+    "Discover Ekdant Dronagiri in Vasundhara, Ghaziabad: well-designed 3 BHK apartments of 1590 sq.ft. with modern amenities. Check price & floor plans!",
+  "arihant-seasons":
+    "Discover Arihant Seasons, Sector 22D Yamuna Expressway, Greater Noida: 3, 4 & 5 BHK apartments (891-4364 sq.ft.) with amenities. Check price & plans!",
+  "arihant-ambar":
+    "Arihant Ambar, Sector 1 Noida Extension: luxurious 2 & 3 BHK apartments with modern design, quality construction & world-class amenities. Enquire now!",
+  "arihant-arden":
+    "Arihant Arden, Sector 1 Noida Extension: well-designed 2, 3 & 4 BHK apartments with modern amenities & spacious layouts. Check price & floor plans!",
+  "eldeco-camelot":
+    "Eldeco Camelot, Sector 17 Dwarka, Delhi: premium 3 & 4 BHK apartments with lush greens & connectivity to IGI Airport. Check price!",
+  "eldeco-amor":
+    "Eldeco Amor, Sector 33 Sonipat: luxurious 3 BHK villas & premium residential plots in gated community with modern amenities. Check price & plans!",
+  "eldeco-acclaim":
+    "Eldeco Acclaim, Sohna Gurgaon: 2 & 3 BHK apartments with premium amenities, landscaped greens & great connectivity for a stylish lifestyle. Enquire now!",
+  "eldeco-7-peaks-residences":
+    "Eldeco 7 Peaks Residences in Omicron 1A Greater Noida: premium 2, 3 & 4 BHK apartments with modern amenities & excellent connectivity. Check price & floor plans today!",
+  "eldeco-whispers-of-wonder":
+    "Explore Eldeco Whispers of Wonder in Greater Noida: modern residences with modern amenities, green landscapes & excellent connectivity. Check price!",
+  "eldeco-echoes-of-eden-22d":
+    "Eldeco Echoes of Eden, Sector 22D Yamuna Expressway, Greater Noida: thoughtfully designed 2 & 3 BHK apartments (709-871 sq.ft.). Check price & plans!",
+  "eldeco-terra-and-sol":
+    "Eldeco Terra & Sol, Sector 80 Gurugram: premium 3 BHK luxury apartments of 1167 sq.ft. with modern amenities & excellent connectivity. Check price!",
+  "eldeco-aamantran":
+    "Eldeco Aamantran, Sector 119 Noida: 2 & 3 BHK apartments with modern amenities, landscaped gardens, clubhouse & excellent connectivity. Check price!",
+  "eldeco-solano-gardens":
+    "Eldeco Solano Gardens, New Jail Road Lucknow: premium 3 & 4 BHK villas with modern amenities, lush green surroundings & connectivity. Check price!",
+  "eldeco-regalia":
+    "Discover Eldeco Regalia in Mutkkipur, Lucknow: a 33-acre township with well-planned villas & plots, modern amenities & green spaces. Check price now!",
+  "eldeco-amaya":
+    "Discover Eldeco Amaya, Sector 33 Sonipat: Tuscan-inspired gated community offering luxury villas & premium plots with modern amenities. Check price!",
+  "city/delhi":
+    "Find property in Delhi across flats, apartments, builder floors, commercial spaces & residential projects. Compare prices & RERA-Verified listings today!",
+  "ace-mahagun-medalleo":
+    "Discover Ace Mahagun Medalleo, Sector 107 Noida: luxury 3 & 4 BHK residences with clubhouse, infinity pool, gym & spa. Check price & floor plans!",
+  "builder/garg-realtors":
+    "Explore Garg Realtors projects, residential properties, locations, and property details. Discover real estate developments by Garg Realtors on My Property Fact.",
+  "city/sharjah":
+    "Explore properties in Sharjah with My Property Fact. Discover new residential projects, properties, property prices, locations, and investment opportunities.",
+  "city/dubai":
+    "Explore properties in Dubai with My Property Fact. Compare new residential and commercial projects, properties, prices, locations, and investment options.",
+  "city/ras-al-khaimah":
+    "Discover properties in Ras Al Khaimah with My Property Fact. Explore new residential projects, apartments, property prices, and investment opportunities.",
 };
 
 /**

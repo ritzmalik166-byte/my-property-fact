@@ -1,14 +1,11 @@
 import "./critical.css";
 import "./globals.css";
 import { Damion, Inter, Lato } from "next/font/google";
-import { Suspense } from "react";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import SiteDataShell from "./_global_components/SiteDataShell";
 import LeadTrackerInit from "@/components/LeadTrackerInit";
 import ThirdPartyScriptsLoader from "./(home)/components/_homecomponents/ThirdPartyScriptsLoader";
-import WebsiteGateway from "./_global_components/WebsiteGateway";
-import PopularProjectPromoFromRequest from "./_global_components/PopularProjectPromoFromRequest";
 import LazyBelowFoldClient from "./(home)/components/_homecomponents/LazyBelowFoldClient";
 import { serializeJsonLd } from "./_global_components/jsonLd/JsonLdScript";
 
@@ -155,10 +152,6 @@ export default function RootLayout({ children }) {
           {children}
           <LazyBelowFoldClient />
         </SiteDataShell>
-        <WebsiteGateway />
-        <Suspense fallback={null}>
-          <PopularProjectPromoFromRequest />
-        </Suspense>
 
         <ThirdPartyScriptsLoader />
       </body>

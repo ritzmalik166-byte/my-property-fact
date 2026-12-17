@@ -1,3 +1,4 @@
+import Image from "next/image";
 import img1 from "../assets/Layout_1.jpg";
 import img2 from "../assets/Layout_2.jpg";
 import img3 from "../assets/Layout_3.jpg";
@@ -6,15 +7,15 @@ export default function FloorPlans() {
   const floors = [
     {
       title: "Office Spaces",
-      image: img1.src,
+      image: img1,
     },
     {
       title: "Food Court",
-      image: img2.src,
+      image: img2,
     },
     {
       title: "Retail Spaces",
-      image: img3.src,
+      image: img3,
     },
   ];
 
@@ -36,9 +37,12 @@ export default function FloorPlans() {
           {floors.map((floor, idx) => (
             <div className="col-12 col-sm-6 col-lg-4" key={idx}>
               <div className="position-relative rounded overflow-hidden shadow bg-white">
-                <img
+                <Image
                   src={floor.image}
-                  alt={`${floor.title} Floor Plan`} title={`${floor.title} Floor Plan`}
+                  alt={`${floor.title} Floor Plan`}
+                  title={`${floor.title} Floor Plan`}
+                  quality={75}
+                  sizes="(max-width: 575px) 100vw, (max-width: 991px) 50vw, 33vw"
                   className="w-100"
                   style={{ height: "260px", objectFit: "cover" }}
                 />

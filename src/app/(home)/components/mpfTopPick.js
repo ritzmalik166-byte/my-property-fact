@@ -231,7 +231,7 @@ function SlidePhoto({ slide }) {
   return (
     <picture>
       <source media={DESKTOP_MEDIA} srcSet={desktop.srcSet} sizes={desktop.sizes} />
-      <img {...fallback} />
+      <img {...fallback} alt={slide.imageAlt} title={slide.imageAlt} />
     </picture>
   );
 }
