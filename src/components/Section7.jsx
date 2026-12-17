@@ -30,6 +30,8 @@ function Section7() {
               <img
                 src={section.image}
                 alt={section.title} title={section.title}
+                width={935}
+                height={662}
                 className="absolute inset-0 h-full w-full object-cover lg:object-fill"
               />
               <div className="absolute inset-0 flex items-center justify-center">

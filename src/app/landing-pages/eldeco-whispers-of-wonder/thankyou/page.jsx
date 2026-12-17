@@ -33,8 +33,7 @@ export default function ThankYouPage() {
           src="/images/eldecoLogo-removebg-preview.png"
           alt="Eldeco Wow Logo"
           title="Eldeco Wow Logo"
-          className={styles.logo}
-        />
+          className={styles.logo} width={526} height={104} />
 
         <div className={styles.icon}>✓</div>
 

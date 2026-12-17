@@ -80,6 +80,8 @@ export default function AboutSection() {
               src={aboutImg.src}
               alt="About Sikka Kimaya"
               title="About Sikka Kimaya"
+              width={aboutImg.width}
+              height={aboutImg.height}
               className="img-fluid rounded shadow"
             />
           </div>

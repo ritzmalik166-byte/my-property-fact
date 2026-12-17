@@ -93,6 +93,8 @@ export default function ContactForm() {
               src={contactImg.src}
               alt="Contact Visual"
               title="Contact Visual"
+              width={contactImg.width}
+              height={contactImg.height}
               className="img-fluid rounded-4 shadow"
             />
           </div>

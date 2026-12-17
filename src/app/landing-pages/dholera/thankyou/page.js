@@ -74,8 +74,7 @@ export default function ThankYouPage() {
                     maxWidth: "180px",
                     height: "auto",
                     objectFit: "contain",
-                  }}
-                />
+                  }} width={130} height={38} />
               </div>
 
               {/* Success Icon */}

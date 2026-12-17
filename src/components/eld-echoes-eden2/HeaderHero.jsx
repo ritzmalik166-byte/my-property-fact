@@ -44,8 +44,8 @@ export function Header({ openModal }) {
             className={s.brandLogo}
             src="/echoes-eden/elde-logo.png"
             alt="Echoes of Eden by Eldeco"
-            width={160}
-            height={48}
+            width={2080}
+            height={363}
             title="Echoes of Eden by Eldeco"
           />
         </a>

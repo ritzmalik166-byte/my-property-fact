@@ -132,6 +132,8 @@ export default function AdminForgotPasswordPage() {
             <img
               src="/images/admin/logo.svg"
               alt="My Property Fact" title="My Property Fact"
+              width={102}
+              height={85}
               className="mpf-zoho-login__logo"
             />
             <span className="mpf-zoho-login__pill">
@@ -330,6 +332,8 @@ export default function AdminForgotPasswordPage() {
             <img
               src="/images/admin/login-building.png"
               alt="Login Building" title="Login Building"
+              width={800}
+              height={800}
               className="mpf-zoho-login__building-img"
             />
           </div>

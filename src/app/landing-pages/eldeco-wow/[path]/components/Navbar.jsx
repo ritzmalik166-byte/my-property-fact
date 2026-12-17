@@ -15,8 +15,7 @@ export default function Navbar({ setFormPopup }) {
             className="w-137 h-27"
             alt="Eldeco-Wow"
             title="Eldeco-Wow"
-            style={{ width: "137px", height: "27px" }}
-          />
+            style={{ width: "137px", height: "27px" }} width={137} height={28} />
         </div>
 
         {/* Menu for Desktop */}

@@ -78,6 +78,8 @@ function FeaturedPropertyCard({ property, saved, onToggleSave }) {
           src={property.image}
           alt={property.projectName}
           title={property.projectName}
+          width={280}
+          height={415}
           loading="lazy"
           decoding="async"
           onError={() => setImgFailed(true)}

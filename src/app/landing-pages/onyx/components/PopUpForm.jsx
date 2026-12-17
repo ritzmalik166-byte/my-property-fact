@@ -145,6 +145,8 @@ export default function PopUpForm() {
                   src={bg.src}
                   alt="Popup Visual"
                   title="Popup Visual"
+                  width={bg.width}
+                  height={bg.height}
                   className="img-fluid h-100 w-100 object-fit-cover"
                   style={{ objectFit: "cover", height: "100%" }}
                 />

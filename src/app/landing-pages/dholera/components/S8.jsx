@@ -214,8 +214,7 @@ function S8() {
                 height: "100%",
                 objectFit: "contain",
               }}
-              alt="Location Map" title="Location Map"
-            />
+              alt="Location Map" title="Location Map" width={1085} height={682} />
           </div>
           <button
             className="s8-callback-btn"
@@ -293,8 +292,7 @@ function S8() {
           <img
             src="/dolera/lft-elips.png"
             style={{ width: "100%", height: "100%" }}
-            alt="Right Elips" title="Right Elips"
-          />
+            alt="Right Elips" title="Right Elips" width={166} height={196} />
         </div>
 
         {/* Absolute Elips 2  */}
@@ -313,8 +311,7 @@ function S8() {
           <img
             src="/dolera/rght-elips.png"
             style={{ width: "100%", height: "100%" }}
-            alt="Left Elips" title="Left Elips"
-          />
+            alt="Left Elips" title="Left Elips" width={185} height={248} />
         </div>
 
         {/* Center Align Div  */}

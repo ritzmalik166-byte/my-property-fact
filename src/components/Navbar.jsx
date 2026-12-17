@@ -77,6 +77,8 @@ function Navbar() {
             }
             alt="Eldeco"
             title="Eldeco"
+            width={355}
+            height={90}
             className="h-auto w-[196px]"
           />
         </a>
@@ -143,8 +145,7 @@ function Navbar() {
                     src="/eld-imgs/logo/eldecologo.png"
                     alt="Eldeco"
                     title="Eldeco"
-                    className="h-auto w-[160px]"
-                  />
+                    className="h-auto w-[160px]" width={355} height={90} />
                 </a>
 
                 <button

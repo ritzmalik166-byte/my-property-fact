@@ -226,6 +226,8 @@ export default function BlogSidebar({
                   src={buildProjectImageUrl(latestProject, {
                     preferThumbnail: false,
                   })}
+                  width={336}
+                  height={189}
                   onError={(e) => {
                     e.currentTarget.onerror = null;
                     e.currentTarget.src = "/static/no_image.png";
@@ -247,6 +249,8 @@ export default function BlogSidebar({
                 src="/static/generic-floorplan.jpg"
                 alt="Latest property placeholder — My Property Fact blog sidebar"
                 title="Latest property placeholder — My Property Fact blog sidebar"
+                width={320}
+                height={218}
               />
             )}
             <span className="latest-badge">Latest Property</span>

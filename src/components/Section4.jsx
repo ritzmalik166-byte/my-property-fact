@@ -86,6 +86,8 @@ function Section4() {
                     <img
                       src={amenity.icon}
                       alt={amenity.title} title={amenity.title}
+                      width={51}
+                      height={33}
                       className={`h-[27px] w-[40px] object-contain transition ${
                         isActive ? "brightness-0 invert" : "brightness-0"
                       }`}
@@ -112,6 +114,8 @@ function Section4() {
               key={activeAmenity}
               src={amenities[activeAmenity].image}
               alt={amenities[activeAmenity].title} title={amenities[activeAmenity].title}
+              width={790}
+              height={533}
               className="absolute inset-0 h-full w-full object-cover"
             />
           </div>

@@ -253,6 +253,8 @@ export default function Builder({ list }) {
           <img
             src={src}
             alt="Builder Logo" title="Builder Logo"
+            width={44}
+            height={44}
             style={{ width: 44, height: 44, objectFit: "contain", borderRadius: 6 }}
           />
         );
@@ -374,7 +376,9 @@ export default function Builder({ list }) {
                 <img
                   src={builderMediaImageUrl(mediaRow.slugUrl, mediaRow.builderLogo)}
                   alt="Current logo" title="Current logo"
-                  style={{ maxHeight: 48, objectFit: "contain" }}
+                  width={96}
+                  height={48}
+                  style={{ width: "auto", maxHeight: 48, objectFit: "contain" }}
                 />
                 <Button
                   type="button"

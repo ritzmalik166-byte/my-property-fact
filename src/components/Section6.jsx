@@ -61,7 +61,7 @@ function Section6() {
               className="transition hover:text-[#c9a846]"
             >
               
-             <img src="/eld-imgs/s6/lft-icn.svg" alt="Previous photo" title="Previous photo" className=""/>
+             <img src="/eld-imgs/s6/lft-icn.svg" alt="Previous photo" title="Previous photo" className="" width={34} height={34} />
             </button>
             <button
               type="button"
@@ -69,7 +69,7 @@ function Section6() {
               onClick={() => swiper?.slideNext()}
               className="transition hover:text-[#c9a846]"
             >
-             <img src="/eld-imgs/s6/rght-icn.svg" alt="Next photo" title="Next photo" />
+             <img src="/eld-imgs/s6/rght-icn.svg" alt="Next photo" title="Next photo" width={34} height={34} />
             </button>
           </div>
         </div>
@@ -93,6 +93,8 @@ function Section6() {
                 <img
                   src={image.src}
                   alt={image.alt} title={image.alt}
+                  width={920}
+                  height={645}
                   className="absolute inset-0 h-full w-full object-cover"
                 />
               </div>
@@ -108,7 +110,7 @@ function Section6() {
               onClick={() => swiper?.slidePrev()}
               className="transition hover:text-[#c9a846]"
             >
-             <img src="/eld-imgs/s6/lft-icn.svg" alt="Previous photo" title="Previous photo" />
+             <img src="/eld-imgs/s6/lft-icn.svg" alt="Previous photo" title="Previous photo" width={34} height={34} />
             </button>
             <button
               type="button"
@@ -116,7 +118,7 @@ function Section6() {
               onClick={() => swiper?.slideNext()}
               className="transition hover:text-[#c9a846]"
             >
-             <img src="/eld-imgs/s6/rght-icn.svg" alt="Next photo" title="Next photo" />
+             <img src="/eld-imgs/s6/rght-icn.svg" alt="Next photo" title="Next photo" width={34} height={34} />
             </button>
           </div>
         </div>

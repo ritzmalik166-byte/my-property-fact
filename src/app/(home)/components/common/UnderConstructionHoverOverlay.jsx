@@ -8,6 +8,8 @@ export default function UnderConstructionHoverOverlay({ status }) {
       <img
         src="/static/under-construction.svg"
         alt="Under Construction Stamp" title="Under Construction Stamp"
+        width={548}
+        height={136}
         className="mpf-uc-overlay__stamp"
       />
     </span>

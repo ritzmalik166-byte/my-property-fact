@@ -72,6 +72,8 @@ function Home() {
                 src={src}
                 alt="Iconic luxury apartments in Gurgaon"
                 title="Iconic luxury apartments in Gurgaon"
+                width={1920}
+                height={1080}
                 className="h-full w-full object-cover"
               />
             </SwiperSlide>
@@ -163,10 +165,10 @@ function Home() {
 
          <div className="flex items-center gap-0">
          <button type="button" onClick={previousSlide} className="cursor-pointer">
-           <img src="/lft.svg" alt="Previous slide" title="Previous slide" className="w-[25px] h-[25px]"/>
+           <img src="/lft.svg" alt="Previous slide" title="Previous slide" className="w-[25px] h-[25px]" width={23} height={23} />
           </button>
           <button type="button" onClick={nextSlide} className="cursor-pointer">
-          <img src="/rght.svg" alt="Next slide" title="Next slide" className="w-[25px] h-[25px]"/>
+          <img src="/rght.svg" alt="Next slide" title="Next slide" className="w-[25px] h-[25px]" width={23} height={23} />
           </button>
          </div>
         </div>

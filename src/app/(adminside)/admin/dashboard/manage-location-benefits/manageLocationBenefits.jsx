@@ -197,6 +197,8 @@ export default function ManageLocationBenefits({ allBenefits }) {
                   <img
                     src={img.preview}
                     alt={`preview-${index}`} title={`preview-${index}`}
+                    width={160}
+                    height={160}
                     className="img-fluid rounded shadow"
                   />
                   <Button

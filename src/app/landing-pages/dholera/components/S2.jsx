@@ -397,8 +397,7 @@ function S2() {
               width: "100% !important",
               height: "100% !important",
               objectFit: "cover",
-            }}
-          />
+            }} width={612} height={408} />
         </div>
       </div>
 
