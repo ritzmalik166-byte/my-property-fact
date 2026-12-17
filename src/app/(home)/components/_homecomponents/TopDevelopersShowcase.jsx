@@ -16,11 +16,19 @@ function Arrow() {
 }
 
 function LogoCard({ item, className = "", tabIndex }) {
+  const safeName = String(item?.name || "").trim() || "Real estate developer";
+  const logoLabel = `${safeName} — developer logo`;
   const img = (
-    <img src={item.src} alt={item.name} title={item.name} loading="lazy" decoding="async" />
+    <img
+      src={item.src}
+      alt={logoLabel}
+      title={logoLabel}
+      loading="lazy"
+      decoding="async"
+    />
   );
   return item.href ? (
-    <Link href={item.href} prefetch={false} className={`tds-card ${className}`} aria-label={`${item.name} projects`} tabIndex={tabIndex}>
+    <Link href={item.href} prefetch={false} className={`tds-card ${className}`} aria-label={`${safeName} projects`} title={safeName} tabIndex={tabIndex}>
       {img}
     </Link>
   ) : (

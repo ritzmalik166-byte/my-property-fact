@@ -106,6 +106,7 @@ export default function NewFooterDesign({
               <img
                 src="/mpf-footer-logo-v2.png"
                 alt="My Property Fact"
+                title="My Property Fact"
                 width={114}
                 height={87}
               />
@@ -212,7 +213,15 @@ export default function NewFooterDesign({
         </div>
 
         <div className="mpf-fv2__skyline" aria-hidden="true">
-          <img src="/footer-india-skyline.png?v=2" alt="" width={1440} height={296} loading="lazy" decoding="async" />
+          <img
+            src="/footer-india-skyline.png?v=2"
+            alt="Indian cityscape skyline — My Property Fact"
+            title="Indian cityscape skyline — My Property Fact"
+            width={1440}
+            height={296}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
 
         <div className="mpf-fv2__bottom">

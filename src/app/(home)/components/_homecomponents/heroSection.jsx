@@ -53,6 +53,7 @@ function useHomeHeroHashScroll() {
 function HeroBannerPicture() {
   const common = {
     alt: BANNER_ALT,
+    title: BANNER_ALT,
     sizes: HERO_IMAGE_SIZES,
     quality: HERO_IMAGE_QUALITY,
   };
@@ -106,6 +107,7 @@ function HeroBannerPicture() {
             srcSet={desktopSrcSet}
             sizes={sizes}
             alt={BANNER_ALT}
+            title={BANNER_ALT}
             className="hero-banner-image hero-banner-image--full"
             loading="eager"
             fetchPriority="high"
