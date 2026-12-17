@@ -26,28 +26,27 @@ export default function VaastuSection({ onOpenVideo }) {
           by="words"
           className="mpf-section-title"
         />
-      </div>
+        <div ref={scrollRef} className="mpf-vaastu-strip">
+          {VAASTU_VIDEOS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className="mpf-vaastu-card"
+              aria-label={`Play Vaastu insight: ${item.title}`}
+              onClick={() => onOpenVideo?.({ ...item, kind: 'Vaastu Insights' })}
+            >
+              <img src={item.image} alt={item.title} className="mpf-vaastu-thumb" />
+              <span className="mpf-play-orb" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M6.5 4.2L16 10L6.5 15.8V4.2Z" fill="currentColor" />
+                </svg>
+              </span>
+            </button>
+          ))}
+        </div>
 
-      <div ref={scrollRef} className="mpf-vaastu-strip">
-        {VAASTU_VIDEOS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            className="mpf-vaastu-card"
-            aria-label={`Play Vaastu insight: ${item.title}`}
-            onClick={() => onOpenVideo?.({ ...item, kind: 'Vaastu Insights' })}
-          >
-            <img src={item.image} alt={item.title} className="mpf-vaastu-thumb" />
-            <span className="mpf-play-orb" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <path d="M6.5 4.2L16 10L6.5 15.8V4.2Z" fill="currentColor" />
-              </svg>
-            </span>
-          </button>
-        ))}
+        <MpfScrollNav contained scrollRef={scrollRef} step={310} label="Vaastu Insights" />
       </div>
-
-      <MpfScrollNav scrollRef={scrollRef} step={310} label="Vaastu Insights" />
     </section>
   );
 }

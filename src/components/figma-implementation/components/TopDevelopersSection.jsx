@@ -1,11 +1,22 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import Split from './MpfSplit';
 import { DEVELOPER_HEXES } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateDeveloperHoneycomb, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
+
+const FLOAT_TIMINGS = [
+  { dur: '5.2s', delay: '-0.6s', y: '-3.5px' },
+  { dur: '6.1s', delay: '-2.1s', y: '-3px' },
+  { dur: '4.8s', delay: '-1.3s', y: '-4px' },
+  { dur: '5.7s', delay: '-3.4s', y: '-3px' },
+  { dur: '6.4s', delay: '-0.9s', y: '-4px' },
+  { dur: '5.0s', delay: '-2.7s', y: '-3.5px' },
+  { dur: '5.9s', delay: '-1.8s', y: '-3px' },
+  { dur: '4.7s', delay: '-3.9s', y: '-4px' },
+  { dur: '6.2s', delay: '-1.1s', y: '-3.5px' },
+];
 
 function HexWing({ items, side }) {
   const rows = [0, 1, 2].map((r) =>
@@ -13,6 +24,8 @@ function HexWing({ items, side }) {
       .filter((x) => x.row === r)
       .sort((a, b) => a.col - b.col)
   );
+
+  let hexCounter = side === 'right' ? 3 : 0;
 
   return (
     <div
@@ -24,17 +37,32 @@ function HexWing({ items, side }) {
           key={`${side}-row-${rIdx}`}
           className={`mpf-hex-row ${rIdx === 1 ? `mpf-hex-row--stagger-${side}` : ''}`}
         >
-          {rowItems.map((item) => (
-            <motion.div
-              key={item.name + item.row + item.col}
-              className="mpf-hex-item"
-              title={item.name}
-              whileHover={{ y: -5, scale: 1.06 }}
-              transition={{ type: 'spring', stiffness: 360, damping: 24 }}
-            >
-              <img src={item.image} alt={item.name} />
-            </motion.div>
-          ))}
+          {rowItems.map((item) => {
+            const timing = FLOAT_TIMINGS[hexCounter % FLOAT_TIMINGS.length];
+            hexCounter += 1;
+            return (
+              <div
+                key={item.name + item.row + item.col}
+                className="mpf-hex-item"
+                title={item.name}
+                data-wing={side}
+                tabIndex={0}
+              >
+                <span
+                  className="mpf-hex-float"
+                  style={{
+                    '--mpf-float-dur': timing.dur,
+                    '--mpf-float-delay': timing.delay,
+                    '--mpf-float-y': timing.y,
+                  }}
+                >
+                  <span className="mpf-hex-card">
+                    <img src={item.image} alt={item.name} />
+                  </span>
+                </span>
+              </div>
+            );
+          })}
         </div>
       ))}
     </div>
@@ -64,14 +92,13 @@ export default function TopDevelopersSection() {
         </div>
 
         <div className="mpf-honeycomb-stage">
+          <svg className="mpf-hex-connections" aria-hidden="true" />
+
           <HexWing items={DEVELOPER_HEXES.left} side="left" />
 
           <div className="mpf-hex-center-wrap">
-            <motion.div
-              className="mpf-hex-center"
-              whileHover={{ scale: 1.04, rotate: 1.5 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-            >
+            <span className="mpf-hex-center-glow" aria-hidden="true" />
+            <div className="mpf-hex-center">
               <img
                 src={DEVELOPER_HEXES.center.hexBg}
                 alt=""
@@ -81,7 +108,7 @@ export default function TopDevelopersSection() {
               <div className="mpf-hex-center-crest">
                 <img src={DEVELOPER_HEXES.center.logo} alt={DEVELOPER_HEXES.center.name} />
               </div>
-            </motion.div>
+            </div>
           </div>
 
           <HexWing items={DEVELOPER_HEXES.right} side="right" />

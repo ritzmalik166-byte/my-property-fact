@@ -117,24 +117,29 @@ export default function ExploreProjectsSection({
             </span>
           </a>
         </div>
-      </div>
+        <div ref={scrollRef} className="mpf-explore-scroll-row">
+          {visibleProjects.map((property) => (
+            <PropertyCard
+              key={property.id}
+              property={property}
+              variant="vertical"
+              isSaved={savedIds.includes(property.id)}
+              isCompared={comparedIds.includes(property.id)}
+              onToggleSave={onToggleSave}
+              onToggleCompare={onToggleCompare}
+              onViewDetails={onViewDetails}
+            />
+          ))}
+        </div>
 
-      <div ref={scrollRef} className="mpf-explore-scroll-row">
-        {visibleProjects.map((property) => (
-          <PropertyCard
-            key={property.id}
-            property={property}
-            variant="vertical"
-            isSaved={savedIds.includes(property.id)}
-            isCompared={comparedIds.includes(property.id)}
-            onToggleSave={onToggleSave}
-            onToggleCompare={onToggleCompare}
-            onViewDetails={onViewDetails}
-          />
-        ))}
+        <MpfScrollNav
+          contained
+          scrollRef={scrollRef}
+          step={340}
+          label="Premier Projects"
+          watchKey={`${activeCategory}-${searchQuery}-${visibleProjects.length}`}
+        />
       </div>
-
-      <MpfScrollNav scrollRef={scrollRef} step={340} label="Premier Projects" />
     </section>
   );
 }

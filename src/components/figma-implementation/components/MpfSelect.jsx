@@ -104,7 +104,6 @@ export default function MpfSelect({
                     }}
                   >
                     <span>{opt.label}</span>
-                    {isSelected ? <span className="mpf-custom-select-dot" aria-hidden="true" /> : null}
                   </button>
                 </li>
               );

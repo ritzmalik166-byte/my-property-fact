@@ -162,15 +162,15 @@ export default function SocialFeedSection({ onOpenVideo }) {
             </motion.button>
           ))}
         </div>
+        <MpfScrollNav
+          contained
+          scrollRef={scrollRef}
+          step={260}
+          label="Social feeds"
+          mobileOnly
+          watchKey={platformFilter}
+        />
       </div>
-
-      <MpfScrollNav
-        scrollRef={scrollRef}
-        step={260}
-        label="Social feeds"
-        mobileOnly
-        watchKey={platformFilter}
-      />
     </section>
   );
 }

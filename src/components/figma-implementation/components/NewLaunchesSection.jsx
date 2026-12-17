@@ -48,24 +48,23 @@ export default function NewLaunchesSection({
             </span>
           </a>
         </div>
-      </div>
+        <div ref={scrollRef} className="mpf-cards-scroll-row">
+          {NEW_LAUNCHES.map((property) => (
+            <PropertyCard
+              key={property.id}
+              property={property}
+              variant="horizontal"
+              isSaved={savedIds.includes(property.id)}
+              isCompared={comparedIds.includes(property.id)}
+              onToggleSave={onToggleSave}
+              onToggleCompare={onToggleCompare}
+              onViewDetails={onViewDetails}
+            />
+          ))}
+        </div>
 
-      <div ref={scrollRef} className="mpf-cards-scroll-row">
-        {NEW_LAUNCHES.map((property) => (
-          <PropertyCard
-            key={property.id}
-            property={property}
-            variant="horizontal"
-            isSaved={savedIds.includes(property.id)}
-            isCompared={comparedIds.includes(property.id)}
-            onToggleSave={onToggleSave}
-            onToggleCompare={onToggleCompare}
-            onViewDetails={onViewDetails}
-          />
-        ))}
+        <MpfScrollNav contained scrollRef={scrollRef} step={560} label="New Property Launches" />
       </div>
-
-      <MpfScrollNav scrollRef={scrollRef} step={560} label="New Property Launches" />
     </section>
   );
 }

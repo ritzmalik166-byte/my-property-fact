@@ -64,9 +64,8 @@ export default function CategoriesSection({ onSelectCategory }) {
             </button>
           ))}
         </div>
+        <MpfScrollNav contained scrollRef={scrollRef} step={300} label="Property categories" mobileOnly />
       </div>
-
-      <MpfScrollNav scrollRef={scrollRef} step={300} label="Property categories" mobileOnly />
     </section>
   );
 }

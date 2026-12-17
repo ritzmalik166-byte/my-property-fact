@@ -12,6 +12,7 @@ export default function MpfScrollNav({
   step = 360,
   label = 'Carousel',
   mobileOnly = false,
+  contained = false,
   watchKey = null,
 }) {
   const [canPrev, setCanPrev] = useState(false);
@@ -46,52 +47,76 @@ export default function MpfScrollNav({
   const handleScroll = (direction) => {
     const el = scrollRef?.current;
     if (!el) return;
-    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+    const firstCard = el.firstElementChild;
+    let scrollStep = step;
+    if (firstCard) {
+      const styles = window.getComputedStyle(el);
+      const gap = parseFloat(styles.columnGap || styles.gap || '0') || 0;
+      const cardWidth = firstCard.getBoundingClientRect().width;
+      if (cardWidth > 0) {
+        scrollStep = cardWidth + gap;
+      }
+    }
+    el.scrollBy({ left: direction * scrollStep, behavior: 'smooth' });
   };
+
+  const navControls = (
+    <div
+      className={`mpf-scroll-nav${
+        contained && mobileOnly ? ' mpf-scroll-nav-wrap--mobile-only' : ''
+      }`}
+      role="group"
+      aria-label={`${label} navigation`}
+    >
+      <motion.button
+        type="button"
+        className="mpf-scroll-nav-btn"
+        aria-label={`Scroll ${label} left`}
+        disabled={!canPrev}
+        whileHover={canPrev ? { scale: 1.06 } : undefined}
+        whileTap={canPrev ? { scale: 0.94 } : undefined}
+        onClick={() => handleScroll(-1)}
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path
+            d="M10 12.5L5.5 8L10 3.5"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </motion.button>
+
+      <motion.button
+        type="button"
+        className="mpf-scroll-nav-btn"
+        aria-label={`Scroll ${label} right`}
+        disabled={!canNext}
+        whileHover={canNext ? { scale: 1.06 } : undefined}
+        whileTap={canNext ? { scale: 0.94 } : undefined}
+        onClick={() => handleScroll(1)}
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path
+            d="M6 3.5L10.5 8L6 12.5"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </motion.button>
+    </div>
+  );
+
+  if (contained) {
+    return navControls;
+  }
 
   return (
     <div className={`mpf-container${mobileOnly ? ' mpf-scroll-nav-wrap--mobile-only' : ''}`}>
-      <div className="mpf-scroll-nav" role="group" aria-label={`${label} navigation`}>
-        <motion.button
-          type="button"
-          className="mpf-scroll-nav-btn"
-          aria-label={`Scroll ${label} left`}
-          disabled={!canPrev}
-          whileHover={canPrev ? { scale: 1.06 } : undefined}
-          whileTap={canPrev ? { scale: 0.94 } : undefined}
-          onClick={() => handleScroll(-1)}
-        >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path
-              d="M10 12.5L5.5 8L10 3.5"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </motion.button>
-
-        <motion.button
-          type="button"
-          className="mpf-scroll-nav-btn"
-          aria-label={`Scroll ${label} right`}
-          disabled={!canNext}
-          whileHover={canNext ? { scale: 1.06 } : undefined}
-          whileTap={canNext ? { scale: 0.94 } : undefined}
-          onClick={() => handleScroll(1)}
-        >
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path
-              d="M6 3.5L10.5 8L6 12.5"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </motion.button>
-      </div>
+      {navControls}
     </div>
   );
 }

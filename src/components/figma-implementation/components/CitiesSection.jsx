@@ -66,9 +66,8 @@ export default function CitiesSection({ onSelectCity }) {
             </button>
           ))}
         </div>
+        <MpfScrollNav contained scrollRef={scrollRef} step={290} label="Cities" mobileOnly />
       </div>
-
-      <MpfScrollNav scrollRef={scrollRef} step={290} label="Cities" mobileOnly />
     </section>
   );
 }

@@ -589,14 +589,6 @@
   color: #ffffff;
 }
 
-.mpf-custom-select-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: #ffd56a;
-  flex-shrink: 0;
-}
-
 .mpf-quick-action-btn {
   background: var(--mpf-mint);
   border: 1px solid transparent;
@@ -959,14 +951,28 @@
 }
 
 .mpf-honeycomb-stage {
+  position: relative;
   margin-top: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 30px;
+  perspective: 1100px;
+}
+
+.mpf-hex-connections {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
 }
 
 .mpf-hex-wing {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -996,6 +1002,46 @@
   position: relative;
   flex-shrink: 0;
   cursor: pointer;
+  outline: none;
+  transform-style: preserve-3d;
+}
+
+.mpf-hex-float {
+  display: block;
+  position: absolute;
+  inset: 0;
+  animation: mpfHexFloat var(--mpf-float-dur, 5.4s) ease-in-out var(--mpf-float-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.mpf-hex-card {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 14px rgba(18, 56, 44, 0.08));
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.mpf-hex-item:hover,
+.mpf-hex-item:focus-visible {
+  z-index: 4;
+}
+
+.mpf-hex-item:hover .mpf-hex-float,
+.mpf-hex-item:focus-visible .mpf-hex-float {
+  animation-play-state: paused;
+}
+
+.mpf-hex-item:hover .mpf-hex-card,
+.mpf-hex-item:focus-visible .mpf-hex-card {
+  transform: translate3d(0, -7px, 14px) scale(1.065);
+  filter:
+    drop-shadow(0 16px 26px rgba(18, 56, 44, 0.16))
+    drop-shadow(0 4px 10px rgba(216, 175, 83, 0.24));
 }
 
 .mpf-hex-item img {
@@ -1009,18 +1055,95 @@
 }
 
 .mpf-hex-center-wrap {
-  filter: drop-shadow(0 12px 24px rgba(18, 56, 44, 0.2));
+  position: relative;
+  z-index: 3;
+  filter: drop-shadow(0 14px 26px rgba(18, 56, 44, 0.22));
   margin-inline: 12px;
   flex-shrink: 0;
+  transform-style: preserve-3d;
+  transition: filter 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mpf-hex-center-glow {
+  position: absolute;
+  inset: -26px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(232, 189, 88, 0.44) 0%,
+    rgba(216, 175, 83, 0.16) 46%,
+    rgba(216, 175, 83, 0) 72%
+  );
+  opacity: 0.34;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mpf-hex-center {
   width: 204px;
   height: 235.8px;
   position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  animation: mpfHexCenterFloat 6.4s ease-in-out infinite;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.mpf-hex-center-wrap:hover {
+  filter:
+    drop-shadow(0 20px 34px rgba(18, 56, 44, 0.28))
+    drop-shadow(0 0 18px rgba(216, 175, 83, 0.26));
+}
+
+.mpf-hex-center-wrap:hover .mpf-hex-center-glow {
+  opacity: 0.65;
+  transform: scale(1.06);
+}
+
+.mpf-hex-center-wrap:hover .mpf-hex-center {
+  animation-play-state: paused;
+  transform: translate3d(0, -5px, 14px) scale(1.04) rotateY(4deg);
+}
+
+@keyframes mpfHexFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, var(--mpf-float-y, -3.5px), 0);
+  }
+}
+
+@keyframes mpfHexCenterFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mpf-hex-float,
+  .mpf-hex-center {
+    animation: none !important;
+  }
+
+  .mpf-hex-connections {
+    display: none;
+  }
+
+  .mpf-hex-card,
+  .mpf-hex-center-wrap,
+  .mpf-hex-center-glow {
+    transition: none;
+  }
 }
 
 .mpf-hex-center-bg {
@@ -1058,14 +1181,20 @@
 .mpf-cards-scroll-row {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(520px, 560px);
+  grid-auto-columns: calc((100% - 24px) / 2);
   gap: 24px;
   width: 100%;
   overflow-x: auto;
-  padding: 6px max(24px, calc((100vw - var(--mpf-container)) / 2 + 24px)) 14px;
-  scroll-padding-inline: max(24px, calc((100vw - var(--mpf-container)) / 2 + 24px));
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  padding: 8px 0 16px;
   scrollbar-width: none;
   -ms-overflow-style: none;
+}
+
+.mpf-cards-scroll-row>* {
+  scroll-snap-align: start;
+  min-width: 0;
 }
 
 .mpf-cards-scroll-row::-webkit-scrollbar {
@@ -1087,14 +1216,20 @@
 .mpf-explore-scroll-row {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(308px, 315px);
+  grid-auto-columns: calc((100% - 66px) / 4);
   gap: 22px;
   width: 100%;
   overflow-x: auto;
-  padding: 6px max(24px, calc((100vw - var(--mpf-container)) / 2 + 24px)) 14px;
-  scroll-padding-inline: max(24px, calc((100vw - var(--mpf-container)) / 2 + 24px));
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  padding: 8px 0 16px;
   scrollbar-width: none;
   -ms-overflow-style: none;
+}
+
+.mpf-explore-scroll-row>* {
+  scroll-snap-align: start;
+  min-width: 0;
 }
 
 .mpf-explore-scroll-row::-webkit-scrollbar {
@@ -2167,14 +2302,20 @@
   margin-top: 28px;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 284px;
+  grid-auto-columns: calc((100% - 60px) / 4);
   gap: 20px;
   width: 100%;
   overflow-x: auto;
-  padding: 4px max(24px, calc((100vw - var(--mpf-container)) / 2 + 24px)) 14px;
-  scroll-padding-inline: max(24px, calc((100vw - var(--mpf-container)) / 2 + 24px));
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  padding: 8px 0 16px;
   scrollbar-width: none;
   -ms-overflow-style: none;
+}
+
+.mpf-vaastu-strip>* {
+  scroll-snap-align: start;
+  min-width: 0;
 }
 
 .mpf-vaastu-strip::-webkit-scrollbar {
@@ -3130,6 +3271,18 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .mpf-cards-scroll-row {
+    grid-auto-columns: 100%;
+  }
+
+  .mpf-explore-scroll-row {
+    grid-auto-columns: calc((100% - 22px) / 2);
+  }
+
+  .mpf-vaastu-strip {
+    grid-auto-columns: calc((100% - 20px) / 2);
+  }
+
   .mpf-tools-layout {
     grid-template-columns: 1fr;
   }
@@ -3329,21 +3482,22 @@
 
   .mpf-cards-scroll-row {
     grid-auto-flow: column;
-    grid-auto-columns: minmax(290px, 86vw);
-    padding-inline: 16px;
-    scroll-padding-inline: 16px;
+    grid-auto-columns: 100%;
+    padding: 6px 0 14px;
+    scroll-padding-inline: 0;
   }
 
   .mpf-explore-scroll-row {
-    grid-auto-columns: minmax(272px, 82vw);
-    padding-inline: 16px;
-    scroll-padding-inline: 16px;
+    grid-auto-columns: 100%;
+    padding: 6px 0 14px;
+    scroll-padding-inline: 0;
   }
 
   .mpf-vaastu-strip {
-    grid-auto-columns: 260px;
-    padding-inline: 16px;
-    scroll-padding-inline: 16px;
+    grid-auto-columns: calc((100% - 14px) / 2);
+    gap: 14px;
+    padding: 6px 0 14px;
+    scroll-padding-inline: 0;
   }
 
   .mpf-prop-card--horizontal {
@@ -3356,21 +3510,21 @@
   }
 
   .mpf-scroll-nav-wrap--mobile-only {
-    display: block;
+    display: flex;
   }
 
   .mpf-mobile-hscroll {
     display: grid;
     grid-auto-flow: column;
     overflow-x: auto;
-    scroll-snap-type: x proximity;
+    scroll-snap-type: x mandatory;
     scrollbar-width: none;
     -ms-overflow-style: none;
     -webkit-overflow-scrolling: touch;
-    width: calc(100% + 32px);
-    margin-inline: -16px;
-    padding: 4px 16px 12px;
-    scroll-padding-inline: 16px;
+    width: 100%;
+    margin-inline: 0;
+    padding: 6px 0 14px;
+    scroll-padding-inline: 0;
     gap: 14px;
   }
 
@@ -3380,27 +3534,28 @@
 
   .mpf-mobile-hscroll>* {
     scroll-snap-align: start;
+    min-width: 0;
   }
 
   .mpf-cards-grid-3.mpf-mobile-hscroll {
     grid-template-columns: none;
-    grid-auto-columns: minmax(276px, 82vw);
+    grid-auto-columns: 100%;
   }
 
   .mpf-categories-grid.mpf-mobile-hscroll {
     grid-template-columns: none;
-    grid-auto-columns: minmax(244px, 72vw);
+    grid-auto-columns: calc((100% - 14px) / 2);
     margin-top: 24px;
   }
 
   .mpf-cities-grid.mpf-mobile-hscroll {
     grid-template-columns: none;
-    grid-auto-columns: minmax(248px, 74vw);
+    grid-auto-columns: calc((100% - 14px) / 2);
   }
 
   .mpf-social-grid.mpf-mobile-hscroll {
     grid-template-columns: none;
-    grid-auto-columns: minmax(196px, 56vw);
+    grid-auto-columns: calc((100% - 14px) / 2);
   }
 
   .mpf-cards-grid-4,

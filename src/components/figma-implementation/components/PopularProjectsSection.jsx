@@ -63,9 +63,8 @@ export default function PopularProjectsSection({
             />
           ))}
         </div>
+        <MpfScrollNav contained scrollRef={scrollRef} step={310} label="Popular projects" mobileOnly />
       </div>
-
-      <MpfScrollNav scrollRef={scrollRef} step={310} label="Popular projects" mobileOnly />
     </section>
   );
 }
