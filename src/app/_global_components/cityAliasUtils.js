@@ -465,7 +465,16 @@ export function isHiddenCity(city) {
 
 /** City list for UI (header, footer, dropdowns) — excludes hidden legacy cities. */
 export function getDisplayCityList(cities) {
-  return (cities || []).filter((city) => !isHiddenCity(city));
+  return (cities || [])
+    .filter((city) => !isHiddenCity(city))
+    .map((city) =>
+      city && typeof city === "object" && typeof city.cityName === "string"
+        ? {
+            ...city,
+            cityName: city.cityName.replace(/\bNoida\s+extension\b/gi, "Noida Extension"),
+          }
+        : city,
+    );
 }
 
 function canonicalSlugFromCity(city) {

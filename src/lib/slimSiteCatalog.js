@@ -3,11 +3,16 @@
  * Header, footer, and listing filters only need names and slugs.
  */
 
+export function formatNoidaExtensionText(value) {
+  if (typeof value !== "string") return value;
+  return value.replace(/\bNoida\s+extension\b/gi, "Noida Extension");
+}
+
 export function slimCityForNav(city) {
   if (!city || typeof city !== "object") return city;
   const slim = {
     id: city.id,
-    cityName: city.cityName || city.name || "",
+    cityName: formatNoidaExtensionText(city.cityName || city.name || ""),
     slugURL: city.slugURL || city.slugUrl || "",
   };
   if (city.isActive != null) slim.isActive = city.isActive;

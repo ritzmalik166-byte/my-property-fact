@@ -16,6 +16,7 @@ import {
 import { extractTypesFromProjectConfiguration } from "@/lib/listingFloorValidation";
 import { removeCityMentionsFromQuery } from "@/app/_global_components/cityAliasUtils";
 import { formatListingStatusLabel } from "@/lib/projectCardHelpers";
+import { formatNoidaExtensionText } from "@/lib/slimSiteCatalog";
 import CityFilterSidebar from "./CityFilterSidebar";
 
 const LIST_FILTER_KEYS = [
@@ -168,7 +169,7 @@ export default function CityProjectsPanel({
   projects,
   projectsLoading,
 }) {
-  const cityName = cityData?.cityName?.trim() || "this city";
+  const cityName = formatNoidaExtensionText(cityData?.cityName?.trim()) || "this city";
   const listingsRef = useRef(null);
   const panelRef = useRef(null);
   const [filters, setFilters] = useState(EMPTY_FILTERS);
