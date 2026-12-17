@@ -12,6 +12,8 @@ export default function PortalUserAvatar({ userData, size = "md", className = ""
       <img
         src={avatarUrl}
         alt="User Avatar" title="User Avatar"
+        width={44}
+        height={44}
         className={`portal-user-avatar portal-user-avatar--${size} ${className}`.trim()}
       />
     );

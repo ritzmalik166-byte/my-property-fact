@@ -53,7 +53,16 @@ export default function LookingForSection() {
               className={`mpf-lf__card mpf-lf__card--${c.tone}`}
               title={`View ${c.title}`}
             >
-              <img src={c.img} alt="" width={64} height={64} loading="lazy" decoding="async" className="mpf-lf__icon" />
+              <img
+                src={c.img}
+                alt={`${c.title} — My Property Fact`}
+                title={`${c.title} — My Property Fact`}
+                width={64}
+                height={64}
+                loading="lazy"
+                decoding="async"
+                className="mpf-lf__icon"
+              />
               <h3 className="mpf-lf__card-title">{c.title}</h3>
               <p className="mpf-lf__card-text">{c.text}</p>
               <span className="mpf-lf__more">View More</span>

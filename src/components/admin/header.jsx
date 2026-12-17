@@ -76,12 +76,14 @@ export function AdminHeader({
             src="/images/admin/logo.svg"
             alt="My Property Fact"
             title="My Property Fact"
+            width={102}
+            height={85}
             className="h-7 w-auto object-contain"
           />
         </Link>
 
         <Link href="/admin/dashboard" className="admin-header-logo-wrap">
-          <img src="/images/admin/logo.svg" alt="My Property Fact" title="My Property Fact" />
+          <img src="/images/admin/logo.svg" alt="My Property Fact" title="My Property Fact" width={102} height={85} />
         </Link>
 
         <Badge

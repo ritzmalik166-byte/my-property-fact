@@ -8,6 +8,7 @@ import CityGuideSection from "./components/CityGuideSection";
 import ListingPageSeoContent from "@/app/(home)/components/common/ListingPageSeoContent";
 import { useMemo } from "react";
 import { slimProjectListForListing } from "@/lib/slimProjectListing";
+import { formatNoidaExtensionText } from "@/lib/slimSiteCatalog";
 import { useSiteHeaderHeight } from "@/hooks/useSiteHeaderHeight";
 
 export default function CityPage({
@@ -15,6 +16,17 @@ export default function CityPage({
   initialProjects = [],
   listingContent = null,
 }) {
+  const normalizedCityData = useMemo(
+    () =>
+      cityData && typeof cityData === "object"
+        ? {
+            ...cityData,
+            cityName: formatNoidaExtensionText(cityData.cityName),
+            cityDescription: formatNoidaExtensionText(cityData.cityDescription),
+          }
+        : cityData,
+    [cityData],
+  );
   const projects = useMemo(
     () => slimProjectListForListing(initialProjects),
     [initialProjects],
@@ -23,16 +35,16 @@ export default function CityPage({
 
   return (
     <div className="city-page-redesign">
-      <CityHeroBanner cityData={cityData} projectCount={projects.length} />
+      <CityHeroBanner cityData={normalizedCityData} projectCount={projects.length} />
 
       <div className="city-page-redesign__body">
         <CityProjectsPanel
-          cityData={cityData}
+          cityData={normalizedCityData}
           projects={projects}
           projectsLoading={false}
         />
 
-        <CityGuideSection cityData={cityData} />
+        <CityGuideSection cityData={normalizedCityData} />
         <ListingPageSeoContent content={listingContent} />
       </div>
     </div>

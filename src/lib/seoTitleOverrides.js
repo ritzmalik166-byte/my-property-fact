@@ -160,6 +160,44 @@ export const SEO_TITLE_OVERRIDES = {
   "sg-vista": "SG Vista, Raj Nagar Extension Ghaziabad | Price & Plans",
   "aditya-city-apartments":
     "Aditya City Apartments, NH 24 Ghaziabad: 1, 2 & 3 BHK",
+  "apex-the-florus": "Apex The Florus, Vasundhara Ghaziabad | Price & Plans",
+  "wave-eden": "Wave Eden, NH 24 Highway Ghaziabad | Price & Plans",
+  "ekdant-dronagiri": "Ekdant Dronagiri, Vasundhara Ghaziabad | Price & Plans",
+  "arihant-seasons":
+    "Arihant Seasons, Sector 22D Greater Noida | Price & Plans",
+  "arihant-south-winds":
+    "Arihant South Winds, Surajkund Faridabad | Price & Plans",
+  "arihant-one": "Arihant One, Sector 1 West Noida Extension | Price & Plans",
+  "eldeco-accolade": "Eldeco Accolade, Sohna Gurugram | Price & Floor Plans",
+  "eldeco-latitude-27": "Eldeco Latitude 27, IIM Road Lucknow | Price & Plans",
+  "eldeco-shaurya": "Eldeco Shaurya, Bijnor Road Lucknow | Price & Floor Plans",
+  "eldeco-luxa": "Eldeco Luxa, Mohibullapur Lucknow | Price & Floor Plans",
+  "eldeco-hanging-gardens":
+    "Eldeco Hanging Gardens, Amar Shaheed Path Lucknow | Price",
+  "eldeco-amor": "Eldeco Amor, Sector 33 Sonipat | Price & Floor Plans",
+  "eldeco-skywalk": "Eldeco Skywalk, IIM Road Lucknow | Price & Floor Plans",
+  "eldeco-whispers-of-wonder":
+    "Eldeco Whispers of Wonder, Sector 22D Greater Noida | Price",
+  "eldeco-imperia": "Eldeco Imperia, Sarojini Nagar Lucknow | Price & Plans",
+  "eldeco-twin-towers": "Eldeco Twin Towers, IIM Road Lucknow | Price & Plans",
+  "eldeco-solano-gardens":
+    "Eldeco Solano Gardens, New Jail Road Lucknow | Price",
+  "eldeco-regalia": "Eldeco Regalia, Mutkkipur Lucknow | Price & Floor Plans",
+  "eldeco-ballads-of-bliss":
+    "Eldeco Ballads of Bliss, Sector 22D Greater Noida | Price",
+  "eldeco-amaya": "Eldeco Amaya, Sector 33 Sonipat | Price & Floor Plans",
+  "eldeco-city": "Eldeco City, Bishop Dohna Road Bareilly | Price & Plans",
+  "city/delhi": "Flats in Delhi: Prices & Projects | My Property Fact",
+  "ace-mahagun-medalleo":
+    "Ace Mahagun Medalleo, Sector 107 Noida | Price & Plans",
+  "ace-terra": "Ace Terra, Sector 22D Yamuna Expressway | 3 & 4 BHK",
+  "ace-verde": "Ace Verde, Sector 22A Yamuna Expressway | 1-3 BHK Homes",
+  "ace-starlit-sector-152-noida":
+    "Ace Starlit, Sector 152 Noida | Luxury 2 & 3 BHK Flats",
+  "city/sharjah": "Property in Sharjah | Explore New Projects & Properties",
+  "city/dubai": "Property in Dubai | Explore New Residential Projects",
+  "city/ras-al-khaimah":
+    "Property in Ras Al Khaimah | New Projects & Properties",
 };
 
 /**

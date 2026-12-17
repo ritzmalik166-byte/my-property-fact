@@ -1351,6 +1351,8 @@ const addNearbyImageIcon = (benefit) => {
                         <img
                           src={projectImageSrc(item.imageName)}
                           alt={item.altTag || `Gallery image ${index + 1}`} title={item.altTag || `Gallery image ${index + 1}`}
+                          width={600}
+                          height={400}
                           className="gallery-modern-image"
                          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}/>
                       </button>
@@ -1371,6 +1373,8 @@ const addNearbyImageIcon = (benefit) => {
                     <img
                       src={projectImageSrc(item.imageName)}
                       alt={item.altTag || `Gallery image ${index + 1}`} title={item.altTag || `Gallery image ${index + 1}`}
+                      width={600}
+                      height={400}
                       className="gallery-modern-image"
                      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}/>
                   </button>
@@ -1391,6 +1395,8 @@ const addNearbyImageIcon = (benefit) => {
                 <img
                   src={projectImageSrc(projectDetail.locationMap)}
                   alt="Project Location Map" title="Project Location Map"
+                  width={640}
+                  height={400}
                   className="location-modern-map-image"
                  style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}/>
               </div>
@@ -1490,6 +1496,8 @@ const addNearbyImageIcon = (benefit) => {
                 <img
                   src={aboutBuilderImageSrc}
                   alt={projectDetail.builder?.builderName || "Builder"} title={projectDetail.builder?.builderName || "Builder"}
+                  width={640}
+                  height={440}
                   className="about-modern-image"
                  style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}/>
               </Link>
@@ -1497,6 +1505,8 @@ const addNearbyImageIcon = (benefit) => {
               <img
                 src={aboutBuilderImageSrc}
                 alt={projectDetail.builder?.builderName || "Builder"} title={projectDetail.builder?.builderName || "Builder"}
+                width={640}
+                height={440}
                 className="about-modern-image"
                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}/>
             )}

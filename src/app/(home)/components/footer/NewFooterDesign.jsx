@@ -106,6 +106,7 @@ export default function NewFooterDesign({
               <img
                 src="/mpf-footer-logo-v2.png"
                 alt="My Property Fact"
+                title="My Property Fact"
                 width={114}
                 height={87}
               />
@@ -212,18 +213,25 @@ export default function NewFooterDesign({
         </div>
 
         <div className="mpf-fv2__skyline" aria-hidden="true">
-          <img src="/footer-india-skyline.png?v=2" alt="" width={1440} height={296} loading="lazy" decoding="async" />
+          <img
+            src="/footer-india-skyline.png?v=2"
+            alt="Indian cityscape skyline — My Property Fact"
+            title="Indian cityscape skyline — My Property Fact"
+            width={1440}
+            height={296}
+            loading="lazy"
+            decoding="async"
+          />
         </div>
 
         <div className="mpf-fv2__bottom">
           <p className="mpf-fv2__disclaimer">
             The content and data are for informative purposes only and may be
             prone to inaccuracy and inconsistency. We do not take any
-            responsibility for data mismatches and strongly advise the viewers
-            to conduct their detailed research before making any investment or
+            responsibility for data mismatches and strongly advise viewers to do their own detailed research before making any investment or
             purchase-related decisions.
           </p>
-          <p className="mpf-fv2__copy">© 2026 – mypropertyfact. All rights reserved.</p>
+          <p className="mpf-fv2__copy">© 2026 My Property Fact. All rights reserved.</p>
         </div>
       </footer>
     </div>

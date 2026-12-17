@@ -955,6 +955,8 @@ export default function PropertyV3({
               src={topbarDeveloperLogo}
               alt={projectDetail?.builder?.builderName || projectDetail?.projectName}
               title={projectDetail?.builder?.builderName || projectDetail?.projectName}
+              width={140}
+              height={56}
               className="pd3-topbar__dev-logo"
             />
           </Link>
@@ -970,8 +972,8 @@ export default function PropertyV3({
                 src="/logo.webp"
                 alt="My Property Fact"
                 title="My Property Fact"
-                width={252}
-                height={100}
+                width={256}
+                height={235}
                 className="pd3-topbar__logo"
               />
             </span>
@@ -992,8 +994,8 @@ export default function PropertyV3({
             src="/images/admin/logo.svg"
             alt="My Property Fact"
             title="My Property Fact"
-            width={188}
-            height={56}
+            width={102}
+            height={85}
             className="pd3-mobile-menu__logo"
           />
           <button
@@ -1370,6 +1372,8 @@ export default function PropertyV3({
                               }}
                               alt={`${plan.planType} floor plan`}
                               title={`${plan.planType} floor plan`}
+                              width={640}
+                              height={360}
                               className={`pd3-tile-img${
                                 isCommercialPropertyType && !plan.floorPlanImage
                                   ? " pd3-tile-img--commercial-blur"
@@ -1463,6 +1467,8 @@ export default function PropertyV3({
                             src={src}
                             alt={alt}
                             title={alt}
+                            width={220}
+                            height={150}
                             className="pd3-tile-img"
                             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
                         </button>
@@ -1522,6 +1528,8 @@ export default function PropertyV3({
                             src={icon || "/icon/fallback-icon.png"}
                             alt={b.benefitName || "Nearby"}
                             title={b.benefitName || "Nearby"}
+                            width={34}
+                            height={34}
                             loading="lazy"
                           />
                           <div>
@@ -1600,6 +1608,8 @@ export default function PropertyV3({
                           src={projectImageSrc(projectDetail.locationMap)}
                           alt="Project location map"
                           title="Project location map"
+                          width={640}
+                          height={360}
                           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
                       )}
                     </div>
@@ -1799,6 +1809,8 @@ export default function PropertyV3({
                           src={buildProjectImageUrl(p, { preferThumbnail: true })}
                           alt={simImgMeta}
                           title={simImgMeta}
+                          width={320}
+                          height={150}
                           loading="lazy"
                           decoding="async"
                          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}/>
@@ -1877,6 +1889,8 @@ export default function PropertyV3({
                     src={projectImageSrc(projectDetail.projectLogo)}
                     alt={projectDetail.builder.builderName}
                     title={projectDetail.builder.builderName}
+                    width={174}
+                    height={68}
                     className="pd3-developer__logo"
                   />
                 </div>

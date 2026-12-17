@@ -267,6 +267,8 @@ export default function ProjectDetailPage() {
                 <img
                   src={imageUrl}
                   alt={image.altTag || image.mobileAltTag || image.desktopAltTag || `Project image ${index + 1}`} title={image.altTag || image.mobileAltTag || image.desktopAltTag || `Project image ${index + 1}`}
+                  width={1440}
+                  height={700}
                   className="hero-image"
                   style={{ width: "100%", height: "70vh", objectFit: "cover", display: "block" }}
                   onError={(e) => {

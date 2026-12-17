@@ -109,7 +109,7 @@ const DreamPropertySection = ({ title = DEFAULT_TITLE, className = "" }) => {
                       src: city.image,
                       width: 72,
                       height: 72,
-                      alt: city.name,
+                      alt: `${city.name} real estate properties — My Property Fact`,
                       sizes: "72px",
                       quality: 75,
                     })}

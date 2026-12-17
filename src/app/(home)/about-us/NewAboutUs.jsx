@@ -256,8 +256,8 @@ export default function NewAboutUs({ platformStats }) {
               src="/static/about-us/about_us_section.jpg"
               alt={aboutUsIntroImageAlt}
               title={aboutUsIntroImageAlt}
-              width={441}
-              height={515}
+              width={515}
+              height={441}
               className="img-fluid"
               loading="lazy"
               decoding="async"

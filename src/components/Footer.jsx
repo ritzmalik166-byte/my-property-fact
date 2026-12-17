@@ -9,8 +9,7 @@ function Footer() {
             src="/eld-imgs/logo/eldecologo.png"
             alt="Eldeco" 
             title="Eldeco"
-            className="h-auto w-[196px]"
-          />
+            className="h-auto w-[196px]" width={355} height={90} />
         </div>
 
         <h2 className={`${styles.heading} text-[18px] font-[600] leading-none text-white`}>

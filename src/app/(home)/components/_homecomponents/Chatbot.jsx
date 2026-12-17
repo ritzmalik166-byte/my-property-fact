@@ -406,6 +406,8 @@ function ProjectSlider({
               src={card.image}
               alt={cardPreviewAlt}
               title={cardPreviewAlt}
+              width={280}
+              height={180}
               loading="lazy"
               className="img-fluid"
               onError={(e) => {

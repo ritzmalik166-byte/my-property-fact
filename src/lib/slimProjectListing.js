@@ -1,3 +1,5 @@
+import { formatNoidaExtensionText } from "./slimSiteCatalog";
+
 /**
  * Strip unused API fields before serializing project rows into HTML / RSC payloads.
  * Keeps everything listing cards, filters, and search need.
@@ -8,17 +10,17 @@ export function slimProjectForListing(project) {
   const slim = {
     id: project.id,
     slugURL: project.slugURL,
-    projectName: project.projectName,
+    projectName: formatNoidaExtensionText(project.projectName),
     propertyTypeName: project.propertyTypeName,
     projectPrice: project.projectPrice,
-    projectAddress: project.projectAddress,
+    projectAddress: formatNoidaExtensionText(project.projectAddress),
     projectBannerImage: project.projectBannerImage,
     projectThumbnailImage: project.projectThumbnailImage,
     projectStatusName: project.projectStatusName,
     projectConfiguration: project.projectConfiguration,
     projectLogo: project.projectLogo,
-    cityName: project.cityName,
-    projectLocality: project.projectLocality,
+    cityName: formatNoidaExtensionText(project.cityName),
+    projectLocality: formatNoidaExtensionText(project.projectLocality),
     builderName: project.builderName,
     status: project.status,
   };

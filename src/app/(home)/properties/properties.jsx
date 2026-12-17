@@ -2050,10 +2050,12 @@ export default function Properties({
                                     <img
                                       src={imageUrl}
                                       alt={`${property.title} - Image ${index + 1}`} title={`${property.title} - Image ${index + 1}`}
+                                      width={400}
+                                      height={200}
                                       className="property-card-img"
                                       loading={index === 0 ? "eager" : "lazy"}
                                       decoding="async"
-                                      style={{ objectFit: "cover" }}
+                                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
                                       onError={(e) => {
                                         console.error(
                                           "Image load error:",

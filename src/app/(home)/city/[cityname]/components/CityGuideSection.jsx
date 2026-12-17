@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { sanitizeCityDescriptionHtml } from "@/lib/cityMonumentImageUrl";
+import { formatNoidaExtensionText } from "@/lib/slimSiteCatalog";
 
 export default function CityGuideSection({ cityData }) {
-  const cityName = cityData?.cityName?.trim() || "City";
+  const cityName = formatNoidaExtensionText(cityData?.cityName?.trim()) || "City";
   const description = sanitizeCityDescriptionHtml(
     cityData?.cityDescription || "",
     cityName,

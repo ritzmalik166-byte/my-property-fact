@@ -248,6 +248,8 @@ export default function AdminTopBar() {
               className="admin-topbar-aux-icon"
               src="/images/admin/notification.svg"
               alt="Notification" title="Notification"
+              width={16}
+              height={20}
               style={{ width: "22px", height: "auto" }}
             />
             {canSeePending && pendingTotal > 0 ? (

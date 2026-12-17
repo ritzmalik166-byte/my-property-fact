@@ -130,6 +130,8 @@ export default function PriceRangeProjectsSection({
                   src={buildProjectImageUrl(p, { preferThumbnail: true })}
                   alt={imgMeta}
                   title={imgMeta}
+                  width={320}
+                  height={150}
                   loading="lazy"
                   decoding="async"
                   style={{

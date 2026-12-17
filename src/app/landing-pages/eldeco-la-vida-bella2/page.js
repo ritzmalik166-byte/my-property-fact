@@ -287,7 +287,7 @@ export default function Home() {
           <div className="container"> {/* Optional: Add a container for better layout */}
             <Link className="navbar-brand" href="#" title="Logo"> {/* Replace with your logo or brand name */}
               {/* Your Logo Here */}
-              <img src="/eldeco-la-vida-bella-images/images/developer-logo.webp" alt="Logo" title="Logo" />
+              <img src="/eldeco-la-vida-bella-images/images/developer-logo.webp" alt="Logo" title="Logo" width={230} height={70} />
             </Link>
 
             <button
@@ -346,25 +346,23 @@ export default function Home() {
               <img
                 src="/eldeco-la-vida-bella-images/images/banner_img.jpg"
                 alt="Eldeco-la-vida-bella " title="Eldeco-la-vida-bella "
-                className="w-100"
-              />
+                className="w-100" style={{ height: "auto" }} width={1200} height={600} />
             </div>
             {/* <!-- <div className="carousel-item">
             <img
               src="/eldeco-la-vida-bella-images/images/banner-2.jpg"
               alt="Eldeco-la-vida-bella " title="Eldeco-la-vida-bella "
-              className="w-100"
-            />
+              className="w-100" style={{ height: "auto" }} width={1200} height={628} />
           </div> --> */}
           </div>
 
           {/* <!-- Left and right controls --> */}
           {/* <!-- <div className="btn-group">
                 <Link className="carousel-control-prev" href="#demo" data-slide="prev">
-                    <img src="/eldeco-la-vida-bella-images/images/leftarrow.png" alt="left arrow" title="left arrow" className="img-fluid arrow-icon">
+                    <img src="/eldeco-la-vida-bella-images/images/leftarrow.png" alt="left arrow" title="left arrow" className="img-fluid arrow-icon" width={35} height={35}>
                 </Link>
                 <Link className="carousel-control-next" href="#demo" data-slide="next">
-                    <img src="/eldeco-la-vida-bella-images/images/rightarrow.png" alt="left arrow" title="left arrow" className="img-fluid arrow-icon">
+                    <img src="/eldeco-la-vida-bella-images/images/rightarrow.png" alt="left arrow" title="left arrow" className="img-fluid arrow-icon" width={35} height={35}>
                 </Link>
             </div> --> */}
         </div>
@@ -376,7 +374,7 @@ export default function Home() {
                         <div className="box-1">
                             <p className="location-p">Sector 12, Greater Noida (west)</p>
                             <h1 className="projectName_heading">
-                                <img src="/eldeco-la-vida-bella-images/images/project-logo.png" alt="developer-logo" title="developer-logo" className="img-fluid project-logo" />
+                                <img src="/eldeco-la-vida-bella-images/images/project-logo.png" alt="developer-logo" title="developer-logo" className="img-fluid project-logo" width={512} height={193} />
                             </h1>
                             <h4 className="typology_heading">3/4 BR Premium Residences</h4>
                             <p className="price_heading">STARTING AT</p>
@@ -402,8 +400,7 @@ export default function Home() {
                 src="/eldeco-la-vida-bella-images/images/minus.png"
                 alt="minus-icon" title="minus-icon"
                 className="img-fluid mybtn iconimgTop"
-                id="showfrm"
-              />
+                id="showfrm" width={30} height={30} />
             </span>
           </h2>
         </div>
@@ -499,29 +496,25 @@ export default function Home() {
                   <img
                     src="/eldeco-la-vida-bella-images/images/o1.png"
                     alt="Eldeco-la-vida-bella " title="Eldeco-la-vida-bella "
-                    className="img-fluid img-1"
-                  />
+                    className="img-fluid img-1" width={263} height={350} />
                 </div>
                 <div className="col-6 col-sm-12 col-md-6 col-lg-6 second_col">
                   <img
                     src="/eldeco-la-vida-bella-images/images/o2.png"
                     alt="Eldeco-la-vida-bella " title="Eldeco-la-vida-bella "
-                    className="img-fluid img-1"
-                  />
+                    className="img-fluid img-1" width={263} height={350} />
                 </div>
                 <div className="col-6 col-sm-12 col-md-6 col-lg-6 third_col">
                   <img
                     src="/eldeco-la-vida-bella-images/images/o3.png"
                     alt="Eldeco-la-vida-bella " title="Eldeco-la-vida-bella "
-                    className="img-fluid img-1"
-                  />
+                    className="img-fluid img-1" width={263} height={350} />
                 </div>
                 <div className="col-6 col-sm-12 col-md-6 col-lg-6 forth_col">
                   <img
                     src="/eldeco-la-vida-bella-images/images/o4.png"
                     alt="Eldeco-la-vida-bella " title="Eldeco-la-vida-bella "
-                    className="img-fluid img-1"
-                  />
+                    className="img-fluid img-1" width={263} height={350} />
                 </div>
               </div>
             </div>
@@ -580,8 +573,7 @@ export default function Home() {
                   <img
                     src="/eldeco-la-vida-bella-images/images/h1.png"
                     alt="All Weather Air Conditioning In All Rooms" title="All Weather Air Conditioning In All Rooms"
-                    className="img-fluid highlights-icons"
-                  />
+                    className="img-fluid highlights-icons" width={64} height={64} />
                   <div className="p-para">
                     <span>All Weather Air Conditioning In All Rooms</span>
                   </div>
@@ -595,8 +587,7 @@ export default function Home() {
                   <img
                     src="/eldeco-la-vida-bella-images/images/h2.png"
                     alt="9-Ft Entrance Door With Digital Lock" title="9-Ft Entrance Door With Digital Lock"
-                    className="img-fluid highlights-icons"
-                  />
+                    className="img-fluid highlights-icons" width={64} height={64} />
                   <div className="p-para">
                     <span>9-Ft Entrance Door With Digital Lock</span>
                   </div>
@@ -610,8 +601,7 @@ export default function Home() {
                   <img
                     src="/eldeco-la-vida-bella-images/images/h3.png"
                     alt="Floor To Floor 11 Ft Height" title="Floor To Floor 11 Ft Height"
-                    className="img-fluid highlights-icons"
-                  />
+                    className="img-fluid highlights-icons" width={64} height={64} />
                   <div className="p-para">
                     <span>Floor To Floor 11 Ft Height</span>
                   </div>
@@ -625,8 +615,7 @@ export default function Home() {
                   <img
                     src="/eldeco-la-vida-bella-images/images/h4.png"
                     alt="Double height air-conditioned lobby" title="Double height air-conditioned lobby"
-                    className="img-fluid highlights-icons"
-                  />
+                    className="img-fluid highlights-icons" width={64} height={64} />
                   <div className="p-para">
                     <span>Double height air-conditioned lobby </span>
                   </div>
@@ -640,8 +629,7 @@ export default function Home() {
                   <img
                     src="/eldeco-la-vida-bella-images/images/h5.png"
                     alt="Rooftop swimming pool with loungers" title="Rooftop swimming pool with loungers"
-                    className="img-fluid highlights-icons"
-                  />
+                    className="img-fluid highlights-icons" width={60} height={60} />
                   <div className="p-para">
                     <span>Rooftop swimming pool with loungers</span>
                   </div>
@@ -655,8 +643,7 @@ export default function Home() {
                   <img
                     src="/eldeco-la-vida-bella-images/images/h3.png"
                     alt="High street retail 9 kms" title="High street retail 9 kms"
-                    className="img-fluid highlights-icons"
-                  />
+                    className="img-fluid highlights-icons" width={64} height={64} />
                   <div className="p-para"><span>High street retail 9 kms</span></div>
                 </div>
               </div>
@@ -740,7 +727,7 @@ export default function Home() {
               <div className="amenities_box">
                 <div className="box">
                   <span>01</span>
-                  <img src="/eldeco-la-vida-bella-images/images/a1.png" alt="amenities" title="amenities" className="img-fluid" />
+                  <img src="/eldeco-la-vida-bella-images/images/a1.png" alt="amenities" title="amenities" className="img-fluid" width={65} height={69} />
                   <h4>Lifestyle club</h4>
                 </div>
               </div>
@@ -749,7 +736,7 @@ export default function Home() {
               <div className="amenities_box">
                 <div className="box">
                   <span>02</span>
-                  <img src="/eldeco-la-vida-bella-images/images/a2.png" alt="amenities" title="amenities" className="img-fluid" />
+                  <img src="/eldeco-la-vida-bella-images/images/a2.png" alt="amenities" title="amenities" className="img-fluid" width={65} height={69} />
                   <h4>Roof Top Swimming Pool With Loungers</h4>
                 </div>
               </div>
@@ -758,7 +745,7 @@ export default function Home() {
               <div className="amenities_box">
                 <div className="box">
                   <span>03</span>
-                  <img src="/eldeco-la-vida-bella-images/images/a3.png" alt="amenities" title="amenities" className="img-fluid" />
+                  <img src="/eldeco-la-vida-bella-images/images/a3.png" alt="amenities" title="amenities" className="img-fluid" width={65} height={69} />
                   <h4>Gym</h4>
                 </div>
               </div>
@@ -767,7 +754,7 @@ export default function Home() {
               <div className="amenities_box">
                 <div className="box">
                   <span>04</span>
-                  <img src="/eldeco-la-vida-bella-images/images/a4.png" alt="amenities" title="amenities" className="img-fluid" />
+                  <img src="/eldeco-la-vida-bella-images/images/a4.png" alt="amenities" title="amenities" className="img-fluid" width={65} height={69} />
                   <h4>Yoga and Meditation</h4>
                 </div>
               </div>
@@ -776,7 +763,7 @@ export default function Home() {
               <div className="amenities_box">
                 <div className="box">
                   <span>05</span>
-                  <img src="/eldeco-la-vida-bella-images/images/a5.png" alt="amenities" title="amenities" className="img-fluid" />
+                  <img src="/eldeco-la-vida-bella-images/images/a5.png" alt="amenities" title="amenities" className="img-fluid" width={65} height={69} />
                   <h4>Amphitheatre</h4>
                 </div>
               </div>
@@ -785,7 +772,7 @@ export default function Home() {
               <div className="amenities_box">
                 <div className="box">
                   <span>06</span>
-                  <img src="/eldeco-la-vida-bella-images/images/a6.png" alt="amenities" title="amenities" className="img-fluid" />
+                  <img src="/eldeco-la-vida-bella-images/images/a6.png" alt="amenities" title="amenities" className="img-fluid" width={65} height={69} />
                   <h4>Multi-Purpose Court</h4>
                 </div>
               </div>
@@ -794,7 +781,7 @@ export default function Home() {
               <div className="amenities_box">
                 <div className="box">
                   <span>07</span>
-                  <img src="/eldeco-la-vida-bella-images/images/a7.png" alt="amenities" title="amenities" className="img-fluid" />
+                  <img src="/eldeco-la-vida-bella-images/images/a7.png" alt="amenities" title="amenities" className="img-fluid" width={65} height={69} />
                   <h4>Table Tennis</h4>
                 </div>
               </div>
@@ -803,7 +790,7 @@ export default function Home() {
               <div className="amenities_box">
                 <div className="box">
                   <span>08</span>
-                  <img src="/eldeco-la-vida-bella-images/images/a9.png" alt="amenities" title="amenities" className="img-fluid" />
+                  <img src="/eldeco-la-vida-bella-images/images/a9.png" alt="amenities" title="amenities" className="img-fluid" width={65} height={69} />
                   <h4>Kids Play Area</h4>
                 </div>
               </div>
@@ -999,8 +986,7 @@ export default function Home() {
                 <img
                   src="/eldeco-la-vida-bella-images/images/g1-sm.png"
                   alt="Eldeco-la-vida-bella " title="Eldeco-la-vida-bella "
-                  className="img-fluid gallery_img"
-                />
+                  className="img-fluid gallery_img" width={391} height={261} />
               </Link>
             </div>
             <div className="col-6 col-sm-12 col-md-3 col-lg-3">
@@ -1012,8 +998,7 @@ export default function Home() {
                 <img
                   src="/eldeco-la-vida-bella-images/images/g2-sm.png"
                   alt="Eldeco-la-vida-bella " title="Eldeco-la-vida-bella "
-                  className="img-fluid gallery_img"
-                />
+                  className="img-fluid gallery_img" width={391} height={261} />
               </Link>
             </div>
             <div className="col-6 col-sm-12 col-md-3 col-lg-3">
@@ -1025,8 +1010,7 @@ export default function Home() {
                 <img
                   src="/eldeco-la-vida-bella-images/images/g3-sm.png"
                   alt="Eldeco-la-vida-bella " title="Eldeco-la-vida-bella "
-                  className="img-fluid gallery_img"
-                />
+                  className="img-fluid gallery_img" width={391} height={261} />
               </Link>
             </div>
             <div className="col-6 col-sm-12 col-md-3 col-lg-3">
@@ -1038,8 +1022,7 @@ export default function Home() {
                 <img
                   src="/eldeco-la-vida-bella-images/images/g4-sm.png"
                   alt="Eldeco-la-vida-bella " title="Eldeco-la-vida-bella "
-                  className="img-fluid gallery_img"
-                />
+                  className="img-fluid gallery_img" width={391} height={261} />
               </Link>
             </div>
             <div className="col-6 col-sm-12 col-md-3 col-lg-3">
@@ -1051,8 +1034,7 @@ export default function Home() {
                 <img
                   src="/eldeco-la-vida-bella-images/images/g5-sm.png"
                   alt="Eldeco-la-vida-bella " title="Eldeco-la-vida-bella "
-                  className="img-fluid gallery_img"
-                />
+                  className="img-fluid gallery_img" width={391} height={261} />
               </Link>
             </div>
             <div className="col-6 col-sm-12 col-md-3 col-lg-3">
@@ -1064,8 +1046,7 @@ export default function Home() {
                 <img
                   src="/eldeco-la-vida-bella-images/images/g6-sm.png"
                   alt="Eldeco-la-vida-bella " title="Eldeco-la-vida-bella "
-                  className="img-fluid gallery_img"
-                />
+                  className="img-fluid gallery_img" width={391} height={261} />
               </Link>
             </div>
             <div className="col-6 col-sm-12 col-md-3 col-lg-3">
@@ -1077,8 +1058,7 @@ export default function Home() {
                 <img
                   src="/eldeco-la-vida-bella-images/images/g7-sm.png"
                   alt="Eldeco-la-vida-bella " title="Eldeco-la-vida-bella "
-                  className="img-fluid gallery_img"
-                />
+                  className="img-fluid gallery_img" width={391} height={261} />
               </Link>
             </div>
             <div className="col-6 col-sm-12 col-md-3 col-lg-3">
@@ -1090,8 +1070,7 @@ export default function Home() {
                 <img
                   src="/eldeco-la-vida-bella-images/images/g8-sm.png"
                   alt="Eldeco-la-vida-bella " title="Eldeco-la-vida-bella "
-                  className="img-fluid gallery_img"
-                />
+                  className="img-fluid gallery_img" width={391} height={261} />
               </Link>
             </div>
           </div>
@@ -1171,8 +1150,7 @@ export default function Home() {
               <img
                 src="/eldeco-la-vida-bella-images/images/modal-close.png"
                 alt="close-icon" title="close-icon"
-                className="img-fluid modal_close"
-              />
+                className="img-fluid modal_close" width={20} height={20} />
             </button>
             {/* <!-- Modal body --> */}
             <div className="modal-body">
@@ -1180,8 +1158,7 @@ export default function Home() {
                 <img
                   src="/eldeco-la-vida-bella-images/images/project-logo.png"
                   alt="project-logo" title="project-logo"
-                  className="img-fluid modal-logo"
-                />
+                  className="img-fluid modal-logo" width={512} height={193} />
                 <p className="location-p">Sector 12, Greater Noida (west)</p>
                 <h4 className="typology_heading">4 BR Premium Residences</h4>
               </div>

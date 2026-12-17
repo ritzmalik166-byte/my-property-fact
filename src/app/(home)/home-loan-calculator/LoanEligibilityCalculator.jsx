@@ -983,7 +983,7 @@ export default function LoanEligibilityCalculator() {
             alt="Home Loan Calculator CTA" title="Home Loan Calculator CTA"
             className={styles.ctaImage}
             width={1024}
-            height={173}
+            height={448}
             aria-hidden="true"
           />
           <div className={styles.ctaOverlay} aria-hidden="true" />

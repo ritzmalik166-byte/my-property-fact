@@ -76,8 +76,7 @@ function Section3() {
                 src="/eld-imgs/imgs/n-circle2.png"
                 alt="Eldeco luxury towers"
                 title="Eldeco luxury towers"
-                className="absolute inset-0 h-full w-full object-contain"
-              />
+                className="absolute inset-0 h-full w-full object-contain" width={629} height={629} />
             </div>
           </div>
 
@@ -123,8 +122,7 @@ function Section3() {
                   src="/eld-imgs/imgs/n-circle2.png"
                   alt="Eldeco luxury towers"
                   title="Eldeco luxury towers"
-                  className="absolute inset-0 h-full w-full"
-                />
+                  className="absolute inset-0 h-full w-full" width={629} height={629} />
               </div>
             </div>
 
@@ -183,7 +181,7 @@ function HighlightCard({
       className={`flex w-full flex-col items-center text-center ${offsetClass}`}
     >
       <div className={iconWrapClass}>
-        <img src={icon} alt="Key Highlight Icon" title="Key Highlight Icon" className="h-full w-full object-contain" />
+        <img src={icon} alt="Key Highlight Icon" title="Key Highlight Icon" width={51} height={51} className="h-full w-full object-contain" />
       </div>
       <p className={textClass}>{text}</p>
     </div>

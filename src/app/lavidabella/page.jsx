@@ -191,8 +191,8 @@ function Home() {
                 margin: 0,
                 nav: true,
                 navText: [
-                    "<span><img src='/eldeco-la-vida-bella-images2/images/arrow_left.png'></span>",
-                    "<span><img src='/eldeco-la-vida-bella-images2/images/arrow_right.png'></span>",
+                    "<span><img src='/eldeco-la-vida-bella-images2/images/arrow_left.png' width='15' height='15'></span>",
+                    "<span><img src='/eldeco-la-vida-bella-images2/images/arrow_right.png' width='15' height='15'></span>",
                 ],
                 dots: false,
                 autoplay: false,
@@ -405,7 +405,7 @@ function Home() {
             <nav className="navbar navbar-expand-lg navbar-light">
                 <div className="container">
                     <a className="navbar-brand font-weight-bold text-white" href="#"><img src="/eldeco-la-vida-bella-images2/images/updated-logo.png" alt="Updated Logo" title="Updated Logo"
-                        className="updatedLogo" /></a>
+                        className="updatedLogo" width={270} height={48} /></a>
 
                     <button className="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarMenu">
                         <span className="navbar-toggler-icon"></span>
@@ -431,14 +431,14 @@ function Home() {
             <section id="home" className="heroslider">
                 <div className="carousel-inner">
                     <div className="carousel-item active">
-                        <div className="mobile-slider"><img className="d-block w-100" src="/eldeco-la-vida-bella-images2/images/black-banner-img.jpg" alt="Black Banner Image" title="Black Banner Image" /></div>
-                        <div className="desktop-slider"><img className="d-block w-100" src="/eldeco-la-vida-bella-images2/images/eldeco-desktop-bbanner.jpg" alt="Eldeco Desktop Banner" title="Eldeco Desktop Banner" /></div>
+                        <div className="mobile-slider"><img className="d-block w-100" src="/eldeco-la-vida-bella-images2/images/black-banner-img.jpg" alt="Black Banner Image" title="Black Banner Image" width={1500} height={2004} /></div>
+                        <div className="desktop-slider"><img className="d-block w-100" src="/eldeco-la-vida-bella-images2/images/eldeco-desktop-bbanner.jpg" alt="Eldeco Desktop Banner" title="Eldeco Desktop Banner" width={1280} height={607} /></div>
 
                         <div className="homeBannerContent">
                             <div className="homeBannerContentInner">
                                 <div className="leftSideContainer">
                                     <div>
-                                        <img src="/eldeco-la-vida-bella-images2/images/updated-logo2.png" className="lftImg" alt="Updated Logo" title="Updated Logo" />
+                                        <img src="/eldeco-la-vida-bella-images2/images/updated-logo2.png" className="lftImg" alt="Updated Logo" title="Updated Logo" width={497} height={131} />
                                         <h1 style={{ margin: 0, padding: 0, fontFamily: "'Montserrat', sans-serif" }}>Sector 12, Greater Noida (West)</h1>
                                     </div>
 
@@ -479,7 +479,7 @@ function Home() {
                                 </div>
 
                                 <div className="rightSideContainer">
-                                    <img src="/eldeco-la-vida-bella-images2/images/qr-code.png" alt="QR Code" title="QR Code" />
+                                    <img src="/eldeco-la-vida-bella-images2/images/qr-code.png" alt="QR Code" title="QR Code" width={398} height={105} />
                                 </div>
                             </div>
                         </div>
@@ -554,7 +554,7 @@ function Home() {
                             </p>
 
                             <a href="#" className="download-btn mt-4" id="downloadBrochureBtn">
-                                Download Brochure <img src="/eldeco-la-vida-bella-images2/images/downloan-icon.png" alt="Download Brochure" title="Download Brochure" /></a>
+                                Download Brochure <img src="/eldeco-la-vida-bella-images2/images/downloan-icon.png" alt="Download Brochure" title="Download Brochure" width={16} height={16} /></a>
 
                         </div>
 
@@ -583,15 +583,15 @@ function Home() {
                                     </div>
                                 </div>
 
-                                <div className="about2img"><img src="/eldeco-la-vida-bella-images2/images/about2.jpg" alt="About 2" title="About 2" /></div>
+                                <div className="about2img"><img src="/eldeco-la-vida-bella-images2/images/about2.jpg" alt="About 2" title="About 2" width={824} height={354} /></div>
 
 
                                 <div className="livebox-box-outer">
-                                    <div className="livebox-box-gray"><img src="/eldeco-la-vida-bella-images2/images/about1.jpg" alt="About 1" title="About 1" /></div>
+                                    <div className="livebox-box-gray"><img src="/eldeco-la-vida-bella-images2/images/about1.jpg" alt="About 1" title="About 1" width={235} height={167} /></div>
                                     <div className="livebox-box p-4 text-white">
 
                                         <h3>live big <br /><strong>live b<img className="boldimg" src="/eldeco-la-vida-bella-images2/images/bold.png"
-                                            alt="Bold Image" title="Bold Image" />ld</strong></h3>
+                                            alt="Bold Image" title="Bold Image" width={32} height={33} />ld</strong></h3>
                                         <p><strong>Eldeco La Vida Bella</strong> rises along the city&apos;s vital connection where
                                             the Noida-Greater Noida Link Road keeps life following effortlessly.</p>
 
@@ -615,34 +615,34 @@ function Home() {
 
                             <ul className="highlights-list">
 
-                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight1.png" alt="Only 2 Apartments On Each Floor" title="Only 2 Apartments On Each Floor" />
+                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight1.png" alt="Only 2 Apartments On Each Floor" title="Only 2 Apartments On Each Floor" width={55} height={55} />
                                     <p>Only 2 Apartments On Each Floor</p>
                                 </li>
-                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight2.png" alt="360-Degree View with L-Shaped Balconies" title="360-Degree View with L-Shaped Balconies" />
+                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight2.png" alt="360-Degree View with L-Shaped Balconies" title="360-Degree View with L-Shaped Balconies" width={55} height={55} />
                                     <p>360-Degree View with L-Shaped Balconies</p>
                                 </li>
-                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight3.png" alt="Fewer People, More Serenity" title="Fewer People, More Serenity" />
+                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight3.png" alt="Fewer People, More Serenity" title="Fewer People, More Serenity" width={58} height={58} />
                                     <p>Fewer People, <br /> More Serenity</p>
                                 </li>
-                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight4.png" alt="75% Of Open Spaces" title="75% Of Open Spaces" />
+                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight4.png" alt="75% Of Open Spaces" title="75% Of Open Spaces" width={58} height={58} />
                                     <p>75% Of Open Spaces</p>
                                 </li>
-                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight5.png" alt="Over 35 + Amenities" title="Over 35 + Amenities" />
+                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight5.png" alt="Over 35 + Amenities" title="Over 35 + Amenities" width={53} height={53} />
                                     <p>Over 35 + Amenities</p>
                                 </li>
-                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight6.png" alt="All Weather Air Conditioning In All Rooms" title="All Weather Air Conditioning In All Rooms" />
+                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight6.png" alt="All Weather Air Conditioning In All Rooms" title="All Weather Air Conditioning In All Rooms" width={58} height={58} />
                                     <p>All Weather Air Conditioning In All Rooms</p>
                                 </li>
-                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight7.png" alt="9-Ft Entrance Door With Digital Lock" title="9-Ft Entrance Door With Digital Lock" />
+                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight7.png" alt="9-Ft Entrance Door With Digital Lock" title="9-Ft Entrance Door With Digital Lock" width={53} height={53} />
                                     <p>9-Ft Entrance Door With Digital Lock</p>
                                 </li>
-                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight8.png" alt="Floor To Floor 11 Ft Height" title="Floor To Floor 11 Ft Height" />
+                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight8.png" alt="Floor To Floor 11 Ft Height" title="Floor To Floor 11 Ft Height" width={58} height={58} />
                                     <p>Floor To Floor 11 Ft Height</p>
                                 </li>
-                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight9.png" alt="Double-Height, Air-Conditioned Lobby" title="Double-Height, Air-Conditioned Lobby" />
+                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight9.png" alt="Double-Height, Air-Conditioned Lobby" title="Double-Height, Air-Conditioned Lobby" width={64} height={64} />
                                     <p>Double-Height, <br /> Air-Conditioned Lobby</p>
                                 </li>
-                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight10.png" alt="Rooftop swimming pool with loungers" title="Rooftop swimming pool with loungers" />
+                                <li><img src="/eldeco-la-vida-bella-images2/images/highlight10.png" alt="Rooftop swimming pool with loungers" title="Rooftop swimming pool with loungers" width={60} height={60} />
                                     <p>Rooftop swimming pool with loungers</p>
                                 </li>
 
@@ -685,83 +685,83 @@ function Home() {
                                                 <button className="nav-link active" id="amenities-tab1-tab" data-toggle="tab"
                                                     data-target="#amenitiestab1" type="button" role="tab" aria-controls="home"
                                                     aria-selected="true"><img className="amenity-icon" src="/eldeco-la-vida-bella-images2/images/amenity1.png"
-                                                        alt="Badminton Court" title="Badminton Court" />Badminton Court
+                                                        alt="Badminton Court" title="Badminton Court" width={40} height={40} />Badminton Court
                                                     <span className="active-arrow"><img src="/eldeco-la-vida-bella-images2/images/arrow-right-white.png"
-                                                        alt="Badminton Court" title="Badminton Court" /></span></button>
+                                                        alt="Badminton Court" title="Badminton Court" width={26} height={26} /></span></button>
                                             </li>
                                             <li className="nav-item" role="presentation">
                                                 <button className="nav-link" id="amenities-tab2-tab" data-toggle="tab"
                                                     data-target="#amenitiestab2"
                                                     type="but```````````````````````````````````````````````1ton" role="tab"
                                                     aria-controls="profile" aria-selected="false"><img className="amenity-icon"
-                                                        src="/eldeco-la-vida-bella-images2/images/amenity2.png" alt="Cricket Pitch" title="Cricket Pitch" />Cricket Pitch
+                                                        src="/eldeco-la-vida-bella-images2/images/amenity2.png" alt="Cricket Pitch" title="Cricket Pitch" width={40} height={40} />Cricket Pitch
                                                     <span className="active-arrow"><img src="/eldeco-la-vida-bella-images2/images/arrow-right-white.png"
-                                                        alt="Cricket Pitch" title="Cricket Pitch" /></span></button>
+                                                        alt="Cricket Pitch" title="Cricket Pitch" width={26} height={26} /></span></button>
                                             </li>
                                             <li className="nav-item" role="presentation">
                                                 <button className="nav-link" id="amenities-tab3-tab" data-toggle="tab"
                                                     data-target="#amenitiestab3" type="button" role="tab"
                                                     aria-controls="profile" aria-selected="false"><img className="amenity-icon"
-                                                        src="/eldeco-la-vida-bella-images2/images/amenity3.png" alt="Party Hall" title="Party Hall" />Party Hall
+                                                        src="/eldeco-la-vida-bella-images2/images/amenity3.png" alt="Party Hall" title="Party Hall" width={38} height={38} />Party Hall
                                                     <span className="active-arrow"><img src="/eldeco-la-vida-bella-images2/images/arrow-right-white.png"
-                                                        alt="Party Hall" title="Party Hall" /></span></button>
+                                                        alt="Party Hall" title="Party Hall" width={26} height={26} /></span></button>
                                             </li>
                                             <li className="nav-item" role="presentation">
                                                 <button className="nav-link" id="amenities-tab4-tab" data-toggle="tab"
                                                     data-target="#amenitiestab4" type="button" role="tab"
                                                     aria-controls="profile" aria-selected="false"><img className="amenity-icon"
-                                                        src="/eldeco-la-vida-bella-images2/images/amenity4.png" alt="Club Roof Top Swimming Pool" title="Club Roof Top Swimming Pool" />Club Roof Top Swimming Pool
+                                                        src="/eldeco-la-vida-bella-images2/images/amenity4.png" alt="Club Roof Top Swimming Pool" title="Club Roof Top Swimming Pool" width={39} height={39} />Club Roof Top Swimming Pool
                                                     <span className="active-arrow"><img src="/eldeco-la-vida-bella-images2/images/arrow-right-white.png"
-                                                        alt="Club Roof Top Swimming Pool" title="Club Roof Top Swimming Pool" /></span></button>
+                                                        alt="Club Roof Top Swimming Pool" title="Club Roof Top Swimming Pool" width={26} height={26} /></span></button>
                                             </li>
                                             <li className="nav-item" role="presentation">
                                                 <button className="nav-link" id="amenities-tab5-tab" data-toggle="tab"
                                                     data-target="#amenitiestab5" type="button" role="tab"
                                                     aria-controls="profile" aria-selected="false"><img className="amenity-icon"
-                                                        src="/eldeco-la-vida-bella-images2/images/amenity5.png" alt="Multipurpose Court" title="Multipurpose Court" />Multipurpose Court
+                                                        src="/eldeco-la-vida-bella-images2/images/amenity5.png" alt="Multipurpose Court" title="Multipurpose Court" width={39} height={39} />Multipurpose Court
                                                     <span className="active-arrow"><img src="/eldeco-la-vida-bella-images2/images/arrow-right-white.png"
-                                                        alt="Multipurpose Court" title="Multipurpose Court" /></span></button>
+                                                        alt="Multipurpose Court" title="Multipurpose Court" width={26} height={26} /></span></button>
                                             </li>
                                             <li className="nav-item" role="presentation">
                                                 <button className="nav-link" id="amenities-tab6-tab" data-toggle="tab"
                                                     data-target="#amenitiestab6" type="button" role="tab"
                                                     aria-controls="profile" aria-selected="false"><img className="amenity-icon"
-                                                        src="/eldeco-la-vida-bella-images2/images/amenity6.png" alt="Table Tennis" title="Table Tennis" />Table Tennis
+                                                        src="/eldeco-la-vida-bella-images2/images/amenity6.png" alt="Table Tennis" title="Table Tennis" width={39} height={39} />Table Tennis
                                                     <span className="active-arrow"><img src="/eldeco-la-vida-bella-images2/images/arrow-right-white.png"
-                                                        alt="Table Tennis" title="Table Tennis" /></span></button>
+                                                        alt="Table Tennis" title="Table Tennis" width={26} height={26} /></span></button>
                                             </li>
                                             <li className="nav-item" role="presentation">
                                                 <button className="nav-link" id="amenities-tab7-tab" data-toggle="tab"
                                                     data-target="#amenitiestab7" type="button" role="tab"
                                                     aria-controls="profile" aria-selected="false"><img className="amenity-icon"
-                                                        src="/eldeco-la-vida-bella-images2/images/amenity7.png" alt="Kids Play Area" title="Kids Play Area" />Kid&apos;s Play Area
+                                                        src="/eldeco-la-vida-bella-images2/images/amenity7.png" alt="Kids Play Area" title="Kids Play Area" width={39} height={39} />Kid&apos;s Play Area
                                                     <span className="active-arrow"><img src="/eldeco-la-vida-bella-images2/images/arrow-right-white.png"
-                                                        alt="Kids Play Area" title="Kids Play Area" /></span></button>
+                                                        alt="Kids Play Area" title="Kids Play Area" width={26} height={26} /></span></button>
                                             </li>
 
                                             <li className="nav-item" role="presentation">
                                                 <button className="nav-link" id="amenities-tab8-tab" data-toggle="tab"
                                                     data-target="#amenitiestab8" type="button" role="tab"
                                                     aria-controls="profile" aria-selected="false"><img className="amenity-icon"
-                                                        src="/eldeco-la-vida-bella-images2/images/amenity8.png" alt="Gym" title="Gym" />Gym
+                                                        src="/eldeco-la-vida-bella-images2/images/amenity8.png" alt="Gym" title="Gym" width={39} height={39} />Gym
                                                     <span className="active-arrow"><img src="/eldeco-la-vida-bella-images2/images/arrow-right-white.png"
-                                                        alt="Gym" title="Gym" /></span></button>
+                                                        alt="Gym" title="Gym" width={26} height={26} /></span></button>
                                             </li>
                                             <li className="nav-item" role="presentation">
                                                 <button className="nav-link" id="amenities-tab9-tab" data-toggle="tab"
                                                     data-target="#amenitiestab9" type="button" role="tab"
                                                     aria-controls="profile" aria-selected="false"><img className="amenity-icon"
-                                                        src="/eldeco-la-vida-bella-images2/images/amenity9.png" alt="Billiards" title="Billiards" />Billiards
+                                                        src="/eldeco-la-vida-bella-images2/images/amenity9.png" alt="Billiards" title="Billiards" width={39} height={39} />Billiards
                                                     <span className="active-arrow"><img src="/eldeco-la-vida-bella-images2/images/arrow-right-white.png"
-                                                        alt="Billiards" title="Billiards" /></span></button>
+                                                        alt="Billiards" title="Billiards" width={26} height={26} /></span></button>
                                             </li>
                                             <li className="nav-item" role="presentation">
                                                 <button className="nav-link" id="amenities-tab10-tab" data-toggle="tab"
                                                     data-target="#amenitiestab10" type="button" role="tab"
                                                     aria-controls="profile" aria-selected="false"><img className="amenity-icon"
-                                                        src="/eldeco-la-vida-bella-images2/images/amenity10.png" alt="Pickle Ball" title="Pickle Ball" />Pickle Ball
+                                                        src="/eldeco-la-vida-bella-images2/images/amenity10.png" alt="Pickle Ball" title="Pickle Ball" width={44} height={44} />Pickle Ball
                                                     <span className="active-arrow"><img src="/eldeco-la-vida-bella-images2/images/arrow-right-white.png"
-                                                        alt="Pickle Ball" title="Pickle Ball" /></span></button>
+                                                        alt="Pickle Ball" title="Pickle Ball" width={26} height={26} /></span></button>
                                             </li>
                                         </ul>
                                     </div>
@@ -782,52 +782,52 @@ function Home() {
 
                                             <div className="tab-pane fade show active" id="amenitiestab1" role="tabpanel"
                                                 aria-labelledby="amenities-tab1-tab">
-                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/badminton-2.jpg" alt="Badminton Court" title="Badminton Court" />
+                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/badminton-2.jpg" alt="Badminton Court" title="Badminton Court" width={785} height={472} />
                                             </div>
 
                                             <div className="tab-pane fade" id="amenitiestab2" role="tabpanel"
                                                 aria-labelledby="amenities-tab2-tab">
-                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/cricket-pitch.jpg" alt="Cricket Pitch" title="Cricket Pitch" />
+                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/cricket-pitch.jpg" alt="Cricket Pitch" title="Cricket Pitch" width={785} height={472} />
                                             </div>
 
                                             <div className="tab-pane fade" id="amenitiestab3" role="tabpanel"
                                                 aria-labelledby="amenities-tab3-tab">
-                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/party-hall.jpg" alt="Party Hall" title="Party Hall" />
+                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/party-hall.jpg" alt="Party Hall" title="Party Hall" width={785} height={472} />
                                             </div>
 
                                             <div className="tab-pane fade" id="amenitiestab4" role="tabpanel"
                                                 aria-labelledby="amenities-tab4-tab">
-                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/badminton-court.jpg" alt="Club Roof Top Swimming Pool" title="Club Roof Top Swimming Pool" />
+                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/badminton-court.jpg" alt="Club Roof Top Swimming Pool" title="Club Roof Top Swimming Pool" width={785} height={472} />
                                             </div>
 
                                             <div className="tab-pane fade" id="amenitiestab5" role="tabpanel"
                                                 aria-labelledby="amenities-tab5-tab">
-                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/multipurpose-court.jpg" alt="Multipurpose Court" title="Multipurpose Court" />
+                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/multipurpose-court.jpg" alt="Multipurpose Court" title="Multipurpose Court" width={785} height={472} />
                                             </div>
 
                                             <div className="tab-pane fade" id="amenitiestab6" role="tabpanel"
                                                 aria-labelledby="amenities-tab6-tab">
-                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/table-tenis.jpg" alt="Table Tennis" title="Table Tennis" />
+                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/table-tenis.jpg" alt="Table Tennis" title="Table Tennis" width={1178} height={708} />
                                             </div>
 
                                             <div className="tab-pane fade" id="amenitiestab7" role="tabpanel"
                                                 aria-labelledby="amenities-tab7-tab">
-                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/kidsplay.jpg" alt="Kids Play Area" title="Kids Play Area" />
+                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/kidsplay.jpg" alt="Kids Play Area" title="Kids Play Area" width={785} height={472} />
                                             </div>
 
                                             <div className="tab-pane fade" id="amenitiestab8" role="tabpanel"
                                                 aria-labelledby="amenities-tab8-tab">
-                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gym.jpg" alt="Gym" title="Gym" />
+                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gym.jpg" alt="Gym" title="Gym" width={785} height={472} />
                                             </div>
 
                                             <div className="tab-pane fade" id="amenitiestab9" role="tabpanel"
                                                 aria-labelledby="amenities-tab9-tab">
-                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/billiards.jpg" alt="Billiards" title="Billiards" />
+                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/billiards.jpg" alt="Billiards" title="Billiards" width={785} height={472} />
                                             </div>
 
                                             <div className="tab-pane fade" id="amenitiestab10" role="tabpanel"
                                                 aria-labelledby="amenities-tab10-tab">
-                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/pickle-ball.jpg" alt="Pickle Ball" title="Pickle Ball" />
+                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/pickle-ball.jpg" alt="Pickle Ball" title="Pickle Ball" width={785} height={472} />
                                             </div>
 
 
@@ -871,14 +871,14 @@ function Home() {
                                 <div className="col-6 item">
                                     <div className="gallerybox">
                                         <a href="/eldeco-la-vida-bella-images2/images/gallery1-large.jpg" className="thumbnail">
-                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery1.jpg" alt="Gallery 1" title="Gallery 1" /></a>
+                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery1.jpg" alt="Gallery 1" title="Gallery 1" width={245} height={193} /></a>
                                     </div>
                                 </div>
 
                                 <div className="col-6 item">
                                     <div className="gallerybox">
                                         <a href="/eldeco-la-vida-bella-images2/images/gallery2-large.jpg" className="thumbnail">
-                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery2.jpg" alt="Gallery 2" title="Gallery 2" /></a>
+                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery2.jpg" alt="Gallery 2" title="Gallery 2" width={245} height={193} /></a>
                                     </div>
                                 </div>
 
@@ -890,13 +890,13 @@ function Home() {
                                 <div className="col-8 item">
                                     <div className="gallerybox">
                                         <a href="/eldeco-la-vida-bella-images2/images/gallery3-large.jpg" className="thumbnail">
-                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery3.jpg" alt="Gallery 3" title="Gallery 3" /></a>
+                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery3.jpg" alt="Gallery 3" title="Gallery 3" width={495} height={193} /></a>
                                     </div>
                                 </div>
                                 <div className="col-4 item">
                                     <div className="gallerybox">
                                         <a href="/eldeco-la-vida-bella-images2/images/gallery4-large.jpg" className="thumbnail">
-                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery4.jpg" alt="Gallery 4" title="Gallery 4" /></a>
+                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery4.jpg" alt="Gallery 4" title="Gallery 4" width={245} height={193} /></a>
                                     </div>
                                 </div>
                             </div>
@@ -911,13 +911,13 @@ function Home() {
                                 <div className="col-4 item">
                                     <div className="gallerybox">
                                         <a href="/eldeco-la-vida-bella-images2/images/gallery5-large.jpg" className="thumbnail">
-                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery5.jpg" alt="Gallery 5" title="Gallery 5" /></a>
+                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery5.jpg" alt="Gallery 5" title="Gallery 5" width={245} height={393} /></a>
                                     </div>
                                 </div>
                                 <div className="col-8 item">
                                     <div className="gallerybox">
                                         <a href="/eldeco-la-vida-bella-images2/images/gallery6-large.jpg" className="thumbnail">
-                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery6.jpg" alt="Gallery 6" title="Gallery 6" /></a>
+                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery6.jpg" alt="Gallery 6" title="Gallery 6" width={495} height={393} /></a>
                                     </div>
                                 </div>
                             </div>
@@ -928,13 +928,13 @@ function Home() {
                                 <div className="col-6 item">
                                     <div className="gallerybox">
                                         <a href="/eldeco-la-vida-bella-images2/images/gallery7-large.jpg" className="thumbnail">
-                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery7.jpg" alt="Gallery 7" title="Gallery 7" /></a>
+                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery7.jpg" alt="Gallery 7" title="Gallery 7" width={245} height={193} /></a>
                                     </div>
                                 </div>
                                 <div className="col-6 item">
                                     <div className="gallerybox">
                                         <a href="/eldeco-la-vida-bella-images2/images/gallery8-large.jpg" className="thumbnail">
-                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery8.jpg" alt="Gallery 8" title="Gallery 8" /></a>
+                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery8.jpg" alt="Gallery 8" title="Gallery 8" width={245} height={193} /></a>
                                     </div>
                                 </div>
                             </div>
@@ -943,7 +943,7 @@ function Home() {
                                 <div className="col-12 item">
                                     <div className="gallerybox">
                                         <a href="/eldeco-la-vida-bella-images2/images/gallery9-large.jpg" className="thumbnail">
-                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery9.jpg" alt="Gallery 9" title="Gallery 9" /></a>
+                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/gallery9.jpg" alt="Gallery 9" title="Gallery 9" width={495} height={193} /></a>
                                     </div>
                                 </div>
                             </div>
@@ -966,7 +966,7 @@ function Home() {
                                 <div className="masterplanimg">
                                     <div className="gallerybox">
                                         <a href="/eldeco-la-vida-bella-images2/images/master-plan-large.jpg" className="thumbnail">
-                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/master-plan.jpg" alt="Master Plan" title="Master Plan" /></a>
+                                            <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/master-plan.jpg" alt="Master Plan" title="Master Plan" width={378} height={346} /></a>
                                     </div>
                                 </div>
 
@@ -983,14 +983,14 @@ function Home() {
                                     <div className="item">
                                         <div className="gallerybox">
                                             <a href="/eldeco-la-vida-bella-images2/images/floor-plan-large.jpg" className="thumbnail">
-                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/type4-1.jpg" alt="Floor Plan 1" title="Floor Plan 1" /></a>
+                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/type4-1.jpg" alt="Floor Plan 1" title="Floor Plan 1" width={582} height={582} /></a>
                                         </div>
                                     </div>
 
                                     <div className="item">
                                         <div className="gallerybox">
                                             <a href="/eldeco-la-vida-bella-images2/images/floor-plan2-large.jpg" className="thumbnail">
-                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/type5-1.jpg" alt="Floor Plan 2" title="Floor Plan 2" /></a>
+                                                <img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/type5-1.jpg" alt="Floor Plan 2" title="Floor Plan 2" width={582} height={581} /></a>
                                         </div>
                                     </div>
                                 </div>
@@ -1009,7 +1009,7 @@ function Home() {
 
                     <div className="row">
                         <div className="col-12 col-sm-12 col-md-12 col-lg-5 col-xl-5">
-                            <div className="eldecolocation"><img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/eldecolocation.png" alt="Eldeco Location" title="Eldeco Location" /></div>
+                            <div className="eldecolocation"><img className="img-fluid" src="/eldeco-la-vida-bella-images2/images/eldecolocation.png" alt="Eldeco Location" title="Eldeco Location" width={609} height={586} /></div>
                         </div>
 
                         <div className="col-12 col-sm-12 col-md-12 col-lg-7 col-xl-7">
@@ -1020,7 +1020,7 @@ function Home() {
 
                                     <div className="col-12 col-md-4 mb-3 d-flex">
                                         <div className="icon-wrap">
-                                            <img src="/eldeco-la-vida-bella-images2/images/location-icon1.png" alt="Location Icon 1" title="Location Icon 1" />
+                                            <img src="/eldeco-la-vida-bella-images2/images/location-icon1.png" alt="Location Icon 1" title="Location Icon 1" width={51} height={51} />
                                         </div>
                                         <div className="ml-3">
                                             <p className="feature-text">
@@ -1031,7 +1031,7 @@ function Home() {
 
                                     <div className="col-12 col-md-4 mb-3 d-flex">
                                         <div className="icon-wrap">
-                                            <img src="/eldeco-la-vida-bella-images2/images/location-icon2.png" alt="Location Icon 2" title="Location Icon 2" />
+                                            <img src="/eldeco-la-vida-bella-images2/images/location-icon2.png" alt="Location Icon 2" title="Location Icon 2" width={51} height={51} />
                                         </div>
                                         <div className="ml-3">
                                             <p className="feature-text">
@@ -1042,7 +1042,7 @@ function Home() {
 
                                     <div className="col-12 col-md-4 mb-3 d-flex">
                                         <div className="icon-wrap">
-                                            <img src="/eldeco-la-vida-bella-images2/images/location-icon3.png" alt="Location Icon 3" title="Location Icon 3" />
+                                            <img src="/eldeco-la-vida-bella-images2/images/location-icon3.png" alt="Location Icon 3" title="Location Icon 3" width={51} height={51} />
                                         </div>
                                         <div className="ml-3">
                                             <p className="feature-text">
@@ -1053,7 +1053,7 @@ function Home() {
 
                                     <div className="col-12 col-md-4 mb-3 d-flex">
                                         <div className="icon-wrap">
-                                            <img src="/eldeco-la-vida-bella-images2/images/location-icon4.png" alt="Location Icon 4" title="Location Icon 4" />
+                                            <img src="/eldeco-la-vida-bella-images2/images/location-icon4.png" alt="Location Icon 4" title="Location Icon 4" width={51} height={51} />
                                         </div>
                                         <div className="ml-3">
                                             <p className="feature-text">
@@ -1064,7 +1064,7 @@ function Home() {
 
                                     <div className="col-12 col-md-4 mb-3 d-flex">
                                         <div className="icon-wrap">
-                                            <img src="/eldeco-la-vida-bella-images2/images/location-icon5.png" alt="Location Icon 5" title="Location Icon 5" />
+                                            <img src="/eldeco-la-vida-bella-images2/images/location-icon5.png" alt="Location Icon 5" title="Location Icon 5" width={51} height={51} />
                                         </div>
                                         <div className="ml-3">
                                             <p className="feature-text">
@@ -1075,7 +1075,7 @@ function Home() {
 
                                     <div className="col-12 col-md-4 mb-2 d-flex">
                                         <div className="icon-wrap">
-                                            <img src="/eldeco-la-vida-bella-images2/images/location-icon6.png" alt="Location Icon 6" title="Location Icon 6" />
+                                            <img src="/eldeco-la-vida-bella-images2/images/location-icon6.png" alt="Location Icon 6" title="Location Icon 6" width={51} height={51} />
                                         </div>
                                         <div className="ml-3">
                                             <p className="feature-text">
@@ -1129,8 +1129,8 @@ function Home() {
                                         </div>
 
                                         <div className="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4">
-                                            <div className="text-center"><img src="/eldeco-la-vida-bella-images2/images/updated-logo.png" style={{ width: 140 }}
-                                                alt="Eldeco Logo" title="Eldeco Logo" /></div>
+                                            <div className="text-center"><img src="/eldeco-la-vida-bella-images2/images/updated-logo.png" style={{ width: 140, height: "auto" }}
+                                                alt="Eldeco Logo" title="Eldeco Logo" width={270} height={48} /></div>
                                         </div>
 
                                         <div className="col-12 col-sm-12 col-md-12 col-lg-4 col-xl-4">
@@ -1164,7 +1164,7 @@ function Home() {
 
 
                                 <div className="about-developer">
-                                    <img src="/eldeco-la-vida-bella-images2/images/building.png" className="img-fluid" alt="Building" title="Building" />
+                                    <img src="/eldeco-la-vida-bella-images2/images/building.png" className="img-fluid" alt="Building" title="Building" width={1597} height={865} />
                                 </div>
                             </div>
 
@@ -1283,7 +1283,7 @@ function Home() {
             <footer className="project-footer">
                 <div className="container text-center">
 
-                    <img src="/eldeco-la-vida-bella-images2/images/barcode.png" alt="QR Code" title="QR Code" className="qr-image" />
+                    <img src="/eldeco-la-vida-bella-images2/images/barcode.png" alt="QR Code" title="QR Code" className="qr-image" width={106} height={106} />
 
                     <p className="rera-text mt-3">
                         <strong>RERA NO.: UPRERAPRJ136219/04/2024</strong>

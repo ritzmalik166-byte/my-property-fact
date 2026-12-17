@@ -534,7 +534,9 @@ export default function AdminPropertyDetailPage() {
                       <img
                         src={url}
                         alt={`Property image ${index + 1}`} title={`Property image ${index + 1}`}
-                        style={{ objectFit: "contain" }}
+                        width={800}
+                        height={500}
+                        style={{ width: "100%", height: "100%", objectFit: "contain" }}
                       />
                     </div>
                   </SwiperSlide>

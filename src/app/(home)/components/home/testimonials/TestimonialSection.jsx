@@ -206,6 +206,8 @@ export default function TestimonialSection() {
                   src="/static/icon/image 1013 (1).png"
                   alt="Opening quotation mark"
                   title="Opening quotation mark"
+                  width={42}
+                  height={42}
                   className="home-testimonials-quote-img"
                 />
               </div>

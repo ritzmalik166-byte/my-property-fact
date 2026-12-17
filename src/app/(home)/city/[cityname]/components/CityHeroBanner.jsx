@@ -7,12 +7,14 @@ import {
   DEFAULT_CITY_MONUMENT_IMAGE,
 } from "@/lib/cityMonumentImageUrl";
 
+import { formatNoidaExtensionText } from "@/lib/slimSiteCatalog";
+
 export default function CityHeroBanner({ cityData, projectCount = 0 }) {
   const [imageSrc, setImageSrc] = useState(() =>
     buildCityMonumentImageUrl(cityData?.monumentImage),
   );
 
-  const cityName = cityData?.cityName?.trim() || "City";
+  const cityName = formatNoidaExtensionText(cityData?.cityName?.trim()) || "City";
   const monumentName = cityData?.monumentName?.trim() || "";
   const stateName = cityData?.stateName?.trim() || "";
 
@@ -32,6 +34,8 @@ export default function CityHeroBanner({ cityData, projectCount = 0 }) {
         src={imageSrc}
         alt={imageTitle}
         title={imageTitle}
+        width={1440}
+        height={460}
         className="city-hero__image"
         loading="eager"
         fetchPriority="high"

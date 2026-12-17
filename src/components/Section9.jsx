@@ -14,8 +14,7 @@ function Section9() {
         src="/eld-imgs/s9/s9-bg2.jpg"
         alt="Virtual Site Tour Background"
         title="Virtual Site Tour Background"
-        className="absolute inset-0 -z-20 h-full w-full object-cover"
-      />
+        className="absolute inset-0 -z-20 h-full w-full object-cover" width={1366} height={491} />
     
 
       <div className="mx-auto flex w-full max-w-[1250px] flex-col items-center justify-center gap-8 lg:flex-row lg:gap-10 xl:gap-[70px]">
@@ -24,8 +23,7 @@ function Section9() {
             src="/eld-imgs/s9/s9-i3.jpg"
             alt="Virtual site tour preview"
             title="Virtual site tour preview"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
+            className="absolute inset-0 h-full w-full object-cover" width={622} height={344} />
           <div className="absolute inset-0 flex items-center justify-center">
             <button
               type="button"

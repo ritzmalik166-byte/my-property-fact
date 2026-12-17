@@ -525,6 +525,8 @@ export default function BrokerLoginModal({
             <img
               src="/static/broker-portal/post-property-hero.png"
               alt="Post your property on My Property Fact" title="Post your property on My Property Fact"
+              width={1024}
+              height={682}
               className="broker-login-modal-hero"
             />
           </div>
@@ -560,6 +562,8 @@ export default function BrokerLoginModal({
               src="/logo.webp"
               alt="My Property Fact logo — broker login"
               title="My Property Fact logo — broker login"
+              width={256}
+              height={235}
               className="broker-login-modal-logo"
             />
             <h2 id="broker-login-modal-title">

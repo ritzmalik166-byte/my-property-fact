@@ -96,8 +96,8 @@ export default function HeroIntroSection() {
                 src="/about/about_us_banner.jpg"
                 alt="Property"
                 title="Property"
-                width={1200}
-                height={390}
+                width={1920}
+                height={1130}
                 sizes="(max-width: 991px) 100vw, 760px"
                 quality={75}
               />

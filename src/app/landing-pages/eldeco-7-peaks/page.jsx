@@ -481,7 +481,7 @@ function Page({ sheet_name }) {
     <div className="w-full max-w-7xl mx-auto md:w-[668px] lg:w-full flex justify-between  items-center">
         <div className="flex items-center">
             <a href="#" className="block"><img src="/eldeco-imgs/images/logo-01 1.png" alt="Eldeco" title="Eldeco"
-                    className="h-[38px] lg:h-[38px] w-[213px] object-contain mt-2" /></a>
+                    className="h-[38px] lg:h-[38px] w-[213px] object-contain mt-2" width={426} height={76} /></a>
         </div>
         <div className="flex justify-between items-center gap-4 xl:gap-4 2xl:gap-3">
             <ul className="flex justify-between gap-0.5 xl:gap-8 items-center">
@@ -517,7 +517,7 @@ function Page({ sheet_name }) {
 <nav id="mobile-navbar"
     className="navbar-mobile w-full fixed top-0 z-50 flex justify-between items-center px-3 xs:px-4 sm:px-4 py-2.5 xs:py-3 transition-all duration-300 bg-transparent">
     <a href="#" className="block"><img src="/eldeco-imgs/images/logo-01 1.png" alt="Eldeco" title="Eldeco"
-            className="h-9 xs:h-10 sm:h-12 w-auto max-w-[100px] xs:max-w-[110px] sm:max-w-[130px] object-contain" /></a>
+            className="h-9 xs:h-10 sm:h-12 w-auto max-w-[100px] xs:max-w-[110px] sm:max-w-[130px] object-contain" width={426} height={76} /></a>
     <button id="menu-toggle" className="z-50 p-1.5 xs:p-2 cursor-pointer rounded-lg hover:bg-white/10 transition-colors"
         aria-label="Toggle menu">
         <svg id="menu-icon" className="w-7 h-7 xs:w-8 xs:h-8 text-white" fill="none" stroke="currentColor"
@@ -576,24 +576,24 @@ function Page({ sheet_name }) {
                 style={{ width: '300%', height: '100%' }}>
                 <div className="banner-slide w-1/3 h-full shrink-0">
                     <img src="/eldeco-imgs/img/sl-phone.jpg" alt="Oxy-Rich Luxury Residences" title="Oxy-Rich Luxury Residences"
-                        className="banner-slide-img-mobile w-full h-full object-cover" />
+                        className="banner-slide-img-mobile w-full h-full object-cover" width={704} height={1205} />
 
                     <img src="/eldeco-imgs/images/sl1.jpg" alt="Oxy-Rich Luxury Residences" title="Oxy-Rich Luxury Residences"
-                        className="banner-slide-img-desktop w-full h-full object-cover" />
+                        className="banner-slide-img-desktop w-full h-full object-cover" width={1280} height={608} />
                 </div>
                 <div className="banner-slide w-1/3 h-full shrink-0">
                     <img src="/eldeco-imgs/img/sl-phone2.jpg" alt="Oxy-Rich Luxury Residences" title="Oxy-Rich Luxury Residences"
-                        className="banner-slide-img-mobile w-full h-full object-cover" />
+                        className="banner-slide-img-mobile w-full h-full object-cover" width={704} height={1205} />
 
                     <img src="/eldeco-imgs/images/sl2.jpg" alt="Oxy-Rich Luxury Residences" title="Oxy-Rich Luxury Residences"
-                        className="banner-slide-img-desktop w-full h-full object-cover" />
+                        className="banner-slide-img-desktop w-full h-full object-cover" width={1280} height={608} />
                 </div>
                 <div className="banner-slide w-1/3 h-full shrink-0">
                     <img src="/eldeco-imgs/img/sl-phone3.jpg" alt="Oxy-Rich Luxury Residences" title="Oxy-Rich Luxury Residences"
-                        className="banner-slide-img-mobile w-full h-full object-cover" />
+                        className="banner-slide-img-mobile w-full h-full object-cover" width={704} height={1205} />
 
                     <img src="/eldeco-imgs/images/sl3.jpg" alt="Oxy-Rich Luxury Residences" title="Oxy-Rich Luxury Residences"
-                        className="banner-slide-img-desktop w-full h-full object-cover" />
+                        className="banner-slide-img-desktop w-full h-full object-cover" width={1280} height={608} />
                 </div>
             </div>
         </div>
@@ -610,7 +610,7 @@ function Page({ sheet_name }) {
                     <div
                         className="rera-qr-img-wrapper bg-white flex items-center justify-center h-[35px] w-[35px] xs:h-[38px] xs:w-[38px] sm:h-[43px] sm:w-[43px] shrink-0">
                         <img src="/eldeco-imgs/images/Qr-code.jpg" alt="QR Code" title="QR Code"
-                            className="rera-qr-img w-[28px] h-[28px] xs:w-[30px] xs:h-[30px] sm:w-[35px] sm:h-[35px]" />
+                            className="rera-qr-img w-[28px] h-[28px] xs:w-[30px] xs:h-[30px] sm:w-[35px] sm:h-[35px]" width={70} height={68} />
                     </div>
                 </div>
 
@@ -638,7 +638,7 @@ function Page({ sheet_name }) {
                 </h1>
                 <p
                     className="font-montserrat text-white text-[12px] xs:text-[13px] sm:text-[15px] md:text-[16px] lg:text-[22px] flex items-center gap-1.5 xs:gap-2 mb-4 xs:mb-5 sm:mb-6 font-bold">
-                    <img src="/eldeco-imgs/images/location_eldeco.svg" alt="Location" title="Location" className="w-3.5 h-3.5 xs:w-4 xs:h-4 shrink-0" />
+                    <img src="/eldeco-imgs/images/location_eldeco.svg" alt="Location" title="Location" className="w-3.5 h-3.5 xs:w-4 xs:h-4 shrink-0" width={18} height={18} />
                     Omicron 1A, <span className="font-normal">Gr. Noida</span>
                 </p>
                 <div
@@ -668,7 +668,7 @@ function Page({ sheet_name }) {
                 className="text-white font-montserrat font-[700] text-[12px] xs:text-[13px] sm:text-[14px] md:text-[16px]">Enquiry
                 Now</span>
             <img src="/eldeco-imgs/images/arrow.svg" alt="Arrow Right" title="Arrow Right"
-                className="w-4 h-4 xs:w-[18px] xs:h-[18px] sm:w-5 sm:h-5 rotate-40 shrink-0" />
+                className="w-4 h-4 xs:w-[18px] xs:h-[18px] sm:w-5 sm:h-5 rotate-40 shrink-0" width={19} height={19} />
         </button>
 
         {/* <!-- Slider Pagination Dots --> */}
@@ -748,7 +748,7 @@ function Page({ sheet_name }) {
 
                                     <div
                                         className="flex items-start gap-1 justify-center text-center md:text-left md:justify-start ">
-                                        <img src="/eldeco-imgs/images/brown_location.svg" className="w-[15px] mt-0.5 shrink-0" />
+                                        <img src="/eldeco-imgs/images/brown_location.svg" className="w-[15px] mt-0.5 shrink-0" width={15} height={15} />
                                         <div>
                                             <p
                                                 className="text-[#976431] text-[10px] xs:text-[11px] font-semibold uppercase tracking-[0.15em] font-montserrat">
@@ -768,14 +768,14 @@ function Page({ sheet_name }) {
                                         className="btn-overview-solid inline-flex items-center justify-center gap-2 text-white font-montserrat font-semibold text-[12px] lg:text-[11px] xl:text-[14px] py-2.5 xs:py-3 sm:py-3.5 rounded-[5px] transition-all hover:opacity-95 shadow-sm xl:min-h-[44px]  w-full px-4">
                                         Download Brochure
                                         <img src="/eldeco-imgs/images/Download.svg"
-                                            className="w-[18px] h-[18px] xs:w-[20px] xs:h-[20px]" />
+                                            className="w-[18px] h-[18px] xs:w-[20px] xs:h-[20px]" width={20} height={20} />
                                     </a>
 
                                     <a href="#contact"
                                         className="inline-flex items-center justify-center gap-2 text-[#000000] font-montserrat font-semibold text-[12px] lg:text-[11px] xl:text-[14px] py-2.5 xs:py-3 sm:py-3.5 rounded-[5px] border border-[#A27140] bg-white transition-all hover:bg-[#976431]/5 xl:min-h-[44px]  w-full px-4">
                                         Connect with us
                                         <img src="/eldeco-imgs/images/rotate_arrow.svg"
-                                            className="w-[17px] h-[17px] xs:w-[19px] xs:h-[19px] rotate-40 ml-[6px]" />
+                                            className="w-[17px] h-[17px] xs:w-[19px] xs:h-[19px] rotate-40 ml-[6px]" width={19} height={19} />
                                     </a>
                                 </div>
 
@@ -784,7 +784,7 @@ function Page({ sheet_name }) {
 
                         <div
                             className="rounded-[5px] overflow-hidden w-full lg:flex-[0_0_48%] lg:max-w-[48%] xl:flex-[0_0_544px] xl:max-w-[544px] h-auto lg:h-full shrink-0">
-                            <img src="/eldeco-imgs/images/house.jpg" className="w-full h-full object-cover" />
+                            <img src="/eldeco-imgs/images/house.jpg" className="w-full h-full object-cover" width={1088} height={886} />
                         </div>
 
                     </div>
@@ -796,7 +796,7 @@ function Page({ sheet_name }) {
                     <div
                         className="w-full   md:max-w-[40%] lg:max-w-[100%] xl:max-w-[238px]   rounded-[5px] overflow-hidden mx-auto  px-0  ">
                         <img src="/eldeco-imgs/images/city.jpg" alt="City Skyline" title="City Skyline"
-                            className="w-full h-full object-cover rounded-[5px]" />
+                            className="w-full h-full object-cover rounded-[5px]" width={476} height={476} />
                     </div>
                     <div className="w-full md:max-w-[45%] lg:max-w-[85%] xl:max-w-[238px] 
                                grid  grid-cols-2 gap-4 xs:gap-6 
@@ -874,7 +874,7 @@ function Page({ sheet_name }) {
                     <div className="highlights-slide shrink-0 highlights-slide-width">
                         <div className="rounded-[5px] overflow-hidden mb-3 xs:mb-4">
                             <img src="/eldeco-imgs/img/Oxy-rich-green-surroundings.jpg" alt="Oxy-rich green surroundings" title="Oxy-rich green surroundings"
-                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" />
+                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" width={600} height={370} />
                         </div>
                         <p
                             className="text-[#000000] text-center lg:text-start text-[14px] xs:text-[16px] sm:text-[18px] md:text-[20px] font-[600] font-opensans leading-tight">
@@ -886,7 +886,7 @@ function Page({ sheet_name }) {
                         <div className="rounded-[5px] overflow-hidden mb-3 xs:mb-4">
                             <img src="/eldeco-imgs/img/Open-&-unobstructed-skyline-views.jpg"
                                 alt="Double-heighted, air-conditioned lobbies" title="Double-heighted, air-conditioned lobbies"
-                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" />
+                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" width={600} height={370} />
                         </div>
                         <p
                             className="text-[#000000] text-[14px] text-center lg:text-start xs:text-[16px] sm:text-[18px] md:text-[20px] font-[600] font-opensans leading-tight">
@@ -899,7 +899,7 @@ function Page({ sheet_name }) {
                         <div className="rounded-[5px] overflow-hidden mb-3 xs:mb-4">
                             <img src="/eldeco-imgs/img/Double--heighted,-air-conditioned-lobbies.jpg"
                                 alt="Sunlit canopies & natural surroundings" title="Sunlit canopies & natural surroundings"
-                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" />
+                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" width={600} height={370} />
                         </div>
                         <p
                             className="text-[#000000] text-center lg:text-start text-[14px] xs:text-[16px] sm:text-[18px] md:text-[20px] font-[600] font-opensans leading-tight">
@@ -912,7 +912,7 @@ function Page({ sheet_name }) {
                         <div className="rounded-[5px] overflow-hidden mb-3 xs:mb-4">
                             <img src="/eldeco-imgs/img/Premium-balconies-with-panoramic-green-views.jpg"
                                 alt="Oxy-rich green surroundings" title="Oxy-rich green surroundings"
-                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" />
+                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" width={600} height={370} />
                         </div>
                         <p
                             className="text-[#000000] text-center lg:text-start text-[14px] xs:text-[16px] sm:text-[18px] md:text-[20px] font-[600] font-opensans leading-tight">
@@ -924,7 +924,7 @@ function Page({ sheet_name }) {
                         <div className="rounded-[5px] overflow-hidden mb-3 xs:mb-4">
                             <img src="/eldeco-imgs/img/Sunlit-canopies-&-nature---filled-environmen.jpg"
                                 alt="Oxy-rich green surroundings" title="Oxy-rich green surroundings"
-                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" />
+                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" width={600} height={370} />
                         </div>
                         <p
                             className="text-[#000000] text-center lg:text-start text-[14px] xs:text-[16px] sm:text-[18px] md:text-[20px] font-[600] font-opensans leading-tight">
@@ -935,7 +935,7 @@ function Page({ sheet_name }) {
                     <div className="highlights-slide shrink-0 highlights-slide-width">
                         <div className="rounded-[5px] overflow-hidden mb-3 xs:mb-4">
                             <img src="/eldeco-imgs/img/Iconic-towers-inspired-by-7-peaks.jpg" alt="Oxy-rich green surroundings" title="Oxy-rich green surroundings"
-                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" />
+                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" width={600} height={370} />
                         </div>
                         <p
                             className="text-[#000000] text-center lg:text-start text-[14px] xs:text-[16px] sm:text-[18px] md:text-[20px] font-[600] font-opensans leading-tight">
@@ -949,7 +949,7 @@ function Page({ sheet_name }) {
                         <div className="rounded-[5px] overflow-hidden mb-3 xs:mb-4">
                             <img src="/eldeco-imgs/img/Bright,-&-well-ventilated-living-spaces.jpg"
                                 alt="Oxy-rich green surroundings" title="Oxy-rich green surroundings"
-                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" />
+                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" width={600} height={370} />
                         </div>
                         <p
                             className="text-[#000000] text-center lg:text-start text-[14px] xs:text-[16px] sm:text-[18px] md:text-[20px] font-[600] font-opensans leading-tight">
@@ -963,7 +963,7 @@ function Page({ sheet_name }) {
                     <div className="highlights-slide shrink-0 highlights-slide-width">
                         <div className="rounded-[5px] overflow-hidden mb-3 xs:mb-4">
                             <img src="/eldeco-imgs/img/Nature-integrated-layout.jpg" alt="Oxy-rich green surroundings" title="Oxy-rich green surroundings"
-                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" />
+                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" width={600} height={370} />
                         </div>
                         <p
                             className="text-[#000000] text-center lg:text-start text-[14px] xs:text-[16px] sm:text-[18px] md:text-[20px] font-[600] font-opensans leading-tight">
@@ -977,7 +977,7 @@ function Page({ sheet_name }) {
                         <div className="rounded-[5px] overflow-hidden mb-3 xs:mb-4">
                             <img src="/eldeco-imgs/img/Elevated,-serene,-&-low-density-living.jpg"
                                 alt="Oxy-rich green surroundings" title="Oxy-rich green surroundings"
-                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" />
+                                className="w-full h-auto aspect-[513/314] object-cover xl:w-[513px] xl:h-[314px]" width={600} height={370} />
                         </div>
                         <p
                             className="text-[#000000] text-center lg:text-start text-[14px] xs:text-[16px] sm:text-[18px] md:text-[20px] font-[600] font-opensans leading-tight">
@@ -991,13 +991,13 @@ function Page({ sheet_name }) {
             <button type="button" id="highlights-prev"
                 className="highlights-nav absolute left-0 top-1/2 -translate-y-1/2 translate-x-1 xs:translate-x-2 sm:translate-x-4 lg:-translate-x-5 w-8 h-8 xs:w-9 xs:h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-gray-50 hover:scale-110 transition-all duration-300 z-10 rotate-180"
                 aria-label="Previous slide">
-                <img src="/eldeco-imgs/images/slider.svg" alt="Slider" title="Slider" className="w-4 h-4 xs:w-[18px] xs:h-[18px] sm:w-5 sm:h-5" />
+                <img src="/eldeco-imgs/images/slider.svg" alt="Slider" title="Slider" className="w-4 h-4 xs:w-[18px] xs:h-[18px] sm:w-5 sm:h-5" width={22} height={22} />
             </button>
             {/* <!-- Slider Next Button (Right) --> */}
             <button type="button" id="highlights-next"
                 className="highlights-nav absolute right-0 top-1/2 -translate-y-1/2 -translate-x-1 xs:-translate-x-2 sm:-translate-x-4 lg:translate-x-5 w-8 h-8 xs:w-9 xs:h-9 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-white shadow-lg flex items-center justify-center hover:bg-gray-50 hover:scale-110 transition-all duration-300 z-10"
                 aria-label="Next slide">
-                <img src="/eldeco-imgs/images/slider.svg" alt="Slider" title="Slider" className="w-4 h-4 xs:w-[18px] xs:h-[18px] sm:w-5 sm:h-5" />
+                <img src="/eldeco-imgs/images/slider.svg" alt="Slider" title="Slider" className="w-4 h-4 xs:w-[18px] xs:h-[18px] sm:w-5 sm:h-5" width={22} height={22} />
             </button>
         </div>
     </section>
@@ -1020,7 +1020,7 @@ function Page({ sheet_name }) {
                 <div
                     className="rounded-lg overflow-hidden sm:row-span-2 w-full sm:flex-[0_0_40%] md:flex-[0_0_42%] lg:flex-[0_0_42%] xl:flex-[0_0_499px] xl:max-w-[499px] min-w-0 flex flex-col h-full">
                     <div className="flex-1 overflow-hidden">
-                        <img src="/eldeco-imgs/images/Kids Play Area.jpg" className="w-full h-full object-cover rounded-lg" />
+                        <img src="/eldeco-imgs/images/Kids Play Area.jpg" className="w-full h-full object-cover rounded-lg" width={998} height={836} />
                     </div>
                     <p
                         className="text-center text-[14px] xs:text-[15px] sm:text-[16px] lg:text-[16px] font-semibold font-montserrat border border-[#FADEC3] rounded-md py-2.5 xs:py-3 lg:py-3 mt-2 xs:mt-3 lg:mt-3">
@@ -1034,7 +1034,7 @@ function Page({ sheet_name }) {
                     <div className="w-full max-w-full md:ml-0 flex-1 flex flex-col">
                         <div
                             className="flex-1 overflow-hidden h-[100px] xs:h-[120px] sm:h-[140px] md:h-[160px] lg:h-auto">
-                            <img src="/eldeco-imgs/images/Mask group (4).jpg" className="w-full h-full object-cover rounded-md" />
+                            <img src="/eldeco-imgs/images/Mask group (4).jpg" className="w-full h-full object-cover rounded-md" width={996} height={360} />
                         </div>
                         <p
                             className="text-center text-[14px] xs:text-[15px] sm:text-[16px] lg:text-[16px] font-semibold font-montserrat border border-[#FADEC3] rounded-md py-2.5 xs:py-3 lg:py-3 mt-2 xs:mt-3 lg:mt-3">
@@ -1046,7 +1046,7 @@ function Page({ sheet_name }) {
                     <div className="w-full max-w-full md:ml-0 flex-1 flex flex-col">
                         <div
                             className="flex-1 overflow-hidden h-[100px] xs:h-[120px] sm:h-[140px] md:h-[160px] lg:h-auto">
-                            <img src="/eldeco-imgs/images/Mask group (5).jpg" className="w-full h-full object-cover rounded-md" />
+                            <img src="/eldeco-imgs/images/Mask group (5).jpg" className="w-full h-full object-cover rounded-md" width={998} height={332} />
                         </div>
                         <p
                             className="text-center text-[14px] xs:text-[15px] sm:text-[16px] lg:text-[16px] font-semibold font-montserrat border border-[#FADEC3] rounded-[5px] py-2.5 xs:py-3 lg:py-3 mt-2 xs:mt-3 lg:mt-3">
@@ -1059,7 +1059,7 @@ function Page({ sheet_name }) {
                 <div
                     className="rounded-lg overflow-hidden sm:row-span-2 w-full sm:flex-[0_0_28%] md:flex-[0_0_25%] lg:flex-[0_0_25%] xl:flex-[0_0_209px] xl:max-w-[209px] min-w-0 flex flex-col h-full">
                     <div className="flex-1 overflow-hidden">
-                        <img src="/eldeco-imgs/images/cycling-track.jpg" className="w-full h-full object-cover" />
+                        <img src="/eldeco-imgs/images/cycling-track.jpg" className="w-full h-full object-cover" width={418} height={838} />
                     </div>
                     <button
                         className="text-center text-[14px] xs:text-[15px] sm:text-[16px] lg:text-[16px] w-full font-medium font-opensans border border-[#FADEC3] rounded-md py-2.5 xs:py-3 lg:py-3 mt-2 xs:mt-3 lg:mt-3">
@@ -1077,7 +1077,7 @@ function Page({ sheet_name }) {
                 <div
                     className="rounded-lg overflow-hidden w-full sm:flex-[0_0_30%] md:flex-[0_0_32%] lg:flex-[0_0_30%] xl:flex-[0_0_347px] xl:max-w-[347px] min-w-0 flex flex-col">
                     <div className=" overflow-hidden h-[180px] xs:h-[200px] sm:h-[220px] md:h-auto">
-                        <img src="/eldeco-imgs/images/Mask group (6).jpg" className="w-full h-full object-cover" />
+                        <img src="/eldeco-imgs/images/Mask group (6).jpg" className="w-full h-full object-cover" width={694} height={526} />
                     </div>
                     <p
                         className="text-center text-[14px] xs:text-[15px] sm:text-[16px] lg:text-[16px] font-[600] font-opensans border border-[#FADEC3] rounded-[5px] py-2.5 xs:py-3 lg:py-3 mt-2 xs:mt-3 lg:mt-3">
@@ -1088,7 +1088,7 @@ function Page({ sheet_name }) {
                 <div
                     className="rounded-lg overflow-hidden w-full sm:flex-[0_0_38%] md:flex-[0_0_40%] lg:flex-[0_0_40%] xl:flex-[0_0_512px] xl:max-w-[512px] min-w-0 flex flex-col">
                     <div className=" overflow-hidden h-[180px] xs:h-[200px] sm:h-[220px] md:h-auto">
-                        <img src="/eldeco-imgs/images/Bonfire-Fit 1.jpg" className="w-full h-full object-cover" />
+                        <img src="/eldeco-imgs/images/Bonfire-Fit 1.jpg" className="w-full h-full object-cover" width={1024} height={526} />
                     </div>
                     <p
                         className="text-center text-[14px] xs:text-[15px] sm:text-[16px] lg:text-[16px] font-[600] font-opensans border border-[#FADEC3] rounded-[5px] py-2.5 xs:py-3 lg:py-3 mt-2 xs:mt-3 lg:mt-3">
@@ -1099,7 +1099,7 @@ function Page({ sheet_name }) {
                 <div
                     className="rounded-[5px] overflow-hidden w-full sm:flex-[0_0_30%] md:flex-[0_0_32%] lg:flex-[0_0_30%] xl:flex-[0_0_347px] xl:max-w-[347px] min-w-0 flex flex-col">
                     <div className=" overflow-hidden h-[180px] xs:h-[200px] sm:h-[220px] md:h-auto">
-                        <img src="/eldeco-imgs/images/Yoga-&-Meditation-Zone 1.jpg" className="w-full h-full object-cover" />
+                        <img src="/eldeco-imgs/images/Yoga-&-Meditation-Zone 1.jpg" className="w-full h-full object-cover" width={694} height={526} />
                     </div>
                     <p
                         className="text-center text-[14px] xs:text-[15px] sm:text-[16px] lg:text-[16px] font-[600] font-opensans border border-[#FADEC3] rounded-[5px] py-2.5 xs:py-3 lg:py-3 mt-2 xs:mt-3 lg:mt-3">
@@ -1142,7 +1142,7 @@ function Page({ sheet_name }) {
                         className="w-full md:w-[341px] lg:w-[380px] xl:w-[499px] md:h-[287px] lg:h-auto xl:h-[471px] flex flex-col justify-between gap-[10px] min-h-[260px] md:min-h-0">
                         <div className="flex-1 overflow-hidden md:flex-none">
                             <img src="/eldeco-imgs/images/kids-play2.jpg" alt="Kids Play Area" title="Kids Play Area"
-                                className="w-full h-full md:h-auto object-cover md:object-contain" />
+                                className="w-full h-full md:h-auto object-cover md:object-contain" width={749} height={627} />
                         </div>
 
                         <button
@@ -1157,7 +1157,7 @@ function Page({ sheet_name }) {
                         <div className="flex flex-col w-full gap-[10px] justify-between flex-1 md:flex-none">
                             <div className="flex-1 overflow-hidden md:flex-none md:h-auto">
                                 <img src="/eldeco-imgs/images/cctv2.jpg" alt="CCTV Security" title="CCTV Security"
-                                    className="w-full h-full md:h-auto lg:h-[123px] xl:h-[166px] object-cover md:object-contain" />
+                                    className="w-full h-full md:h-auto lg:h-[123px] xl:h-[166px] object-cover md:object-contain" width={719} height={249} />
                             </div>
 
                             <button
@@ -1169,7 +1169,7 @@ function Page({ sheet_name }) {
                         <div className="flex flex-col w-full gap-[10px] justify-between flex-1 md:flex-none">
                             <div className="flex-1 overflow-hidden md:flex-none md:h-auto">
                                 <img src="/eldeco-imgs/images/kotyyard2.jpg" alt="Courtyard Garden" title="Courtyard Garden"
-                                    className="w-full h-full md:h-auto lg:h-[123px] xl:h-[166px] object-cover md:object-contain" />
+                                    className="w-full h-full md:h-auto lg:h-[123px] xl:h-[166px] object-cover md:object-contain" width={749} height={249} />
                             </div>
 
                             <button
@@ -1183,7 +1183,7 @@ function Page({ sheet_name }) {
                         className="w-full md:w-auto xl:w-[209px] md:w-[381px] lg:h-auto lg:w-auto xl:h-[471px] flex flex-col justify-between gap-[10px] min-h-[260px] md:min-h-0">
                         <div className="flex-1 overflow-hidden md:flex-none">
                             <img src="/eldeco-imgs/images/cctv3.jpg" alt="Cycling Track" title="Cycling Track"
-                                className="w-full h-full md:h-[236px] lg:h-[326px] xl:h-[419px] object-cover" />
+                                className="w-full h-full md:h-[236px] lg:h-[326px] xl:h-[419px] object-cover" width={314} height={629} />
                         </div>
 
                         <button
@@ -1200,7 +1200,7 @@ function Page({ sheet_name }) {
                         className="w-full md:w-auto xl:w-[347px] xl:h-[318px] gap-[10px] flex flex-col justify-between min-h-[220px] md:min-h-0 xl:justify-between">
                         <div className="flex-1 overflow-hidden md:flex-none">
                             <img src="/eldeco-imgs/images/path.jpg" alt="Reflexology Path" title="Reflexology Path"
-                                className="w-full h-full md:h-auto object-cover md:object-contain" />
+                                className="w-full h-full md:h-auto object-cover md:object-contain" width={521} height={395} />
                         </div>
                         <button
                             className="w-full h-[47px] border border-[#FADEC3] rounded-[5px] font-[600] text-[13px] lg:text-[16px] cursor-pointer">
@@ -1213,7 +1213,7 @@ function Page({ sheet_name }) {
                         className="w-full md:w-auto xl:w-[512px] xl:h-[318px] gap-[10px] flex flex-col justify-between min-h-[220px] md:min-h-0 xl:justify-between">
                         <div className="flex-1 overflow-hidden md:flex-none">
                             <img src="/eldeco-imgs/images/fit.jpg" alt="Bonfire-Fit" title="Bonfire-Fit"
-                                className="w-full h-full md:h-auto object-cover md:object-contain" />
+                                className="w-full h-full md:h-auto object-cover md:object-contain" width={768} height={395} />
                         </div>
                         <button
                             className="w-full h-[47px] border border-[#FADEC3] rounded-[5px] font-[600] text-[13px] lg:text-[16px] cursor-pointer">
@@ -1227,7 +1227,7 @@ function Page({ sheet_name }) {
                         className="w-full md:w-auto xl:w-[347px] xl:h-[318px] gap-[10px] flex flex-col justify-between min-h-[220px] md:min-h-0 xl:justify-between">
                         <div className="flex-1 overflow-hidden md:flex-none">
                             <img src="/eldeco-imgs/images/zone.jpg" alt="Yoga & Meditation Zone" title="Yoga & Meditation Zone"
-                                className="w-full h-full md:h-auto object-cover md:object-contain" />
+                                className="w-full h-full md:h-auto object-cover md:object-contain" width={521} height={395} />
                         </div>
                         <button
                             className="w-full h-[47px] border border-[#FADEC3] rounded-[5px] font-[600] text-[13px] lg:text-[16px] cursor-pointer">
@@ -1259,7 +1259,7 @@ function Page({ sheet_name }) {
                 {/* <!-- Left: Tower Image --> */}
                 <div
                     className="w-full max-w-full lg:max-w-[622px] h-[220px] xs:h-[260px] sm:h-[320px] md:h-[380px] lg:h-[480px] xl:h-[551px] rounded-[5px] overflow-hidden shrink-0">
-                    <img src="/eldeco-imgs/images/tower.jpg" alt="Apartment Towers" title="Apartment Towers" className="w-full h-full" />
+                    <img src="/eldeco-imgs/images/tower.jpg" alt="Apartment Towers" title="Apartment Towers" className="w-full h-full" width={1244} height={1102} />
                 </div>
                 {/* <!-- Right: Content --> */}
                 <div className="flex flex-col">
@@ -1462,7 +1462,7 @@ function Page({ sheet_name }) {
             className="w-full max-w-7xl mx-auto relative rounded-[5px] overflow-hidden min-h-[240px] xs:min-h-[280px] sm:min-h-[350px] md:min-h-[400px] lg:h-[522px]">
             <div className="absolute inset-0 z-0">
                 <img src="/eldeco-imgs/images/night_city.jpg" alt="Eldeco Cityscape" title="Eldeco Cityscape"
-                    className="w-full h-full object-cover min-h-[240px] xs:min-h-[280px]" />
+                    className="w-full h-full object-cover min-h-[240px] xs:min-h-[280px]" width={2492} height={1044} />
             </div>
             <div className="absolute inset-0 z-10"></div>
             <div
@@ -1578,7 +1578,7 @@ function Page({ sheet_name }) {
                         className="btn-overview-solid inline-flex items-center justify-center gap-2 text-white font-montserrat font-semibold text-[12px] xs:text-[13px] sm:text-[14px] px-5 xs:px-6 py-2.5 xs:py-3 sm:py-3.5 rounded-[5px] transition-all hover:opacity-95 shadow-sm mt-5 xs:mt-6 sm:w-auto self-center lg:self-start">
                         Connect with us
                         <img src="/eldeco-imgs/images/rotate_arrow.svg" alt="Rotate Arrow" title="Rotate Arrow"
-                            className="w-[17px] h-[17px] xs:w-[18px] xs:h-[18px] sm:w-[19px] sm:h-[19px] rotate-40 filter invert brightness-0 saturate-0" />
+                            className="w-[17px] h-[17px] xs:w-[18px] xs:h-[18px] sm:w-[19px] sm:h-[19px] rotate-40 filter invert brightness-0 saturate-0" width={19} height={19} />
                     </a>
                 </div>
             </div>
@@ -1591,7 +1591,7 @@ function Page({ sheet_name }) {
             {/* <!-- Logo & Location --> */}
             <div className="mb-8 sm:mb-10">
                 <img src="/eldeco-imgs/images/eld-lg.png" alt="Eldeco 7 Peaks Residences" title="Eldeco 7 Peaks Residences"
-                    className="h-16 sm:h-20 md:h-24 w-auto mx-auto mb-3" />
+                    className="h-16 sm:h-20 md:h-24 w-auto mx-auto mb-3" width={912} height={444} />
 
             </div>
             <div className="w-full flex flex-col gap-2">
@@ -1600,7 +1600,7 @@ function Page({ sheet_name }) {
                     className="space-y-2 mb-8 sm:mb-10 text-[#000000] text-[12px] font-[600] sm:text-[13px] font-opensans leading-relaxed">
                     <div
                         className="w-12 h-12 sm:w-[69px] sm:h-[69px] flex items-center justify-center mx-auto bg-white p-[6px]">
-                        <img src="/eldeco-imgs/images/Qr-code.jpg" alt="QR Code" title="QR Code" className="w-full h-full " />
+                        <img src="/eldeco-imgs/images/Qr-code.jpg" alt="QR Code" title="QR Code" className="w-full h-full " width={70} height={68} />
                     </div>
                     <p>UP RERA REG NO.: UPRERAPRJ106523/01/2026, WEBSITE: WWW.UP-RERA.IN, LAUNCH DATE: 28TH JANUARY,
                         2026</p>

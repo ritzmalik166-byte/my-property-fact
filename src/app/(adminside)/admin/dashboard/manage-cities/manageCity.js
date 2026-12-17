@@ -299,6 +299,8 @@ export default function City({ list, stateList }) {
           <img
             src={src}
             alt={params.row.monumentName || params.row.cityName || "Monument"} title={params.row.monumentName || params.row.cityName || "Monument"}
+            width={72}
+            height={48}
             style={{ width: 72, height: 48, objectFit: "cover", borderRadius: 6 }}
           />
         );
@@ -457,6 +459,8 @@ export default function City({ list, stateList }) {
                   src={currentMonumentPreview}
                   alt={formData.cityName ? `${formData.cityName} monument preview` : "Monument preview"}
                   title={formData.cityName ? `${formData.cityName} monument preview` : "Monument preview"}
+                  width={160}
+                  height={100}
                   style={{
                     display: "block",
                     marginTop: 12,

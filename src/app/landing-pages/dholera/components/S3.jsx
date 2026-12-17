@@ -217,8 +217,7 @@ function S3() {
               height: "100% !important",
               objectFit: "cover !important",
             }}
-            alt="Dholera Overview" title="Dholera Overview"
-          />
+            alt="Dholera Overview" title="Dholera Overview" width={945} height={542} />
         </div>
       </div>
 

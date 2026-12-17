@@ -325,8 +325,8 @@ export default function EldecoCamelotPage() {
                 <img
                   src="/landing-pages/eldeco-camelot/img/s2nimg.jpg"
                   alt="Overview Image" title="Overview Image"
-                  width={800}
-                  height={600}
+                  width={1125}
+                  height={1167}
                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
               </div>
@@ -442,8 +442,8 @@ export default function EldecoCamelotPage() {
                   src="/landing-pages/eldeco-camelot/img/s3nimg.jpg"
                   alt="Project Features" title="Project Features"
                   className="features-image"
-                  width={800}
-                  height={600}
+                  width={1088}
+                  height={1280}
                   style={{ width: "100%", height: "100%", objectFit: "cover" }}
                 />
                 <div className="image-border-accent"></div>
@@ -539,8 +539,8 @@ export default function EldecoCamelotPage() {
                     src="/landing-pages/eldeco-camelot/img/eldeco-g-1.webp"
                     alt="Gallery Image 1" title="Gallery Image 1"
                     className="gallery-img"
-                    width={800}
-                    height={600}
+                    width={1500}
+                    height={1035}
                     style={{
                       width: "100%",
                       height: "480px !important",
@@ -555,8 +555,8 @@ export default function EldecoCamelotPage() {
                     src="/landing-pages/eldeco-camelot/img/eldeco-g-2.webp"
                     alt="Gallery Image 2" title="Gallery Image 2"
                     className="gallery-img"
-                    width={800}
-                    height={600}
+                    width={995}
+                    height={1280}
                     style={{
                       width: "100%",
                       height: "480px !important",
@@ -571,8 +571,8 @@ export default function EldecoCamelotPage() {
                     src="/landing-pages/eldeco-camelot/img/eldeco-g-3.webp"
                     alt="Gallery Image 3" title="Gallery Image 3"
                     className="gallery-img"
-                    width={800}
-                    height={600}
+                    width={1280}
+                    height={960}
                     style={{
                       width: "100%",
                       height: "480px !important",
@@ -587,8 +587,8 @@ export default function EldecoCamelotPage() {
                     src="/landing-pages/eldeco-camelot/img/eldeco-g-4.webp"
                     alt="Gallery Image 4" title="Gallery Image 4"
                     className="gallery-img"
-                    width={800}
-                    height={600}
+                    width={1280}
+                    height={720}
                     style={{
                       width: "100%",
                       height: "480px !important",
@@ -603,8 +603,8 @@ export default function EldecoCamelotPage() {
                     src="/landing-pages/eldeco-camelot/img/eldeco-g-5.webp"
                     alt="Gallery Image 5" title="Gallery Image 5"
                     className="gallery-img"
-                    width={800}
-                    height={600}
+                    width={1500}
+                    height={834}
                     style={{
                       width: "100%",
                       height: "480px !important",
@@ -619,8 +619,8 @@ export default function EldecoCamelotPage() {
                     src="/landing-pages/eldeco-camelot/img/eldeco-g-6.webp"
                     alt="Gallery Image 6" title="Gallery Image 6"
                     className="gallery-img"
-                    width={800}
-                    height={600}
+                    width={1280}
+                    height={853}
                     style={{
                       width: "100%",
                       height: "480px !important",

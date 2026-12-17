@@ -33,6 +33,8 @@ export default function GallerySlider({ images }: GallerySliderProps) {
             <img
               src={src}
               alt={`Eldeco 7 Peaks gallery ${index + 1}`} title={`Eldeco 7 Peaks gallery ${index + 1}`}
+              width={800}
+              height={400}
               className="block h-full w-full object-cover select-none"
               draggable={false}
             />
