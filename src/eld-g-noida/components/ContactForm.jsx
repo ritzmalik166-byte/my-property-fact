@@ -24,10 +24,6 @@ export default function ContactForm() {
   return (
     <form noValidate onSubmit={handleSubmit} className="relative flex flex-col gap-4">
       <input type="hidden" name="source" value="Contact Section - Send A Message" />
-      <div aria-hidden="true" className="absolute left-[-9999px] h-px w-px overflow-hidden">
-        <label htmlFor={`${id}-website`}>Website</label>
-        <input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1">

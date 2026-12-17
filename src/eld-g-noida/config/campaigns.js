@@ -2,14 +2,30 @@
  * ─────────────────────────────────────────────────────────────────────────────
  *  ELDECO GREATER NOIDA — CAMPAIGN → LEAD DESTINATION MAP
  * ─────────────────────────────────────────────────────────────────────────────
- *  One entry per landing page (same plan as /eldeco-sigma3-backup):
- *    "home" → /eldeco-greater-noida          (Google)
- *    "1"    → /eldeco-greater-noida/1        (Meta)
- *    "2"    → /eldeco-greater-noida/2        (Taboola)   … up to "10"
+ *  One entry per landing page. Every page uses the same enquiry API, the same
+ *  Google Sheet file and the same CRMs (RMW + Eldeco). The source changes per
+ *  page, and each source gets its own sheet tab (tab name = source, e.g.
+ *  "youtube"); the Apps Script creates the tab on that page's first lead:
+ *    "home" → /eldeco-greater-noida      PPC (Google Search)
+ *    /eldeco-greater-noida/1 redirects to /eldeco-greater-noida (it IS page 1)
+ *    "2"    → /eldeco-greater-noida/2    YouTube
+ *    "3"    → /eldeco-greater-noida/3    Google Display
+ *    "4"    → /eldeco-greater-noida/4    Performance Max
+ *    "5"    → /eldeco-greater-noida/5    LinkedIn
+ *    "6"    → /eldeco-greater-noida/6    Taboola
+ *    "7"    → /eldeco-greater-noida/7    HT (Hindustan Times)
+ *    "8"    → /eldeco-greater-noida/8    TOI (Times of India)
+ *    "9"    → /eldeco-greater-noida/9    Zepto
+ *    "10"   → /eldeco-greater-noida/10   Moneycontrol
  *
  *  Per entry:
  *    campaign   Label used in the CRM `form_name` / sheet "Campaign" column.
- *    source     Lead source sent to the RMW CRM, the sheet and the Eldeco CRM (`Src`).
+ *    source     Lead source sent to the RMW CRM (`source`), the sheet (`Source`)
+ *               (the Eldeco CRM gets `eldecoSrc` instead).
+ *    eldecoChannel  Eldeco CRM `Channel` ("RBA" on /2–/10). Empty → ELDECO_CRM.channel ("RGA").
+ *    eldecoSrc  Eldeco CRM `Src` ("Ritz Google" on the main page, "Ritz Branding" on /2–/10).
+ *               Empty → ELDECO_CRM.defaultSrc ("Ritz Google").
+ *    eldecoRemark  Eldeco CRM `Remark` ("PPC" on the main page, the page's source on /2–/10). Empty → "Branding".
  *    platform   Platform name (sent as `platform` to the RMW CRM).
  *    sheet      Google Sheet target. `sheetName` = tab the Apps Script writes to.
  *               `scriptUrl` (optional) overrides SHEET_SCRIPT_URL for that page.
@@ -30,33 +46,30 @@ export const SHEET_SCRIPT_URL =
 
 export const BASE_PATH = "/eldeco-greater-noida";
 
-/**
- * Campaign pages /1 … /10 are built but not live yet. While this is false they
- * (and their thank-you pages) return 404, and every lead is routed as "home".
- * Flip to true to publish them.
- */
-export const VARIANTS_LIVE = false;
+/** Every page sends leads to both CRMs. */
+const CRMS = ["rmw", "eldeco"];
 
 export const campaigns = {
-  home: { campaign: "Google PPC", source: "google-ppc", platform: "google", sheet: { sheetName: "Google" }, crms: ["rmw", "eldeco"] },
-  1: { campaign: "Meta", platform: "meta", sheet: { sheetName: "Meta" }, crms: ["rmw"] },
-  2: { campaign: "Taboola", platform: "taboola", sheet: { sheetName: "Taboola" }, crms: ["rmw"] },
-  3: { campaign: "Outbrain", platform: "outbrain", sheet: { sheetName: "Outbrain" }, crms: ["rmw"] },
-  4: { campaign: "LinkedIn", platform: "linkedin", sheet: { sheetName: "LinkedIn" }, crms: ["rmw"] },
-  5: { campaign: "YouTube", platform: "youtube", sheet: { sheetName: "YouTube" }, crms: ["rmw"] },
-  6: { campaign: "Bing", platform: "bing", sheet: { sheetName: "Bing" }, crms: ["rmw"] },
-  7: { campaign: "Programmatic", platform: "programmatic", sheet: { sheetName: "Programmatic" }, crms: ["rmw"] },
-  8: { campaign: "Email / SMS", platform: "email", sheet: { sheetName: "Email-SMS" }, crms: ["rmw"] },
-  9: { campaign: "Affiliate", platform: "affiliate", sheet: { sheetName: "Affiliate" }, crms: ["rmw"] },
-  10: { campaign: "Direct / Other", platform: "direct", sheet: { sheetName: "Direct" }, crms: ["rmw"] },
+  home: { campaign: "Google PPC", source: "google-ppc", platform: "google", sheet: { sheetName: "google-ppc" }, eldecoSrc: "Ritz Google", eldecoRemark: "PPC", crms: CRMS },
+  2: { campaign: "YouTube", source: "youtube", platform: "youtube", sheet: { sheetName: "youtube" }, eldecoChannel: "RBA", eldecoSrc: "Ritz Branding", eldecoRemark: "youtube", crms: CRMS },
+  3: { campaign: "Google Display", source: "google-display", platform: "google", sheet: { sheetName: "google-display" }, eldecoChannel: "RBA", eldecoSrc: "Ritz Branding", eldecoRemark: "google-display", crms: CRMS },
+  4: { campaign: "Performance Max", source: "pmax", platform: "google", sheet: { sheetName: "pmax" }, eldecoChannel: "RBA", eldecoSrc: "Ritz Branding", eldecoRemark: "pmax", crms: CRMS },
+  5: { campaign: "LinkedIn", source: "linkedin", platform: "linkedin", sheet: { sheetName: "linkedin" }, eldecoChannel: "RBA", eldecoSrc: "Ritz Branding", eldecoRemark: "linkedin", crms: CRMS },
+  6: { campaign: "Taboola", source: "taboola", platform: "taboola", sheet: { sheetName: "taboola" }, eldecoChannel: "RBA", eldecoSrc: "Ritz Branding", eldecoRemark: "taboola", crms: CRMS },
+  7: { campaign: "HT", source: "ht", platform: "ht", sheet: { sheetName: "ht" }, eldecoChannel: "RBA", eldecoSrc: "Ritz Branding", eldecoRemark: "ht", crms: CRMS },
+  8: { campaign: "TOI", source: "toi", platform: "toi", sheet: { sheetName: "toi" }, eldecoChannel: "RBA", eldecoSrc: "Ritz Branding", eldecoRemark: "toi", crms: CRMS },
+  9: { campaign: "Zepto", source: "zepto", platform: "zepto", sheet: { sheetName: "zepto" }, eldecoChannel: "RBA", eldecoSrc: "Ritz Branding", eldecoRemark: "zepto", crms: CRMS },
+  10: { campaign: "Moneycontrol", source: "moneycontrol", platform: "moneycontrol", sheet: { sheetName: "moneycontrol" }, eldecoChannel: "RBA", eldecoSrc: "Ritz Branding", eldecoRemark: "moneycontrol", crms: CRMS },
 };
 
-/** Numbered page keys that get a route under /eldeco-greater-noida/[variant] (empty while VARIANTS_LIVE is false). */
-export const PAGE_KEYS = VARIANTS_LIVE ? Object.keys(campaigns).filter((k) => k !== "home") : [];
+/** /eldeco-greater-noida/1 is the main page itself: it redirects there. */
+export const MAIN_PAGE_ALIAS = "1";
 
-/** True for "home" and, once VARIANTS_LIVE is on, "1" … "10". */
-export const isCampaignKey = (key) =>
-  Object.prototype.hasOwnProperty.call(campaigns, String(key)) && (VARIANTS_LIVE || String(key) === "home");
+/** Numbered page keys that get a route under /eldeco-greater-noida/[variant] ("2" … "10"). */
+export const PAGE_KEYS = Object.keys(campaigns).filter((k) => k !== "home");
+
+/** True for "home" and "2" … "10". */
+export const isCampaignKey = (key) => Object.prototype.hasOwnProperty.call(campaigns, String(key));
 
 /** Unknown keys fall back to "home". */
 export function getCampaign(key = "home") {
@@ -70,4 +83,14 @@ export function landingPathFor(key = "home") {
 
 export function thankYouPathFor(key = "home") {
   return `${landingPathFor(key)}/thank-you`;
+}
+
+/**
+ * Google Tag Manager runs only on the main Google PPC thank-you page (/eldeco-greater-noida/thank-you).
+ * True for every other Eldeco Greater Noida page: the main landing page, /2 … /10 and their thank-you pages.
+ */
+export function isGtmExcludedPath(pathname = "") {
+  const path = String(pathname || "").replace(/\/+$/, "");
+  if (path === thankYouPathFor("home")) return false;
+  return path === BASE_PATH || path.startsWith(`${BASE_PATH}/`);
 }

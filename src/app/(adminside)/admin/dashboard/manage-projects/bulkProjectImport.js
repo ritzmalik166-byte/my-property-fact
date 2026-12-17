@@ -31,6 +31,7 @@ configure({ useWebWorkers: false });
 
 export const BATCH_MAX_ROWS = 20;
 export const BATCH_MAX_IMAGES = 80;
+const BATCH_IMAGE_BYTES = 8 * 1024 ** 2;
 const IMAGE_CONCURRENCY = 3;
 const POLL_MS = 1500;
 const MAX_ATTEMPTS = 5;
@@ -270,24 +271,29 @@ export async function analyzeFiles(excelFile, zipFiles = [], looseFiles = []) {
  */
 function buildBatches(plan) {
   const batches = [];
+  let bytes = 0;
   let cur = { rows: [], images: [] };
   const flush = () => {
     if (cur.rows.length || cur.images.length) batches.push(cur);
+    bytes = 0;
     cur = { rows: [], images: [] };
   };
-  for (const row of plan.rows) {
-    if (cur.rows.length >= BATCH_MAX_ROWS || cur.images.length >= BATCH_MAX_IMAGES) flush();
-    cur.rows.push(row);
-    for (const img of row.images) {
-      if (cur.images.length >= BATCH_MAX_IMAGES) flush();
-      cur.images.push(img);
-    }
-  }
-  // Images for projects that are not in this Excel: the server matches them to existing projects.
-  for (const img of plan.orphanImages) {
-    if (cur.images.length >= BATCH_MAX_IMAGES) flush();
+  const wouldOverflow = (count, size) =>
+    cur.images.length + count > BATCH_MAX_IMAGES || bytes + size > BATCH_IMAGE_BYTES;
+  const addImage = (img) => {
+    const size = img.size || 0;
+    if (cur.images.length && wouldOverflow(1, size)) flush();
     cur.images.push(img);
+    bytes += size;
+  };
+  for (const row of plan.rows) {
+    // Keep a project together when it fits in a fresh batch.
+    const size = row.images.reduce((sum, img) => sum + (img.size || 0), 0);
+    if (cur.rows.length >= BATCH_MAX_ROWS || wouldOverflow(row.images.length, size)) flush();
+    cur.rows.push(row);
+    row.images.forEach(addImage);
   }
+  plan.orphanImages.forEach(addImage);
   flush();
   return batches;
 }
@@ -425,18 +431,24 @@ async function sendBatch(prepared, apiUrl, onJob, onUploadPct) {
   try {
     ({ data: job } = await axios.post(`${apiUrl}excel-upload/projects/async`, fd, {
       withCredentials: true,
-      timeout: 600000,
+      timeout: 600000, // 10 min: server can be slow to confirm a batch
       onUploadProgress: (e) => e.total && onUploadPct(e.loaded / e.total),
     }));
   } catch (err) {
     const status = err.response?.status;
-    if (!status || status >= 500 || status === 429 || status === 408) {
+    if (status === 413) throw new Error("Server rejected the batch size (HTTP 413).");
+    if (!status || status === 504 || status === 408) {
+      throw new Error("No upload confirmation. Check Manage Projects before retrying this batch. " + err.message);
+    }
+    if (status >= 500 || status === 429) {
       throw new RetryableError(err.message);
     }
     throw new Error(err.response?.data?.message || err.message);
   }
 
   while (!job?.done) {
+    if (!job?.jobId) throw new Error("Missing import job ID. Check your admin session.");
+    onJob(job);
     await sleep(POLL_MS);
     try {
       ({ data: job } = await axios.get(
@@ -451,7 +463,6 @@ async function sendBatch(prepared, apiUrl, onJob, onUploadPct) {
       }
       throw err;
     }
-    onJob(job);
   }
   if (job.isSuccess !== 1 && /too many imports/i.test(job.message || "")) {
     throw new RetryableError(job.message);
@@ -463,7 +474,7 @@ export function resumeKey(excelFile, zipFiles, looseFiles) {
   const sig = [excelFile, ...zipFiles]
     .map((f) => `${f.name}:${f.size}:${f.lastModified}`)
     .join("|");
-  return `mpf-bulk-import:${sig}:${looseFiles.length}:${BATCH_MAX_ROWS}:${BATCH_MAX_IMAGES}`;
+  return `mpf-bulk-import:${sig}:${looseFiles.length}:${BATCH_MAX_ROWS}:${BATCH_MAX_IMAGES}:${BATCH_IMAGE_BYTES}`;
 }
 
 /**
@@ -512,6 +523,7 @@ export async function runImport(plan, { apiUrl, startBatch = 0, storageKey, onUp
     let failure = prepared.error ? `Could not read files: ${prepared.error.message}` : null;
     for (let attempt = 1; !failure && attempt <= MAX_ATTEMPTS; attempt++) {
       try {
+        state.uploadPct = 0;
         state.stage = "uploading";
         emit();
         job = await sendBatch(
@@ -546,6 +558,8 @@ export async function runImport(plan, { apiUrl, startBatch = 0, storageKey, onUp
       batch.rows.forEach((r) =>
         state.rowErrors.push({ excelRow: r.excelRow, name: r.name, error: `Batch failed: ${msg}` }),
       );
+      state.stopped = true;
+      break;
     } else {
       state.created += job.created || 0;
       state.updated += job.updated || 0;

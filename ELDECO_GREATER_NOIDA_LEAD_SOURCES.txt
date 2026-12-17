@@ -1,0 +1,191 @@
+=====================================================================
+ ELDECO GREATER NOIDA LANDING PAGES: WHERE LEADS GO AND WHAT IS SENT
+=====================================================================
+Analysed: 2026-12-16 (branch eldeco-sigma3-landingpae)
+
+Code that decides this:
+  src/app/eldeco-greater-noida/page.jsx               main page (key "home")
+  src/app/eldeco-greater-noida/[variant]/page.jsx     pages /1 ... /10
+  src/app/eldeco-greater-noida/api/enquiry/route.js   POST /eldeco-greater-noida/api/enquiry
+  src/eld-g-noida/config/campaigns.js                 page -> campaign / source / platform map
+  src/eld-g-noida/config/lead.js                      project name, CRM endpoints
+  src/eld-g-noida/models/enquiryModel.js              builds and sends the Sheet / RMW / Eldeco requests
+
+
+---------------------------------------------------------------------
+1. SHORT ANSWER
+---------------------------------------------------------------------
+PROJECT NAME (the same on every page and in all 3 destinations):
+    "Eldeco Sigma 3"
+    (leadConfig.crmProject. The display name "Eldeco Greater Noida" is
+    NOT sent anywhere.)
+
+LEAD SOURCE: one fixed value per page (campaigns.js -> `source`).
+It goes to the Google Sheet ("Source" column), the RMW CRM (`source`) and
+the Eldeco CRM (start of `Remark`, e.g. "Source: youtube | Hero - Banner").
+The Eldeco CRM `Src` field is "Ritz Google" (a name registered in the
+Eldeco CRM; see section 6). UTM tags in the URL do NOT change the source.
+
+Every page sends each lead to all three destinations:
+    Google Sheet (one tab per source) + RMW CRM + Eldeco 4eRealty CRM
+
+
+---------------------------------------------------------------------
+2. PAGE-BY-PAGE TABLE (main page to page 10)
+---------------------------------------------------------------------
+ Page URL                    Key   Project         Source (Sheet / RMW / Eldeco Remark)   Campaign label    RMW platform   Sheet tab
+ --------------------------  ----  --------------  ----------------------------------  ----------------  -------------  ---------
+ /eldeco-greater-noida       home  Eldeco Sigma 3  google-ppc                          Google PPC        google         google-ppc
+ /eldeco-greater-noida/1     -     (no form of its own: permanent redirect to the main page, so it counts as google-ppc)
+ /eldeco-greater-noida/2     2     Eldeco Sigma 3  youtube                             YouTube           youtube        youtube
+ /eldeco-greater-noida/3     3     Eldeco Sigma 3  google-display                      Google Display    google         google-display
+ /eldeco-greater-noida/4     4     Eldeco Sigma 3  pmax                                Performance Max   google         pmax
+ /eldeco-greater-noida/5     5     Eldeco Sigma 3  linkedin                            LinkedIn          linkedin       linkedin
+ /eldeco-greater-noida/6     6     Eldeco Sigma 3  taboola                             Taboola           taboola        taboola
+ /eldeco-greater-noida/7     7     Eldeco Sigma 3  ht                                  HT                ht             ht
+ /eldeco-greater-noida/8     8     Eldeco Sigma 3  toi                                 TOI               toi            toi
+ /eldeco-greater-noida/9     9     Eldeco Sigma 3  zepto                               Zepto             zepto          zepto
+ /eldeco-greater-noida/10    10    Eldeco Sigma 3  moneycontrol                        Moneycontrol      moneycontrol   moneycontrol
+
+Thank-you pages: <page>/thank-you, for example /eldeco-greater-noida/5/thank-you.
+Any other number (/11, /abc, /home) returns 404.
+
+RMW CRM `form_name` per page = "Eldeco Sigma 3 - <Campaign label> (<page path>)"
+    home -> "Eldeco Sigma 3 - Google PPC (/eldeco-greater-noida)"
+    2    -> "Eldeco Sigma 3 - YouTube (/eldeco-greater-noida/2)"
+    3    -> "Eldeco Sigma 3 - Google Display (/eldeco-greater-noida/3)"
+    4    -> "Eldeco Sigma 3 - Performance Max (/eldeco-greater-noida/4)"
+    5    -> "Eldeco Sigma 3 - LinkedIn (/eldeco-greater-noida/5)"
+    6    -> "Eldeco Sigma 3 - Taboola (/eldeco-greater-noida/6)"
+    7    -> "Eldeco Sigma 3 - HT (/eldeco-greater-noida/7)"
+    8    -> "Eldeco Sigma 3 - TOI (/eldeco-greater-noida/8)"
+    9    -> "Eldeco Sigma 3 - Zepto (/eldeco-greater-noida/9)"
+    10   -> "Eldeco Sigma 3 - Moneycontrol (/eldeco-greater-noida/10)"
+
+
+---------------------------------------------------------------------
+3. HOW A LEAD FLOWS
+---------------------------------------------------------------------
+1) The visitor submits a form (popup or Contact section). The browser
+   POSTs to /eldeco-greater-noida/api/enquiry with:
+     name, email, phone, message,
+     source      = which button or form on the page (see section 7),
+     campaignKey = "home" | "2" ... "10" (set by the route),
+     pageUrl, tracking (UTM tags and click ids saved from the landing URL).
+2) The server validates the fields. A bot that fills the hidden
+   "website" field gets a fake success and nothing is sent.
+3) The server sends to the Sheet, RMW CRM and Eldeco CRM in parallel.
+   - The Sheet never decides success (errors are ignored).
+   - The visitor goes to the thank-you page if at least ONE of the two
+     CRMs accepts the lead. If both fail, the form shows an error.
+   - An unknown campaignKey falls back to "home" (google-ppc).
+
+
+---------------------------------------------------------------------
+4. GOOGLE SHEET (Apps Script web app)
+---------------------------------------------------------------------
+URL: NEXT_PUBLIC_S3_SHEET_SCRIPT_URL, otherwise the hard-coded script
+     .../AKfycbwNq_m4r_.../exec (the same one /eldeco-sigma3-backup uses).
+Tab: sheetName = the page's source, so each source has its own tab:
+     google-ppc, youtube, google-display, pmax, linkedin, taboola, ht, toi,
+     zepto, moneycontrol. The Apps Script creates a tab (with headers) on the
+     first lead from that page. Older main-page leads stay in the "Google" tab.
+
+Columns sent:
+  Name, Email, Phone (normalised), Message
+  Form       = the button or form that was used (for example "Hero - Banner")
+  Project    = "Eldeco Sigma 3"
+  Source     = page source (google-ppc, youtube, ... see table)
+  Campaign   = campaign label (Google PPC, YouTube, ...)
+  Page       = page path (/eldeco-greater-noida/2 ...)
+  utm_source, utm_medium, utm_campaign, utm_term, utm_content
+  Click ID   = first found of gclid / fbclid / tblci / obclid / msclkid / ttclid / li_fat_id
+  Page URL   = full URL including query string
+  Time, Date = India time (Asia/Kolkata)
+
+
+---------------------------------------------------------------------
+5. RMW CRM (crm.ritzmediaworld.com/api/public/leads, JSON POST)
+---------------------------------------------------------------------
+  project    = "Eldeco Sigma 3"
+  source     = page source (google-ppc, youtube, ... ). Always the page's
+               value, even if the URL has ?source= or utm_source.
+  platform   = google / youtube / linkedin / taboola / ht / toi / zepto / moneycontrol
+  form_name  = "Eldeco Sigma 3 - <Campaign> (<path>)"
+  campaign   = campaign label (Google PPC, YouTube, ...), unless the URL
+               already had ?campaign=xyz. Then xyz is kept (see section 8).
+  message    = "<Form button> | <visitor message>"
+  name, email, phone (normalised), page_url, api_key
+  + every UTM tag and click id from the URL (utm_*, gclid, fbclid, ...)
+
+
+---------------------------------------------------------------------
+6. ELDECO 4eREALTY CRM (eldeco.4erealty.com/WebCreate.aspx, query-string POST)
+---------------------------------------------------------------------
+  Project  = "Eldeco Sigma 3"
+  Src      = page's `eldecoSrc` (campaigns.js), otherwise "Ritz Google".
+             The Eldeco CRM only keeps Src values that exist in its own source
+             list; "google-ppc" / "youtube" were sent before and were NOT stored.
+             When Eldeco/4eRealty creates names such as "Ritz YouTube", add
+             eldecoSrc: "Ritz YouTube" to that page in campaigns.js.
+  Channel  = "RGA" (the same for every page)
+  UID/PWD  = CRM_RITZ_UID / CRM_RITZ_PWD env vars (hard-coded fallback in config/lead.js)
+  ISD=91, Mob (digits only), Email, name, City="", Location=""
+  Remark   = "Source: <page source> | <Form button> | <visitor message>"
+  url      = host + path (for example mpf-domain/eldeco-greater-noida/4)
+  UniqueId = timestamp + random number
+  fld1 = utm_source, fld2 = utm_campaign, fld3 = utm_medium, fld4 = utm_term (or utm_keyword)
+The server log prints: [eldeco-greater-noida] Eldeco CRM <status> (Src="...", source="...")
+
+
+---------------------------------------------------------------------
+7. "FORM" / REMARK VALUES (which button opened the form)
+---------------------------------------------------------------------
+These are the same on every page. They appear in the Sheet "Form" column
+and at the start of the RMW `message` and the Eldeco `Remark`:
+  Hero - Banner, Hero - Book A Site Visit, Hero - Download Brochure, Hero - Offer Card
+  Header - Enquire Now, Mobile Menu - Enquire Now, Floating Button - Enquire Now
+  About - Download Brochure
+  Amenities - Enquire About Amenities, Amenities - Full List Card
+  Floor Plans - <tab> - Request Plan, Floor Plans - <tab> - Master Plan Card
+  Price List - <type> - <cta>
+  <Highlight label> - Learn More
+  Location - Open in Map
+  Contact Section - Send A Message
+
+
+---------------------------------------------------------------------
+8. THINGS TO KNOW / POSSIBLE ISSUES
+---------------------------------------------------------------------
+a) The project name is "Eldeco Sigma 3" everywhere, not "Eldeco Greater
+   Noida". If the CRMs expect a different project name, change
+   crmProject in src/eld-g-noida/config/lead.js.
+b) Each page writes to its own Sheet tab, named after its source (see
+   section 4). The Apps Script HEADERS list must include "Source" and
+   "Project", or those two values are dropped from the sheet rows.
+c) Page /1 has no separate source. It redirects to the main page, so
+   its leads are google-ppc.
+d) Inside each destination, the lead source cannot be told apart by UTM
+   tags alone. It is fixed by the page URL, so each ad platform must
+   link to its own numbered page.
+e) RMW CRM `campaign`: if the ad URL has a plain ?campaign=xyz parameter,
+   xyz replaces the label (for example "YouTube"). `source` cannot be
+   overridden this way.
+f) The Eldeco CRM Channel is "RGA" for every page. Only Src changes.
+g) The RMW API key and the Eldeco CRM login have hard-coded fallbacks in
+   config/lead.js (they are committed in the repo).
+
+
+---------------------------------------------------------------------
+9. GOOGLE TAG MANAGER (GTM-WL4BBZM8): MAIN THANK-YOU PAGE ONLY
+---------------------------------------------------------------------
+    /eldeco-greater-noida/thank-you   -> GTM loads   (main Google PPC thank-you page)
+    /eldeco-greater-noida             -> GTM does NOT load (main landing page)
+    /eldeco-greater-noida/2 ... /10   -> GTM does NOT load
+    /2 ... /10 /thank-you             -> GTM does NOT load
+How: src/app/(home)/components/_homecomponents/ThirdPartyScripts.jsx skips the
+GTM script when isGtmExcludedPath() (src/eld-g-noida/config/campaigns.js) is true.
+The rest of the website still loads GTM as before.
+GA4 (G-QCFJENDW3M), Meta Pixel and Clarity still load on every page.
+The <noscript> GTM iframe in src/app/layout.js is still site-wide; it only
+runs when the visitor has JavaScript turned off.

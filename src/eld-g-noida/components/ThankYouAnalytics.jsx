@@ -16,7 +16,12 @@ gtag('js',new Date());
 ${google.map((g) => `gtag('config',${JSON.stringify(g.id)});`).join("\n")}
 ${google
   .filter((g) => g.sendTo)
-  .map((g) => `gtag('event','conversion',{send_to:${JSON.stringify(g.sendTo)}});`)
+  .map((g) => {
+    const params = { send_to: g.sendTo };
+    if (g.value != null) params.value = g.value;
+    if (g.currency) params.currency = g.currency;
+    return `gtag('event','conversion',${JSON.stringify(params)});`;
+  })
   .join("\n")}`
     : "";
 
@@ -29,9 +34,12 @@ ${meta.map((m) => `fbq('trackSingle',${JSON.stringify(m.pixelId)},${JSON.stringi
 
   const taboolaBody = taboola.length
     ? `window._tfa=window._tfa||[];
-${taboola.map((t) => `window._tfa.push({notify:'event',name:'page_view',id:${JSON.stringify(t.id)}});`).join("\n")}
+${taboola.map((t) => `window._tfa.push({notify:'event',name:'page_view',id:${JSON.stringify(Number(t.id) || t.id)}});`).join("\n")}
 !function(t,f,a,x){if(!document.getElementById(x)){t.async=1;t.src=a;t.id=x;f.parentNode.insertBefore(t,f);}}(document.createElement('script'),document.getElementsByTagName('script')[0],${JSON.stringify(`//cdn.taboola.com/libtrc/unip/${taboola[0]?.id}/tfa.js`)},'tb_tfa_script');
-${taboola.map((t) => `window._tfa.push({notify:'event',name:${JSON.stringify(t.event || "lead")},id:${JSON.stringify(t.id)}});`).join("\n")}`
+${taboola
+  .filter((t) => t.event)
+  .map((t) => `window._tfa.push({notify:'event',name:${JSON.stringify(t.event)},id:${JSON.stringify(Number(t.id) || t.id)}});`)
+  .join("\n")}`
     : "";
 
   return (

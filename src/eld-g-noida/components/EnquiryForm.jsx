@@ -10,10 +10,9 @@ import { cx } from "@/eld-g-noida/components/ui/primitives";
  * thank-you page on success.
  *
  *  tone      "light" (white card / modal) or "dark" (forest-green panels)
- *  brochure  download the brochure PDF after a successful enquiry
  */
-export default function EnquiryForm({ source = "Enquiry Form", submitLabel = "Submit Enquiry", tone = "light", className = "", brochure = false }) {
-  const { isSubmitting, error, fieldErrors, clearFieldError, handleSubmit } = useEnquiryForm({ brochure });
+export default function EnquiryForm({ source = "Enquiry Form", submitLabel = "Submit Enquiry", tone = "light", className = "" }) {
+  const { isSubmitting, error, fieldErrors, clearFieldError, handleSubmit } = useEnquiryForm();
   const id = useId();
   const dark = tone === "dark";
 
@@ -31,11 +30,6 @@ export default function EnquiryForm({ source = "Enquiry Form", submitLabel = "Su
   return (
     <form noValidate onSubmit={handleSubmit} className={cx("flex flex-col gap-4", className)}>
       <input type="hidden" name="source" value={source} />
-      {/* Honeypot — hidden from people, filled by bots */}
-      <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
-        <label htmlFor={`${id}-website`}>Website</label>
-        <input id={`${id}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
 
       <div>
         <label htmlFor={`${id}-name`} className="sr-only">

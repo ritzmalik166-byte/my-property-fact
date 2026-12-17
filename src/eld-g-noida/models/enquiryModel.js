@@ -79,9 +79,13 @@ async function sendToRmwCrm(e, campaign) {
 }
 
 /**
- * Eldeco 4eRealty CRM — same request as the shared /api/crm-lead route (and
- * /lp/eldeco-7-peaks), except `Src` is this page's source ("google-ppc").
+ * Eldeco 4eRealty CRM — same request as the shared /api/crm-lead route.
+ * `Channel` is the page's `eldecoChannel` ("RBA" on /2–/10), else "RGA".
+ * `Src` is the page's `eldecoSrc` (config/campaigns.js): "Ritz Google" on the main page, "Ritz Branding" on /2–/10.
+ * `Remark` is the page's `eldecoRemark`: "PPC" on the main page, the source ("ht", "taboola", …) on /2–/10.
  */
+const ELDECO_REMARK = "Branding";
+
 async function sendToEldecoCrm(e, campaign) {
   const mob = normalizeIndianPhone(e.phone).replace(/\D/g, "");
   let url = "";
@@ -94,8 +98,8 @@ async function sendToEldecoCrm(e, campaign) {
   const params = new URLSearchParams({
     UID: ELDECO_CRM.uid,
     PWD: ELDECO_CRM.pwd,
-    Channel: ELDECO_CRM.channel,
-    Src: campaign.source || campaign.platform,
+    Channel: campaign.eldecoChannel || ELDECO_CRM.channel,
+    Src: campaign.eldecoSrc || ELDECO_CRM.defaultSrc,
     ISD: "91",
     Mob: mob,
     Email: e.email,
@@ -103,7 +107,7 @@ async function sendToEldecoCrm(e, campaign) {
     City: "",
     Location: "",
     Project: leadConfig.crmProject,
-    Remark: remarkOf(e),
+    Remark: campaign.eldecoRemark || ELDECO_REMARK,
     url,
     UniqueId: `${Date.now()}${Math.floor(Math.random() * 9000 + 1000)}`,
     fld1: e.tracking.utm_source ?? "",
@@ -111,13 +115,15 @@ async function sendToEldecoCrm(e, campaign) {
     fld3: e.tracking.utm_medium ?? "",
     fld4: e.tracking.utm_term ?? e.tracking.utm_keyword ?? "",
   });
+  // Payload table in the server terminal (password hidden).
+  console.table(Object.fromEntries([...params].map(([k, v]) => [k, k === "PWD" ? "******" : v])));
   const res = await fetch(`${ELDECO_CRM.endpoint}?${params.toString()}`, {
     method: "POST",
     cache: "no-store",
     headers: { Accept: "*/*" },
   });
   const reply = (await res.text().catch(() => "")).trim().slice(0, 300);
-  console.info(`[eldeco-greater-noida] Eldeco CRM ${res.status} (Src="${params.get("Src")}"):`, reply || "(empty reply)");
+  console.info(`[eldeco-greater-noida] Eldeco CRM ${res.status} (Src="${params.get("Src")}", source="${campaign.source}"):`, reply || "(empty reply)");
   if (!res.ok) throw new Error(`Eldeco CRM responded with ${res.status}`);
 }
 
