@@ -26,11 +26,7 @@ export default function TopPicksSection({ onViewDetails, onScheduleVisit }) {
           style={{ marginBottom: 30 }}
         />
 
-        <motion.article
-          className="mpf-top-pick-card"
-          whileHover={{ y: -4 }}
-          transition={{ type: 'spring', stiffness: 330, damping: 25 }}
-        >
+        <article className="mpf-top-pick-card">
           <div className="mpf-top-pick-media">
             <img src={TOP_PICK.image} alt={TOP_PICK.title} />
             <motion.div
@@ -109,7 +105,7 @@ export default function TopPicksSection({ onViewDetails, onScheduleVisit }) {
               </motion.button>
             </div>
           </div>
-        </motion.article>
+        </article>
       </div>
     </section>
   );

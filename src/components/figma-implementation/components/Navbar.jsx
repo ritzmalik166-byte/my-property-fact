@@ -1,16 +1,29 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { NAV_LINKS, asset } from '../data/mpfData';
 
+function resolveActiveLabel(pathname) {
+  if (!pathname) return 'Home';
+  if (pathname.startsWith('/mpf/about') || pathname.startsWith('/about-us')) return 'About Us';
+  if (pathname.startsWith('/projects') || pathname.startsWith('/properties')) return 'Projects';
+  if (pathname.startsWith('/blog')) return 'Blog';
+  if (pathname.startsWith('/contact')) return 'Contact';
+  return 'Home';
+}
+
 export default function Navbar({ onPostProperty, onOpenContact, onOpenProfile, savedCount = 0 }) {
+  const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeLabel, setActiveLabel] = useState(
-    () => NAV_LINKS.find((item) => item.active)?.label || 'Home'
-  );
+  const [activeLabel, setActiveLabel] = useState(() => resolveActiveLabel(pathname));
+
+  useEffect(() => {
+    setActiveLabel(resolveActiveLabel(pathname));
+  }, [pathname]);
 
   return (
     <header className="mpf-navbar-wrap">

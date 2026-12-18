@@ -59,6 +59,7 @@ export const PUBLIC_KNOWN_PREFIXES = new Set([
   "components",
   "lp",
   "l-p",
+  "mpf",
   "lavidabella",
   "subh-anandam",
   "api",
@@ -200,6 +201,7 @@ export function isDefinitelyInvalidPublicPath(pathname) {
   if (segments.length >= 3) {
     const prefix = first.toLowerCase();
     if (prefix === "landing-pages") return false;
+    if (prefix === "mpf") return false;
     if (prefix === "lp") return false;
     if (prefix === "l-p") return false;
     if (prefix === "admin" || prefix === "portal") return false;

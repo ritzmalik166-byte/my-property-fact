@@ -57,6 +57,12 @@ function HexWing({ items, side }) {
                   }}
                 >
                   <span className="mpf-hex-card">
+                    <svg className="mpf-hex-bg-svg" viewBox="0 0 106 122" aria-hidden="true">
+                      <path
+                        d="M48.5 3.6 Q53 1 57.5 3.6 L100 28.2 Q104.5 30.8 104.5 36 V86 Q104.5 91.2 100 93.8 L57.5 118.4 Q53 121 48.5 118.4 L6 93.8 Q1.5 91.2 1.5 86 V36 Q1.5 30.8 6 28.2 Z"
+                        fill="#ffffff"
+                      />
+                    </svg>
                     <img src={item.image} alt={item.name} />
                   </span>
                 </span>

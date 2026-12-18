@@ -1,0 +1,1639 @@
+/* ==========================================================================
+   My Property Fact (/mpf/about) — Figma About Us Page Styles
+   Scoped under .mpf-about-page inside .mpf-page so existing styles stay untouched.
+   ========================================================================== */
+
+.mpf-about-page {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Override Navbar bottom margin only on About Us hero so green hero starts flush at top */
+.mpf-about-page .mpf-navbar-wrap {
+  position: relative;
+  z-index: 30;
+}
+
+/* --------------------------------------------------------------------------
+   1. Hero + 4 Showcase Cards
+   -------------------------------------------------------------------------- */
+.mpf-about-hero {
+  position: relative;
+  background-color: #ffffff;
+  padding-bottom: 50px;
+}
+
+.mpf-about-hero__emerald-band {
+  position: relative;
+  background-color: #12382c;
+  min-height: 520px;
+  padding-bottom: 164px;
+  overflow: hidden;
+}
+
+.mpf-about-hero__doodle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mpf-about-hero__doodle--right {
+  top: 137px;
+  right: 22.43%;
+  width: 96px;
+  height: 80px;
+}
+
+.mpf-about-hero__doodle--left {
+  top: 201px;
+  left: 16.32%;
+  width: 80px;
+  height: 96px;
+  transform: rotate(-90deg);
+}
+
+.mpf-about-hero__doodle-piece {
+  position: absolute;
+  display: block;
+}
+
+.mpf-about-hero__doodle-piece--sparkle {
+  left: 8.75%;
+  top: 15%;
+  width: 27.5%;
+  height: 27.5%;
+}
+
+.mpf-about-hero__doodle-piece--dot1 {
+  left: 63.75%;
+  top: 26.25%;
+  width: 7.5%;
+  height: 7.5%;
+}
+
+.mpf-about-hero__doodle-piece--circle {
+  left: 76.25%;
+  top: 33.75%;
+  width: 12.5%;
+  height: 12.5%;
+}
+
+.mpf-about-hero__doodle-piece--dot2 {
+  left: 68.13%;
+  top: 60.62%;
+  width: 8.75%;
+  height: 8.75%;
+}
+
+.mpf-about-hero__curve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 80px;
+  background-color: #ffffff;
+  border-top-left-radius: 48px;
+  border-top-right-radius: 48px;
+  z-index: 2;
+}
+
+.mpf-about-hero__content {
+  position: relative;
+  z-index: 5;
+  max-width: 660px;
+  margin: 35px auto 0;
+  padding: 0 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.mpf-about-hero__breadcrumb {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.6);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mpf-about-hero__breadcrumb a {
+  color: rgba(255, 255, 255, 0.68);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.mpf-about-hero__breadcrumb a:hover {
+  color: #ffffff;
+}
+
+.mpf-about-hero__breadcrumb-current {
+  color: rgba(202, 147, 11, 0.85);
+}
+
+.mpf-about-hero__heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+  min-height: 44px;
+}
+
+.mpf-about-hero__gold-line {
+  width: 187px;
+  height: 2px;
+  flex-shrink: 0;
+}
+
+.mpf-about-hero__title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 43.2px;
+  letter-spacing: -0.9px;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.mpf-about-hero__subtitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 29.7px;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 641px;
+}
+
+/* 4 Overlapping Visual Cards */
+.mpf-about-hero__cards-wrap {
+  position: relative;
+  z-index: 6;
+  max-width: 1260px;
+  margin: -140px auto 0;
+  padding: 0 24px;
+}
+
+.mpf-about-hero__cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: center;
+}
+
+.mpf-about-hero__card {
+  position: relative;
+  background-color: #ffffff;
+  border: 4px solid #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -14px rgba(18, 60, 47, 0.22);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s ease;
+}
+
+.mpf-about-hero__card--tall {
+  height: 240px;
+}
+
+.mpf-about-hero__card--compact {
+  height: 196px;
+}
+
+.mpf-about-hero__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px -12px rgba(18, 60, 47, 0.3);
+}
+
+.mpf-about-hero__card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mpf-about-hero__card:hover img {
+  transform: scale(1.045);
+}
+
+.mpf-about-hero__card-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(14, 36, 30, 0.75) 0%,
+    rgba(14, 36, 30, 0) 52%
+  );
+  pointer-events: none;
+}
+
+.mpf-about-hero__card-label {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  z-index: 2;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Shared Section Container
+   -------------------------------------------------------------------------- */
+.mpf-about-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Real Estate Without the Guesswork
+   -------------------------------------------------------------------------- */
+.mpf-about-guesswork {
+  background-color: #ffffff;
+  padding: 50px 0;
+}
+
+.mpf-about-guesswork__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.mpf-about-guesswork__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.mpf-about-guesswork__text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mpf-about-guesswork__title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 43.92px;
+  letter-spacing: -0.9px;
+  color: #000000;
+}
+
+.mpf-about-guesswork__paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mpf-about-guesswork__paragraphs p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 30.6px;
+  color: #000000;
+}
+
+.mpf-about-guesswork__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 100px;
+  background-color: #12382c;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.24s ease, transform 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.mpf-about-guesswork__cta:hover {
+  background-color: #0d2b21;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -10px rgba(18, 56, 44, 0.45);
+}
+
+.mpf-about-guesswork__cta-arrow {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.24s ease;
+}
+
+.mpf-about-guesswork__cta:hover .mpf-about-guesswork__cta-arrow {
+  transform: translate(1px, -1px);
+}
+
+.mpf-about-guesswork__visual {
+  position: relative;
+  width: 100%;
+  max-width: 541px;
+  justify-self: end;
+  padding-top: 28px;
+  padding-right: 30px;
+}
+
+.mpf-about-guesswork__gold-frame {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(100% - 30px);
+  height: calc(100% - 28px);
+  border: 1px solid rgba(202, 147, 11, 0.5);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.mpf-about-guesswork__photo-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 350px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px -16px rgba(18, 60, 47, 0.22);
+}
+
+.mpf-about-guesswork__photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   3. Why Trust My Property Fact? + 4 KPI Cards
+   -------------------------------------------------------------------------- */
+.mpf-about-trust {
+  background-color: #f6f3ec;
+  padding: 50px 0;
+}
+
+.mpf-about-trust__top {
+  display: grid;
+  grid-template-columns: 511px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.mpf-about-trust__media {
+  position: relative;
+  padding-bottom: 28px;
+}
+
+.mpf-about-trust__portrait-box {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #e2e8f0;
+  box-shadow: 0 20px 44px -16px rgba(18, 60, 47, 0.22);
+}
+
+.mpf-about-trust__portrait-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mpf-about-trust__quote-badge {
+  position: relative;
+  z-index: 3;
+  width: 374px;
+  max-width: calc(100% - 32px);
+  margin: -48px auto 0;
+  background-color: #ffffff;
+  border: 1px solid #e7e2da;
+  border-radius: 16px;
+  padding: 16px 25px 17px;
+  box-shadow: 0 14px 32px -8px rgba(15, 23, 42, 0.14);
+  text-align: center;
+}
+
+.mpf-about-trust__quote-badge-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22.5px;
+  color: #12382c;
+}
+
+.mpf-about-trust__quote-badge-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: #ca930b;
+}
+
+.mpf-about-trust__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.mpf-about-trust__heading {
+  margin: 0 0 10px;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 43.92px;
+  letter-spacing: -0.9px;
+  color: #000000;
+}
+
+.mpf-about-trust__intro {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 30.6px;
+  color: #000000;
+}
+
+.mpf-about-trust__blockquote {
+  margin: 0;
+  border-left: 4px solid #ca930b;
+  padding: 4px 0 4px 24px;
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 29.7px;
+  color: rgba(18, 56, 44, 0.9);
+}
+
+/* 4 KPI Cards Row */
+.mpf-about-kpi-grid {
+  margin-top: 50px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 249px));
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.mpf-about-kpi-card {
+  border-radius: 16px;
+  padding: 25px;
+  border: 1px solid #ca930b;
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.mpf-about-kpi-card:hover,
+.mpf-about-kpi-card:focus-visible {
+  transform: translateY(-6px);
+  background-color: #12382c;
+  border-color: #12382c;
+  box-shadow: 0 14px 20px rgba(18, 56, 44, 0.25);
+}
+
+.mpf-about-kpi-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.mpf-about-kpi-card__icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: rgba(18, 56, 44, 0.15);
+  border: 1px solid rgba(18, 56, 44, 0.25);
+  color: #12382c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.mpf-about-kpi-card:hover .mpf-about-kpi-card__icon-box,
+.mpf-about-kpi-card:focus-visible .mpf-about-kpi-card__icon-box {
+  background-color: rgba(202, 147, 11, 0.15);
+  border-color: rgba(202, 147, 11, 0.25);
+  color: #ca930b;
+}
+
+.mpf-about-kpi-card__badge {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16.5px;
+  letter-spacing: 0.55px;
+  text-transform: uppercase;
+  color: #12382c;
+  transition: color 0.3s ease;
+}
+
+.mpf-about-kpi-card:hover .mpf-about-kpi-card__badge,
+.mpf-about-kpi-card:focus-visible .mpf-about-kpi-card__badge {
+  color: #ca930b;
+}
+
+.mpf-about-kpi-card__value {
+  padding-top: 16px;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 36px;
+  color: #ca930b;
+}
+
+.mpf-about-kpi-card__title {
+  padding-top: 6px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 27px;
+  color: #000000;
+  transition: color 0.3s ease;
+}
+
+.mpf-about-kpi-card:hover .mpf-about-kpi-card__title,
+.mpf-about-kpi-card:focus-visible .mpf-about-kpi-card__title {
+  color: #ffffff;
+}
+
+.mpf-about-kpi-card__subtitle {
+  padding-bottom: 12px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 19.5px;
+  color: rgba(0, 0, 0, 0.8);
+  transition: color 0.3s ease;
+}
+
+.mpf-about-kpi-card:hover .mpf-about-kpi-card__subtitle,
+.mpf-about-kpi-card:focus-visible .mpf-about-kpi-card__subtitle {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.mpf-about-kpi-card__divider {
+  width: 40px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: rgba(202, 147, 11, 0.6);
+}
+
+/* --------------------------------------------------------------------------
+   4. Turn Your Property Into An Opportunity (YouTube Player + Playlist)
+   -------------------------------------------------------------------------- */
+.mpf-about-opportunity {
+  background-color: #ffffff;
+  padding: 50px 0;
+}
+
+.mpf-about-opportunity__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.mpf-about-opportunity__title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 42px;
+  letter-spacing: -0.8px;
+  color: #000000;
+}
+
+.mpf-about-opportunity__channel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 17px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 19.5px;
+  color: #000000;
+  text-decoration: none;
+  transition: transform 0.22s ease, border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.mpf-about-opportunity__channel-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(202, 147, 11, 0.6);
+  box-shadow: 0 10px 18px -10px rgba(18, 56, 44, 0.2);
+}
+
+.mpf-about-opportunity__yt-badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background-color: #ff0000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mpf-about-opportunity__layout {
+  margin-top: 50px;
+  display: grid;
+  grid-template-columns: minmax(0, 727px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.mpf-about-yt-player {
+  position: relative;
+  height: 430px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #0f172a;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+.mpf-about-yt-player__poster {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.mpf-about-yt-player__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.mpf-about-yt-player__poster:hover .mpf-about-yt-player__img {
+  transform: scale(1.02);
+}
+
+.mpf-about-yt-player__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(0, 0, 0, 0.08) 45%,
+    rgba(0, 0, 0, 0.52) 100%
+  );
+  pointer-events: none;
+}
+
+.mpf-about-yt-player__top-bar {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mpf-about-yt-player__title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mpf-about-yt-player__avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: #ffffff;
+}
+
+.mpf-about-yt-player__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mpf-about-yt-player__video-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 21px;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mpf-about-yt-player__hd {
+  padding: 5px 12px;
+  border-radius: 5px;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  flex-shrink: 0;
+}
+
+.mpf-about-yt-player__play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  width: 64px;
+  height: 44px;
+  border-radius: 12px;
+  background-color: rgba(220, 38, 38, 0.95);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2),
+    0 8px 10px -6px rgba(0, 0, 0, 0.14);
+  transition: transform 0.24s ease, background-color 0.24s ease;
+}
+
+.mpf-about-yt-player__poster:hover .mpf-about-yt-player__play-btn {
+  transform: translate(-50%, -50%) scale(1.07);
+  background-color: #dc2626;
+}
+
+.mpf-about-yt-player__bottom-bar {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 18px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mpf-about-yt-player__controls-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mpf-about-yt-player__watch-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  background-color: rgba(0, 0, 0, 0.35);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+/* Playlist Sidebar */
+.mpf-about-yt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mpf-about-yt-item {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background-color: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease,
+    transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.mpf-about-yt-item:hover {
+  background-color: #faf8f5;
+  transform: translateX(3px);
+}
+
+.mpf-about-yt-item--active {
+  background-color: #faf8f5;
+  border-color: rgba(18, 60, 47, 0.3);
+  box-shadow: 0 4px 14px -8px rgba(18, 60, 47, 0.2);
+}
+
+.mpf-about-yt-item__thumb {
+  position: relative;
+  width: 148px;
+  height: 84px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #e2e8f0;
+  flex-shrink: 0;
+}
+
+.mpf-about-yt-item__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mpf-about-yt-item__duration {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 15px;
+}
+
+.mpf-about-yt-item__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mpf-about-yt-item__title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17.88px;
+  color: #0f172a;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mpf-about-yt-item__channel {
+  padding-top: 4px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16.5px;
+  color: #64748b;
+}
+
+.mpf-about-yt-item__meta {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16.5px;
+  color: #64748b;
+}
+
+/* --------------------------------------------------------------------------
+   5. Why My Property Fact? (5-Card Honeycomb/Pillar Grid)
+   -------------------------------------------------------------------------- */
+.mpf-about-why-mpf {
+  position: relative;
+  background-color: #f6f3ec;
+  padding: 50px 0;
+  overflow: hidden;
+}
+
+.mpf-about-why-mpf__header {
+  position: relative;
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.mpf-about-why-mpf__doodle {
+  position: absolute;
+  pointer-events: none;
+}
+
+.mpf-about-why-mpf__doodle--star {
+  top: -10px;
+  right: -76px;
+  width: 48px;
+  height: 48px;
+}
+
+.mpf-about-why-mpf__doodle--plus {
+  bottom: -14px;
+  left: -96px;
+  width: 40px;
+  height: 40px;
+}
+
+.mpf-about-why-mpf__title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 43.92px;
+  letter-spacing: -0.9px;
+  color: #000000;
+}
+
+.mpf-about-why-mpf__subtitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 29.7px;
+  color: #000000;
+}
+
+.mpf-about-why-mpf__rows {
+  margin-top: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  align-items: center;
+}
+
+.mpf-about-why-mpf__row-top {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 402px));
+  justify-content: space-between;
+  gap: 27px;
+  width: 100%;
+}
+
+.mpf-about-why-mpf__row-bottom {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 402px));
+  justify-content: center;
+  gap: 30px;
+  width: 100%;
+}
+
+.mpf-about-pillar-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(202, 147, 11, 0.5);
+  border-radius: 8px;
+  padding: 24px;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  transition: transform 0.28s ease, box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+.mpf-about-pillar-card:hover {
+  transform: translateY(-5px);
+  border-color: #ca930b;
+  box-shadow: 0 20px 36px -16px rgba(18, 56, 44, 0.16);
+}
+
+.mpf-about-pillar-card__blob {
+  width: 80px;
+  height: 80px;
+  background-color: rgba(202, 147, 11, 0.9);
+  border-top-left-radius: 56.8px;
+  border-top-right-radius: 23.2px;
+  border-bottom-right-radius: 58.4px;
+  border-bottom-left-radius: 21.6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  transition: transform 0.3s ease;
+}
+
+.mpf-about-pillar-card:hover .mpf-about-pillar-card__blob {
+  transform: scale(1.06) rotate(-3deg);
+}
+
+.mpf-about-pillar-card__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 30px;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.mpf-about-pillar-card__desc {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: -0.35px;
+  color: #000000;
+}
+
+/* --------------------------------------------------------------------------
+   6. Our Journey Through the Years (Interactive Timeline)
+   -------------------------------------------------------------------------- */
+.mpf-about-journey {
+  background-color: #ffffff;
+  padding: 50px 0;
+}
+
+.mpf-about-journey__header {
+  max-width: 651px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mpf-about-journey__title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 43.2px;
+  letter-spacing: -0.9px;
+  color: #000000;
+}
+
+.mpf-about-journey__subtitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28.8px;
+  color: #000000;
+}
+
+.mpf-about-journey__stage {
+  margin-top: 50px;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 502px) minmax(0, 405px);
+  justify-content: space-between;
+  align-items: center;
+  gap: 36px;
+}
+
+.mpf-about-journey__dial-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mpf-about-journey__dial {
+  position: relative;
+  width: 184px;
+  height: 184px;
+  border-radius: 9999px;
+  background-color: #12382c;
+  border: 1px solid rgba(18, 60, 47, 0.15);
+  box-shadow: 0 16px 40px -14px rgba(18, 60, 47, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.mpf-about-journey__dial-ring {
+  position: absolute;
+  inset: 8px;
+  border-radius: 9999px;
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  pointer-events: none;
+}
+
+.mpf-about-journey__dial-count {
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 32px;
+  color: rgba(202, 147, 11, 0.72);
+}
+
+.mpf-about-journey__dial-year {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 1.92px;
+  text-transform: uppercase;
+  color: #ca930b;
+}
+
+.mpf-about-journey__steps {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.mpf-about-journey__steps-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mpf-about-journey__step-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  border: 1px solid #ca930b;
+  background-color: #12382c;
+  color: #ca930b;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.mpf-about-journey__step-btn:hover {
+  transform: scale(1.08);
+}
+
+.mpf-about-journey__step-btn--active {
+  background-color: #ca930b;
+  color: #12382c;
+  transform: scale(1.1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+.mpf-about-journey__step-btn--upcoming {
+  background-color: #ffffff;
+  color: #12382c;
+}
+
+.mpf-about-journey__photo-col {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 8px;
+}
+
+.mpf-about-journey__photo-card {
+  position: relative;
+  width: 100%;
+  max-width: 502px;
+  height: 340px;
+  border-radius: 16px;
+  background-color: #faf8f5;
+  border: 1px solid #e7e2da;
+  overflow: hidden;
+  box-shadow: 0 24px 48px -16px rgba(18, 60, 47, 0.2);
+  transform: rotate(-3.18deg);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mpf-about-journey__photo-card:hover {
+  transform: rotate(-1deg) scale(1.015);
+}
+
+.mpf-about-journey__photo-motion {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mpf-about-journey__photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mpf-about-journey__details-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mpf-about-journey__reveal-clip {
+  overflow: hidden;
+}
+
+.mpf-about-journey__year-big {
+  font-family: var(--mpf-font-alumni), var(--mpf-font-poppins), sans-serif;
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 0.92;
+  color: #bacdc7;
+  margin-bottom: 12px;
+}
+
+.mpf-about-journey__milestone-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 35px;
+  color: #000000;
+}
+
+.mpf-about-journey__milestone-desc {
+  margin: 14px 0 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 30.24px;
+  color: #000000;
+}
+
+.mpf-about-journey__nav {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+
+.mpf-about-journey__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 2px;
+  background: transparent;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 19.5px;
+  letter-spacing: 1.56px;
+  text-transform: uppercase;
+  color: #12382c;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.mpf-about-journey__nav-btn:hover {
+  color: #ca930b;
+}
+
+.mpf-about-journey__nav-btn--prev:hover {
+  transform: translateX(-3px);
+}
+
+.mpf-about-journey__nav-btn--next:hover {
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   7. Our Commitment Banner
+   -------------------------------------------------------------------------- */
+.mpf-about-commitment {
+  background-color: #f6f3ec;
+  padding: 50px 0;
+}
+
+.mpf-about-commitment__inner {
+  max-width: 1124px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.mpf-about-commitment__card {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 32px;
+  padding: 40px;
+  border-radius: 22px;
+  background-image: linear-gradient(
+    153.58deg,
+    rgb(27, 81, 63) 0%,
+    rgb(18, 56, 44) 50%,
+    rgb(11, 40, 31) 100%
+  );
+  align-items: stretch;
+}
+
+.mpf-about-commitment__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.mpf-about-commitment__heading {
+  margin: 12px 0 0;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 41.4px;
+  letter-spacing: -0.9px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.mpf-about-commitment__copy {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mpf-about-commitment__copy p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 29.688px;
+  color: #ffffff;
+}
+
+.mpf-about-commitment__domain {
+  color: #ca930b;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mpf-about-commitment__domain:hover {
+  text-decoration: underline;
+}
+
+.mpf-about-commitment__bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.mpf-about-commitment__website-label {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 1.68px;
+  text-transform: uppercase;
+  color: #ca930b;
+}
+
+.mpf-about-commitment__website-url {
+  margin-top: 1px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22.5px;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  display: inline-block;
+}
+
+.mpf-about-commitment__website-url:hover {
+  color: #ffffff;
+}
+
+.mpf-about-commitment__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: 9999px;
+  background-color: #ca930b;
+  color: #12382c;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22.5px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.14),
+    0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.22s ease, background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.mpf-about-commitment__btn:hover {
+  background-color: #dba314;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 24px -6px rgba(0, 0, 0, 0.25);
+}
+
+.mpf-about-commitment__right {
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.45);
+  min-height: 440px;
+}
+
+.mpf-about-commitment__right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Rules (Laptop / Tablet / Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1180px) {
+  .mpf-about-trust__top {
+    grid-template-columns: 440px minmax(0, 1fr);
+  }
+
+  .mpf-about-opportunity__layout {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  .mpf-about-journey__stage {
+    grid-template-columns: 220px minmax(0, 1fr) minmax(0, 340px);
+    gap: 24px;
+  }
+
+  .mpf-about-why-mpf__doodle--star,
+  .mpf-about-why-mpf__doodle--plus {
+    display: none;
+  }
+}
+
+@media (max-width: 960px) {
+  .mpf-about-hero__emerald-band {
+    min-height: 440px;
+    padding-bottom: 140px;
+  }
+
+  .mpf-about-hero__cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mpf-about-hero__card--tall,
+  .mpf-about-hero__card--compact {
+    height: 200px;
+  }
+
+  .mpf-about-hero__gold-line {
+    width: 96px;
+  }
+
+  .mpf-about-guesswork__grid,
+  .mpf-about-trust__top,
+  .mpf-about-opportunity__layout,
+  .mpf-about-journey__stage,
+  .mpf-about-commitment__card {
+    grid-template-columns: 1fr;
+  }
+
+  .mpf-about-guesswork__visual {
+    justify-self: center;
+    max-width: 560px;
+  }
+
+  .mpf-about-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mpf-about-why-mpf__row-top,
+  .mpf-about-why-mpf__row-bottom {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mpf-about-yt-player {
+    height: 360px;
+  }
+
+  .mpf-about-commitment__right {
+    min-height: 320px;
+    max-height: 380px;
+  }
+}
+
+@media (max-width: 640px) {
+  .mpf-about-hero__emerald-band {
+    min-height: 390px;
+    padding-bottom: 112px;
+  }
+
+  .mpf-about-hero__doodle {
+    display: none;
+  }
+
+  .mpf-about-hero__gold-line {
+    width: 44px;
+  }
+
+  .mpf-about-hero__heading-row {
+    gap: 14px;
+  }
+
+  .mpf-about-hero__title,
+  .mpf-about-guesswork__title,
+  .mpf-about-trust__heading,
+  .mpf-about-opportunity__title,
+  .mpf-about-why-mpf__title,
+  .mpf-about-journey__title,
+  .mpf-about-commitment__heading {
+    font-size: 26px;
+    line-height: 1.25;
+  }
+
+  .mpf-about-hero__subtitle,
+  .mpf-about-guesswork__paragraphs p,
+  .mpf-about-trust__intro,
+  .mpf-about-trust__blockquote,
+  .mpf-about-why-mpf__subtitle,
+  .mpf-about-journey__subtitle,
+  .mpf-about-journey__milestone-desc,
+  .mpf-about-commitment__copy p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .mpf-about-hero__cards-wrap {
+    margin-top: -92px;
+  }
+
+  .mpf-about-hero__cards-grid {
+    gap: 12px;
+  }
+
+  .mpf-about-hero__card--tall,
+  .mpf-about-hero__card--compact {
+    height: 156px;
+  }
+
+  .mpf-about-guesswork__photo-wrap,
+  .mpf-about-trust__portrait-box {
+    height: 260px;
+  }
+
+  .mpf-about-guesswork__visual {
+    padding-top: 16px;
+    padding-right: 16px;
+  }
+
+  .mpf-about-guesswork__gold-frame {
+    width: calc(100% - 16px);
+    height: calc(100% - 16px);
+  }
+
+  .mpf-about-kpi-grid,
+  .mpf-about-why-mpf__row-top,
+  .mpf-about-why-mpf__row-bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .mpf-about-yt-player {
+    height: 240px;
+  }
+
+  .mpf-about-yt-player__video-title {
+    font-size: 14px;
+  }
+
+  .mpf-about-yt-player__watch-pill {
+    font-size: 13px;
+  }
+
+  .mpf-about-yt-item__thumb {
+    width: 118px;
+    height: 68px;
+  }
+
+  .mpf-about-journey__photo-card {
+    height: 240px;
+    transform: rotate(-1.5deg);
+  }
+
+  .mpf-about-journey__milestone-title {
+    font-size: 22px;
+    line-height: 29px;
+  }
+
+  .mpf-about-commitment__card {
+    padding: 24px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mpf-about-page * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

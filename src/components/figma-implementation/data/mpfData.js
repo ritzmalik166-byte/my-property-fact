@@ -8,7 +8,7 @@ export const asset = (filename) => `${ASSET_BASE}/${filename}`;
  */
 export const NAV_LINKS = [
   { label: 'Home', href: '/', active: true },
-  { label: 'About Us', href: '/about-us' },
+  { label: 'About Us', href: '/mpf/about' },
   { label: 'Projects', href: '/projects' },
   { label: 'Cities', href: '#cities' },
   { label: 'Blog', href: '/blog' },
@@ -251,7 +251,7 @@ export const PLATFORM_TOOLS = [
     description:
       'Compare verified RERA specs, price per sq. ft., possession timelines, and builder delivery history cleanly side-by-side before shortlisting.',
     variant: 'mint',
-    pinPosition: { top: '29%', left: '75%' },
+    pinPosition: { top: '29%', right: '14px' },
   },
 ];
 
@@ -605,7 +605,7 @@ export const DIRECTORY_ROWS = [
 ];
 
 export const FOOTER_COMPANY_LINKS = [
-  { label: 'About MPF', href: '/about-us' },
+  { label: 'About MPF', href: '/mpf/about' },
   { label: 'Commercial', href: '/projects/commercial' },
   { label: 'New Launches', href: '/projects/new-launches' },
   { label: 'Residential', href: '/projects/residential' },
