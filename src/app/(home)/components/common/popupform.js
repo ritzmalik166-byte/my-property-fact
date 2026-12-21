@@ -178,16 +178,16 @@ export default function CommonPopUpform({
         },
         isProjectLead
           ? {
-              property: {
-                property_name: data?.projectName ?? null,
-                project: data?.projectName ?? null,
-                builder: data?.builderName ?? null,
-                city: data?.cityName ?? null,
-                locality: data?.location ?? null,
-                source_listing_page: listingPath,
-              },
-              userLocation: formData.userLocation?.trim() || null,
-            }
+            property: {
+              property_name: data?.projectName ?? null,
+              project: data?.projectName ?? null,
+              builder: data?.builderName ?? null,
+              city: data?.cityName ?? null,
+              locality: data?.location ?? null,
+              source_listing_page: listingPath,
+            },
+            userLocation: formData.userLocation?.trim() || null,
+          }
           : { userLocation: formData.userLocation?.trim() || null },
       );
       const response = await axios.post(
@@ -195,6 +195,11 @@ export default function CommonPopUpform({
         submitData
       );
       if (response.data.isSuccess === 1) {
+        if (typeof window !== "undefined" && typeof window.gtag === "function") {
+          window.gtag("event", "generate_lead", {
+            page_location: window.location.href,
+          });
+        }
         closeModal();
         setValidated(false);
         setFormData(intitalData);

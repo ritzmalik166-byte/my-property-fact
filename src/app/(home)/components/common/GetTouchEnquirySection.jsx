@@ -139,13 +139,13 @@ export default function GetTouchEnquirySection({
         },
         projectDetail
           ? {
-              property: {
-                property_name: projectDetail.projectName ?? null,
-                project: projectDetail.projectName ?? null,
-                builder: projectDetail.builderName ?? null,
-                city: projectDetail.cityName ?? null,
-              },
-            }
+            property: {
+              property_name: projectDetail.projectName ?? null,
+              project: projectDetail.projectName ?? null,
+              builder: projectDetail.builderName ?? null,
+              city: projectDetail.cityName ?? null,
+            },
+          }
           : undefined,
       );
 
@@ -155,6 +155,11 @@ export default function GetTouchEnquirySection({
       );
 
       if (response.data.isSuccess === 1) {
+        if (typeof window !== "undefined" && typeof window.gtag === "function") {
+          window.gtag("event", "generate_lead", {
+            page_location: window.location.href,
+          });
+        }
         setFormData({
           name: "",
           email: "",
