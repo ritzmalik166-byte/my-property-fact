@@ -280,6 +280,11 @@ export default function ProjectExpertAdviceModal({
         await saveExpertAdviceLead();
         leadSavedRef.current = true;
         setLeadSaved(true);
+        if (typeof window !== "undefined" && typeof window.gtag === "function") {
+          window.gtag("event", "generate_lead", {
+            page_location: window.location.href,
+          });
+        }
       }
 
       if (!whatsappOpenedRef.current) {

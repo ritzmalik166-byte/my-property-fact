@@ -304,6 +304,11 @@ export default function Property({
       );
       // Check if response is successful
       if (response.data.isSuccess === 1) {
+        if (typeof window !== "undefined" && typeof window.gtag === "function") {
+          window.gtag("event", "generate_lead", {
+            page_location: window.location.href,
+          });
+        }
         setFormData({
           name: "",
           email: "",
@@ -336,22 +341,22 @@ export default function Property({
     }
   };
 
-// Add nearby image icon to the nearby benefits
-const addNearbyImageIcon = (benefit) => {
-  const name = typeof benefit === "string" ? benefit.trim() : "";
-  if (!name || !allNearbyBenefits?.length) return null;
-  const lower = name.toLowerCase();
-  const nearbyBenefit = allNearbyBenefits.find(
-    (b) =>
-      b.benefitName &&
-      (b.benefitName.toLowerCase() === lower ||
-        b.benefitName.toLowerCase().includes(lower) ||
-        lower.includes(b.benefitName.toLowerCase()))
-  );
-  return nearbyBenefit?.benefitIcon
-    ? `${process.env.NEXT_PUBLIC_IMAGE_URL}nearby-benefit/${nearbyBenefit.benefitIcon}`
-    : null;
-};
+  // Add nearby image icon to the nearby benefits
+  const addNearbyImageIcon = (benefit) => {
+    const name = typeof benefit === "string" ? benefit.trim() : "";
+    if (!name || !allNearbyBenefits?.length) return null;
+    const lower = name.toLowerCase();
+    const nearbyBenefit = allNearbyBenefits.find(
+      (b) =>
+        b.benefitName &&
+        (b.benefitName.toLowerCase() === lower ||
+          b.benefitName.toLowerCase().includes(lower) ||
+          lower.includes(b.benefitName.toLowerCase()))
+    );
+    return nearbyBenefit?.benefitIcon
+      ? `${process.env.NEXT_PUBLIC_IMAGE_URL}nearby-benefit/${nearbyBenefit.benefitIcon}`
+      : null;
+  };
   // Back to home: show text while scrolling, icon only when scroll stopped
   useEffect(() => {
     let scrollEndTimer = null;
@@ -573,10 +578,10 @@ const addNearbyImageIcon = (benefit) => {
   const slugURL = projectDetail.slugURL || "";
   const builderSlug = String(
     projectDetail.builder?.slugURL ||
-      projectDetail.builder?.slugUrl ||
-      projectDetail.builder?.slug ||
-      projectDetail.builder?.builderSlug ||
-      "",
+    projectDetail.builder?.slugUrl ||
+    projectDetail.builder?.slug ||
+    projectDetail.builder?.builderSlug ||
+    "",
   ).trim();
   const builderPageHref = builderSlug ? `/builder/${builderSlug}` : null;
   const projectImageSrc = (filename) =>
@@ -620,9 +625,8 @@ const addNearbyImageIcon = (benefit) => {
       </Link>
       {/* Header for property detail page */}
       <header
-        className={`project-detail-header px-4 ${
-          isScrolled ? "fixed-header" : ""
-        }`}
+        className={`project-detail-header px-4 ${isScrolled ? "fixed-header" : ""
+          }`}
       >
         <div className="main-header">
           <div className="d-flex justify-content-between align-items-center">
@@ -872,7 +876,7 @@ const addNearbyImageIcon = (benefit) => {
                     height={700}
                     fetchPriority={index === 0 ? "high" : "low"}
                     className="slick-banner-img"
-                   style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}/>
+                    style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
                 </div>
               </SwiperSlide>
             ))}
@@ -1210,7 +1214,7 @@ const addNearbyImageIcon = (benefit) => {
                         width={600}
                         height={400}
                         className="img-fluid rounded-5 object-fit-cover px-2 "
-                       style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}/>
+                        style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
                     </div>
                   ))}
                 </Slider>
@@ -1302,7 +1306,7 @@ const addNearbyImageIcon = (benefit) => {
                   width={640}
                   height={350}
                   className="object-fit-cover"
-                 style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}/>
+                  style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
 
                 {/* Overlay text */}
                 <div className="position-absolute bottom-0 start-0 w-100 p-2 bg-dark bg-opacity-50 text-white text-center">
@@ -1322,7 +1326,7 @@ const addNearbyImageIcon = (benefit) => {
         </div>
       </div>
 
-      
+
 
       {/* About the project */}
       <div
@@ -1365,7 +1369,7 @@ const addNearbyImageIcon = (benefit) => {
                   ? { target: "_blank", rel: "noopener noreferrer" }
                   : {})}
               >
-               Check More Projects
+                Check More Projects
               </Link>
             </div>
           </div>
@@ -1513,9 +1517,8 @@ const addNearbyImageIcon = (benefit) => {
 
               {/* Answer */}
               <div
-                className={`faq-answer px-3 pb-3 ${
-                  isAnswerVisible[item.id] ? "show" : ""
-                }`}
+                className={`faq-answer px-3 pb-3 ${isAnswerVisible[item.id] ? "show" : ""
+                  }`}
               >
                 <p className="m-0">
                   <strong className="text-success">Ans:</strong> {item.answer}

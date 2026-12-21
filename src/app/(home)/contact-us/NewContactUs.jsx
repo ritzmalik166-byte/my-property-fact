@@ -176,6 +176,11 @@ export default function NewContactUs() {
       );
 
       if (response.data.isSuccess === 1) {
+        if (typeof window !== "undefined" && typeof window.gtag === "function") {
+          window.gtag("event", "generate_lead", {
+            page_location: window.location.href,
+          });
+        }
         toast.success("Enquiry sent successfully");
         // Reset form
         setFormData({

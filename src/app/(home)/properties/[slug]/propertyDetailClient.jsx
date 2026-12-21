@@ -48,9 +48,9 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 function resolveListerType(property) {
   const raw = String(
     property?.listerType ||
-      property?.userType ||
-      property?.postedBy ||
-      "",
+    property?.userType ||
+    property?.postedBy ||
+    "",
   ).toUpperCase();
   if (/BROKER|DEALER|AGENT/.test(raw)) return "BROKER";
   if (/OWNER/.test(raw)) return "OWNER";
@@ -161,17 +161,17 @@ export default function PropertyDetailClient({
   // Extract ID from slug (slug format: title-id or just id)
   const propertyId = slug
     ? (() => {
-        const slugStr = slug.toString();
-        // Try to extract ID from end of slug (after last hyphen)
-        const parts = slugStr.split("-");
-        const lastPart = parts[parts.length - 1];
-        // Check if last part is a number
-        if (!isNaN(lastPart) && lastPart !== "") {
-          return parseInt(lastPart);
-        }
-        // If not, try parsing the whole slug as ID
-        return !isNaN(slugStr) ? parseInt(slugStr) : null;
-      })()
+      const slugStr = slug.toString();
+      // Try to extract ID from end of slug (after last hyphen)
+      const parts = slugStr.split("-");
+      const lastPart = parts[parts.length - 1];
+      // Check if last part is a number
+      if (!isNaN(lastPart) && lastPart !== "") {
+        return parseInt(lastPart);
+      }
+      // If not, try parsing the whole slug as ID
+      return !isNaN(slugStr) ? parseInt(slugStr) : null;
+    })()
     : null;
 
   useEffect(() => {
@@ -299,6 +299,11 @@ export default function PropertyDetailClient({
       );
 
       if (response.data.success) {
+        if (typeof window !== "undefined" && typeof window.gtag === "function") {
+          window.gtag("event", "generate_lead", {
+            page_location: window.location.href,
+          });
+        }
         setSubmitSuccess(true);
         setContactForm({ name: "", email: "", phone: "", message: "" });
         setTimeout(() => {
@@ -308,14 +313,14 @@ export default function PropertyDetailClient({
       } else {
         setSubmitError(
           response.data.message ||
-            "Failed to submit inquiry. Please try again.",
+          "Failed to submit inquiry. Please try again.",
         );
       }
     } catch (err) {
       console.error("Error submitting contact form:", err);
       setSubmitError(
         err.response?.data?.message ||
-          "Failed to submit inquiry. Please try again.",
+        "Failed to submit inquiry. Please try again.",
       );
     } finally {
       setSubmitting(false);
@@ -574,9 +579,9 @@ export default function PropertyDetailClient({
   const relatedSlugOf = (related) =>
     related?.title
       ? `${related.title
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/(^-|-$)/g, "")}-${related.id}`
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "")}-${related.id}`
       : String(related?.id ?? "");
 
   const relatedTitleOf = (related) =>
@@ -790,9 +795,8 @@ export default function PropertyDetailClient({
             </span>
           ) : null}
           <h1
-            className={`pdp99-title pdp99-title--inline${
-              fullAddress || projectNameLabel ? " has-address" : ""
-            }`}
+            className={`pdp99-title pdp99-title--inline${fullAddress || projectNameLabel ? " has-address" : ""
+              }`}
           >
             {property.title || "Property for sale"}
           </h1>
@@ -1008,24 +1012,24 @@ export default function PropertyDetailClient({
         ref={tabsSlotRef}
         className={`pdp99-tabsbar-slot${tabsPinned ? " is-pinned" : ""}`}
       >
-      <nav
-        ref={tabsBarRef}
-        className={`pdp99-tabsbar${tabsPinned ? " is-stuck" : ""}`}
-        aria-label="Property sections"
-      >
-        <div className="pdp99-wrap pdp99-tabsbar__inner">
-          {navTabs.map((item) => (
-            <button
-              key={item.tab}
-              type="button"
-              className={`pdp99-tab${activeTab === item.tab ? " is-active" : ""}`}
-              onClick={() => handleTabClick(item.tab, item.id)}
-            >
-              {item.tab}
-            </button>
-          ))}
-        </div>
-      </nav>
+        <nav
+          ref={tabsBarRef}
+          className={`pdp99-tabsbar${tabsPinned ? " is-stuck" : ""}`}
+          aria-label="Property sections"
+        >
+          <div className="pdp99-wrap pdp99-tabsbar__inner">
+            {navTabs.map((item) => (
+              <button
+                key={item.tab}
+                type="button"
+                className={`pdp99-tab${activeTab === item.tab ? " is-active" : ""}`}
+                onClick={() => handleTabClick(item.tab, item.id)}
+              >
+                {item.tab}
+              </button>
+            ))}
+          </div>
+        </nav>
       </div>
 
       <div className="pdp99-wrap pdp99-body-block">
@@ -1127,29 +1131,29 @@ export default function PropertyDetailClient({
                 <div className="pdp99-grid">
                   {propertyAmenities.length > 0
                     ? propertyAmenities.map((amenity, index) => {
-                        const imageUrl = getAmenityImageUrl(amenity.amenityImageUrl);
-                        return (
-                          <div key={amenity.id || index} className="pdp99-amenity">
-                            {imageUrl ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img src={imageUrl} alt={amenity.title || "Amenity"} title={amenity.title || "Amenity"} width={36} height={36} />
-                            ) : (
-                              <span className="pdp99-amenity-ico">
-                                <FontAwesomeIcon icon={faCheck} />
-                              </span>
-                            )}
-                            <span>{amenity.title || property.amenityNames?.[index]}</span>
-                          </div>
-                        );
-                      })
-                    : property.amenityNames.map((amenity, index) => (
-                        <div key={index} className="pdp99-amenity">
-                          <span className="pdp99-amenity-ico">
-                            <FontAwesomeIcon icon={faCheck} />
-                          </span>
-                          <span>{amenity}</span>
+                      const imageUrl = getAmenityImageUrl(amenity.amenityImageUrl);
+                      return (
+                        <div key={amenity.id || index} className="pdp99-amenity">
+                          {imageUrl ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={imageUrl} alt={amenity.title || "Amenity"} title={amenity.title || "Amenity"} width={36} height={36} />
+                          ) : (
+                            <span className="pdp99-amenity-ico">
+                              <FontAwesomeIcon icon={faCheck} />
+                            </span>
+                          )}
+                          <span>{amenity.title || property.amenityNames?.[index]}</span>
                         </div>
-                      ))}
+                      );
+                    })
+                    : property.amenityNames.map((amenity, index) => (
+                      <div key={index} className="pdp99-amenity">
+                        <span className="pdp99-amenity-ico">
+                          <FontAwesomeIcon icon={faCheck} />
+                        </span>
+                        <span>{amenity}</span>
+                      </div>
+                    ))}
                 </div>
               </section>
             )}
@@ -1165,29 +1169,29 @@ export default function PropertyDetailClient({
                 <div className="pdp99-grid">
                   {propertyFeatures.length > 0
                     ? propertyFeatures.map((feature, index) => {
-                        const imageUrl = getFeatureImageUrl(feature.iconImageUrl);
-                        return (
-                          <div key={feature.id || index} className="pdp99-amenity">
-                            {imageUrl ? (
-                              // eslint-disable-next-line @next/next/no-img-element
-                              <img src={imageUrl} alt={feature.title || "Feature"} title={feature.title || "Feature"} width={36} height={36} />
-                            ) : (
-                              <span className="pdp99-amenity-ico">
-                                <FontAwesomeIcon icon={faCheck} />
-                              </span>
-                            )}
-                            <span>{feature.title || property.featureNames?.[index]}</span>
-                          </div>
-                        );
-                      })
-                    : property.featureNames.map((feature, index) => (
-                        <div key={index} className="pdp99-amenity">
-                          <span className="pdp99-amenity-ico">
-                            <FontAwesomeIcon icon={faCheck} />
-                          </span>
-                          <span>{feature}</span>
+                      const imageUrl = getFeatureImageUrl(feature.iconImageUrl);
+                      return (
+                        <div key={feature.id || index} className="pdp99-amenity">
+                          {imageUrl ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={imageUrl} alt={feature.title || "Feature"} title={feature.title || "Feature"} width={36} height={36} />
+                          ) : (
+                            <span className="pdp99-amenity-ico">
+                              <FontAwesomeIcon icon={faCheck} />
+                            </span>
+                          )}
+                          <span>{feature.title || property.featureNames?.[index]}</span>
                         </div>
-                      ))}
+                      );
+                    })
+                    : property.featureNames.map((feature, index) => (
+                      <div key={index} className="pdp99-amenity">
+                        <span className="pdp99-amenity-ico">
+                          <FontAwesomeIcon icon={faCheck} />
+                        </span>
+                        <span>{feature}</span>
+                      </div>
+                    ))}
                 </div>
               </section>
             )}

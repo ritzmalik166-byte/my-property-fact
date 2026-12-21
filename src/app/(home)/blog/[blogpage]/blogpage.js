@@ -338,6 +338,11 @@ export default function BlogDetail({
       const payload = await buildEnquirySubmitData(formData);
       const response = await submitBlogEnquiryAction(payload);
       if (response.ok) {
+        if (typeof window !== "undefined" && typeof window.gtag === "function") {
+          window.gtag("event", "generate_lead", {
+            page_location: window.location.href,
+          });
+        }
         setFormData(initialFormData); // Reset form data
         setValidated(false); // Reset validation state
         setErrors({ name: "", email: "", phone: "" });
