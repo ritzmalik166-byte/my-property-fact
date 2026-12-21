@@ -34,9 +34,20 @@ export default function VaastuSection({ videos = VAASTU_VIDEOS, onOpenVideo }) {
               type="button"
               className="mpf-vaastu-card"
               aria-label={`Play Vaastu insight: ${item.title}`}
+              title={item.title}
               onClick={() => onOpenVideo?.({ ...item, kind: 'Vaastu Insights' })}
             >
-              <img src={item.image} alt={item.title} className="mpf-vaastu-thumb" />
+              <img
+                src={item.image}
+                alt={item.alt || item.title}
+                className="mpf-vaastu-thumb"
+                onError={(e) => {
+                  if (item.reelId && !e.currentTarget.dataset.igFallback) {
+                    e.currentTarget.dataset.igFallback = '1';
+                    e.currentTarget.src = `https://www.instagram.com/reel/${item.reelId}/media/?size=l`;
+                  }
+                }}
+              />
               <span className="mpf-play-orb" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                   <path d="M6.5 4.2L16 10L6.5 15.8V4.2Z" fill="currentColor" />

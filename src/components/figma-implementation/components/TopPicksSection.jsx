@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Split from './MpfSplit';
 import { TOP_PICK, asset } from '../data/mpfData';
@@ -7,8 +8,9 @@ import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
-export default function TopPicksSection({ topPick = TOP_PICK, onViewDetails, onScheduleVisit }) {
+export default function TopPicksSection({ topPick = TOP_PICK, onScheduleVisit }) {
   const item = topPick || TOP_PICK;
+  const href = item.href || (item.slugURL ? `/${item.slugURL}` : '/projects');
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
@@ -30,7 +32,9 @@ export default function TopPicksSection({ topPick = TOP_PICK, onViewDetails, onS
 
         <article className="mpf-top-pick-card">
           <div className="mpf-top-pick-media">
-            <img src={item.image} alt={item.title} />
+            <Link href={href} className="mpf-prop-media-link" aria-label={`View ${item.title}`}>
+              <img src={item.image} alt={item.title} />
+            </Link>
             <motion.div
               className="mpf-prestige-badge"
               whileHover={{ scale: 1.04, y: -1 }}
@@ -48,7 +52,11 @@ export default function TopPicksSection({ topPick = TOP_PICK, onViewDetails, onS
                   <img src={asset('501e71a589f043e9.svg')} alt="" width={10} height={13} />
                   <span>{item.location}</span>
                 </div>
-                <h3 className="mpf-top-pick-name">{item.title}</h3>
+                <h3 className="mpf-top-pick-name">
+                  <Link href={href} className="mpf-prop-title-link">
+                    {item.title}
+                  </Link>
+                </h3>
                 <div className="mpf-top-pick-dev">{item.developer}</div>
               </div>
 
@@ -87,15 +95,13 @@ export default function TopPicksSection({ topPick = TOP_PICK, onViewDetails, onS
             <div className="mpf-divider-subtle" />
 
             <div className="mpf-top-pick-actions">
-              <motion.button
-                type="button"
+              <Link
+                href={href}
                 className="mpf-btn-primary"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.97 }}
-                onClick={() => onViewDetails(item)}
+                style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}
               >
                 View Property Details
-              </motion.button>
+              </Link>
               <motion.button
                 type="button"
                 className="mpf-btn-outline"

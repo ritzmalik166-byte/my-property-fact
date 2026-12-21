@@ -1,7 +1,20 @@
 'use client';
 
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { asset } from '../data/mpfData';
+
+function resolveBadgeTone(badge, explicitTone) {
+  if (explicitTone) return explicitTone;
+  const normalized = String(badge || '').trim().toLowerCase();
+  if (/ready|completed/.test(normalized)) return 'ready';
+  if (/under\s*construction/.test(normalized)) return 'construction';
+  if (/new\s*launch/.test(normalized)) return 'launch';
+  if (/ultra\s*luxury|luxury/.test(normalized)) return 'luxury';
+  if (/possession\s*soon/.test(normalized)) return 'soon';
+  if (/affordable/.test(normalized)) return 'affordable';
+  return 'default';
+}
 
 export default function PropertyCard({
   property,
@@ -13,6 +26,8 @@ export default function PropertyCard({
   onViewDetails,
 }) {
   const isHorizontal = variant === 'horizontal';
+  const href = property.href || (property.slugURL ? `/${property.slugURL}` : '/projects');
+  const badgeTone = resolveBadgeTone(property.badge, property.badgeTone);
 
   return (
     <motion.article
@@ -23,17 +38,25 @@ export default function PropertyCard({
       transition={{ type: 'spring', stiffness: 340, damping: 25 }}
     >
       <div className="mpf-prop-media">
-        <img src={property.image} alt={property.title} />
+        <Link
+          href={href}
+          className="mpf-prop-media-link"
+          aria-label={`View ${property.title}`}
+        >
+          <img src={property.image} alt={property.title} />
+        </Link>
 
-        <div className="mpf-prop-badge">
-          <img
-            src={asset('f803ad1000f98e4d.svg')}
-            alt=""
-            width={12}
-            height={12}
-          />
-          <span>{property.badge}</span>
-        </div>
+        {property.badge && (
+          <div className={`mpf-prop-badge mpf-prop-badge--${badgeTone}`}>
+            <img
+              src={asset('f803ad1000f98e4d.svg')}
+              alt=""
+              width={12}
+              height={12}
+            />
+            <span>{property.badge}</span>
+          </div>
+        )}
 
         <div className="mpf-prop-floating-btns">
           <motion.button
@@ -43,7 +66,11 @@ export default function PropertyCard({
             title="Compare property"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.92 }}
-            onClick={() => onToggleCompare?.(property)}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onToggleCompare?.(property);
+            }}
           >
             <img
               src={asset('2614e438e57fb42b.svg')}
@@ -60,7 +87,11 @@ export default function PropertyCard({
             title="Shortlist property"
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.92 }}
-            onClick={() => onToggleSave?.(property)}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onToggleSave?.(property);
+            }}
           >
             <img
               src={asset('183155249a8c7a88.svg')}
@@ -75,7 +106,11 @@ export default function PropertyCard({
 
       <div className="mpf-prop-body">
         <div>
-          <h3 className="mpf-prop-title">{property.title}</h3>
+          <h3 className="mpf-prop-title">
+            <Link href={href} className="mpf-prop-title-link">
+              {property.title}
+            </Link>
+          </h3>
           <div className="mpf-prop-dev">{property.developer}</div>
         </div>
 
@@ -93,7 +128,7 @@ export default function PropertyCard({
         <div className="mpf-prop-price-row">
           <div className="mpf-prop-price">
             {property.pricePrefix}
-            <span>{property.priceSuffix}</span>
+            {property.priceSuffix ? <span>{property.priceSuffix}</span> : null}
           </div>
           <div className="mpf-prop-rating">
             <img src={asset('fb85ee8cc664c5de.svg')} alt="" width={14} height={14} />
@@ -102,15 +137,13 @@ export default function PropertyCard({
           </div>
         </div>
 
-        <motion.button
-          type="button"
+        <Link
+          href={href}
           className="mpf-card-cta-btn"
-          whileHover={{ scale: 1.015 }}
-          whileTap={{ scale: 0.985 }}
-          onClick={() => onViewDetails?.(property)}
+          title={`View ${property.title} on My Property Fact`}
         >
           View Property Details
-        </motion.button>
+        </Link>
       </div>
     </motion.article>
   );

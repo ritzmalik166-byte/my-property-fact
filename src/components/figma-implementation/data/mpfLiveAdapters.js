@@ -79,41 +79,151 @@ export const REAL_STATIC_TESTIMONIALS = [
 ];
 
 /**
- * Exact real Azure blob social reel videos from SocialFeedsOfMPF.jsx on /
+ * Exact real Azure blob social reels from SocialFeedsOfMPF.jsx on /
+ * (No mismatched stock images — cards render a live preview frame from the MP4 itself.)
  */
-export const REAL_SOCIAL_VIDEO_URLS = [
-  'https://otherassets.blob.core.windows.net/mpf/social-media/social11.mp4',
-  'https://otherassets.blob.core.windows.net/mpf/social-media/V1 40MB .mp4',
-  'https://otherassets.blob.core.windows.net/mpf/social-media/social33.mp4',
-  'https://otherassets.blob.core.windows.net/mpf/social-media/social44.mp4',
+export const REAL_SOCIAL_POSTS = [
+  {
+    id: 'social-eden',
+    platform: 'instagram',
+    badge: 'Reel',
+    title: 'Eden: India’s next lifestyle landmark. 83% Open Greens & 30,000 Sq. Ft. Clubhouse.',
+    handle: '@my.property.fact',
+    views: 'Watch Reel',
+    duration: '0:45',
+    videoUrl: 'https://otherassets.blob.core.windows.net/mpf/social-media/social11.mp4',
+  },
+  {
+    id: 'social-palm-olympia',
+    platform: 'instagram',
+    badge: 'Reel',
+    title: 'Palm Olympia — premium lifestyle residences backed by legacy & long-term value.',
+    handle: '@my.property.fact',
+    views: 'Watch Reel',
+    duration: '0:52',
+    videoUrl: 'https://otherassets.blob.core.windows.net/mpf/social-media/V1 40MB .mp4',
+  },
+  {
+    id: 'social-eternia-balanced',
+    platform: 'instagram',
+    badge: 'Reel',
+    title: 'Balanced living at Eternia: Spacious homes, 25+ amenities & 130m wide road access.',
+    handle: '@my.property.fact',
+    views: 'Watch Reel',
+    duration: '0:40',
+    videoUrl: 'https://otherassets.blob.core.windows.net/mpf/social-media/social33.mp4',
+  },
+  {
+    id: 'social-eternia-residences',
+    platform: 'instagram',
+    badge: 'Reel',
+    title: 'Eternia Residences — open spaces, peaceful living & premium interiors.',
+    handle: '@my.property.fact',
+    views: 'Watch Reel',
+    duration: '0:38',
+    videoUrl: 'https://otherassets.blob.core.windows.net/mpf/social-media/social44.mp4',
+  },
 ];
 
 /**
- * Exact real Instagram reel IDs from VaastuStripSection.jsx on /
+ * Exact real Vaastu Instagram reels & thumbnails from VaastuStripSection.jsx on /
  */
-export const REAL_VAASTU_REEL_IDS = [
-  'DaXEro5gddT',
-  'DZy2IFyk2Mp',
-  'DZg62TblKL-',
-  'DY9kSk2THeq',
-  'DZOyVGPiaPw',
+export const REAL_VAASTU_REELS = [
+  {
+    id: 'vaastu-reel-daxero5gddt',
+    reelId: 'DaXEro5gddT',
+    image: '/static/vaastu-strip/website-thumbnail-02.webp',
+    alt: 'EAST-FACING GHAR NAHI... TOH?',
+    title: 'EAST-FACING GHAR NAHI... TOH?',
+    embedUrl: 'https://www.instagram.com/reel/DaXEro5gddT/embed/',
+  },
+  {
+    id: 'vaastu-reel-dzy2ifyk2mp',
+    reelId: 'DZy2IFyk2Mp',
+    image: '/static/vaastu-strip/website-thumbnail-01.webp',
+    alt: 'MULANK 1, 2 AUR 5 DHYAN DE!',
+    title: 'MULANK 1, 2 AUR 5 DHYAN DE!',
+    embedUrl: 'https://www.instagram.com/reel/DZy2IFyk2Mp/embed/',
+  },
+  {
+    id: 'vaastu-business-growth',
+    reelId: 'DZg62TblKL-',
+    image: '/static/vaastu-strip/signal-2026-06-17-173831_003.webp',
+    alt: 'BUSINESS GROWTH SECRET TIPS',
+    title: 'BUSINESS GROWTH SECRET TIPS',
+    embedUrl: 'https://www.instagram.com/reel/DZg62TblKL-/embed/',
+  },
+  {
+    id: 'vaastu-simple-solution',
+    reelId: 'DY9kSk2THeq',
+    image: '/static/vaastu-strip/signal-2026-06-17-173831_002.webp',
+    alt: 'AMBANI HOUSE KA SABSE POWERFUL VASTU',
+    title: 'AMBANI HOUSE KA SABSE POWERFUL VASTU',
+    embedUrl: 'https://www.instagram.com/reel/DY9kSk2THeq/embed/',
+  },
+  {
+    id: 'vaastu-ambani-house',
+    reelId: 'DZOyVGPiaPw',
+    image: '/static/vaastu-strip/signal-2026-06-17-173831_004.webp',
+    alt: 'AAPKI KAI PROBLEMS KA EK SIMPLE SOLUTION!',
+    title: 'AAPKI KAI PROBLEMS KA EK SIMPLE SOLUTION!',
+    embedUrl: 'https://www.instagram.com/reel/DZOyVGPiaPw/embed/',
+  },
 ];
 
-function formatPriceText(project) {
-  const raw =
-    project?.projectPrice ||
-    project?.price ||
-    project?.startingPrice ||
-    project?.projectStartingPrice ||
-    '';
-  const cleaned = String(raw || '').trim();
-  if (!cleaned) return { prefix: 'Price on Request', suffix: '', full: 'Price on Request' };
-  const hasOnwards = /onwards/i.test(cleaned);
-  return {
-    prefix: cleaned.replace(/\s*onwards/i, '').trim(),
-    suffix: hasOnwards ? 'onwards' : 'onwards',
-    full: cleaned,
-  };
+/**
+ * Exact price formatting logic matching PropertyContainer.jsx on /
+ * Converts raw numeric values (in Cr) to "₹ XX L" (< 1) or "₹ X.XX Cr" (>= 1).
+ */
+export function formatCompactPrice(value) {
+  if (value == null || value === '') {
+    return { prefix: 'On request', suffix: '', full: 'On request' };
+  }
+  const strValue = String(value).trim();
+  if (!strValue || /request/i.test(strValue)) {
+    return { prefix: 'On request', suffix: '', full: 'On request' };
+  }
+  const cleaned = strValue.replace(/\s*onwards\.?\s*/gi, '').replace(/\*/g, '').trim();
+  if (/cr|lakh|lac|\bl\b/i.test(cleaned) && /[a-zA-Z]/.test(cleaned)) {
+    const withRupee = cleaned.startsWith('₹') ? cleaned : `₹ ${cleaned}`;
+    return { prefix: withRupee, suffix: ' onwards', full: `${withRupee}* Onwards` };
+  }
+  const numericValue = Number.parseFloat(cleaned.replace(/,/g, ''));
+  if (!Number.isFinite(numericValue) || numericValue <= 0) {
+    return { prefix: 'On request', suffix: '', full: 'On request' };
+  }
+  if (numericValue < 1) {
+    const val = `₹ ${Math.round(numericValue * 100)} L`;
+    return { prefix: val, suffix: ' onwards', full: `${val}* Onwards` };
+  }
+  const pretty = Number.isInteger(numericValue)
+    ? String(numericValue)
+    : numericValue.toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+  const val = `₹ ${pretty} Cr`;
+  return { prefix: val, suffix: ' onwards', full: `${val}* Onwards` };
+}
+
+/**
+ * Exact status badge label & tone mapping matching PropertyContainer.jsx on /
+ */
+export function getBadgeLabel(raw) {
+  const value = String(raw || '').trim();
+  if (!value) return 'RERA Verified';
+  if (/new\s*launch/i.test(value)) return 'New Launch';
+  if (/ready/i.test(value)) return 'Ready To Move';
+  if (/under\s*construction/i.test(value)) return 'Under Construction';
+  return value;
+}
+
+export function getBadgeTone(badge) {
+  const normalized = String(badge || '').trim().toLowerCase();
+  if (/ready|completed/.test(normalized)) return 'ready';
+  if (/under\s*construction/.test(normalized)) return 'construction';
+  if (/new\s*launch/.test(normalized)) return 'launch';
+  if (/ultra\s*luxury|luxury/.test(normalized)) return 'luxury';
+  if (/possession\s*soon/.test(normalized)) return 'soon';
+  if (/affordable/.test(normalized)) return 'affordable';
+  return 'default';
 }
 
 function getSlug(project) {
@@ -123,7 +233,13 @@ function getSlug(project) {
 export function mapProjectToCard(project, fallback = null, index = 0) {
   if (!project || typeof project !== 'object') return fallback;
   const slug = getSlug(project);
-  const price = formatPriceText(project);
+  const rawPrice =
+    project.projectPrice ??
+    project.price ??
+    project.startingPrice ??
+    project.projectStartingPrice ??
+    '';
+  const price = formatCompactPrice(rawPrice);
   const image = buildProjectImageUrl(project, {
     preferThumbnail: true,
     fallback: fallback?.image || DEFAULT_PROJECT_CARD_IMAGE,
@@ -136,6 +252,15 @@ export function mapProjectToCard(project, fallback = null, index = 0) {
       ? 'Commercial'
       : 'Residential';
 
+  const rawStatus =
+    project.projectStatusName ||
+    project.projectStatus ||
+    project.status ||
+    fallback?.badge ||
+    '';
+  const badge = getBadgeLabel(rawStatus);
+  const badgeTone = getBadgeTone(badge);
+
   return {
     id: slug || String(project.id ?? `proj-${index}`),
     slugURL: slug,
@@ -146,9 +271,8 @@ export function mapProjectToCard(project, fallback = null, index = 0) {
       : fallback?.developer || 'Verified Developer',
     type: category,
     category,
-    badge: String(
-      project.projectStatus || project.status || fallback?.badge || 'RERA Verified'
-    ).trim(),
+    badge,
+    badgeTone,
     spec1: String(project.projectConfiguration || project.bhk || fallback?.spec1 || category).trim(),
     spec2: String(city || fallback?.spec2 || 'Verified Listing').trim(),
     pricePrefix: price.prefix,
@@ -175,14 +299,14 @@ export function mapTopPickToCard(topPicksRaw = []) {
   const tags = [
     first.cityName || 'Prime Location',
     first.propertyTypeName || 'Luxury Residences',
-    first.projectStatus || 'RERA Certified',
+    first.projectStatusName || first.projectStatus || 'RERA Certified',
     'Verified Listing',
   ].filter(Boolean);
 
   return {
     ...TOP_PICK,
     ...mapped,
-    badge: 'Featured Prestige Pick',
+    badge: mapped.badge || 'Featured Prestige Pick',
     priceLabel: 'STARTING AT',
     possessionLabel: 'POSSESSION',
     configurationLabel: 'CONFIGURATION',
@@ -229,7 +353,9 @@ export function mapCitiesWithCounts(cityList = [], projects = []) {
     });
     const key = String(match?.cityName || fallbackCity.name).trim().toLowerCase();
     const realCount = counts.get(key) || 0;
-    const slug = String(match?.slugURL || match?.slugUrl || match?.slug || fallbackCity.name.toLowerCase().replace(/\s+/g, '-')).trim();
+    const slug = String(
+      match?.slugURL || match?.slugUrl || match?.slug || fallbackCity.name.toLowerCase().replace(/\s+/g, '-')
+    ).trim();
 
     return {
       ...fallbackCity,
@@ -258,21 +384,11 @@ export function mapTestimonials(rawTestimonials = []) {
 }
 
 export function mapSocialFeeds() {
-  return SOCIAL_FEEDS.map((item, idx) => ({
-    ...item,
-    videoUrl: REAL_SOCIAL_VIDEO_URLS[idx % REAL_SOCIAL_VIDEO_URLS.length],
-  }));
+  return REAL_SOCIAL_POSTS.length ? REAL_SOCIAL_POSTS : SOCIAL_FEEDS;
 }
 
 export function mapVaastuVideos() {
-  return VAASTU_VIDEOS.map((item, idx) => {
-    const reelId = REAL_VAASTU_REEL_IDS[idx % REAL_VAASTU_REEL_IDS.length];
-    return {
-      ...item,
-      reelId,
-      embedUrl: reelId ? `https://www.instagram.com/reel/${reelId}/embed/` : undefined,
-    };
-  });
+  return REAL_VAASTU_REELS.length ? REAL_VAASTU_REELS : VAASTU_VIDEOS;
 }
 
 export function mapProjectList(rawList = [], fallbackList = []) {

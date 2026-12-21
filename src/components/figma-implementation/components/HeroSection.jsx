@@ -174,14 +174,6 @@ export default function HeroSection({
         </div>
       </div>
 
-      <button
-        type="button"
-        className="mpf-hero-chatbot"
-        aria-label="Open My Property Fact AI Assistant"
-        onClick={onOpenChatbot}
-      >
-        <img src={asset('169e8b75a45c575a.png')} alt="AI Property Assistant" width={78} height={78} />
-      </button>
     </section>
   );
 }

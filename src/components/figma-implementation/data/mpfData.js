@@ -51,7 +51,7 @@ export const TOP_PICK = {
 export const DEVELOPER_HEXES = {
   left: [
     // Row 0 (top): Eldeco | Prateek Group | H&S
-    { name: 'Eldeco', image: asset('36383f35a915e002.png'), col: 0, row: 0 },
+    { name: 'GyGy', image: asset('gygy.jpg'), col: 0, row: 0 },
     { name: 'Arihant Group', image: asset('dabe929343c75277.png'), col: 0, row: 1, staggered: true },
     { name: 'Rainbow Housing', image: asset('59dbe7676f7ce2a0.png'), col: 0, row: 2 },
     { name: 'Prateek Group', image: asset('3777678d8040b0cc.png'), col: 1, row: 0 },
@@ -71,7 +71,7 @@ export const DEVELOPER_HEXES = {
     { name: 'M3M', image: asset('e14d3e95be47a311.png'), col: 0, row: 1, staggered: true },
     { name: 'VVIP', image: asset('74896e7748b05265.png'), col: 0, row: 2 },
     { name: 'Sikka', image: asset('110e764378842d29.png'), col: 1, row: 0 },
-    { name: 'Gulshan', image: asset('a86a7401a6881cca.png'), col: 1, row: 1, staggered: true },
+    { name: 'Samindia', image: asset('samindia.jpg'), col: 1, row: 1, staggered: true },
     { name: 'Eldeco 7 Peaks', image: asset('943e61837f4a02d5.png'), col: 1, row: 2 },
     { name: 'Gaurs', image: asset('5593a1acb362d744.png'), col: 2, row: 0 },
     { name: 'Exotica', image: asset('2355fe92b0d29414.png'), col: 2, row: 1, staggered: true },

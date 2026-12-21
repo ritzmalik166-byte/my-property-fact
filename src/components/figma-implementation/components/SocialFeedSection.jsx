@@ -31,6 +31,20 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
       ? sourceList
       : sourceList.filter((item) => item.platform === platformFilter);
 
+  const handleVideoHoverStart = (e) => {
+    const vid = e.currentTarget.querySelector('video.mpf-social-thumb');
+    if (vid && vid.play) {
+      vid.play().catch(() => {});
+    }
+  };
+
+  const handleVideoHoverEnd = (e) => {
+    const vid = e.currentTarget.querySelector('video.mpf-social-thumb');
+    if (vid && vid.pause) {
+      vid.pause();
+    }
+  };
+
   return (
     <section ref={sectionRef} className="mpf-social" id="social-feed">
       <div className="mpf-container">
@@ -113,6 +127,8 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
               whileHover={{ y: -6 }}
               whileTap={{ scale: 0.98 }}
               transition={{ type: 'spring', stiffness: 340, damping: 25 }}
+              onMouseEnter={handleVideoHoverStart}
+              onMouseLeave={handleVideoHoverEnd}
               onClick={() =>
                 onOpenVideo?.({
                   ...item,
@@ -120,7 +136,19 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
                 })
               }
             >
-              <img src={item.image} alt={item.title} className="mpf-social-thumb" />
+              {item.videoUrl ? (
+                <video
+                  src={`${item.videoUrl}#t=0.1`}
+                  className="mpf-social-thumb"
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={item.title}
+                />
+              ) : (
+                <img src={item.image} alt={item.title} className="mpf-social-thumb" />
+              )}
               <div className="mpf-social-scrim" aria-hidden="true" />
 
               <div className="mpf-social-top-badges">
