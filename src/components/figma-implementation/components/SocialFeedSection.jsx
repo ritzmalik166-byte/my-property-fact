@@ -1,0 +1,205 @@
+'use client';
+
+import { useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import Split from './MpfSplit';
+import MpfScrollNav from './MpfScrollNav';
+import { SOCIAL_FEEDS, asset } from '../data/mpfData';
+import { useScrollAnimation } from '../hooks/useScrollAnimation';
+import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
+import { animateSplitHeading } from '../animations/textAnimations';
+
+const SOCIAL_TABS = [
+  { id: 'all', label: 'All Feeds' },
+  { id: 'instagram', label: 'Instagram Reels' },
+  { id: 'youtube', label: 'YouTube Shorts' },
+];
+
+export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo }) {
+  const [platformFilter, setPlatformFilter] = useState('all');
+  const scrollRef = useRef(null);
+  const sourceList = feeds?.length ? feeds : SOCIAL_FEEDS;
+
+  const sectionRef = useScrollAnimation((el) => {
+    animateSplitHeading(el);
+    animateSectionHeader(el);
+    animateSectionCards(el, '.mpf-social-card', 0.06);
+  }, [platformFilter]);
+
+  const items =
+    platformFilter === 'all'
+      ? sourceList
+      : sourceList.filter((item) => item.platform === platformFilter);
+
+  const handleVideoHoverStart = (e) => {
+    const vid = e.currentTarget.querySelector('video.mpf-social-thumb');
+    if (vid && vid.play) {
+      vid.play().catch(() => {});
+    }
+  };
+
+  const handleVideoHoverEnd = (e) => {
+    const vid = e.currentTarget.querySelector('video.mpf-social-thumb');
+    if (vid && vid.pause) {
+      vid.pause();
+    }
+  };
+
+  return (
+    <section ref={sectionRef} className="mpf-social" id="social-feed">
+      <div className="mpf-container">
+        <div className="mpf-social-top">
+          <div>
+            <Split
+              as="h2"
+              text="Social Feeds From MPF On Instagram"
+              by="words"
+              className="mpf-section-title"
+            />
+            <p className="mpf-section-subtitle">
+              Daily property walkthroughs, architectural reels, and market updates from My Property Fact.
+            </p>
+          </div>
+
+          <div className="mpf-social-links">
+            <a
+              href="https://www.instagram.com/my.property.fact/"
+              target="_blank"
+              rel="noreferrer"
+              className="mpf-social-handle-btn"
+            >
+              <span className="mpf-social-brand-box mpf-social-brand-box--ig" aria-hidden="true">
+                <img src={asset('2a8d5ffadfe8c98c.svg')} alt="" width={14} height={14} />
+              </span>
+              <span>@mypropertyfact</span>
+            </a>
+            <a
+              href="https://www.youtube.com/@my.propertyfact/"
+              target="_blank"
+              rel="noreferrer"
+              className="mpf-social-handle-btn"
+            >
+              <span className="mpf-social-brand-box mpf-social-brand-box--yt" aria-hidden="true">
+                <img src={asset('d13f653d8c9d2e68.svg')} alt="" width={14} height={14} />
+              </span>
+              <span>@mypropertyfact</span>
+            </a>
+          </div>
+        </div>
+
+        <div className="mpf-social-filters" role="tablist" aria-label="Social Media Formats">
+          {SOCIAL_TABS.map((tab) => {
+            const isActive = platformFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`mpf-pill-tab ${isActive ? 'mpf-pill-tab--active' : ''}`}
+                onClick={() => setPlatformFilter(tab.id)}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="mpf-social-filter-bg"
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      borderRadius: 999,
+                      background: '#12382c',
+                      zIndex: 0,
+                    }}
+                    transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                  />
+                )}
+                <span style={{ position: 'relative', zIndex: 1 }}>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div ref={scrollRef} className="mpf-social-grid mpf-mobile-hscroll">
+          {items.map((item) => (
+            <motion.button
+              key={item.id}
+              type="button"
+              className="mpf-social-card"
+              whileHover={{ y: -6 }}
+              whileTap={{ scale: 0.98 }}
+              transition={{ type: 'spring', stiffness: 340, damping: 25 }}
+              onMouseEnter={handleVideoHoverStart}
+              onMouseLeave={handleVideoHoverEnd}
+              onClick={() =>
+                onOpenVideo?.({
+                  ...item,
+                  kind: item.platform === 'instagram' ? 'Instagram Reel' : 'YouTube Short',
+                })
+              }
+            >
+              {item.videoUrl ? (
+                <video
+                  src={`${item.videoUrl}#t=0.1`}
+                  className="mpf-social-thumb"
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label={item.title}
+                />
+              ) : (
+                <img src={item.image} alt={item.title} className="mpf-social-thumb" />
+              )}
+              <div className="mpf-social-scrim" aria-hidden="true" />
+
+              <div className="mpf-social-top-badges">
+                <span
+                  className={`mpf-social-badge ${
+                    item.platform === 'instagram'
+                      ? 'mpf-social-badge--ig'
+                      : 'mpf-social-badge--yt'
+                  }`}
+                >
+                  <img
+                    src={asset(
+                      item.platform === 'instagram'
+                        ? 'dfcb3ebddfc4fa74.svg'
+                        : 'c102aaf10678b359.svg'
+                    )}
+                    alt=""
+                    width={12}
+                    height={12}
+                  />
+                  <span>{item.badge}</span>
+                </span>
+
+                <span className="mpf-social-duration">{item.duration}</span>
+              </div>
+
+              <span className="mpf-play-orb" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5.5 3.5L16.5 10L5.5 16.5V3.5Z" fill="currentColor" />
+                </svg>
+              </span>
+
+              <div className="mpf-social-footer">
+                <h3 className="mpf-social-title">{item.title}</h3>
+                <div className="mpf-social-meta">
+                  <span>{item.handle}</span>
+                  <span>{item.views}</span>
+                </div>
+              </div>
+            </motion.button>
+          ))}
+        </div>
+        <MpfScrollNav
+          contained
+          scrollRef={scrollRef}
+          step={260}
+          label="Social feeds"
+          mobileOnly
+          watchKey={platformFilter}
+        />
+      </div>
+    </section>
+  );
+}

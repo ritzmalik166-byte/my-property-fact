@@ -1,0 +1,622 @@
+/* ==========================================================================
+   Top Developers Section — High-Impact Interactive Honeycomb Animations
+   Uses Framer Motion + GSAP + live SVG conduits + CSS 3D physics
+   ========================================================================== */
+
+.mpf-gt-developers {
+  position: relative;
+  padding: 78px 0 92px;
+  overflow: hidden;
+  background: radial-gradient(ellipse 68% 58% at 50% 52%,
+      rgba(250, 241, 224, 0.85) 0%,
+      rgba(255, 255, 255, 1) 74%);
+}
+
+.mpf-gt-ambient-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(18, 56, 44, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 65% 58% at 50% 52%, #000 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 65% 58% at 50% 52%, #000 0%, transparent 78%);
+  opacity: 0.55;
+}
+
+.mpf-gt-stage {
+  position: relative;
+  margin-top: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  perspective: 1200px;
+  --mpf-gt-mx: 50%;
+  --mpf-gt-my: 50%;
+}
+
+/* Soft ambient glow following pointer across the stage (desktop only) */
+.mpf-gt-cursor-glow {
+  position: absolute;
+  inset: -40px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(340px circle at var(--mpf-gt-mx) var(--mpf-gt-my),
+      rgba(232, 169, 15, 0.12),
+      rgba(18, 56, 44, 0.03) 45%,
+      transparent 72%);
+  transition: opacity 0.3s ease;
+}
+
+/* Live curved SVG energy conduits */
+.mpf-gt-network {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.mpf-gt-line-base {
+  stroke: rgba(18, 56, 44, 0.14);
+  stroke-width: 1.25;
+  stroke-dasharray: 4 6;
+  transition: stroke 0.28s ease, stroke-width 0.28s ease, opacity 0.28s ease;
+}
+
+.mpf-gt-line-base.is-active {
+  stroke: #e8a90f;
+  stroke-width: 2.6;
+  stroke-dasharray: none;
+  opacity: 0.95;
+}
+
+.mpf-gt-line-base.is-dim {
+  opacity: 0.24;
+}
+
+.mpf-gt-line-pulse {
+  stroke: #e8a90f;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 18 190;
+  opacity: 0.65;
+  animation: mpfGtBeamFlow 3.4s linear infinite;
+  transition: opacity 0.25s ease, stroke-width 0.25s ease;
+}
+
+.mpf-gt-line-pulse.is-active {
+  stroke: #f6c438;
+  stroke-width: 3.4;
+  stroke-dasharray: 38 140;
+  opacity: 1;
+}
+
+.mpf-gt-line-pulse.is-dim {
+  opacity: 0.12;
+}
+
+@keyframes mpfGtBeamFlow {
+  0% {
+    stroke-dashoffset: 210;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Honeycomb wings */
+.mpf-gt-wing {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.mpf-gt-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mpf-gt-row+.mpf-gt-row {
+  margin-top: -14px;
+}
+
+.mpf-gt-row--stagger-left {
+  transform: translateX(-60px);
+}
+
+.mpf-gt-row--stagger-right {
+  transform: translateX(60px);
+}
+
+/* Individual hex tile */
+.mpf-gt-hex {
+  position: relative;
+  width: 106px;
+  height: 122px;
+  flex-shrink: 0;
+  cursor: pointer;
+  outline: none;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+  will-change: transform;
+}
+
+.mpf-gt-hex__float {
+  position: absolute;
+  inset: 0;
+  animation: mpfGtFloat var(--mpf-gt-float-dur, 5.6s) ease-in-out var(--mpf-gt-float-delay, 0s) infinite;
+  will-change: transform;
+}
+
+@keyframes mpfGtFloat {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+/* IMPORTANT: display: block so the absolute logo PNG matches the original Figma inset alignment */
+.mpf-gt-hex__card {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 16px rgba(18, 56, 44, 0.09));
+  transition:
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, filter;
+}
+
+.mpf-gt-hex__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Hide resting SVG stroke to avoid double-hex edges against baked PNG shadow */
+.mpf-gt-hex__border {
+  opacity: 0;
+  transition: opacity 0.24s ease;
+}
+
+/* Specular spotlight sheen clipped tightly inside the hex */
+.mpf-gt-hex__glare {
+  position: absolute;
+  inset: 2px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  clip-path: polygon(50% 2%, 98% 26%, 98% 74%, 50% 98%, 2% 74%, 2% 26%);
+  background: radial-gradient(80px circle at var(--mpf-gt-px, 50%) var(--mpf-gt-py, 50%),
+      rgba(255, 240, 180, 0.42),
+      transparent 65%);
+  transition: opacity 0.22s ease;
+}
+
+/* Matches original figma-page.css exact centering & aspect ratio */
+/* Higher specificity than .mpf-page img so max-width: none wins */
+.mpf-page .mpf-gt-hex__img {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  width: 138.68%;
+  height: 133.53%;
+  max-width: none;
+  max-height: none;
+  transform: translate(-50%, -47%);
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Hover / magnetic recoil ONLY on devices with real mouse hover */
+@media (hover: hover) and (pointer: fine) {
+  .mpf-gt-hex {
+    transform: translate3d(var(--mpf-gt-recoil-x, 0px), var(--mpf-gt-recoil-y, 0px), 0);
+  }
+
+  .mpf-gt-hex.is-dimmed {
+    opacity: 0.72;
+  }
+
+  .mpf-gt-hex.is-active {
+    z-index: 8;
+  }
+
+  .mpf-gt-hex.is-active .mpf-gt-hex__float {
+    animation-play-state: paused;
+  }
+
+  .mpf-gt-hex.is-active .mpf-gt-hex__card {
+    transform: translate3d(0, -8px, 18px) scale(1.09);
+    filter:
+      drop-shadow(0 18px 28px rgba(18, 56, 44, 0.2)) drop-shadow(0 0 18px rgba(232, 169, 15, 0.36));
+  }
+
+  .mpf-gt-hex.is-active .mpf-gt-hex__border {
+    opacity: 0.85;
+  }
+
+  .mpf-gt-hex.is-active .mpf-gt-hex__glare {
+    opacity: 1;
+  }
+}
+
+/* Central MPF Crest Hub */
+.mpf-gt-center-wrap {
+  position: relative;
+  z-index: 5;
+  margin-inline: 16px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+}
+
+.mpf-gt-orbit {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mpf-gt-orbit--outer {
+  width: 288px;
+  height: 288px;
+  border: 1.5px dashed rgba(232, 169, 15, 0.36);
+  animation: mpfGtSpinSlow 24s linear infinite;
+}
+
+.mpf-gt-orbit--inner {
+  width: 244px;
+  height: 244px;
+  border: 1px solid rgba(18, 56, 44, 0.16);
+  animation: mpfGtSpinReverse 16s linear infinite;
+}
+
+.mpf-gt-orbit--inner::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e8a90f;
+  box-shadow: 0 0 12px rgba(232, 169, 15, 0.9);
+  transform: translateX(-50%);
+}
+
+@keyframes mpfGtSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mpfGtSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.mpf-gt-shockwave {
+  position: absolute;
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(232, 169, 15, 0.72);
+  box-shadow: 0 0 28px rgba(232, 169, 15, 0.35);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+}
+
+.mpf-gt-center-glow {
+  position: absolute;
+  inset: -34px;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(232, 189, 88, 0.5) 0%,
+      rgba(216, 175, 83, 0.18) 44%,
+      rgba(216, 175, 83, 0) 72%);
+  animation: mpfGtAura 3.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes mpfGtAura {
+
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+.mpf-gt-center {
+  position: relative;
+  z-index: 2;
+  width: 204px;
+  height: 235.8px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 18px 34px rgba(18, 56, 44, 0.28));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.mpf-gt-center-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.mpf-gt-center-shine {
+  position: absolute;
+  inset: 6px;
+  clip-path: polygon(50% 2%, 98% 26%, 98% 74%, 50% 98%, 2% 74%, 2% 26%);
+  background: linear-gradient(120deg,
+      transparent 20%,
+      rgba(255, 244, 198, 0.28) 48%,
+      transparent 70%);
+  background-size: 220% 220%;
+  animation: mpfGtCrestSheen 4.6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes mpfGtCrestSheen {
+  0% {
+    background-position: 180% 0%;
+  }
+
+  45%,
+  100% {
+    background-position: -80% 100%;
+  }
+}
+
+.mpf-gt-center-crest {
+  position: relative;
+  z-index: 2;
+  width: 68%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mpf-gt-center-crest img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Floating active partner indicator pill below the central crest */
+.mpf-gt-active-pill {
+  position: absolute;
+  bottom: -44px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: #12382c;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px rgba(18, 56, 44, 0.2);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.mpf-gt-active-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f5c542;
+  box-shadow: 0 0 8px rgba(245, 197, 66, 0.9);
+}
+
+/* Autonomous ambient pulse animation for mobile / touch devices (no hover needed) */
+@keyframes mpfGtMobilePulse {
+
+  0%,
+  72%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: drop-shadow(0 6px 12px rgba(18, 56, 44, 0.09));
+  }
+
+  84% {
+    transform: translate3d(0, -4px, 0) scale(1.06);
+    filter:
+      drop-shadow(0 12px 18px rgba(18, 56, 44, 0.16)) drop-shadow(0 0 12px rgba(232, 169, 15, 0.28));
+  }
+}
+
+/* Responsive Tablet */
+@media (max-width: 1180px) {
+  .mpf-gt-stage {
+    gap: 18px;
+  }
+
+  .mpf-gt-hex {
+    width: 88px;
+    height: 102px;
+  }
+
+  .mpf-gt-row {
+    gap: 12px;
+  }
+
+  .mpf-gt-row--stagger-left {
+    transform: translateX(-46px);
+  }
+
+  .mpf-gt-row--stagger-right {
+    transform: translateX(46px);
+  }
+
+  .mpf-gt-center {
+    width: 168px;
+    height: 194px;
+  }
+
+  .mpf-gt-orbit--outer {
+    width: 230px;
+    height: 230px;
+  }
+
+  .mpf-gt-orbit--inner {
+    width: 196px;
+    height: 196px;
+  }
+}
+
+/* Responsive Mobile — clean honeycomb wings + autonomous animation without hover */
+@media (max-width: 900px) {
+  .mpf-gt-developers {
+    padding: 58px 0 68px;
+  }
+
+  .mpf-gt-stage {
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 32px;
+  }
+
+  .mpf-gt-cursor-glow,
+  .mpf-gt-network,
+  .mpf-gt-active-pill {
+    display: none;
+  }
+
+  .mpf-gt-wing {
+    align-items: center;
+  }
+
+  .mpf-gt-row {
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .mpf-gt-row+.mpf-gt-row {
+    margin-top: -10px;
+  }
+
+  /* Gentle mobile honeycomb offset that stays inside viewport */
+  .mpf-gt-row--stagger-left {
+    transform: translateX(-18px);
+  }
+
+  .mpf-gt-row--stagger-right {
+    transform: translateX(18px);
+  }
+
+  .mpf-gt-hex {
+    width: 84px;
+    height: 96px;
+  }
+
+  .mpf-gt-hex__float {
+    animation: mpfGtMobilePulse 5.4s ease-in-out var(--mpf-gt-float-delay, 0s) infinite;
+  }
+
+  .mpf-gt-center-wrap {
+    margin-block: 14px;
+    margin-inline: 0;
+  }
+
+  .mpf-gt-center {
+    width: 152px;
+    height: 176px;
+  }
+
+  /* Keep the orbital rings spinning on mobile so the center crest stays alive */
+  .mpf-gt-orbit--outer {
+    width: 212px;
+    height: 212px;
+  }
+
+  .mpf-gt-orbit--inner {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+@media (max-width: 420px) {
+  .mpf-gt-hex {
+    width: 74px;
+    height: 86px;
+  }
+
+  .mpf-gt-row {
+    gap: 8px;
+  }
+
+  .mpf-gt-row--stagger-left {
+    transform: translateX(-12px);
+  }
+
+  .mpf-gt-row--stagger-right {
+    transform: translateX(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .mpf-gt-hex__float,
+  .mpf-gt-line-pulse,
+  .mpf-gt-orbit,
+  .mpf-gt-center-glow,
+  .mpf-gt-center-shine {
+    animation: none !important;
+  }
+}

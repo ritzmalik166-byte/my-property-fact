@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1438" height="546" viewBox="0 0 1438 546" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Smooth vertical white gradient overlay: pure white at top, clear skyline in upper-middle, 88%-97% fr..." d="M0 0H1438V546H0V0Z" fill="url(#paint0_linear_0_24)"/>
+<defs>
+<linearGradient id="paint0_linear_0_24" x1="719" y1="0" x2="719" y2="546" gradientUnits="userSpaceOnUse">
+<stop offset="0.0913462" stop-color="white" stop-opacity="0.12"/>
+<stop offset="0.283654" stop-color="white" stop-opacity="0.08"/>
+<stop offset="0.350962" stop-color="white" stop-opacity="0.69"/>
+<stop offset="0.76" stop-color="white" stop-opacity="0.83"/>
+<stop offset="1" stop-color="white" stop-opacity="0.97"/>
+</linearGradient>
+</defs>
+</svg>

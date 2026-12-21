@@ -1,0 +1,612 @@
+/* ==========================================================================
+   My Property Fact (/mpf/contact) — Figma Contact Us Page Styles
+   Scoped under .mpf-contact-page inside .mpf-page so existing styles stay untouched.
+   ========================================================================== */
+
+.mpf-contact-page {
+  background-color: #ffffff;
+  color: #111827;
+}
+
+.mpf-contact-page .mpf-navbar-wrap {
+  position: relative;
+  z-index: 30;
+}
+
+.mpf-contact-accent {
+  color: #eab308;
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   1. Hero + Trust Strip
+   -------------------------------------------------------------------------- */
+.mpf-contact-hero {
+  position: relative;
+  background-color: #ffffff;
+}
+
+.mpf-contact-hero__emerald-band {
+  position: relative;
+  background-color: #12382c;
+  padding-bottom: 92px;
+  overflow: hidden;
+}
+
+.mpf-contact-hero__inner {
+  position: relative;
+  padding-top: 28px;
+  padding-bottom: 22px;
+}
+
+.mpf-contact-hero__chevrons {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mpf-contact-hero__chevrons--left {
+  left: 16%;
+  top: 44px;
+}
+
+.mpf-contact-hero__chevrons--right {
+  right: 12%;
+  bottom: -24px;
+}
+
+.mpf-contact-hero__content {
+  position: relative;
+  z-index: 3;
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mpf-contact-hero__breadcrumb {
+  margin-bottom: 18px;
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mpf-contact-hero__breadcrumb a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.mpf-contact-hero__breadcrumb a:hover {
+  color: #ffffff;
+}
+
+.mpf-contact-hero__breadcrumb-current {
+  color: #e8a90f;
+  font-weight: 500;
+}
+
+.mpf-contact-hero__title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.mpf-contact-hero__phone-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-10deg);
+}
+
+.mpf-contact-hero__squiggle {
+  margin-top: 12px;
+  margin-bottom: 22px;
+}
+
+.mpf-contact-hero__lead {
+  margin: 0;
+  font-size: clamp(1.125rem, 1.8vw, 1.35rem);
+  font-weight: 500;
+  color: #f3f4f6;
+}
+
+.mpf-contact-hero__subtitle {
+  margin: 8px 0 0;
+  font-size: clamp(0.92rem, 1.25vw, 1rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 560px;
+}
+
+/* White rounded trust notch on bottom-left overlapping the hero band */
+.mpf-contact-trust-wrap {
+  position: relative;
+  margin-top: -36px;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.mpf-contact-trust {
+  background-color: #ffffff;
+  border-top-right-radius: 36px;
+  padding: 18px 56px 18px max(24px, calc((100vw - 1280px) / 2 + 24px));
+  max-width: 72%;
+  width: 100%;
+}
+
+.mpf-contact-trust__items {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.mpf-contact-trust__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #12382c;
+  white-space: nowrap;
+}
+
+.mpf-contact-trust__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Scenic Banner & Floating Enquiry Card
+   -------------------------------------------------------------------------- */
+.mpf-contact-form-section {
+  padding: 36px 0 42px;
+  background-color: #ffffff;
+}
+
+.mpf-contact-banner {
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  padding: 58px 24px 36px;
+  background-color: #183a31;
+}
+
+.mpf-contact-banner__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+.mpf-contact-banner__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 44, 36, 0.32) 0%,
+    rgba(16, 44, 36, 0.28) 55%,
+    rgba(12, 34, 28, 0.72) 100%
+  );
+  z-index: 1;
+}
+
+.mpf-contact-form-card {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 26px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.92fr) minmax(0, 1.08fr);
+  gap: 28px;
+  box-shadow: 0 28px 60px rgba(9, 25, 20, 0.22);
+}
+
+.mpf-contact-form-card__visual {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 490px;
+  background-color: #12382c;
+}
+
+.mpf-contact-form-card__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.mpf-contact-form-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 56, 44, 0.68) 0%,
+    rgba(18, 56, 44, 0.12) 55%,
+    rgba(18, 56, 44, 0.28) 100%
+  );
+}
+
+.mpf-contact-form-card__caption {
+  position: relative;
+  z-index: 2;
+  padding: 28px 26px;
+  font-size: clamp(1.85rem, 2.7vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.mpf-contact-form-card__body {
+  padding: 16px 20px 14px 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mpf-contact-form-card__intro {
+  margin: 0 0 22px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.mpf-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mpf-contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mpf-contact-field__label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.mpf-contact-field__input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1.5px solid #cbd5e1;
+  background: transparent;
+  padding: 8px 0;
+  font-size: 14px;
+  color: #111827;
+  outline: none;
+  transition: border-color 0.2s ease;
+  font-family: inherit;
+}
+
+.mpf-contact-field__input::placeholder {
+  color: #9ca3af;
+}
+
+.mpf-contact-field__input:focus {
+  border-bottom-color: #12382c;
+}
+
+.mpf-contact-select-wrap {
+  position: relative;
+}
+
+.mpf-contact-field__select {
+  appearance: none;
+  padding-right: 28px;
+  cursor: pointer;
+}
+
+.mpf-contact-select-icon {
+  position: absolute;
+  right: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #475569;
+  pointer-events: none;
+}
+
+.mpf-contact-field__textarea {
+  resize: vertical;
+  min-height: 68px;
+}
+
+.mpf-contact-form__success {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background-color: #ecfdf5;
+  color: #065f46;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.mpf-contact-form__submit {
+  margin-top: 8px;
+  width: 100%;
+  border: 0;
+  border-radius: 999px;
+  background-color: #12382c;
+  color: #ffffff;
+  font-size: 14.5px;
+  font-weight: 600;
+  padding: 14px 24px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.mpf-contact-form__submit:hover {
+  background-color: #0d2b21;
+  transform: translateY(-1px);
+}
+
+.mpf-contact-banner__heading {
+  position: relative;
+  z-index: 2;
+  margin: 34px 0 0;
+  text-align: center;
+  font-size: clamp(1.75rem, 3vw, 2.3rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   3. Contact Info Cards & Map Band
+   -------------------------------------------------------------------------- */
+.mpf-contact-info-section {
+  background-color: #ffffff;
+  padding-top: 12px;
+}
+
+.mpf-contact-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 42px;
+}
+
+.mpf-contact-info-card {
+  border-radius: 22px;
+  padding: 26px 26px 28px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mpf-contact-info-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(18, 56, 44, 0.08);
+}
+
+.mpf-contact-info-card--dark {
+  background-color: #12382c;
+  color: #ffffff;
+}
+
+.mpf-contact-info-card--light {
+  background-color: #faf6ee;
+  border: 1px solid #f0e7d6;
+  color: #12382c;
+}
+
+.mpf-contact-info-card__top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mpf-contact-info-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mpf-contact-info-card--dark .mpf-contact-info-card__icon {
+  background-color: #e8a90f;
+  color: #12382c;
+}
+
+.mpf-contact-info-card--light .mpf-contact-info-card__icon {
+  background-color: #12382c;
+  color: #e8a90f;
+}
+
+.mpf-contact-info-card__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.mpf-contact-info-card__subtitle {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.mpf-contact-info-card--dark .mpf-contact-info-card__subtitle {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.mpf-contact-info-card--light .mpf-contact-info-card__subtitle {
+  color: #1f2937;
+}
+
+.mpf-contact-map-band {
+  background-color: #faf6ee;
+  padding: 44px 0;
+}
+
+.mpf-contact-map-shell {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #ece3d2;
+  background-color: #e5e7eb;
+  min-height: 360px;
+  box-shadow: 0 18px 42px rgba(18, 56, 44, 0.08);
+}
+
+.mpf-contact-map-frame {
+  width: 100%;
+  height: 380px;
+  border: 0;
+  display: block;
+}
+
+.mpf-contact-map-card {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 4;
+  width: min(300px, calc(100% - 44px));
+  background-color: #ffffff;
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
+}
+
+.mpf-contact-map-card__title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #12382c;
+}
+
+.mpf-contact-map-card__address {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.mpf-contact-map-card__cta {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #d99b08;
+  cursor: pointer;
+}
+
+.mpf-contact-map-card__cta:hover {
+  color: #b47d04;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .mpf-contact-trust {
+    max-width: 92%;
+    padding-right: 32px;
+  }
+
+  .mpf-contact-hero__chevrons--left {
+    left: 6%;
+  }
+
+  .mpf-contact-hero__chevrons--right {
+    right: 6%;
+  }
+
+  .mpf-contact-info-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .mpf-contact-form-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .mpf-contact-form-card__visual {
+    min-height: 260px;
+  }
+
+  .mpf-contact-form-card__body {
+    padding: 4px 8px 12px;
+  }
+
+  .mpf-contact-hero__chevrons {
+    display: none;
+  }
+
+  .mpf-contact-trust {
+    max-width: 100%;
+    border-top-right-radius: 24px;
+    padding: 16px 24px;
+  }
+
+  .mpf-contact-trust__items {
+    justify-content: flex-start;
+    gap: 14px 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .mpf-contact-banner {
+    padding: 24px 12px 26px;
+    border-radius: 18px;
+  }
+
+  .mpf-contact-map-card {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    margin: 12px;
+  }
+
+  .mpf-contact-map-frame {
+    height: 280px;
+  }
+}

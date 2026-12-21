@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ion:hardware-chip-outline">
+<path id="Vector" d="M9.5 5.9375H28.5C30.4675 5.9375 32.0625 7.53249 32.0625 9.5V28.5C32.0625 30.4675 30.4675 32.0625 28.5 32.0625H9.5C7.53249 32.0625 5.9375 30.4675 5.9375 28.5V9.5C5.9375 7.53249 7.53249 5.9375 9.5 5.9375Z" stroke-width="2" stroke-linejoin="round" stroke="#12382C"/>
+<path id="Vector_2" d="M11.875 10.6875H26.125C26.7808 10.6875 27.3125 11.2192 27.3125 11.875V26.125C27.3125 26.7808 26.7808 27.3125 26.125 27.3125H11.875C11.2192 27.3125 10.6875 26.7808 10.6875 26.125V11.875C10.6875 11.2192 11.2192 10.6875 11.875 10.6875Z" stroke-width="2" stroke-linejoin="round" stroke="#12382C"/>
+<path id="Vector_3" d="M19 5.9375V3.5625M24.9375 5.9375V3.5625M13.0625 5.9375V3.5625M19 34.4375V32.0625M24.9375 34.4375V32.0625M13.0625 34.4375V32.0625M32.0625 19H34.4375M32.0625 24.9375H34.4375M32.0625 13.0625H34.4375M3.5625 19H5.9375M3.5625 24.9375H5.9375M3.5625 13.0625H5.9375" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#12382C"/>
+</g>
+</svg>
