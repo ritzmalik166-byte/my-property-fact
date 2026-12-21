@@ -118,7 +118,7 @@ export default function HomeDeferredSections({
     const reveal = () => setReady(true);
 
     if (typeof window !== "undefined" && "requestIdleCallback" in window) {
-      idleId = window.requestIdleCallback(reveal, { timeout: 1800 });
+      idleId = window.requestIdleCallback(reveal, { timeout: 2400 });
       return () => {
         if (typeof window.cancelIdleCallback === "function") {
           window.cancelIdleCallback(idleId);
@@ -126,7 +126,7 @@ export default function HomeDeferredSections({
       };
     }
 
-    timeoutId = window.setTimeout(reveal, 900);
+    timeoutId = window.setTimeout(reveal, 1200);
     return () => window.clearTimeout(timeoutId);
   }, []);
 
@@ -155,16 +155,18 @@ export default function HomeDeferredSections({
       {row(4, <TopPicksWithRotation initialProjects={mpfTopPickProjects} />)}
       {row(
         5,
-        <RecommendedProjectsWithGeolocation
-          title="Popular Projects"
-          fallbackItems={slimRecommendedProjects}
-          fallbackSubtitle={popularSubtitle}
-          kind="project"
-          locationIntent="latest-projects"
-          viewAllHref="/projects"
-          sectionId="popular-projects"
-          eagerImageCount={0}
-        />,
+        <LazyViewportSection minHeight={320}>
+          <RecommendedProjectsWithGeolocation
+            title="Popular Projects"
+            fallbackItems={slimRecommendedProjects}
+            fallbackSubtitle={popularSubtitle}
+            kind="project"
+            locationIntent="latest-projects"
+            viewAllHref="/projects"
+            sectionId="popular-projects"
+            eagerImageCount={0}
+          />
+        </LazyViewportSection>,
       )}
       {/* {featuredProperties.length > 0 &&
         row(

@@ -1,10 +1,14 @@
 "use client";
 import "@/lib/installApiAuth";
-import "react-toastify/dist/ReactToastify.css";
-import { ToastContainer } from "react-toastify";
+import dynamic from "next/dynamic";
 import { Suspense } from "react";
 import { ProjectProvider } from "@/app/_global_components/contexts/projectsContext";
 import SiteTrafficBeacon from "@/app/_global_components/SiteTrafficBeacon";
+
+const LazyToastContainer = dynamic(() => import("./LazyToastContainer"), {
+    ssr: false,
+    loading: () => null,
+});
 
 export default function Providers({ children }) {
     return (
@@ -13,7 +17,7 @@ export default function Providers({ children }) {
                 <SiteTrafficBeacon />
             </Suspense>
             {children}
-            <ToastContainer />
+            <LazyToastContainer />
         </ProjectProvider>
     );
 }

@@ -343,6 +343,7 @@ export default function SearchFilter({ projectTypeList = [], cityList = [], layo
     setQueryFilters,
     setQuickProjectFilter,
     resetProjectFilters,
+    ensureProjectCatalog,
   } = useSiteData();
 
   const [activeTab, setActiveTab] = useState("All");
@@ -363,6 +364,7 @@ export default function SearchFilter({ projectTypeList = [], cityList = [], layo
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
 
   const openHeroSelectMenu = (menu) => {
+    ensureProjectCatalog?.().catch(() => {});
     setHeroSelectMenu(menu);
     setCategoryOpen(false);
     setDropdownOpen(false);
@@ -377,6 +379,12 @@ export default function SearchFilter({ projectTypeList = [], cityList = [], layo
   const cardRef = useRef(null);
   const propertyPanelRef = useRef(null);
   const trimmedInput = searchInput.trim();
+
+  useEffect(() => {
+    if (trimmedInput.length >= 1 && !projectList.length && ensureProjectCatalog) {
+      ensureProjectCatalog().catch(() => {});
+    }
+  }, [trimmedInput, projectList.length, ensureProjectCatalog]);
   const isSuggestionsLoading =
     dropdownOpen &&
     trimmedInput.length >= 2 &&

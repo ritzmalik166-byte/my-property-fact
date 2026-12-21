@@ -8,8 +8,7 @@ import "../home/home.css";
 import "./newmpfmetadata.css";
 import { MPF_GATEWAY_HIDDEN_EVENT } from "@/app/_global_components/mpfGatewayEvents";
 import { ENABLE_DIWALI_THEME } from "@/config/themeFlags";
-import "../festive/diwali.css";
-// canvas animation loads after hydration — keeps it off the LCP path
+// canvas animation (and diwali.css) loads after hydration only when enabled
 const DiwaliHeroEffects = dynamic(() => import("../festive/DiwaliHeroEffects"), { ssr: false });
 import {
   BANNER_ALT,

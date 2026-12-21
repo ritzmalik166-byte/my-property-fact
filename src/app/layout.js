@@ -85,7 +85,7 @@ const websiteJsonLd = {
 
 const headingFont = Lato({
   subsets: ["latin"],
-  weight: ["400", "700", "900"],
+  weight: ["400", "700"],
   variable: "--heaing-font",
   display: "swap",
 });
@@ -95,6 +95,7 @@ const accentFont = Damion({
   weight: ["400"],
   variable: "--accent-font",
   display: "swap",
+  preload: false,
 });
 
 const textFont = Inter({

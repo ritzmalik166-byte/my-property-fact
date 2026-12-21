@@ -25,36 +25,52 @@ export default function HeaderLatestSpark() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/home/latest-spark")
-      .then((res) => (res.ok ? res.json() : { items: [] }))
-      .then((data) => {
-        if (cancelled) return;
-        const next = Array.isArray(data?.items)
-          ? data.items
-              .filter((item) => item?.href)
-              .map((item) =>
-                item.kind === "blog"
-                  ? {
-                      ...item,
-                      eyebrow: "Newly added",
-                      title: "Have a look at this story",
-                      name: item.name || item.title,
-                    }
-                  : {
-                      ...item,
-                      eyebrow: "Newly added",
-                      title: "Have a look on this property",
-                      name: item.name || item.title,
-                    },
-              )
-          : [];
-        setRemoteItems(next);
-      })
-      .catch(() => {
-        if (!cancelled) setRemoteItems([]);
-      });
+    let idleId;
+    let timeoutId;
+
+    const loadSpark = () => {
+      fetch("/api/home/latest-spark")
+        .then((res) => (res.ok ? res.json() : { items: [] }))
+        .then((data) => {
+          if (cancelled) return;
+          const next = Array.isArray(data?.items)
+            ? data.items
+                .filter((item) => item?.href)
+                .map((item) =>
+                  item.kind === "blog"
+                    ? {
+                        ...item,
+                        eyebrow: "Newly added",
+                        title: "Have a look at this story",
+                        name: item.name || item.title,
+                      }
+                    : {
+                        ...item,
+                        eyebrow: "Newly added",
+                        title: "Have a look on this property",
+                        name: item.name || item.title,
+                      },
+                )
+            : [];
+          setRemoteItems(next);
+        })
+        .catch(() => {
+          if (!cancelled) setRemoteItems([]);
+        });
+    };
+
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(loadSpark, { timeout: 2800 });
+    } else {
+      timeoutId = window.setTimeout(loadSpark, 1400);
+    }
+
     return () => {
       cancelled = true;
+      if (typeof window.cancelIdleCallback === "function" && idleId) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId) window.clearTimeout(timeoutId);
     };
   }, []);
 
