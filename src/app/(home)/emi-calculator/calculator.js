@@ -232,8 +232,7 @@ export default function Calculator() {
             ]
         },
         {
-            title: "If the calculator shows affordability ",
-            desc: "still stress test: add 1–1.5 % to the rate and see if EMI remains comfortable.",
+            title: "If the calculator shows you can afford it, stress-test it by adding 1–1.5% to the interest rate and checking if the EMI remains comfortable.",
             childData: [
                 {
                     id: 1,
@@ -271,13 +270,13 @@ export default function Calculator() {
     const rows = [
         createData("Keep EMI ≤35% of net monthly income", "Leaves room for lifestyle costs, emergencies, and new goals."),
         createData("Choose the shortest tenure you can comfortably afford",
-            "Choose the shortest tenure you can comfortably afford	Every extra year balloons total interest. A 20 year loan can cost 60–80 % more interest than a 12 year loan."),
+            "Every extra year balloons total interest. A 20 year loan can cost 60–80 % more interest than a 12 year loan."),
         createData("Opt for fixed plus floating or pure floating only if you’re ready for rate swings",
             "Floating rates usually fall faster than they rise, but you must have buffer cash for upward cycles."),
         createData("Schedule an annual 5–10 % principal pre payment",
             "Even modest pre payments in early years knock years off the schedule and slash interest outgo."),
         createData("Build a 3 to 6 month EMI emergency fund",
-            "Build a 3 to 6 month EMI emergency fund	Protects your credit score (and peace of mind) during job changes or medical surprises."),
+            "Protects your credit score (and peace of mind) during job changes or medical surprises."),
     ];
     const [activeKey, setActiveKey] = useState('0');
 
@@ -299,8 +298,8 @@ export default function Calculator() {
 
     return (
         <>
-            <CommonHeaderBanner image={"contact-banner.jpg"} headerText={"Emi-calculator"} useH1={true} />
-            <CommonBreadCrum pageName={"Emi-calculator"} />
+            <CommonHeaderBanner image={"contact-banner.jpg"} headerText={"Emi calculator"} useH1={true} />
+            <CommonBreadCrum pageName={"Emi calculator"} />
             <div className='container'>
                 <div className='row'>
                     <div className='col-md-8'>
