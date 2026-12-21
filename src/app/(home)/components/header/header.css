@@ -1560,6 +1560,29 @@ body:has(.mpf-navratri-strip) .header--home-ss .menu ul li.hasChild .dropdown.dr
 /* New badge - letters animated via framer-motion (inline-block for transform) */
 .city-dropdown-badge .new-char {
   display: inline-block;
+  opacity: 0;
+  transform: translateY(6px) scale(0.8);
+}
+
+.city-dropdown-badge--active .new-char {
+  animation: mpfNewBadgeChar 3s ease-in-out var(--mpf-char-delay, 0s) infinite;
+}
+
+@keyframes mpfNewBadgeChar {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.8);
+  }
+  10%,
+  70% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  82% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.8);
+  }
 }
 
 .city-dropdown-right {

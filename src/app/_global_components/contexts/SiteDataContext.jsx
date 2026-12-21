@@ -100,8 +100,12 @@ function QueryFiltersFromSearchParams({ onFiltersFromUrl }) {
 }
 
 export function SiteDataProvider({ children, initialData = null }) {
-  const pathname = usePathname();
-  const deferProjectCatalog = pathname === "/projects";
+  const pathname = usePathname() || "/";
+  const needsEagerProjectCatalog =
+    pathname === "/properties" ||
+    pathname.includes("-bhk") ||
+    pathname.startsWith("/floor");
+  const deferProjectCatalog = !needsEagerProjectCatalog;
   const initialHasProjects = hasProjectCatalog(initialData);
 
   const [cityList, setCityList] = useState(() =>
@@ -128,7 +132,7 @@ export function SiteDataProvider({ children, initialData = null }) {
   const [queryFilters, setQueryFiltersState] = useState(DEFAULT_QUERY_FILTERS);
 
   const [loading, setLoading] = useState(
-    () => !initialData || !initialHasProjects,
+    () => (!deferProjectCatalog && (!initialData || !initialHasProjects)),
   );
   const [error, setError] = useState(null);
 

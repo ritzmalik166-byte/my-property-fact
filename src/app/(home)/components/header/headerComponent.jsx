@@ -1,17 +1,14 @@
 "use client";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import "./header.css";
 import { useEffect, useState, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
-import { Spinner } from "react-bootstrap";
-import BrokerLoginModal from "../_homecomponents/BrokerLoginModal";
-import WebsiteOtpModal from "../_homecomponents/WebsiteOtpModal";
 import HeaderAccountMenu from "./HeaderAccountMenu";
 import HeaderLatestSpark from "./HeaderLatestSpark";
 import NavratriTopStrip from "../festive/NavratriTopStrip";
 import { ENABLE_NAVRATRI_THEME } from "@/config/themeFlags";
-import axios from "axios";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faSearch,
@@ -31,8 +28,16 @@ import {
   faYoutube,
 } from "@fortawesome/free-brands-svg-icons";
 import { useSiteData } from "@/app/_global_components/contexts/SiteDataContext";
-import { motion } from "framer-motion";
 import { resolveIpCity } from "@/lib/resolveIpCity";
+
+const BrokerLoginModal = dynamic(() => import("../_homecomponents/BrokerLoginModal"), {
+  ssr: false,
+  loading: () => null,
+});
+const WebsiteOtpModal = dynamic(() => import("../_homecomponents/WebsiteOtpModal"), {
+  ssr: false,
+  loading: () => null,
+});
 import {
   clearChosenHeaderCity,
   isSpecificHeaderCity,
@@ -92,36 +97,15 @@ function formatHeaderCityLabel(city) {
 const LOGO_ON_DARK = "/logo.webp";
 
 const NewBadge = ({ isVisible }) => (
-  <span className="city-dropdown-badge">
+  <span className={`city-dropdown-badge ${isVisible ? "city-dropdown-badge--active" : ""}`}>
     {["N", "e", "w"].map((char, i) => (
-      <motion.span
+      <span
         key={i}
         className="new-char"
-        initial={{ opacity: 0, y: 6, scale: 0.8 }}
-        animate={
-          isVisible
-            ? {
-              opacity: [0, 1, 1, 0],
-              y: [6, 0, 0, 6],
-              scale: [0.8, 1, 1, 0.8],
-            }
-            : { opacity: 0, y: 6, scale: 0.8 }
-        }
-        transition={
-          isVisible
-            ? {
-              duration: 2.5,
-              repeat: Infinity,
-              repeatDelay: 0.5,
-              delay: i * 0.15,
-              times: [0, 0.12, 0.75, 0.9],
-              ease: "easeInOut",
-            }
-            : { duration: 0.2 }
-        }
+        style={{ "--mpf-char-delay": `${(i * 0.15).toFixed(2)}s` }}
       >
         {char}
-      </motion.span>
+      </span>
     ))}
   </span>
 );
@@ -864,7 +848,27 @@ const HeaderComponent = () => {
         persist: true,
       });
     } else {
-      requestBrowserLocationRef.current({ preferGps: true });
+      let idleId;
+      let timeoutId;
+      const runInitialDetect = () => {
+        requestBrowserLocationRef.current({ preferGps: false });
+      };
+      if (typeof window.requestIdleCallback === "function") {
+        idleId = window.requestIdleCallback(runInitialDetect, { timeout: 2500 });
+      } else {
+        timeoutId = window.setTimeout(runInitialDetect, 1400);
+      }
+      return () => {
+        locationRequestIdRef.current += 1;
+        if (typeof window.cancelIdleCallback === "function" && idleId) {
+          window.cancelIdleCallback(idleId);
+        }
+        if (timeoutId) window.clearTimeout(timeoutId);
+        if (cityListingsScrollTimerRef.current) {
+          window.clearTimeout(cityListingsScrollTimerRef.current);
+          cityListingsScrollTimerRef.current = null;
+        }
+      };
     }
 
     return () => {
@@ -1165,7 +1169,7 @@ const HeaderComponent = () => {
                   <div className="dropdown dropdown-lg z-3 city-dropdown">
                     {!isMounted || !cityList?.length ? (
                       <div className="d-flex align-items-center justify-content-center p-3">
-                        <Spinner animation="border" variant="light" />
+                        <span className="spinner-border spinner-border-sm text-light" role="status" aria-hidden="true" />
                       </div>
                     ) : (
                       <>
@@ -1270,7 +1274,7 @@ const HeaderComponent = () => {
                   <div className="dropdown dropdown-lg z-3 builder-dropdown">
                     {!isMounted || builderList.length === 0 ? (
                       <div className="d-flex align-items-center justify-content-center p-3">
-                        <Spinner animation="border" variant="light" />
+                        <span className="spinner-border spinner-border-sm text-light" role="status" aria-hidden="true" />
                       </div>
                     ) : (
                       <>
@@ -1445,7 +1449,7 @@ const HeaderComponent = () => {
                     >
                       {!isMounted || !projectTypes?.length ? (
                         <div className="d-flex align-items-center justify-content-center p-3">
-                          <Spinner animation="border" variant="light" />
+                          <span className="spinner-border spinner-border-sm text-light" role="status" aria-hidden="true" />
                         </div>
                       ) : (
                         <>
@@ -1532,10 +1536,10 @@ const HeaderComponent = () => {
                                   <div className="projects-search-results-wrapper">
                                     {isSearchingProjects ? (
                                       <div className="projects-search-loader-box">
-                                        <Spinner
-                                          animation="border"
-                                          variant="light"
-                                          className="projects-search-loader-spinner"
+                                        <span
+                                          className="spinner-border spinner-border-sm text-light projects-search-loader-spinner"
+                                          role="status"
+                                          aria-hidden="true"
                                         />
                                         <span className="projects-search-loader-text">
                                           Searching projects...
@@ -1934,10 +1938,10 @@ const HeaderComponent = () => {
                 <div className="mobile-projects-search-results">
                   {isSearchingProjects ? (
                     <div className="mobile-projects-search-loader-box">
-                      <Spinner
-                        animation="border"
-                        variant="dark"
-                        className="mobile-projects-search-loader-spinner"
+                      <span
+                        className="spinner-border spinner-border-sm text-dark mobile-projects-search-loader-spinner"
+                        role="status"
+                        aria-hidden="true"
                       />
                       <span className="mobile-projects-search-loader-text">
                         Searching projects...
@@ -2404,12 +2408,16 @@ const HeaderComponent = () => {
           </div>
         </div>
       ) : null}
-      <BrokerLoginModal show={showBrokerLoginModal} onClose={setShowBrokerLoginModal} />
-      <WebsiteOtpModal
-        show={showWebsiteLoginModal}
-        onClose={setShowWebsiteLoginModal}
-        initialFlow={websiteAuthFlow}
-      />
+      {showBrokerLoginModal ? (
+        <BrokerLoginModal show={showBrokerLoginModal} onClose={setShowBrokerLoginModal} />
+      ) : null}
+      {showWebsiteLoginModal ? (
+        <WebsiteOtpModal
+          show={showWebsiteLoginModal}
+          onClose={setShowWebsiteLoginModal}
+          initialFlow={websiteAuthFlow}
+        />
+      ) : null}
     </>
   );
 };

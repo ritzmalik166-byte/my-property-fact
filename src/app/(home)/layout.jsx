@@ -8,7 +8,7 @@ const mpfDisplay = Fraunces({
   subsets: ["latin"],
   variable: "--mpf-font-display",
   display: "swap",
-  weight: ["500", "600", "700"],
+  weight: ["600", "700"],
 });
 
 const mpfSans = Outfit({
