@@ -15,9 +15,10 @@ const SOCIAL_TABS = [
   { id: 'youtube', label: 'YouTube Shorts' },
 ];
 
-export default function SocialFeedSection({ onOpenVideo }) {
+export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo }) {
   const [platformFilter, setPlatformFilter] = useState('all');
   const scrollRef = useRef(null);
+  const sourceList = feeds?.length ? feeds : SOCIAL_FEEDS;
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
@@ -27,8 +28,8 @@ export default function SocialFeedSection({ onOpenVideo }) {
 
   const items =
     platformFilter === 'all'
-      ? SOCIAL_FEEDS
-      : SOCIAL_FEEDS.filter((item) => item.platform === platformFilter);
+      ? sourceList
+      : sourceList.filter((item) => item.platform === platformFilter);
 
   return (
     <section ref={sectionRef} className="mpf-social" id="social-feed">

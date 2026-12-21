@@ -8,8 +8,9 @@ import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
-export default function CitiesSection({ onSelectCity }) {
+export default function CitiesSection({ cities = CITIES, onSelectCity }) {
   const scrollRef = useRef(null);
+  const list = cities?.length ? cities : CITIES;
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
@@ -45,12 +46,12 @@ export default function CitiesSection({ onSelectCity }) {
         </div>
 
         <div ref={scrollRef} className="mpf-cities-grid mpf-mobile-hscroll">
-          {CITIES.map((city) => (
+          {list.map((city) => (
             <button
               key={city.name}
               type="button"
               className="mpf-city-card"
-              onClick={() => onSelectCity?.(city.name)}
+              onClick={() => onSelectCity?.(city.name, city)}
             >
               <img src={city.image} alt={`${city.name} real estate`} />
               <div className="mpf-city-scrim" aria-hidden="true" />

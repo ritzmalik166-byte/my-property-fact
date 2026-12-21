@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Split from './MpfSplit';
 import PropertyCard from './PropertyCard';
@@ -13,6 +14,7 @@ import { animateSplitHeading } from '../animations/textAnimations';
 const FILTER_TABS = ['All', 'Residential', 'Commercial'];
 
 export default function ExploreProjectsSection({
+  projects = EXPLORE_PROJECTS,
   activeCategory,
   onSelectCategory,
   searchQuery,
@@ -24,6 +26,7 @@ export default function ExploreProjectsSection({
   onViewDetails,
 }) {
   const scrollRef = useRef(null);
+  const sourceList = projects?.length ? projects : EXPLORE_PROJECTS;
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
@@ -31,7 +34,7 @@ export default function ExploreProjectsSection({
     animateSectionCards(el, '.mpf-anim-card', 0.08);
   }, [activeCategory, searchQuery]);
 
-  const filteredProjects = EXPLORE_PROJECTS.filter((proj) => {
+  const filteredProjects = sourceList.filter((proj) => {
     const matchesCategory = activeCategory === 'All' || proj.category === activeCategory;
     if (!matchesCategory) return false;
     if (!searchQuery) return true;
@@ -43,7 +46,7 @@ export default function ExploreProjectsSection({
     );
   });
 
-  const visibleProjects = filteredProjects.length > 0 ? filteredProjects : EXPLORE_PROJECTS;
+  const visibleProjects = filteredProjects.length > 0 ? filteredProjects : sourceList;
 
   return (
     <section ref={sectionRef} className="mpf-cream-band" id="explore-projects">
@@ -110,12 +113,12 @@ export default function ExploreProjectsSection({
             </div>
           </div>
 
-          <a href="#top-picks" className="mpf-view-all-link">
+          <Link href="/projects" className="mpf-view-all-link">
             <span>View all properties</span>
             <span className="mpf-circle-arrow" aria-hidden="true">
               <img src={asset('5484f5dc146402d0.svg')} alt="" width={13} height={13} />
             </span>
-          </a>
+          </Link>
         </div>
         <div ref={scrollRef} className="mpf-explore-scroll-row">
           {visibleProjects.map((property) => (

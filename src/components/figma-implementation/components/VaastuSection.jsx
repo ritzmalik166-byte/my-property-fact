@@ -8,8 +8,9 @@ import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
-export default function VaastuSection({ onOpenVideo }) {
+export default function VaastuSection({ videos = VAASTU_VIDEOS, onOpenVideo }) {
   const scrollRef = useRef(null);
+  const list = videos?.length ? videos : VAASTU_VIDEOS;
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
@@ -27,7 +28,7 @@ export default function VaastuSection({ onOpenVideo }) {
           className="mpf-section-title"
         />
         <div ref={scrollRef} className="mpf-vaastu-strip">
-          {VAASTU_VIDEOS.map((item) => (
+          {list.map((item) => (
             <button
               key={item.id}
               type="button"

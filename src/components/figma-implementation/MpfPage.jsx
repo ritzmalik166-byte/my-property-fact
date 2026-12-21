@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import { useRouter } from 'next/navigation';
 import { MpfMotionRoot } from './components/MpfMotion';
 import HeroSection from './components/HeroSection';
 import TopPicksSection from './components/TopPicksSection';
@@ -27,16 +28,22 @@ import {
   EXPLORE_PROJECTS,
 } from './data/mpfData';
 
-export default function MpfPage() {
+export default function MpfPage({ liveData = null }) {
+  const router = useRouter();
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [savedIds, setSavedIds] = useState([]);
   const [comparedIds, setComparedIds] = useState([]);
   const [modalState, setModalState] = useState(null);
 
+  const topPick = liveData?.topPick || TOP_PICK;
+  const newLaunches = liveData?.newLaunches || NEW_LAUNCHES;
+  const popularProjects = liveData?.popularProjects || POPULAR_PROJECTS;
+  const exploreProjects = liveData?.exploreProjects || EXPLORE_PROJECTS;
+
   const allProperties = useMemo(
-    () => [TOP_PICK, ...NEW_LAUNCHES, ...POPULAR_PROJECTS, ...EXPLORE_PROJECTS],
-    []
+    () => [topPick, ...newLaunches, ...popularProjects, ...exploreProjects],
+    [topPick, newLaunches, popularProjects, exploreProjects]
   );
 
   const toggleSave = (property) => {
@@ -87,15 +94,17 @@ export default function MpfPage() {
 
         <main>
           <TopPicksSection
+            topPick={topPick}
             onViewDetails={(property) =>
               setModalState({ type: 'property', title: property.title, property })
             }
             onScheduleVisit={(title) => setModalState({ type: 'lead', title })}
           />
 
-          <TopDevelopersSection />
+          <TopDevelopersSection developerHexes={liveData?.developerHexes} />
 
           <NewLaunchesSection
+            projects={newLaunches}
             savedIds={savedIds}
             comparedIds={comparedIds}
             onToggleSave={toggleSave}
@@ -108,6 +117,7 @@ export default function MpfPage() {
           <CategoriesSection onSelectCategory={setSelectedCategory} />
 
           <PopularProjectsSection
+            projects={popularProjects}
             savedIds={savedIds}
             comparedIds={comparedIds}
             onToggleSave={toggleSave}
@@ -128,6 +138,7 @@ export default function MpfPage() {
           />
 
           <ExploreProjectsSection
+            projects={exploreProjects}
             activeCategory={selectedCategory}
             onSelectCategory={setSelectedCategory}
             searchQuery={searchQuery}
@@ -142,13 +153,18 @@ export default function MpfPage() {
           />
 
           <CitiesSection
-            onSelectCity={(cityName) =>
+            cities={liveData?.cities}
+            onSelectCity={(cityName, cityObj) => {
+              if (cityObj?.href) {
+                router.push(cityObj.href);
+                return;
+              }
               setModalState({
                 type: 'city',
                 cityName,
                 title: `Properties in ${cityName}`,
-              })
-            }
+              });
+            }}
           />
 
           <FaqsSection />
@@ -158,12 +174,14 @@ export default function MpfPage() {
           />
 
           <VaastuSection
+            videos={liveData?.vaastuVideos}
             onOpenVideo={(video) =>
               setModalState({ type: 'video', title: video.title, video })
             }
           />
 
           <SocialFeedSection
+            feeds={liveData?.socialFeeds}
             onOpenVideo={(video) =>
               setModalState({ type: 'video', title: video.title, video })
             }
@@ -171,18 +189,20 @@ export default function MpfPage() {
 
           <VerifiedPropertySection
             onViewVerified={() => {
-              const el = document.getElementById('explore-projects');
-              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              router.push('/projects');
             }}
           />
 
-          <TestimonialsSection />
+          <TestimonialsSection testimonials={liveData?.testimonials} />
 
           <ExploreByCitiesSection
             onSelectDirectoryLink={(label) => {
-              setSearchQuery(label.split(' in ')[1] || '');
-              const el = document.getElementById('explore-projects');
-              if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              const city = label.split(' in ')[1] || '';
+              if (city) {
+                router.push(`/city/${city.toLowerCase().replace(/\s+/g, '-')}`);
+                return;
+              }
+              router.push('/projects');
             }}
           />
         </main>

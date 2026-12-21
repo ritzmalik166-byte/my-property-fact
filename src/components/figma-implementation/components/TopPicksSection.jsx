@@ -7,7 +7,9 @@ import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
-export default function TopPicksSection({ onViewDetails, onScheduleVisit }) {
+export default function TopPicksSection({ topPick = TOP_PICK, onViewDetails, onScheduleVisit }) {
+  const item = topPick || TOP_PICK;
+
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
     animateSectionHeader(el);
@@ -28,14 +30,14 @@ export default function TopPicksSection({ onViewDetails, onScheduleVisit }) {
 
         <article className="mpf-top-pick-card">
           <div className="mpf-top-pick-media">
-            <img src={TOP_PICK.image} alt={TOP_PICK.title} />
+            <img src={item.image} alt={item.title} />
             <motion.div
               className="mpf-prestige-badge"
               whileHover={{ scale: 1.04, y: -1 }}
               transition={{ type: 'spring', stiffness: 400, damping: 24 }}
             >
               <img src={asset('644bc4c2b4192652.svg')} alt="" width={11} height={14} />
-              <span>{TOP_PICK.badge}</span>
+              <span>{item.badge}</span>
             </motion.div>
           </div>
 
@@ -44,15 +46,15 @@ export default function TopPicksSection({ onViewDetails, onScheduleVisit }) {
               <div>
                 <div className="mpf-top-pick-loc">
                   <img src={asset('501e71a589f043e9.svg')} alt="" width={10} height={13} />
-                  <span>{TOP_PICK.location}</span>
+                  <span>{item.location}</span>
                 </div>
-                <h3 className="mpf-top-pick-name">{TOP_PICK.title}</h3>
-                <div className="mpf-top-pick-dev">{TOP_PICK.developer}</div>
+                <h3 className="mpf-top-pick-name">{item.title}</h3>
+                <div className="mpf-top-pick-dev">{item.developer}</div>
               </div>
 
               <div className="mpf-top-pick-price-box">
-                <div className="mpf-starting-label">{TOP_PICK.priceLabel}</div>
-                <div className="mpf-top-pick-price">{TOP_PICK.price}</div>
+                <div className="mpf-starting-label">{item.priceLabel}</div>
+                <div className="mpf-top-pick-price">{item.price}</div>
               </div>
             </div>
 
@@ -60,17 +62,17 @@ export default function TopPicksSection({ onViewDetails, onScheduleVisit }) {
 
             <div className="mpf-top-pick-metrics">
               <div className="mpf-metric-box">
-                <div className="mpf-metric-label">{TOP_PICK.possessionLabel}</div>
-                <div className="mpf-metric-val">{TOP_PICK.possession}</div>
+                <div className="mpf-metric-label">{item.possessionLabel}</div>
+                <div className="mpf-metric-val">{item.possession}</div>
               </div>
               <div className="mpf-metric-box">
-                <div className="mpf-metric-label">{TOP_PICK.configurationLabel}</div>
-                <div className="mpf-metric-val">{TOP_PICK.configuration}</div>
+                <div className="mpf-metric-label">{item.configurationLabel}</div>
+                <div className="mpf-metric-val">{item.configuration}</div>
               </div>
             </div>
 
             <div className="mpf-tag-chips">
-              {TOP_PICK.tags.map((tag) => (
+              {(item.tags || []).map((tag) => (
                 <motion.span
                   key={tag}
                   className="mpf-tag-chip"
@@ -90,7 +92,7 @@ export default function TopPicksSection({ onViewDetails, onScheduleVisit }) {
                 className="mpf-btn-primary"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
-                onClick={() => onViewDetails(TOP_PICK)}
+                onClick={() => onViewDetails(item)}
               >
                 View Property Details
               </motion.button>
@@ -99,7 +101,7 @@ export default function TopPicksSection({ onViewDetails, onScheduleVisit }) {
                 className="mpf-btn-outline"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.97 }}
-                onClick={() => onScheduleVisit(`Schedule Visit: ${TOP_PICK.title}`)}
+                onClick={() => onScheduleVisit(`Schedule Visit: ${item.title}`)}
               >
                 Schedule a Visit
               </motion.button>

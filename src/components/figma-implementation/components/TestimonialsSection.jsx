@@ -6,7 +6,9 @@ import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
-export default function TestimonialsSection() {
+export default function TestimonialsSection({ testimonials = TESTIMONIALS }) {
+  const list = testimonials?.length ? testimonials : TESTIMONIALS;
+
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
     animateSectionHeader(el);
@@ -44,8 +46,8 @@ export default function TestimonialsSection() {
             <div className="mpf-rating-count">500+ Reviews</div>
           </div>
 
-          {TESTIMONIALS.map((item) => (
-            <article key={item.name} className="mpf-testimonial-col">
+          {list.slice(0, 3).map((item) => (
+            <article key={item.id || item.name} className="mpf-testimonial-col">
               <img
                 src={asset('8ada0da5cf4f3e30.svg')}
                 alt=""

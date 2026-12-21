@@ -50,14 +50,14 @@ export const TOP_PICK = {
 // 9 left + 9 right developer honeycomb hexes (exactly matching steps/296/output.txt layout)
 export const DEVELOPER_HEXES = {
   left: [
-    // Col 1 (outermost on left? Positioned per Figma x/y layout: column offsets)
-    { name: 'H&S', image: asset('36383f35a915e002.png'), col: 0, row: 0 },
+    // Row 0 (top): Eldeco | Prateek Group | H&S
+    { name: 'Eldeco', image: asset('36383f35a915e002.png'), col: 0, row: 0 },
     { name: 'Arihant Group', image: asset('dabe929343c75277.png'), col: 0, row: 1, staggered: true },
     { name: 'Rainbow Housing', image: asset('59dbe7676f7ce2a0.png'), col: 0, row: 2 },
     { name: 'Prateek Group', image: asset('3777678d8040b0cc.png'), col: 1, row: 0 },
     { name: 'Eros Group', image: asset('935944e729f21d2a.png'), col: 1, row: 1, staggered: true },
     { name: 'Oberoi Realty', image: asset('f18ac0aaccb37555.png'), col: 1, row: 2 },
-    { name: 'Eldeco', image: asset('777196047a37e551.png'), col: 2, row: 0 },
+    { name: 'H&S', image: asset('777196047a37e551.png'), col: 2, row: 0 },
     { name: 'Fairfox', image: asset('729eff82c9bf7463.png'), col: 2, row: 1, staggered: true },
     { name: 'Experion', image: asset('5259b661f13e97b6.png'), col: 2, row: 2 },
   ],

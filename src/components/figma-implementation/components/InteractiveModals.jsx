@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { X } from 'lucide-react';
 import { MpfModalWrapper } from './MpfMotion';
 import { CITIES, asset } from '../data/mpfData';
@@ -17,6 +18,9 @@ export default function InteractiveModals({
   const [rate, setRate] = useState(8.5);
   const [tenureYears, setTenureYears] = useState(20);
   const [submittedNotice, setSubmittedNotice] = useState('');
+  const [submitError, setSubmitError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [leadForm, setLeadForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [chatInput, setChatInput] = useState('');
   const [chatLog, setChatLog] = useState([
     {
@@ -38,14 +42,47 @@ export default function InteractiveModals({
 
   const handleClose = () => {
     setSubmittedNotice('');
+    setSubmitError('');
+    setIsSubmitting(false);
     onClose();
   };
 
-  const handleLeadSubmit = (e) => {
+  const handleLeadSubmit = async (e) => {
     e.preventDefault();
-    setSubmittedNotice(
-      'Thank you! A verified My Property Fact advisor will reach out within 15 minutes.'
-    );
+    setSubmitError('');
+    setSubmittedNotice('');
+    setIsSubmitting(true);
+    try {
+      const apiBase = (process.env.NEXT_PUBLIC_API_URL || '').trim();
+      const payload = {
+        name: leadForm.name.trim(),
+        email: leadForm.email.trim(),
+        phone: leadForm.phone.trim(),
+        message: leadForm.message.trim(),
+        enquiryFrom: modalState?.title || 'MPF Home Page',
+        pageName: 'Home',
+        projectLink: typeof window !== 'undefined' ? window.location.href : '/mpf',
+      };
+      if (apiBase) {
+        const res = await fetch(`${apiBase.replace(/\/?$/, '/') }enquiry/post`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data?.isSuccess === 0) {
+          throw new Error(data?.message || 'Failed to send enquiry. Please try again.');
+        }
+      }
+      setLeadForm({ name: '', email: '', phone: '', message: '' });
+      setSubmittedNotice(
+        'Enquiry sent successfully! A My Property Fact advisor will reach out shortly.'
+      );
+    } catch (err) {
+      setSubmitError(err?.message || 'Failed to send enquiry. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChatSend = (e) => {
@@ -123,15 +160,28 @@ export default function InteractiveModals({
               {modalState.property.description}
             </p>
           )}
-          <button
-            type="button"
-            className="mpf-btn-primary"
-            onClick={() =>
-              setSubmittedNotice(`Site visit callback requested for ${modalState.property.title}.`)
-            }
-          >
-            Book Priority Site Visit
-          </button>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            {modalState.property.slugURL && (
+              <Link
+                href={`/${modalState.property.slugURL}`}
+                className="mpf-btn-primary"
+                style={{ flex: 1, textAlign: 'center', textDecoration: 'none' }}
+                onClick={handleClose}
+              >
+                View Full Project Page
+              </Link>
+            )}
+            <button
+              type="button"
+              className={modalState.property.slugURL ? 'mpf-btn-outline' : 'mpf-btn-primary'}
+              style={{ flex: 1 }}
+              onClick={() =>
+                setSubmittedNotice(`Site visit callback requested for ${modalState.property.title}.`)
+              }
+            >
+              Book Priority Site Visit
+            </button>
+          </div>
           {submittedNotice && (
             <p style={{ margin: 0, fontSize: 13, color: '#2d791c', fontWeight: 600 }}>
               {submittedNotice}
@@ -259,11 +309,30 @@ export default function InteractiveModals({
 
       {modalState.type === 'video' && modalState.video && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <img
-            src={modalState.video.image}
-            alt={modalState.video.title}
-            style={{ width: '100%', maxHeight: 320, objectFit: 'cover', borderRadius: 14 }}
-          />
+          {modalState.video.videoUrl ? (
+            <video
+              src={modalState.video.videoUrl}
+              poster={modalState.video.image}
+              controls
+              autoPlay
+              playsInline
+              style={{ width: '100%', maxHeight: 380, borderRadius: 14, background: '#000' }}
+            />
+          ) : modalState.video.embedUrl ? (
+            <iframe
+              src={modalState.video.embedUrl}
+              title={modalState.video.title}
+              allow="autoplay; encrypted-media"
+              allowFullScreen
+              style={{ width: '100%', height: 420, border: 0, borderRadius: 14, background: '#000' }}
+            />
+          ) : (
+            <img
+              src={modalState.video.image}
+              alt={modalState.video.title}
+              style={{ width: '100%', maxHeight: 320, objectFit: 'cover', borderRadius: 14 }}
+            />
+          )}
           <div style={{ fontSize: 13, color: '#846325', fontWeight: 600 }}>
             {modalState.video.kind} • {modalState.video.duration}
           </div>
@@ -418,17 +487,31 @@ export default function InteractiveModals({
           <input
             type="text"
             required
+            value={leadForm.name}
+            onChange={(e) => setLeadForm((prev) => ({ ...prev, name: e.target.value }))}
             placeholder="Full Name"
+            style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid #cbd5e1' }}
+          />
+          <input
+            type="email"
+            required
+            value={leadForm.email}
+            onChange={(e) => setLeadForm((prev) => ({ ...prev, email: e.target.value }))}
+            placeholder="Email Address"
             style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid #cbd5e1' }}
           />
           <input
             type="tel"
             required
+            value={leadForm.phone}
+            onChange={(e) => setLeadForm((prev) => ({ ...prev, phone: e.target.value }))}
             placeholder="Phone Number (+91)"
             style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid #cbd5e1' }}
           />
           <input
             type="text"
+            value={leadForm.message}
+            onChange={(e) => setLeadForm((prev) => ({ ...prev, message: e.target.value }))}
             placeholder={
               modalState.type === 'post'
                 ? 'Project Name & City'
@@ -436,9 +519,18 @@ export default function InteractiveModals({
             }
             style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid #cbd5e1' }}
           />
-          <button type="submit" className="mpf-btn-primary">
-            {modalState.type === 'post' ? 'Submit Property Listing' : 'Request Advisor Callback'}
+          <button type="submit" className="mpf-btn-primary" disabled={isSubmitting}>
+            {isSubmitting
+              ? 'Sending...'
+              : modalState.type === 'post'
+                ? 'Submit Property Listing'
+                : 'Request Advisor Callback'}
           </button>
+          {submitError && (
+            <p style={{ margin: 0, fontSize: 13, color: '#dc2626', fontWeight: 600 }}>
+              {submitError}
+            </p>
+          )}
           {submittedNotice && (
             <p style={{ margin: 0, fontSize: 13, color: '#2d791c', fontWeight: 600 }}>
               {submittedNotice}

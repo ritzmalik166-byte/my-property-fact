@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import Link from 'next/link';
 import Split from './MpfSplit';
 import PropertyCard from './PropertyCard';
 import MpfScrollNav from './MpfScrollNav';
@@ -10,6 +11,7 @@ import { animateSectionCards, animateSectionHeader } from '../animations/scrollA
 import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function NewLaunchesSection({
+  projects = NEW_LAUNCHES,
   savedIds,
   comparedIds,
   onToggleSave,
@@ -17,6 +19,7 @@ export default function NewLaunchesSection({
   onViewDetails,
 }) {
   const scrollRef = useRef(null);
+  const list = projects?.length ? projects : NEW_LAUNCHES;
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
@@ -37,19 +40,19 @@ export default function NewLaunchesSection({
               className="mpf-section-title"
             />
             <p className="mpf-section-subtitle">
-              Explore new Residential & Commercial Properties near Delhi .
+              Explore new Residential & Commercial Properties near Delhi NCR.
             </p>
           </div>
 
-          <a href="#explore-projects" className="mpf-view-all-link">
+          <Link href="/projects" className="mpf-view-all-link">
             <span>View all properties</span>
             <span className="mpf-circle-arrow" aria-hidden="true">
               <img src={asset('5484f5dc146402d0.svg')} alt="" width={13} height={13} />
             </span>
-          </a>
+          </Link>
         </div>
         <div ref={scrollRef} className="mpf-cards-scroll-row">
-          {NEW_LAUNCHES.map((property) => (
+          {list.map((property) => (
             <PropertyCard
               key={property.id}
               property={property}

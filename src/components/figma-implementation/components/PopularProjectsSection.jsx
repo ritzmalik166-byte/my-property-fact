@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import Link from 'next/link';
 import Split from './MpfSplit';
 import PropertyCard from './PropertyCard';
 import MpfScrollNav from './MpfScrollNav';
@@ -10,6 +11,7 @@ import { animateSectionCards, animateSectionHeader } from '../animations/scrollA
 import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function PopularProjectsSection({
+  projects = POPULAR_PROJECTS,
   savedIds,
   comparedIds,
   onToggleSave,
@@ -17,6 +19,7 @@ export default function PopularProjectsSection({
   onViewDetails,
 }) {
   const scrollRef = useRef(null);
+  const list = projects?.length ? projects : POPULAR_PROJECTS;
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
@@ -37,20 +40,20 @@ export default function PopularProjectsSection({
               className="mpf-section-title"
             />
             <p className="mpf-section-subtitle">
-              Explore the best-selling Properties today nearby Delhi.
+              Explore the Best-Selling Properties Today nearby Delhi NCR.
             </p>
           </div>
 
-          <a href="#explore-projects" className="mpf-view-all-link">
+          <Link href="/projects" className="mpf-view-all-link">
             <span>View all properties</span>
             <span className="mpf-circle-arrow" aria-hidden="true">
               <img src={asset('5484f5dc146402d0.svg')} alt="" width={13} height={13} />
             </span>
-          </a>
+          </Link>
         </div>
 
         <div ref={scrollRef} className="mpf-cards-grid-3 mpf-mobile-hscroll">
-          {POPULAR_PROJECTS.map((property) => (
+          {list.map((property) => (
             <PropertyCard
               key={property.id}
               property={property}
