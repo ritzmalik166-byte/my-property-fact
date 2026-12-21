@@ -105,7 +105,12 @@ export default function NoidaProjectsSection({ faqItems: FAQ_ITEMS = HOME_FAQ_IT
 
   const [cityCards, setCityCards] = useState(CITY_CARDS);
   const [openFaqId, setOpenFaqId] = useState(FAQ_ITEMS[0]?.id || null);
-  const { cityList, projectList } = useSiteData();
+  const { cityList, projectList, ensureProjectCatalog } = useSiteData();
+  useEffect(() => {
+    if (!projectList?.length && typeof ensureProjectCatalog === "function") {
+      ensureProjectCatalog().catch(() => {});
+    }
+  }, [ensureProjectCatalog, projectList?.length]);
   useEffect(() => {
       try {
         if (!cityList || cityList.length === 0 || !projectList || projectList.length === 0) {

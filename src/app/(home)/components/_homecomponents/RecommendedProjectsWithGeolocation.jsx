@@ -194,9 +194,11 @@ export default function RecommendedProjectsWithGeolocation({
       if (citySourceRef.current === "gps" || citySourceRef.current === "manual") {
         return;
       }
-      if (!city) {
+      if (!city || isDelhiNcrLabel(city)) {
         cityOverrideRef.current = DEFAULT_CITY_WITHOUT_LOCATION;
         citySourceRef.current = "ip";
+        // SSR already rendered Delhi NCR fallback cards; skip redundant API refetch.
+        if (fallbackItemsRef.current?.length > 0) return;
         await fetchForCity(DEFAULT_CITY_WITHOUT_LOCATION);
         return;
       }
@@ -207,12 +209,35 @@ export default function RecommendedProjectsWithGeolocation({
       if (citySourceRef.current === "gps" || citySourceRef.current === "manual") return;
       cityOverrideRef.current = DEFAULT_CITY_WITHOUT_LOCATION;
       citySourceRef.current = "ip";
+      if (fallbackItemsRef.current?.length > 0) return;
       await fetchForCity(DEFAULT_CITY_WITHOUT_LOCATION);
     }
   }, [fetchForCity]);
 
   useEffect(() => {
-    applyDetectedCity();
+    const savedCity = readSavedHeaderCity();
+    if (savedCity) {
+      applyDetectedCity();
+      return undefined;
+    }
+
+    let idleId;
+    let timeoutId;
+    const run = () => {
+      applyDetectedCity();
+    };
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(run, { timeout: 2600 });
+    } else {
+      timeoutId = window.setTimeout(run, 1400);
+    }
+
+    return () => {
+      if (typeof window.cancelIdleCallback === "function" && idleId) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId) window.clearTimeout(timeoutId);
+    };
   }, [applyDetectedCity]);
 
   useEffect(() => {

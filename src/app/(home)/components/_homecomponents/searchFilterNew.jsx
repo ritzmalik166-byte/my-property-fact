@@ -435,6 +435,7 @@ export default function SearchFilter({ projectTypeList = [], cityList = [], layo
     setQueryFilters,
     setQuickProjectFilter,
     resetProjectFilters,
+    ensureProjectCatalog,
   } = useSiteData();
 
   const [activeTab, setActiveTab] = useState("All");
@@ -471,6 +472,7 @@ export default function SearchFilter({ projectTypeList = [], cityList = [], layo
   }, [HeroSelect]);
 
   const openHeroSelectMenu = (menu) => {
+    ensureProjectCatalog?.().catch(() => {});
     ensureHeroSelect().then(() => {
       setHeroSelectMenu(menu);
       setCategoryOpen(false);
@@ -503,7 +505,10 @@ export default function SearchFilter({ projectTypeList = [], cityList = [], layo
     }
 
     const wrap = searchWrapRef.current;
-    const onWarm = () => preload();
+    const onWarm = () => {
+      preload();
+      ensureProjectCatalog?.().catch(() => {});
+    };
     wrap?.addEventListener("pointerenter", onWarm, { once: true, passive: true });
     wrap?.addEventListener("focusin", onWarm, { once: true });
 
@@ -520,6 +525,12 @@ export default function SearchFilter({ projectTypeList = [], cityList = [], layo
   const propertyPanelRef = useRef(null);
   const recognitionRef = useRef(null);
   const trimmedInput = searchInput.trim();
+
+  useEffect(() => {
+    if (trimmedInput.length >= 1 && !projectList.length && ensureProjectCatalog) {
+      ensureProjectCatalog().catch(() => {});
+    }
+  }, [trimmedInput, projectList.length, ensureProjectCatalog]);
   const isSuggestionsLoading =
     dropdownOpen &&
     trimmedInput.length >= 2 &&
