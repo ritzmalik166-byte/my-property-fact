@@ -7,12 +7,12 @@ export const asset = (filename) => `${ASSET_BASE}/${filename}`;
  * cleanly to existing Next.js site routes and MPF section anchors.
  */
 export const NAV_LINKS = [
-  { label: 'Home', href: '/', active: true },
+  { label: 'Home', href: '/mpf', active: true },
   { label: 'About Us', href: '/mpf/about' },
   { label: 'Projects', href: '/projects' },
-  { label: 'Cities', href: '#cities' },
+  { label: 'Cities', href: '/mpf#cities' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Contact', href: '/contact-us' },
+  { label: 'Contact', href: '/mpf/contact' },
 ];
 
 export const HERO_TABS = [
@@ -615,6 +615,6 @@ export const FOOTER_COMPANY_LINKS = [
 export const FOOTER_RESOURCE_LINKS = [
   { label: 'Join Our Team', href: '/join-our-team' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Contact Us', href: '/contact-us' },
-  { label: 'Sales Enquiry', href: '/contact-us' },
+  { label: 'Contact Us', href: '/mpf/contact' },
+  { label: 'Sales Enquiry', href: '/mpf/contact' },
 ];

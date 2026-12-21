@@ -10,9 +10,10 @@ import { NAV_LINKS, asset } from '../data/mpfData';
 function resolveActiveLabel(pathname) {
   if (!pathname) return 'Home';
   if (pathname.startsWith('/mpf/about') || pathname.startsWith('/about-us')) return 'About Us';
+  if (pathname.startsWith('/mpf/contact') || pathname.startsWith('/contact')) return 'Contact';
   if (pathname.startsWith('/projects') || pathname.startsWith('/properties')) return 'Projects';
   if (pathname.startsWith('/blog')) return 'Blog';
-  if (pathname.startsWith('/contact')) return 'Contact';
+  if (pathname === '/mpf' || pathname === '/mpf/') return 'Home';
   return 'Home';
 }
 
