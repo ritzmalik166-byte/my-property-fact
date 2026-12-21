@@ -53,6 +53,13 @@ export function useEnquiryForm() {
       } catch {
         /* private mode */
       }
+      // Taboola lead event: only for /eldeco-greater-noida/6.
+      if (campaignKey === "6") {
+        window._tfa = window._tfa || [];
+        window._tfa.push({ notify: "event", name: "eldeco_gn_lead", id: 1723008 });
+        // Give the pixel a moment to send before the page unloads.
+        await new Promise((resolve) => setTimeout(resolve, 300));
+      }
       setStatus("success");
       window.location.assign(redirect);
     } catch (err) {
