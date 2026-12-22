@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { noCacheSrc } from "@/eld-g-noida/lib/noCacheSrc";
 import { assets, location } from "@/eld-g-noida/config/content";
 import { useEnquiryModal } from "@/eld-g-noida/context/EnquiryModalContext";
 import { Container, Eyebrow, Heading2, Section, cx } from "@/eld-g-noida/components/ui/primitives";
@@ -69,13 +69,14 @@ export default function Location() {
             aria-label="Open in Map — enquire for the exact project location"
             className="group relative block h-[320px] w-full overflow-hidden rounded-[8px] sm:h-[420px] lg:h-auto lg:flex-1"
           >
-            <Image
-              src={map.image}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={noCacheSrc(map.image)}
               alt=""
               aria-hidden="true"
-              fill
-              sizes="(min-width: 1024px) 45vw, 100vw"
-              className="scale-110 object-cover blur-[6px]"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 h-full w-full scale-110 object-cover blur-[6px]"
               style={{ objectPosition: "50% 48%" }}
             />
             <span aria-hidden="true" className="absolute inset-0 bg-[#f8fffe4d]" />

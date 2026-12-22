@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { noCacheSrc } from "@/eld-g-noida/lib/noCacheSrc";
 import { assets, footer } from "@/eld-g-noida/config/content";
 import { refreshScroll } from "@/eld-g-noida/components/SmoothScroll";
 import { Container } from "@/eld-g-noida/components/ui/primitives";
@@ -20,7 +20,8 @@ export default function Footer() {
       <Container className="flex flex-col gap-8">
         <div className="flex flex-col items-start gap-6 lg:flex-row lg:items-center lg:justify-between">
           <a href="#top" aria-label="Eldeco Greater Noida — back to top" className="rounded-[16px] bg-white px-4 py-[18px] lg:pl-[18px]">
-            <Image src={assets.logo} alt="Eldeco" width={175} height={35} className="h-[35px] w-auto" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={noCacheSrc(assets.logo)} alt="Eldeco" width={175} height={35} loading="lazy" decoding="async" className="h-[35px] w-auto" />
           </a>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-3">
             {footer.links.map((l) => (

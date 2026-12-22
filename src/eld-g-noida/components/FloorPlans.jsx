@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { noCacheSrc } from "@/eld-g-noida/lib/noCacheSrc";
 import gsap from "gsap";
 import { assets, floorPlans } from "@/eld-g-noida/config/content";
 import { useEnquiryModal } from "@/eld-g-noida/context/EnquiryModalContext";
@@ -93,12 +93,13 @@ export default function FloorPlans() {
           >
             {/* Blurred plan with frosted "request" card */}
             <div className="relative isolate h-[300px] overflow-hidden border border-[#dac2b8] bg-[#fef9f0] sm:h-[360px] lg:h-[386px]">
-              <Image
-                src={floorPlans.image}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={noCacheSrc(floorPlans.image)}
                 alt={`${tab.label} brochure master plan layout (preview)`}
-                fill
-                sizes="(min-width: 1024px) 55vw, 100vw"
-                className="scale-[1.06] object-cover blur-[8px]"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full scale-[1.06] object-cover blur-[8px]"
               />
               <div className="absolute inset-0 flex items-center justify-center bg-[#32302b33] p-6 backdrop-blur-[8px]">
                 <button

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { noCacheSrc } from "@/eld-g-noida/lib/noCacheSrc";
 import { assets, highlights } from "@/eld-g-noida/config/content";
 import { useEnquiryModal } from "@/eld-g-noida/context/EnquiryModalContext";
 import { Container, Leaf, Section, SectionHeading, cx, pill } from "@/eld-g-noida/components/ui/primitives";
@@ -87,12 +87,13 @@ export default function Highlights({ id = "highlights", data = highlights, tone 
 
           <div className={cx("overflow-hidden self-center lg:col-span-5", reverse && "lg:order-1")}>
             <div data-reveal-img className="relative isolate h-[260px] w-full overflow-hidden sm:h-[340px] lg:h-[400px]">
-              <Image
-                src={data.image}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={noCacheSrc(data.image)}
                 alt={locked ? `${data.imageAlt} (preview)` : data.imageAlt}
-                fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className={cx("object-cover", locked && "scale-[1.06] blur-[8px]")}
+                loading="lazy"
+                decoding="async"
+                className={cx("absolute inset-0 h-full w-full object-cover", locked && "scale-[1.06] blur-[8px]")}
                 style={{ objectPosition: "91% 50%" }}
               />
               {locked && (

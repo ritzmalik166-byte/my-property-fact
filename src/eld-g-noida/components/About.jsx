@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { noCacheSrc } from "@/eld-g-noida/lib/noCacheSrc";
 import { about, assets } from "@/eld-g-noida/config/content";
 import { useEnquiryModal } from "@/eld-g-noida/context/EnquiryModalContext";
 import { Container, Section, SectionHeading, cx, pill } from "@/eld-g-noida/components/ui/primitives";
@@ -9,7 +9,8 @@ function Photo({ photo, className = "", position = "50% 50%", sizes }) {
   return (
     <div className={cx("overflow-hidden bg-white", className)}>
       <div data-reveal-img className="relative h-full w-full">
-        <Image src={photo.src} alt={photo.alt} fill sizes={sizes} className="object-cover" style={{ objectPosition: position }} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={noCacheSrc(photo.src)} alt={photo.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" style={{ objectPosition: position }} />
       </div>
     </div>
   );

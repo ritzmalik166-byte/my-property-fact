@@ -1,6 +1,6 @@
 "use client";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import PropertyContainer from "@/app/(home)/components/common/PropertyContainer";
 import { LoadingSpinner } from "@/app/_global_components/LoadingSpinner";
 import {
@@ -56,7 +56,26 @@ function resolveListingCategory(pathName) {
 export default function MasterBHKProjectList() {
   const pathName = usePathname();
   const searchParams = useSearchParams();
-  const { projectList: projects = [], loading: siteDataLoading } = useSiteData();
+  const {
+    projectList: projects = [],
+    loading: siteDataLoading,
+    ensureProjectCatalog,
+  } = useSiteData();
+  const [catalogLoading, setCatalogLoading] = useState(false);
+
+  useEffect(() => {
+    if (projects?.length || typeof ensureProjectCatalog !== "function") return undefined;
+    let active = true;
+    setCatalogLoading(true);
+    ensureProjectCatalog()
+      .catch(() => {})
+      .finally(() => {
+        if (active) setCatalogLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [projects?.length, ensureProjectCatalog]);
   const cityName = useMemo(() => parseHubCityName(pathName), [pathName]);
   const { cat, urlCategorySegment } = useMemo(
     () => resolveListingCategory(pathName),
@@ -349,7 +368,7 @@ export default function MasterBHKProjectList() {
     return "Projects";
   };
 
-  const showLoading = siteDataLoading;
+  const showLoading = siteDataLoading || catalogLoading;
 
   const { pageItems, currentPage, totalPages, totalItems, setPage } =
     useProjectListingPagination(filteredProjectsByBrType);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { noCacheSrc } from "@/eld-g-noida/lib/noCacheSrc";
 import { gallery } from "@/eld-g-noida/config/content";
 import Lightbox from "@/eld-g-noida/components/ui/Lightbox";
 import { Container, Heading2, Section, cx, pill } from "@/eld-g-noida/components/ui/primitives";
@@ -15,12 +15,13 @@ function Tile({ image, index, onOpen, className = "", sizes }) {
       className={cx("group block w-full overflow-hidden", className)}
     >
       <span data-reveal-img className="relative block h-full w-full">
-        <Image
-          src={image.src}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={noCacheSrc(image.src)}
           alt={image.alt}
-          fill
-          sizes={sizes}
-          className="object-cover transition-transform duration-700 ease-out [@media(hover:hover)]:group-hover:scale-[1.04]"
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out [@media(hover:hover)]:group-hover:scale-[1.04]"
           style={{ objectPosition: image.pos }}
         />
       </span>

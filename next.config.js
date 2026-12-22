@@ -319,11 +319,29 @@ const nextConfig = {
   },
 
 
+  // Build-time version for Eldeco Greater Noida image URLs (see src/eld-g-noida/lib/noCacheSrc.js).
+  env: {
+    NEXT_PUBLIC_ELD_IMG_VERSION: String(Date.now()),
+  },
+
   async headers() {
+    // Eldeco Greater Noida landing page images: never cached by browsers, proxies or Cloudflare.
+    const noStore = [
+      { key: "Cache-Control", value: "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0" },
+      { key: "CDN-Cache-Control", value: "no-store" },
+      { key: "Cloudflare-CDN-Cache-Control", value: "no-store" },
+      { key: "Pragma", value: "no-cache" },
+      { key: "Expires", value: "0" },
+    ];
+    const eldecoGreaterNoidaImages = [
+      { source: "/eld-g-noida/:path*", headers: noStore },
+      { source: "/g-noida-updates/:path*", headers: noStore },
+    ];
     if (process.env.NODE_ENV !== "production") {
-      return [];
+      return eldecoGreaterNoidaImages;
     }
     return [
+      ...eldecoGreaterNoidaImages,
       // Ensure crawlers and proxies don't cache robots.txt
       {
         source: "/robots.txt",
