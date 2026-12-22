@@ -48,7 +48,7 @@ export const hero = {
     alt: "Eldeco — Wellness in its purest essence. 3 & 4 BR life-rich homes starting ₹ 1.89 Cr*. Unveiling soon in Greater Noida.",
     mobile: { src: `${BANNER}/mobile_updated.jpg`, width: 366, height: 650 },
     tablet: { src: `${BANNER}/tab_updated.jpg`, width: 1023, height: 1023 },
-    desktop: { src: `${BANNER}/desktop_updated.jpg`, width: 1800, height: 942 },
+    desktop: { src: `${BANNER}/desktop_updated_compressed.jpg`, width: 1800, height: 942 },
   },
   eyebrow: "Unveiling Soon in Greater Noida",
   title: "New Launch by Eldeco Group",
