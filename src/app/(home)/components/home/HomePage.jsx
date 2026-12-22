@@ -9,7 +9,7 @@ import {
   fetchTopPicksProjects,
   fetchLatestBlogs,
 } from "@/app/_global_components/masterFunction";
-import RecommendedProjectsWithGeolocation from "../_homecomponents/RecommendedProjectsWithGeolocation";
+import PublicPropertiesSection from "./public-properties/PublicPropertiesSection";
 import { buildTopDevelopersMarqueeItems } from "../_homecomponents/topDevelopersMarqueeData";
 import {
   buildLatestProjectsForRegion,
@@ -224,6 +224,9 @@ export default async function HomePage() {
     ? slimProjectListForListing(pickNavratriProjects(projects))
     : [];
   const popularSubtitle = `Explore the Best-Selling Properties Today nearby ${HOME_NCR_LABEL}`;
+  const newLaunchesSubtitle =
+    buildSubtitleNewLaunchesNear(HOME_NCR_LABEL, "").trim() ||
+    "Explore New Residential & Commercial Properties";
 
   try {
     const row = (i, node) => <div key={i}>{node}</div>;
@@ -239,20 +242,7 @@ export default async function HomePage() {
         )}
         {row(
           1,
-          <RecommendedProjectsWithGeolocation
-            title="New Property Launches"
-            fallbackItems={slimRecommendedProperties}
-            fallbackSubtitle={
-              buildSubtitleNewLaunchesNear(HOME_NCR_LABEL, "").trim() ||
-              "Explore New Residential & Commercial Properties"
-            }
-            kind="project"
-            locationIntent="projects"
-            viewAllHref="/projects"
-            sectionId="new-property-launches"
-            className="recommended-properties-section"
-            eagerImageCount={0}
-          />,
+          <PublicPropertiesSection initialProperties={publicProperties} />,
         )}
         {ENABLE_NAVRATRI_THEME && navratriPicks.length > 0
           ? row(1.25, <NavratriPropertyPicks projects={navratriPicks} />)
@@ -291,6 +281,8 @@ export default async function HomePage() {
 
         <HomeDeferredSections
           mpfTopPickProjects={mpfTopPickProjects}
+          slimRecommendedProperties={slimRecommendedProperties}
+          newLaunchesSubtitle={newLaunchesSubtitle}
           slimRecommendedProjects={slimRecommendedProjects}
           popularSubtitle={popularSubtitle}
           slimResidential={slimResidential}
@@ -299,7 +291,6 @@ export default async function HomePage() {
           testimonials={testimonials}
           homeBlogs={homeBlogs}
           featuredProperties={featuredProperties}
-          publicProperties={publicProperties}
         />
       </>
     );

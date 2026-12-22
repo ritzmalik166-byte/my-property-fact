@@ -57,10 +57,6 @@ const DreamPropertySection = dynamic(
   () => import("./dream-project/DreamPropertySection"),
   { ssr: false, loading: () => sectionPlaceholder(200) },
 );
-const PublicPropertiesSection = dynamic(
-  () => import("./public-properties/PublicPropertiesSection"),
-  { ssr: false, loading: () => sectionPlaceholder(320) },
-);
 /** Client Featured UI — do not dynamic-import async RSC FeaturedPage (causes remount/fetch loops). */
 const Featured = dynamic(() => import("./featured/featured"), {
   ssr: false,
@@ -105,6 +101,8 @@ const SocialFeed = dynamic(() => import("./social-feed/socialfeed"), {
  */
 export default function HomeDeferredSections({
   mpfTopPickProjects,
+  slimRecommendedProperties = [],
+  newLaunchesSubtitle = "Explore New Residential & Commercial Properties",
   slimRecommendedProjects,
   popularSubtitle,
   slimResidential,
@@ -113,7 +111,6 @@ export default function HomeDeferredSections({
   testimonials,
   homeBlogs = [],
   featuredProperties = [],
-  publicProperties = [],
 }) {
   const [ready, setReady] = useState(false);
 
@@ -185,7 +182,17 @@ export default function HomeDeferredSections({
         {row(
           7.5,
           <LazyViewportSection minHeight={320}>
-            <PublicPropertiesSection initialProperties={publicProperties} />
+            <RecommendedProjectsWithGeolocation
+              title="New Property Launches"
+              fallbackItems={slimRecommendedProperties}
+              fallbackSubtitle={newLaunchesSubtitle}
+              kind="project"
+              locationIntent="projects"
+              viewAllHref="/projects"
+              sectionId="new-property-launches"
+              className="recommended-properties-section"
+              eagerImageCount={0}
+            />
           </LazyViewportSection>,
         )}
         {row(

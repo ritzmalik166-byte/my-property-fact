@@ -8,7 +8,7 @@ import { mapPublicPropertiesForHome } from "./publicPropertiesData";
 import "./PublicPropertiesSection.css";
 
 const DESKTOP_BREAKPOINT = 992;
-const STRIP_SCROLL_STEP = 454;
+const STRIP_SCROLL_STEP = 532;
 
 function getBadgeLabel(item) {
   const raw = String(
@@ -193,9 +193,6 @@ export default function PublicPropertiesSection({
         <div className="mpf-pp-carousel">
           {isDesktop && (
             <div className="mpf-pp-controls">
-              <p className="mpf-pp-hint">
-                Drag, scroll, or use arrows to browse verified properties
-              </p>
               <div className="mpf-pp-nav" aria-label="Browse verified properties">
                 <button
                   type="button"
@@ -239,10 +236,12 @@ export default function PublicPropertiesSection({
             {/* Static left card div */}
             <div className="mpf-pp-static-col">
               <div className="mpf-pp-explore-card">
-                <p className="mpf-pp-explore__eyebrow">Explore</p>
                 <h2 id="mpf-pp-heading" className="mpf-pp-explore__title">
                   Verified Properties for Your Search
                 </h2>
+                <p className="mpf-pp-explore__sub">
+                  Verified residential &amp; commercial resale and rental listings across India.
+                </p>
                 <Link href="/properties" className="mpf-pp-explore__cta">
                   View all properties
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
