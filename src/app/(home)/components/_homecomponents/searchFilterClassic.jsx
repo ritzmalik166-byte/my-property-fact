@@ -343,6 +343,7 @@ export default function SearchFilter({ projectTypeList = [], cityList = [], layo
     setQueryFilters,
     setQuickProjectFilter,
     resetProjectFilters,
+    ensureProjectCatalog,
   } = useSiteData();
 
   const [activeTab, setActiveTab] = useState("All");
@@ -456,6 +457,12 @@ export default function SearchFilter({ projectTypeList = [], cityList = [], layo
     const timer = setTimeout(() => setSuggestionsReady(true), 120);
     return () => clearTimeout(timer);
   }, [debouncedSearch, trimmedInput]);
+
+  useEffect(() => {
+    if ((dropdownOpen || trimmedInput.length >= 1) && !projectList.length && typeof ensureProjectCatalog === "function") {
+      ensureProjectCatalog().catch(() => {});
+    }
+  }, [dropdownOpen, trimmedInput, projectList.length, ensureProjectCatalog]);
 
   useEffect(() => {
     const onDocClick = (e) => {

@@ -9,6 +9,7 @@ import { slimListingContentForClient } from "@/lib/fetchListingPageContent";
 export default function MasterBHKProjectsPage({
   slug,
   cityList = [],
+  initialProjects = [],
   faqItems = [],
   listingContent = null,
 }) {
@@ -33,6 +34,7 @@ export default function MasterBHKProjectsPage({
           breadcrumbLabel={listingView.breadcrumbLabel}
           pageHeading={pageHeading}
           pageIntro={pageIntro}
+          initialProjects={initialProjects}
         />
         <ListingPageSeoContent content={slimListingContentForClient(listingContent)} />
       </main>

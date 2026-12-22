@@ -294,13 +294,27 @@ function CityLinksModal({ categories, activeCategory, onSelectCategory, onClose 
 
 export default function FooterCityLinksSection({ cityList: cityListProp, className = "" }) {
   const pathname = usePathname() || "";
-  const { cityList: contextCityList = [], projectList = [] } = useSiteData();
+  const {
+    cityList: contextCityList = [],
+    projectList = [],
+    ensureProjectCatalog,
+  } = useSiteData();
   const [isMounted, setIsMounted] = useState(false);
   const [modalCategory, setModalCategory] = useState(null);
 
   useEffect(() => {
     setIsMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (
+      modalCategory &&
+      !(Array.isArray(projectList) && projectList.length > 0) &&
+      typeof ensureProjectCatalog === "function"
+    ) {
+      ensureProjectCatalog().catch(() => {});
+    }
+  }, [modalCategory, projectList, ensureProjectCatalog]);
 
   const safeCityList = useMemo(() => {
     if (Array.isArray(cityListProp)) return cityListProp;
