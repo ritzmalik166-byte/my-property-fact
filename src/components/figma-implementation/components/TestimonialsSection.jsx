@@ -1,5 +1,7 @@
 'use client';
 
+import { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Split from './MpfSplit';
 import { TESTIMONIALS, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
@@ -8,6 +10,11 @@ import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function TestimonialsSection({ testimonials = TESTIMONIALS }) {
   const list = testimonials?.length ? testimonials : TESTIMONIALS;
+  const pageSize = 3;
+  const totalPages = Math.max(1, Math.ceil(list.length / pageSize));
+  const [page, setPage] = useState(0);
+
+  const visibleItems = list.slice(page * pageSize, page * pageSize + pageSize);
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
@@ -19,15 +26,40 @@ export default function TestimonialsSection({ testimonials = TESTIMONIALS }) {
   return (
     <section ref={sectionRef} className="mpf-testimonials" id="testimonials">
       <div className="mpf-container">
-        <Split
-          as="h2"
-          text="My Client's Stories"
-          by="words"
-          className="mpf-section-title"
-        />
-        <p className="mpf-section-subtitle" style={{ maxWidth: 500 }}>
-          With the right help and insight in the market, buying my home became so easy and effortless.
-        </p>
+        <div className="mpf-section-header">
+          <div>
+            <Split
+              as="h2"
+              text="My Client's Stories"
+              by="words"
+              className="mpf-section-title"
+            />
+            <p className="mpf-section-subtitle" style={{ maxWidth: 500 }}>
+              With the right help and insight in the market, buying my home became so easy and effortless.
+            </p>
+          </div>
+
+          {totalPages > 1 && (
+            <div className="mpf-scroll-nav" aria-label="Testimonials navigation" style={{ marginTop: 0 }}>
+              <button
+                type="button"
+                className="mpf-scroll-nav-btn"
+                aria-label="Previous client stories"
+                onClick={() => setPage((p) => (p - 1 + totalPages) % totalPages)}
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                className="mpf-scroll-nav-btn"
+                aria-label="Next client stories"
+                onClick={() => setPage((p) => (p + 1) % totalPages)}
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          )}
+        </div>
 
         <div className="mpf-testimonials-grid">
           <div className="mpf-rating-summary">
@@ -46,7 +78,7 @@ export default function TestimonialsSection({ testimonials = TESTIMONIALS }) {
             <div className="mpf-rating-count">500+ Reviews</div>
           </div>
 
-          {list.slice(0, 3).map((item) => (
+          {visibleItems.map((item) => (
             <article key={item.id || item.name} className="mpf-testimonial-col">
               <img
                 src={asset('8ada0da5cf4f3e30.svg')}

@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import Link from 'next/link';
 import Split from './MpfSplit';
 import MpfScrollNav from './MpfScrollNav';
 import { CATEGORIES, asset } from '../data/mpfData';
@@ -17,12 +18,6 @@ export default function CategoriesSection({ onSelectCategory }) {
     animateSectionCards(el, '.mpf-category-card', 0.08);
   }, []);
 
-  const handleCategoryClick = (filterValue) => {
-    onSelectCategory?.(filterValue);
-    const el = document.getElementById('explore-projects');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <section ref={sectionRef} className="mpf-categories" id="categories">
       <div className="mpf-container">
@@ -35,18 +30,18 @@ export default function CategoriesSection({ onSelectCategory }) {
               className="mpf-section-title"
             />
             <p className="mpf-section-subtitle">
-              Our experts hand-pick these properties based on location advantage,builder reputation, and price justification.
+              Our experts hand-pick these properties based on location advantage, builder reputation, and price justification.
             </p>
           </div>
         </div>
 
         <div ref={scrollRef} className="mpf-categories-grid mpf-mobile-hscroll">
           {CATEGORIES.map((cat) => (
-            <button
+            <Link
               key={cat.id}
-              type="button"
+              href={cat.href || '/projects'}
               className="mpf-category-card"
-              onClick={() => handleCategoryClick(cat.filterValue)}
+              onClick={() => onSelectCategory?.(cat.filterValue)}
             >
               <img src={cat.image} alt={cat.title} className="mpf-category-bg" />
               <div className="mpf-category-scrim" aria-hidden="true" />
@@ -61,7 +56,7 @@ export default function CategoriesSection({ onSelectCategory }) {
                   <img src={asset('95cdcf44fc6913cc.svg')} alt="" width={14} height={14} />
                 </span>
               </div>
-            </button>
+            </Link>
           ))}
         </div>
         <MpfScrollNav contained scrollRef={scrollRef} step={300} label="Property categories" mobileOnly />

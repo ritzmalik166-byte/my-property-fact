@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import Split from './MpfSplit';
 import { PLATFORM_TOOLS, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
@@ -19,6 +21,7 @@ const TOOL_ARROW_ASSETS = {
 };
 
 export default function ToolsSection({ onOpenTool }) {
+  const router = useRouter();
   const [activeToolId, setActiveToolId] = useState('emi-calculator');
 
   const sectionRef = useScrollAnimation((el) => {
@@ -30,6 +33,10 @@ export default function ToolsSection({ onOpenTool }) {
 
   const handleSelectTool = (tool) => {
     setActiveToolId(tool.id);
+    if (tool.href) {
+      router.push(tool.href);
+      return;
+    }
     onOpenTool?.(tool);
   };
 
@@ -47,18 +54,14 @@ export default function ToolsSection({ onOpenTool }) {
     const isMint = tool.variant === 'mint';
     const isActive = activeToolId === tool.id;
     const isTall = !isMint;
-    return (
-      <button
-        key={tool.id}
-        type="button"
-        className={`mpf-tool-card ${
-          isMint ? 'mpf-tool-card--mint' : 'mpf-tool-card--sand'
-        } ${isTall ? 'mpf-tool-card--tall' : ''} ${
-          isActive ? 'mpf-tool-card--active' : ''
-        }`}
-        onMouseEnter={() => setActiveToolId(tool.id)}
-        onClick={() => handleSelectTool(tool)}
-      >
+    const cardCls = `mpf-tool-card ${
+      isMint ? 'mpf-tool-card--mint' : 'mpf-tool-card--sand'
+    } ${isTall ? 'mpf-tool-card--tall' : ''} ${
+      isActive ? 'mpf-tool-card--active' : ''
+    }`;
+
+    const content = (
+      <>
         <div className="mpf-tool-card-top">
           <h3 className="mpf-tool-card-title">{tool.title}</h3>
           <span className="mpf-tool-card-arrow" aria-hidden="true">
@@ -71,6 +74,32 @@ export default function ToolsSection({ onOpenTool }) {
           </span>
         </div>
         <p className="mpf-tool-card-desc">{tool.description}</p>
+      </>
+    );
+
+    if (tool.href) {
+      return (
+        <Link
+          key={tool.id}
+          href={tool.href}
+          className={cardCls}
+          style={{ textDecoration: 'none', color: 'inherit' }}
+          onMouseEnter={() => setActiveToolId(tool.id)}
+        >
+          {content}
+        </Link>
+      );
+    }
+
+    return (
+      <button
+        key={tool.id}
+        type="button"
+        className={cardCls}
+        onMouseEnter={() => setActiveToolId(tool.id)}
+        onClick={() => handleSelectTool(tool)}
+      >
+        {content}
       </button>
     );
   };

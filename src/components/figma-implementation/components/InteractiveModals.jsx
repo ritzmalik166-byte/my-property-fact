@@ -311,12 +311,23 @@ export default function InteractiveModals({
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           {modalState.video.videoUrl ? (
             <video
-              src={modalState.video.videoUrl}
+              key={modalState.video.videoUrl}
+              src={encodeURI(modalState.video.videoUrl)}
               poster={modalState.video.image}
               controls
               autoPlay
               playsInline
-              style={{ width: '100%', maxHeight: 380, borderRadius: 14, background: '#000' }}
+              preload="auto"
+              onCanPlay={(e) => {
+                e.currentTarget.play().catch(() => {});
+              }}
+              style={{
+                width: '100%',
+                height: 'min(70vh, 540px)',
+                objectFit: 'contain',
+                borderRadius: 14,
+                background: '#000',
+              }}
             />
           ) : modalState.video.embedUrl ? (
             <iframe

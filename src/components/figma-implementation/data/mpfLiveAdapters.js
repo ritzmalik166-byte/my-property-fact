@@ -76,6 +76,30 @@ export const REAL_STATIC_TESTIMONIALS = [
       'MyPropertyFact showed us RERA-verified affordable housing projects, helping us save with PMAY subsidy. Best for affordable homes.',
     avatarColor: '#9c6e06',
   },
+  {
+    id: 'neha-gupta',
+    name: 'Neha Gupta',
+    project: 'Aastha Greens • Noida',
+    quote:
+      'Their consultation helped me make informed real estate investments in Noida with strong rental yield potential.',
+    avatarColor: '#12382c',
+  },
+  {
+    id: 'iyer-couple',
+    name: 'Mr. & Mrs. Iyer',
+    project: 'Hiranandani Anchorage • Chennai',
+    quote:
+      'Guided us to ready-to-move and legally clear properties. Stress-free process for senior buyers seeking safety and peace.',
+    avatarColor: '#1e4d3b',
+  },
+  {
+    id: 'deepak-singhania',
+    name: 'Deepak Singhania',
+    project: 'Ace Aquacasa • Delhi',
+    quote:
+      'With perfect market analysis and builder verification, they helped me grow my real estate portfolio with high-value investments.',
+    avatarColor: '#b47d04',
+  },
 ];
 
 /**
@@ -101,7 +125,7 @@ export const REAL_SOCIAL_POSTS = [
     handle: '@my.property.fact',
     views: 'Watch Reel',
     duration: '0:52',
-    videoUrl: 'https://otherassets.blob.core.windows.net/mpf/social-media/V1 40MB .mp4',
+    videoUrl: 'https://otherassets.blob.core.windows.net/mpf/social-media/V1%2040MB%20.mp4',
   },
   {
     id: 'social-eternia-balanced',
@@ -367,20 +391,9 @@ export function mapCitiesWithCounts(cityList = [], projects = []) {
   });
 }
 
-export function mapTestimonials(rawTestimonials = []) {
-  const active = Array.isArray(rawTestimonials) ? rawTestimonials : [];
-  if (active.length === 0) {
-    return REAL_STATIC_TESTIMONIALS.length ? REAL_STATIC_TESTIMONIALS : TESTIMONIALS;
-  }
-
-  const palette = ['#12382c', '#1e4d3b', '#b47d04', '#2d791c', '#9c6e06'];
-  return active.slice(0, 6).map((item, idx) => ({
-    id: item.id ?? `testimonial-${idx}`,
-    name: String(item.clientName || item.name || 'Verified Buyer').trim(),
-    project: [item.projectName, item.clientLocation].filter(Boolean).join(' • ') || 'My Property Fact Client',
-    quote: String(item.testimonialText || item.description || item.quote || '').trim(),
-    avatarColor: palette[idx % palette.length],
-  }));
+export function mapTestimonials() {
+  // Match the exact static client stories shown on the actual homepage (TestimonialSection.jsx)
+  return REAL_STATIC_TESTIMONIALS.length ? REAL_STATIC_TESTIMONIALS : TESTIMONIALS;
 }
 
 export function mapSocialFeeds() {

@@ -44,7 +44,7 @@ export default function NewLaunchesSection({
             </p>
           </div>
 
-          <Link href="/projects" className="mpf-view-all-link">
+          <Link href="/projects/new-launches" className="mpf-view-all-link">
             <span>View all properties</span>
             <span className="mpf-circle-arrow" aria-hidden="true">
               <img src={asset('5484f5dc146402d0.svg')} alt="" width={13} height={13} />

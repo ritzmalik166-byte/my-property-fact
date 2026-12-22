@@ -52,7 +52,7 @@ export default function PopularProjectsSection({
           </Link>
         </div>
 
-        <div ref={scrollRef} className="mpf-cards-grid-3 mpf-mobile-hscroll">
+        <div ref={scrollRef} className="mpf-cards-scroll-row mpf-cards-scroll-row--3">
           {list.map((property) => (
             <PropertyCard
               key={property.id}
@@ -66,7 +66,7 @@ export default function PopularProjectsSection({
             />
           ))}
         </div>
-        <MpfScrollNav contained scrollRef={scrollRef} step={310} label="Popular projects" mobileOnly />
+        <MpfScrollNav contained scrollRef={scrollRef} step={420} label="Popular projects" />
       </div>
     </section>
   );

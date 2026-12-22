@@ -134,34 +134,38 @@ export const CATEGORIES = [
   {
     id: 'cat-residential',
     title: 'Residential',
-    subtitle: 'Apartments, villas & family homes',
+    subtitle: 'Apartments, flats and villas from trusted developers.',
     count: '1,240+ Listings',
     image: asset('011bdee130f6664e.png'),
     filterValue: 'Residential',
+    href: '/projects/residential',
   },
   {
     id: 'cat-commercial',
     title: 'Commercial',
-    subtitle: 'Offices, retail and business hubs',
+    subtitle: 'Offices, retail shops and high-street spaces to invest in.',
     count: '1,240+ Listings',
     image: asset('b787652a40e6b4c2.png'),
     filterValue: 'Commercial',
+    href: '/projects/commercial',
   },
   {
     id: 'cat-plots',
-    title: 'Plots/Land',
-    subtitle: 'Approved residential & investment land',
+    title: 'New Launches',
+    subtitle: 'Discover newly launched projects from leading developers.',
     count: '1,240+ Listings',
     image: asset('ee771cdfd7a65e6e.png'),
     filterValue: 'All',
+    href: '/projects/new-launches',
   },
   {
     id: 'cat-projects',
     title: 'Projects',
-    subtitle: 'New launched townships & gated living',
+    subtitle: 'Browse every verified project, from new launches to ready to move.',
     count: '1,240+ Listings',
     image: asset('aae195e75f069c50.png'),
     filterValue: 'All',
+    href: '/projects',
   },
 ];
 
@@ -221,6 +225,7 @@ export const PLATFORM_TOOLS = [
     id: 'home-loan',
     title: 'Home Loan',
     pinLabel: 'Home Loan',
+    href: '/home-loan-calculator',
     description:
       'Explore loan options, interest rates, and eligibility from top banks in one place so you can choose a plan that fits your budget and timeline.',
     variant: 'mint',
@@ -230,6 +235,7 @@ export const PLATFORM_TOOLS = [
     id: 'emi-calculator',
     title: 'EMI Calculator',
     pinLabel: 'EMI Calculator',
+    href: '/emi-calculator',
     description:
       'Take the guesswork out of home financing. Our advanced EMI calculator provides a complete amortization schedule, helps you understand the impact of prepayments, and allows you to compare different loan offers side-by-side.',
     variant: 'sand',
@@ -239,6 +245,7 @@ export const PLATFORM_TOOLS = [
     id: 'locate-score',
     title: 'Locate Score',
     pinLabel: 'Locate Score · 9.2/10',
+    href: '/locate-score',
     description:
       'Assess growth potential, connectivity, and livability so you can invest in the right neighbourhood with a clearer picture of commute, amenities, and future value.',
     variant: 'sand',
@@ -339,14 +346,14 @@ export const EXPLORE_PROJECTS = [
 ];
 
 export const CITIES = [
-  { name: 'Bareilly', count: '180+ Verified Projects', image: asset('bf0f84193fbb3332.png') },
-  { name: 'Chandigarh', count: '340+ Verified Projects', image: asset('667a7aaff9245e68.png') },
-  { name: 'Chennai', count: '420+ Verified Projects', image: asset('2dd330a4ec07481c.png') },
-  { name: 'Dehradun', count: '150+ Verified Projects', image: asset('3f94c70123a69898.png') },
-  { name: 'Faridabad', count: '210+ Verified Projects', image: asset('8cbf6ae2fb87d3dd.png') },
-  { name: 'Goa', count: '130+ Luxury Villas', image: asset('685fca9ee00a9145.png') },
-  { name: 'Greater Noida', count: '390+ Verified Projects', image: asset('c0937d4a184a5def.png') },
-  { name: 'Gurugram', count: '540+ Verified Projects', image: asset('e18bf158bd1ea0d3.png') },
+  { name: 'Bareilly', count: '180+ Verified Projects', image: asset('bf0f84193fbb3332.png'), href: '/city/bareilly' },
+  { name: 'Chandigarh', count: '340+ Verified Projects', image: asset('667a7aaff9245e68.png'), href: '/city/chandigarh' },
+  { name: 'Chennai', count: '420+ Verified Projects', image: asset('2dd330a4ec07481c.png'), href: '/city/chennai' },
+  { name: 'Dehradun', count: '150+ Verified Projects', image: asset('3f94c70123a69898.png'), href: '/city/dehradun' },
+  { name: 'Faridabad', count: '210+ Verified Projects', image: asset('8cbf6ae2fb87d3dd.png'), href: '/city/faridabad' },
+  { name: 'Goa', count: '130+ Luxury Villas', image: asset('685fca9ee00a9145.png'), href: '/city/goa' },
+  { name: 'Greater Noida', count: '390+ Verified Projects', image: asset('c0937d4a184a5def.png'), href: '/city/greater-noida' },
+  { name: 'Gurugram', count: '540+ Verified Projects', image: asset('e18bf158bd1ea0d3.png'), href: '/city/gurugram' },
 ];
 
 export const FAQ_TOPICS = ['All Topics', 'Buying & RERA', 'Home Loans', 'Platform Tools'];
@@ -615,6 +622,6 @@ export const FOOTER_COMPANY_LINKS = [
 export const FOOTER_RESOURCE_LINKS = [
   { label: 'Join Our Team', href: '/join-our-team' },
   { label: 'Blog', href: '/blog' },
-  { label: 'Contact Us', href: '/mpf/contact' },
-  { label: 'Sales Enquiry', href: '/mpf/contact' },
+  { label: 'Contact Us', href: '/contact-us' },
+  { label: 'Sales Enquiry', href: '/contact-us' },
 ];

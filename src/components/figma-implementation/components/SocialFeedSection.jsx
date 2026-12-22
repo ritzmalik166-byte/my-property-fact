@@ -32,9 +32,16 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
       : sourceList.filter((item) => item.platform === platformFilter);
 
   const handleVideoHoverStart = (e) => {
-    const vid = e.currentTarget.querySelector('video.mpf-social-thumb');
-    if (vid && vid.play) {
-      vid.play().catch(() => {});
+    const currentVid = e.currentTarget.querySelector('video.mpf-social-thumb');
+    if (!currentVid) return;
+    if (scrollRef.current) {
+      scrollRef.current.querySelectorAll('video.mpf-social-thumb').forEach((v) => {
+        if (v !== currentVid && !v.paused) v.pause();
+      });
+    }
+    currentVid.preload = 'auto';
+    if (currentVid.play) {
+      currentVid.play().catch(() => {});
     }
   };
 
@@ -138,7 +145,7 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
             >
               {item.videoUrl ? (
                 <video
-                  src={`${item.videoUrl}#t=0.1`}
+                  src={encodeURI(`${item.videoUrl}#t=0.1`)}
                   className="mpf-social-thumb"
                   muted
                   loop

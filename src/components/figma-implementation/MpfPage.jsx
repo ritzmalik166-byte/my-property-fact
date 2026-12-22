@@ -197,12 +197,11 @@ export default function MpfPage({ liveData = null }) {
 
           <ExploreByCitiesSection
             onSelectDirectoryLink={(label) => {
-              const city = label.split(' in ')[1] || '';
-              if (city) {
-                router.push(`/city/${city.toLowerCase().replace(/\s+/g, '-')}`);
-                return;
-              }
-              router.push('/projects');
+              const slug = String(label || '')
+                .trim()
+                .toLowerCase()
+                .replace(/\s+/g, '-');
+              router.push(slug ? `/${slug}` : '/projects');
             }}
           />
         </main>

@@ -44,7 +44,7 @@ export default function FooterSection() {
               </p>
 
               <a
-                href="https://www.google.com/search?q=mypropertyfact"
+                href="https://www.google.com/preferences/source?q=mypropertyfact.in"
                 target="_blank"
                 rel="noreferrer"
                 className="mpf-google-source-btn"
@@ -97,7 +97,7 @@ export default function FooterSection() {
                   <img src={asset('ee1046ed9128d2a0.svg')} alt="" width={16} height={16} />
                 </a>
                 <a
-                  href="https://www.youtube.com/@my.propertyfact/"
+                  href="https://www.youtube.com/@mypropertyfact/"
                   target="_blank"
                   rel="noreferrer"
                   className="mpf-social-circle"
