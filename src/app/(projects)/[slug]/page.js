@@ -174,6 +174,11 @@ export default async function PropertyPage({ params }) {
           <MasterBHKProjectsPage
             slug={slug}
             cityList={cityList}
+            initialProjects={
+              Array.isArray(hubProjects)
+                ? hubProjects.map(slimProjectCardForPayload)
+                : []
+            }
             faqItems={listingFaqs}
             listingContent={listingContent}
           />

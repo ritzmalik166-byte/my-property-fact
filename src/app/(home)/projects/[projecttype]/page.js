@@ -1,6 +1,12 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { fetchAllProjectsByProjectType, resolveValidProjectTypeSlug } from "@/app/_global_components/masterFunction";
+import {
+  fetchAllProjects,
+  fetchAllProjectsByProjectType,
+  resolveValidProjectTypeSlug,
+} from "@/app/_global_components/masterFunction";
+import { projectMatchesListingHubCategory } from "@/lib/listingFloorValidation";
+import { slimProjectForListing } from "@/lib/slimProjectListing";
 import { LoadingSpinner } from "@/app/_global_components/LoadingSpinner";
 import PropertyPage from "./propertypage";
 import ProjectsRedesigned from "../ProjectsRedesigned";
@@ -89,13 +95,22 @@ const REDESIGNED_PROJECT_TYPE_PAGES = {
   },
 };
 
-function RedesignedProjectTypePage({ config, listingContent = null }) {
+function RedesignedProjectTypePage({
+  config,
+  listingContent = null,
+  initialProjects = [],
+}) {
   const pageHeading = listingContent?.heading?.trim() || config.pageHeading;
   const pageIntro = listingContent?.intro?.trim() || config.pageIntro || "";
 
   return (
     <main id="primary-content" aria-labelledby="mpf-page-heading">
-      <ProjectsRedesigned {...config} pageHeading={pageHeading} pageIntro={pageIntro} />
+      <ProjectsRedesigned
+        {...config}
+        pageHeading={pageHeading}
+        pageIntro={pageIntro}
+        initialProjects={initialProjects}
+      />
       <ListingPageSeoContent content={slimListingContentForClient(listingContent)} />
     </main>
   );
@@ -188,13 +203,21 @@ export default async function ProjectType({ params }) {
   const redesignedConfig = REDESIGNED_PROJECT_TYPE_PAGES[norm];
 
   if (redesignedConfig) {
-    const listingContent = await fetchListingPageContentBySlug(
-      `projects/${norm}`,
-    );
+    const [listingContent, allProjects] = await Promise.all([
+      fetchListingPageContentBySlug(`projects/${norm}`),
+      fetchAllProjects(),
+    ]);
+    const initialProjects = (allProjects || [])
+      .filter((item) =>
+        projectMatchesListingHubCategory(item, redesignedConfig.hubCategory),
+      )
+      .map(slimProjectForListing);
+
     return (
       <RedesignedProjectTypePage
         config={redesignedConfig}
         listingContent={listingContent}
+        initialProjects={initialProjects}
       />
     );
   }

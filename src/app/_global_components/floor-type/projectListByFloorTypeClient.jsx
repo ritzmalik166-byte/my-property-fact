@@ -5,7 +5,7 @@ import {
   ProjectListingPaginationControls,
   useProjectListingPagination,
 } from "@/app/_global_components/projectListingPagination";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { cityNameMatchesFilter } from "../cityAliasUtils";
 import { useSiteData } from "../contexts/SiteDataContext";
 import {
@@ -77,14 +77,40 @@ export default function ProjectListByFloorTypeClient({
   categorySlug = null,
   initialProjects = [],
 }) {
-  const { projectList = [], loading: siteDataLoading } = useSiteData();
+  const {
+    projectList = [],
+    loading: siteDataLoading,
+    ensureProjectCatalog,
+  } = useSiteData();
+  const [catalogLoading, setCatalogLoading] = useState(false);
   const { floorType, cityName } = useMemo(
     () => resolveFloorTypeAndCity({ title, floorTypeProp, cityNameProp }),
     [title, floorTypeProp, cityNameProp],
   );
 
   const hasInitialProjects = initialProjects.length > 0;
-  const showLoading = siteDataLoading && !hasInitialProjects;
+
+  useEffect(() => {
+    if (
+      hasInitialProjects ||
+      projectList.length ||
+      typeof ensureProjectCatalog !== "function"
+    ) {
+      return undefined;
+    }
+    let active = true;
+    setCatalogLoading(true);
+    ensureProjectCatalog()
+      .catch(() => {})
+      .finally(() => {
+        if (active) setCatalogLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [hasInitialProjects, projectList.length, ensureProjectCatalog]);
+
+  const showLoading = (siteDataLoading || catalogLoading) && !hasInitialProjects;
 
   const filteredProjectsByBrType = useMemo(() => {
     if (hasInitialProjects && !projectList.length) {

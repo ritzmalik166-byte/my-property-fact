@@ -168,6 +168,7 @@ export default function ProjectsRedesigned({
     loading: siteDataLoading,
     queryFilters,
     clearQueryFilters,
+    ensureProjectCatalog,
   } = useSiteData();
 
   const [activeTab, setActiveTab] = useState(initialActiveTab);
@@ -195,6 +196,7 @@ export default function ProjectsRedesigned({
   const [serverPage, setServerPage] = useState(null);
   const [loadedListingKey, setLoadedListingKey] = useState("");
   const [suggestionProjects, setSuggestionProjects] = useState([]);
+  const [catalogLoading, setCatalogLoading] = useState(false);
   const scrollAfterLoaderRef = useRef(false);
   const listingsLoaderHideAtRef = useRef(0);
   const listingsLoaderTimerRef = useRef(null);
@@ -248,6 +250,29 @@ export default function ProjectsRedesigned({
     : "";
 
   const serverListingLoading = useServerListing && listingRequestKey !== loadedListingKey;
+
+  useEffect(() => {
+    if (useServerListing) return undefined;
+    if (Array.isArray(initialProjects) && initialProjects.length > 0) return undefined;
+    if (Array.isArray(allProjectsList) && allProjectsList.length > 0) return undefined;
+    if (typeof ensureProjectCatalog !== "function") return undefined;
+
+    let active = true;
+    setCatalogLoading(true);
+    ensureProjectCatalog()
+      .catch(() => {})
+      .finally(() => {
+        if (active) setCatalogLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [
+    useServerListing,
+    initialProjects,
+    allProjectsList?.length,
+    ensureProjectCatalog,
+  ]);
 
   useEffect(() => {
     if (!useServerListing) return undefined;
@@ -1287,7 +1312,8 @@ export default function ProjectsRedesigned({
   }).length;
   const isLoading = useServerListing
     ? serverListingLoading && !serverPage
-    : siteDataLoading && !(Array.isArray(initialProjects) && initialProjects.length);
+    : (siteDataLoading || catalogLoading) &&
+      !(Array.isArray(initialProjects) && initialProjects.length);
   const hasAnyAppliedFilter =
     activeFiltersCount > 0 ||
     Boolean(activeQuickFilter) ||
