@@ -61,6 +61,7 @@ export default function PropertyDetailClient({
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [galleryMediaTab, setGalleryMediaTab] = useState("photos");
   const [selectedAmenityCategory, setSelectedAmenityCategory] = useState("all");
+  const [isMobileAmenities, setIsMobileAmenities] = useState(false);
   const [descExpanded, setDescExpanded] = useState(false);
 
   const [showContactModal, setShowContactModal] = useState(false);
@@ -108,6 +109,21 @@ export default function PropertyDetailClient({
   useEffect(() => {
     document.body.classList.add("mpf-pdp-listing");
     return () => document.body.classList.remove("mpf-pdp-listing");
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767.98px)");
+    const sync = () => {
+      setIsMobileAmenities(mq.matches);
+      setSelectedAmenityCategory((prev) => {
+        if (mq.matches && prev === "all") return "highlights";
+        if (!mq.matches && prev === "highlights") return "all";
+        return prev;
+      });
+    };
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
   }, []);
 
   useEffect(() => {
@@ -384,10 +400,28 @@ export default function PropertyDetailClient({
     (sum, g) => sum + g.items.length,
     0,
   );
+  const highlightAmenities = (() => {
+    const picks = [];
+    const maxLen = Math.max(0, ...groupedAmenities.map((g) => g.items.length));
+    for (let i = 0; i < maxLen && picks.length < 6; i += 1) {
+      for (const group of groupedAmenities) {
+        if (group.items[i] && picks.length < 6) {
+          picks.push(group.items[i]);
+        }
+      }
+    }
+    return picks;
+  })();
+
+  const effectiveAmenityCategory =
+    selectedAmenityCategory === "highlights" && !isMobileAmenities
+      ? "all"
+      : selectedAmenityCategory;
+
   const visibleAmenityGroups =
-    selectedAmenityCategory === "all"
+    effectiveAmenityCategory === "all" || effectiveAmenityCategory === "highlights"
       ? groupedAmenities
-      : groupedAmenities.filter((g) => g.key === selectedAmenityCategory);
+      : groupedAmenities.filter((g) => g.key === effectiveAmenityCategory);
 
   const rawFeatures = (() => {
     if (allFeatures.length > 0) {
@@ -544,6 +578,9 @@ export default function PropertyDetailClient({
                   alt={property.title || "Property photo"}
                   title={property.title || "Property photo"}
                   className="pdpv2-hero__img"
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                 />
               </button>
               <div className="pdpv2-hero__media-scrim" aria-hidden="true" />
@@ -935,11 +972,25 @@ export default function PropertyDetailClient({
             </div>
 
             <div className="pdpv2-amenity-chips" role="tablist" aria-label="Filter amenities by category">
+              {isMobileAmenities && highlightAmenities.length > 0 && (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={effectiveAmenityCategory === "highlights"}
+                  className={`pdpv2-amenity-chip${effectiveAmenityCategory === "highlights" ? " is-selected" : ""}`}
+                  onClick={() => setSelectedAmenityCategory("highlights")}
+                >
+                  <span>Highlights</span>
+                  <span className="pdpv2-amenity-chip__count">
+                    {highlightAmenities.length}
+                  </span>
+                </button>
+              )}
               <button
                 type="button"
                 role="tab"
-                aria-selected={selectedAmenityCategory === "all"}
-                className={`pdpv2-amenity-chip${selectedAmenityCategory === "all" ? " is-selected" : ""}`}
+                aria-selected={effectiveAmenityCategory === "all"}
+                className={`pdpv2-amenity-chip${effectiveAmenityCategory === "all" ? " is-selected" : ""}`}
                 onClick={() => setSelectedAmenityCategory("all")}
               >
                 <span>All</span>
@@ -950,8 +1001,8 @@ export default function PropertyDetailClient({
                   key={group.key}
                   type="button"
                   role="tab"
-                  aria-selected={selectedAmenityCategory === group.key}
-                  className={`pdpv2-amenity-chip${selectedAmenityCategory === group.key ? " is-selected" : ""}`}
+                  aria-selected={effectiveAmenityCategory === group.key}
+                  className={`pdpv2-amenity-chip${effectiveAmenityCategory === group.key ? " is-selected" : ""}`}
                   onClick={() => setSelectedAmenityCategory(group.key)}
                 >
                   <span>{group.chipLabel}</span>
@@ -961,7 +1012,32 @@ export default function PropertyDetailClient({
             </div>
 
             <div className="pdpv2-amenity-groups">
-              {selectedAmenityCategory === "all" ? (
+              {effectiveAmenityCategory === "highlights" ? (
+                <>
+                  <div className="pdpv2-amenity-tiles">
+                    {highlightAmenities.map((item) => (
+                      <div key={item.id} className="pdpv2-amenity-tile">
+                        <span className="pdpv2-amenity-tile__ico">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={item.icon} alt="" width={26} height={26} loading="lazy" />
+                        </span>
+                        <span className="pdpv2-amenity-tile__name">
+                          {item.title}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  {totalAmenityCount > highlightAmenities.length && (
+                    <button
+                      type="button"
+                      className="pdpv2-btn pdpv2-btn--outline-dark pdpv2-btn--full"
+                      onClick={() => setSelectedAmenityCategory("all")}
+                    >
+                      View all {totalAmenityCount} amenities
+                    </button>
+                  )}
+                </>
+              ) : effectiveAmenityCategory === "all" ? (
                 <>
                   {visibleAmenityGroups.slice(0, 3).length > 0 && (
                     <div
@@ -1250,20 +1326,16 @@ export default function PropertyDetailClient({
         </div>
       </section>
 
-      {/* MOBILE STICKY CTA BAR */}
+      {/* MOBILE & FOLD STICKY BOTTOM ACTION BAR (matching Figma 174:792 & 174:1343) */}
       <div className="pdpv2-mobile-bar">
+        <p className="pdpv2-mobile-bar__price">{totalPriceFormatted}</p>
         <button
           type="button"
-          className="pdpv2-btn pdpv2-btn--outline-dark"
-          onClick={() => openEnquiry("phone")}
-        >
-          View Number
-        </button>
-        <button
-          type="button"
-          className="pdpv2-btn pdpv2-btn--forest"
+          className="pdpv2-btn pdpv2-btn--forest pdpv2-mobile-bar__cta"
           onClick={() => openEnquiry("contact")}
         >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/pdp-icons/phone-light.svg" alt="" width={18} height={18} />
           {isBroker ? "Contact Broker" : "Contact Owner"}
         </button>
       </div>

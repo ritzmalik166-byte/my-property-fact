@@ -28,7 +28,7 @@ export const EMI_CALCULATOR_FAQ_ITEMS = [
     id: 5,
     question: "What is the EMI for a ₹20 lakh home loan?",
     answer:
-      "At 8.50 % interest for 20 years, the EMI is roughly ₹17,400. Change any variable—say opt for 15 years or negotiate 7.50 %—and the EMI falls to about ₹18,600 or ₹16,600 respectively. Always run exact numbers in the calculator.",
+      "At 8.50 % interest for 20 years, the EMI is roughly ₹17,400. Change any variable—say opt for 15 years and the EMI rises to about ₹19,695, or negotiate 7.50% and it falls to about ₹16,112. Always run exact numbers in the calculator.",
   },
   {
     id: 6,
@@ -52,13 +52,13 @@ export const EMI_CALCULATOR_FAQ_ITEMS = [
     id: 9,
     question: "What is the interest on a ₹20 lakh home loan?",
     answer:
-      "At 8.50 % for 20 years, you'll pay about ₹21 lakh in interest—slightly more than the principal. Cut the tenure to 15 years and interest drops to roughly ₹14 lakh. Even small rate concessions or pre payments dramatically lower this figure.",
+      "At 8.50 % for 20 years, you'll pay about ₹21 lakh in interest—slightly more than the principal. Cut the tenure to 15 years and interest drops to roughly ₹15.45 lakh. Even small rate concessions or pre payments dramatically lower this figure.",
   },
   {
     id: 10,
     question: "What will be the EMI for a ₹40 lakh home loan?",
     answer:
-      "Using 8 % annual interest and 20 year tenure, EMI is about ₹33,400. Halving the tenure to 10 years raises EMI to ~₹48,500 but saves ~₹14 lakh in interest. Always model scenarios to balance cash flow comfort against lifetime cost.",
+      "Using 8 % annual interest and 20 year tenure, EMI is about ₹33,400. Halving the tenure to 10 years raises EMI to ~₹48,500 but saves ~₹22 lakh in interest. Always model scenarios to balance cash flow comfort against lifetime cost.",
   },
   {
     id: 11,
