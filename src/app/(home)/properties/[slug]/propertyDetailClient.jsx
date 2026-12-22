@@ -137,22 +137,36 @@ export default function PropertyDetailClient({
     const header = document.querySelector(".header");
 
     const syncTabsPin = () => {
-      const headerHidden = header?.classList.contains("header-hidden");
-      const headerBottom = headerHidden
-        ? 0
-        : Math.max(0, Math.round(header?.getBoundingClientRect?.().bottom || 0));
-      const pinTop = headerBottom || (headerHidden ? 0 : 76);
+      const headerTransform = header ? getComputedStyle(header).transform : "none";
+      const headerHidden = Boolean(
+        header?.classList.contains("header-hidden") && headerTransform !== "none",
+      );
+      const headerHeight = Math.max(0, Math.round(header?.offsetHeight || 0));
+      const pinTop = headerHidden ? 0 : headerHeight || 76;
       document.documentElement.style.setProperty("--pdp-pin-top", `${pinTop}px`);
       slot.style.setProperty("--pdp-tab-h", `${bar.offsetHeight}px`);
       setTabsPinned(slot.getBoundingClientRect().top <= pinTop + 1);
     };
 
     syncTabsPin();
+
+    let headerObserver = null;
+    if (header && typeof MutationObserver !== "undefined") {
+      headerObserver = new MutationObserver(syncTabsPin);
+      headerObserver.observe(header, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+    }
+
     window.addEventListener("scroll", syncTabsPin, { passive: true });
     window.addEventListener("resize", syncTabsPin);
+    header?.addEventListener("transitionend", syncTabsPin);
     return () => {
+      headerObserver?.disconnect();
       window.removeEventListener("scroll", syncTabsPin);
       window.removeEventListener("resize", syncTabsPin);
+      header?.removeEventListener("transitionend", syncTabsPin);
     };
   }, [property]);
 

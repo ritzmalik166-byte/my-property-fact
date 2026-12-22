@@ -525,6 +525,7 @@
   right: 0;
   z-index: 40;
   box-shadow: 0 4px 16px rgba(15, 43, 37, 0.06);
+  transition: top 0.3s ease;
 }
 
 .pdpv2-tabs-bar__inner {
@@ -777,6 +778,7 @@
 .pdpv2-broker-card {
   position: sticky;
   top: calc(var(--pdp-pin-top, 76px) + 84px);
+  transition: top 0.3s ease;
   background: var(--pdp-white);
   border: 1px solid var(--pdp-input-border);
   border-radius: 16px;
