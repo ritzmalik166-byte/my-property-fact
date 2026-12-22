@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { noCacheSrc } from "@/eld-g-noida/lib/noCacheSrc";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
@@ -37,13 +37,15 @@ export default function ThankYouView({ landingPath = site.landingPath }) {
   return (
     <main className="relative isolate grid min-h-[100svh] place-items-center overflow-hidden bg-[#0b4d36] px-5 py-16">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <Image src={hero.image} alt="" fill priority sizes="100vw" className="object-cover opacity-30" style={{ objectPosition: "50% 21%" }} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={noCacheSrc(hero.image)} alt="" loading="eager" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover opacity-30" style={{ objectPosition: "50% 21%" }} />
         <div className="absolute inset-0 bg-gradient-to-b from-[#0b4d36b3] via-[#0b4d36e6] to-[#05381a]" />
       </div>
 
       <section ref={cardRef} className="w-full max-w-[560px] rounded-[24px] border border-[#fef9f033] bg-[#32302b8c] px-6 py-12 text-center backdrop-blur-[12px] sm:px-12">
         <div data-ty className="flex justify-center">
-          <Image src={assets.logo} alt="Eldeco" width={140} height={28} className="h-7 w-auto" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={noCacheSrc(assets.logo)} alt="Eldeco" width={140} height={28} className="h-7 w-auto" />
         </div>
 
         <div className="mt-8 flex justify-center">

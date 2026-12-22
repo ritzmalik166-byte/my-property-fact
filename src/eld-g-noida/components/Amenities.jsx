@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { noCacheSrc } from "@/eld-g-noida/lib/noCacheSrc";
 import gsap from "gsap";
 import { amenities, assets } from "@/eld-g-noida/config/content";
 import { useEnquiryModal } from "@/eld-g-noida/context/EnquiryModalContext";
@@ -12,8 +12,11 @@ function AmenityCard({ amenity, extra = false }) {
   return (
     <article data-amenity-extra={extra || undefined} className="group flex flex-col overflow-hidden rounded-[8px] bg-white">
       <div className="flex h-[120px] w-full items-center justify-center bg-[#f4faf7] sm:h-[140px] lg:h-[154px]">
-        <Image
-          src={amenity.icon}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={noCacheSrc(amenity.icon)}
+          loading="lazy"
+          decoding="async"
           alt=""
           aria-hidden="true"
           width={112}

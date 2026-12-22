@@ -1,24 +1,30 @@
 "use client";
 
-import { getImageProps } from "next/image";
 import { hero } from "@/eld-g-noida/config/content";
+import { noCacheSrc } from "@/eld-g-noida/lib/noCacheSrc";
 import { useEnquiryModal } from "@/eld-g-noida/context/EnquiryModalContext";
 import { Container, Leaf, pill } from "@/eld-g-noida/components/ui/primitives";
 
 /** Art-directed banner: mobile < 768px ≤ tablet < 1024px ≤ desktop. */
 function Banner() {
   const { banners } = hero;
-  const common = { alt: banners.alt, sizes: "100vw", quality: 75, priority: true };
-  const { props: desktop } = getImageProps({ ...common, ...banners.desktop });
-  const { props: tablet } = getImageProps({ ...common, ...banners.tablet });
-  const { props: mobile } = getImageProps({ ...common, ...banners.mobile });
+  const { desktop, tablet, mobile } = banners;
 
   return (
     <picture>
-      <source media="(min-width: 1024px)" srcSet={desktop.srcSet} sizes={desktop.sizes} width={desktop.width} height={desktop.height} />
-      <source media="(min-width: 768px)" srcSet={tablet.srcSet} sizes={tablet.sizes} width={tablet.width} height={tablet.height} />
-      {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
-      <img {...mobile} className="block h-auto w-full" />
+      <source media="(min-width: 1024px)" srcSet={noCacheSrc(desktop.src)} width={desktop.width} height={desktop.height} />
+      <source media="(min-width: 768px)" srcSet={noCacheSrc(tablet.src)} width={tablet.width} height={tablet.height} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={noCacheSrc(mobile.src)}
+        alt={banners.alt}
+        width={mobile.width}
+        height={mobile.height}
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
+        className="block h-auto w-full"
+      />
     </picture>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { noCacheSrc } from "@/eld-g-noida/lib/noCacheSrc";
 import { useEffect, useState } from "react";
 import { assets, navLinks } from "@/eld-g-noida/config/content";
 import { useEnquiryModal } from "@/eld-g-noida/context/EnquiryModalContext";
@@ -69,7 +69,8 @@ export default function Header() {
     >
       <div className="mx-auto flex h-16 w-full max-w-[1536px] items-center justify-between px-5 sm:px-8 md:px-10 lg:h-20 lg:px-12 xl:px-[90px]">
         <a href="#top" aria-label="Eldeco Greater Noida — back to top" className="shrink-0">
-          <Image src={assets.logo} alt="Eldeco" width={140} height={28} priority className="h-6 w-auto lg:h-7" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={noCacheSrc(assets.logo)} alt="Eldeco" width={140} height={28} loading="eager" fetchPriority="high" className="h-6 w-auto lg:h-7" />
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex xl:gap-8">
