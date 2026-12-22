@@ -97,8 +97,12 @@ export default function PublicPropertiesSection({
   const scrollStrip = useCallback((direction) => {
     const strip = stripRef.current;
     if (!strip) return;
+    const firstSlide = strip.querySelector(".mpf-pp-slide");
+    const step = firstSlide
+      ? Math.round(firstSlide.getBoundingClientRect().width + 18)
+      : STRIP_SCROLL_STEP;
     strip.scrollBy({
-      left: direction * STRIP_SCROLL_STEP,
+      left: direction * step,
       behavior: "smooth",
     });
   }, []);
