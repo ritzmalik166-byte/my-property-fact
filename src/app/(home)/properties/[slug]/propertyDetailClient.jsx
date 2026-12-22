@@ -1,64 +1,35 @@
 "use client";
-import { useState, useEffect, useLayoutEffect, useRef } from "react";
+
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faPhone,
-  faMapMarkerAlt,
-  faCheck,
-  faUser,
-  faBriefcase,
-  faShieldHalved,
-  faHouseChimney,
-  faXmark,
-  faCircleInfo,
-  faSearchPlus,
-  faSearchMinus,
-  faChevronLeft,
-  faChevronRight,
-  faExpand,
-  faCamera,
-  faVideo,
-  faRulerCombined,
-  faBed,
-  faBath,
-  faIndianRupeeSign,
-  faBuilding,
-  faClock,
-  faStar,
-  faRoad,
-} from "@fortawesome/free-solid-svg-icons";
-import {
-  Spinner,
-  Alert,
-  Button,
-  Modal,
-  Form,
-  OverlayTrigger,
-  Tooltip,
-} from "react-bootstrap";
+import { Open_Sans } from "next/font/google";
 import axios from "axios";
 import { formatAgeOfConstruction } from "@/lib/utils";
-import "./property-detail.css";
-import "./property-listing-pdp.css";
+import {
+  buildDetailFacts,
+  buildRelatedSlug,
+  buildRelatedTitle,
+  formatAreaValue,
+  formatPricePerSqft,
+  formatPropertyPrice,
+  getCatalogIconUrl,
+  getListingImageUrl,
+  groupAmenitiesByCategory,
+  groupNearbyStopsForTimeline,
+  resolveListerType,
+} from "./pdpHelpers";
+import { PdpEnquiryModal, PdpGalleryModal } from "./PdpOverlays";
+import "./property-pdp-v2.css";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+const openSans = Open_Sans({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  display: "swap",
+  variable: "--pdp-open-sans",
+});
 
-function resolveListerType(property) {
-  const raw = String(
-    property?.listerType ||
-    property?.userType ||
-    property?.postedBy ||
-    "",
-  ).toUpperCase();
-  if (/BROKER|DEALER|AGENT/.test(raw)) return "BROKER";
-  if (/OWNER/.test(raw)) return "OWNER";
-  if (property?.userExperience || Number(property?.userTotalDeals) > 0) {
-    return "BROKER";
-  }
-  return "OWNER";
-}
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "";
 
 export default function PropertyDetailClient({
   slug: slugProp,
@@ -72,23 +43,28 @@ export default function PropertyDetailClient({
   const params = useParams();
   const router = useRouter();
   const slug = slugProp ?? params?.slug;
+
   const [property, setProperty] = useState(initialProperty);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const [activeTab, setActiveTab] = useState("Overview");
   const [relatedProperties, setRelatedProperties] = useState(
     initialRelatedProperties,
   );
-  const [showImageLightbox, setShowImageLightbox] = useState(false);
-  const [lightboxImageIndex, setLightboxImageIndex] = useState(0);
-  const [lightboxZoom, setLightboxZoom] = useState(1);
-  const [galleryIndex, setGalleryIndex] = useState(0);
+  const [allAmenities, setAllAmenities] = useState(initialAllAmenities);
+  const [allFeatures, setAllFeatures] = useState(initialAllFeatures);
+  const [allNearbyBenefits, setAllNearbyBenefits] = useState(
+    initialAllNearbyBenefits,
+  );
+  const [projectDetails, setProjectDetails] = useState(initialProjectDetails);
+
+  const [activeTab, setActiveTab] = useState("Overview");
   const [tabsPinned, setTabsPinned] = useState(false);
-  const tabsSlotRef = useRef(null);
-  const tabsBarRef = useRef(null);
-  const spyLockUntilRef = useRef(0);
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const [galleryOpen, setGalleryOpen] = useState(false);
+  const [galleryMediaTab, setGalleryMediaTab] = useState("photos");
+  const [selectedAmenityCategory, setSelectedAmenityCategory] = useState("all");
   const [descExpanded, setDescExpanded] = useState(false);
+
   const [showContactModal, setShowContactModal] = useState(false);
+  const [contactModalMode, setContactModalMode] = useState("contact");
   const [contactForm, setContactForm] = useState({
     name: "",
     email: "",
@@ -98,13 +74,10 @@ export default function PropertyDetailClient({
   const [submitting, setSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState(null);
-  const [allAmenities, setAllAmenities] = useState(initialAllAmenities);
-  const [allFeatures, setAllFeatures] = useState(initialAllFeatures);
-  const [allNearbyBenefits, setAllNearbyBenefits] = useState(
-    initialAllNearbyBenefits,
-  );
-  const [projectDetails, setProjectDetails] = useState(initialProjectDetails);
-  const [loadingProject, setLoadingProject] = useState(false);
+
+  const tabsSlotRef = useRef(null);
+  const tabsBarRef = useRef(null);
+  const spyLockUntilRef = useRef(0);
 
   useEffect(() => {
     setProperty(initialProperty);
@@ -113,7 +86,8 @@ export default function PropertyDetailClient({
     setAllFeatures(initialAllFeatures);
     setAllNearbyBenefits(initialAllNearbyBenefits);
     setProjectDetails(initialProjectDetails);
-    setError(null);
+    setGalleryIndex(0);
+    setSelectedAmenityCategory("all");
   }, [
     initialProperty,
     initialRelatedProperties,
@@ -123,61 +97,22 @@ export default function PropertyDetailClient({
     initialProjectDetails,
   ]);
 
-  // Tooltips for nearby benefits
-  const NearbyBenefitsTooltip = (props) => (
-    <Tooltip id="nearby-benefits-tooltip" {...props} className="custom-tooltip">
-      <div style={{ textAlign: "left", maxWidth: "300px" }}>
-        All nearby landmarks that are mentioned on this page are done so at the
-        sole discretion of the publisher of this listing. Distances mentioned
-        for all landmarks are to be considered approximate values at best. We
-        recommend that you do your own research before making any purchase
-        decisions.
-      </div>
-    </Tooltip>
-  );
-
-  // Tooltips for amenities
-  const AmenitiesTooltip = (props) => (
-    <Tooltip id="amenities-tooltip" {...props} className="custom-tooltip">
-      <div style={{ textAlign: "left", maxWidth: "300px" }}>
-        All amenities that are mentioned on this page are done so at the sole
-        discretion of the publisher of this listing. We recommend that you do
-        your own research before making any purchase decisions.
-      </div>
-    </Tooltip>
-  );
-
-  // Tooltpips for projects features
-  const FeaturesTooltip = (props) => (
-    <Tooltip id="features-tooltip" {...props} className="custom-tooltip">
-      <div style={{ textAlign: "left", maxWidth: "300px" }}>
-        All furnishings that are mentioned on this page are done so at the sole
-        discretion of the publisher of this listing. We recommend that you do
-        your own research before making any purchase decisions.
-      </div>
-    </Tooltip>
-  );
-
-  // Extract ID from slug (slug format: title-id or just id)
-  const propertyId = slug
-    ? (() => {
-      const slugStr = slug.toString();
-      // Try to extract ID from end of slug (after last hyphen)
-      const parts = slugStr.split("-");
-      const lastPart = parts[parts.length - 1];
-      // Check if last part is a number
-      if (!isNaN(lastPart) && lastPart !== "") {
-        return parseInt(lastPart);
-      }
-      // If not, try parsing the whole slug as ID
-      return !isNaN(slugStr) ? parseInt(slugStr) : null;
-    })()
-    : null;
+  const propertyId = useMemo(() => {
+    if (!slug) return null;
+    const str = String(slug);
+    const last = str.split("-").pop();
+    if (last && !Number.isNaN(Number(last))) return parseInt(last, 10);
+    return !Number.isNaN(Number(str)) ? parseInt(str, 10) : null;
+  }, [slug]);
 
   useEffect(() => {
     document.body.classList.add("mpf-pdp-listing");
     return () => document.body.classList.remove("mpf-pdp-listing");
   }, []);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, [propertyId]);
 
   useLayoutEffect(() => {
     const slot = tabsSlotRef.current;
@@ -205,69 +140,46 @@ export default function PropertyDetailClient({
     };
   }, [property]);
 
-  // Smooth scroll behavior
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [propertyId]);
-
-  // Scroll to section function
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
-    if (element) {
-      const headerOffset =
-        (parseFloat(
-          getComputedStyle(document.documentElement).getPropertyValue(
-            "--pdp-pin-top",
-          ),
-        ) || 76) +
-        (tabsBarRef.current?.offsetHeight || 52) +
-        8;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition =
-        elementPosition + window.pageYOffset - headerOffset;
-
-      window.scrollTo({
-        top: Math.max(0, offsetPosition),
-        behavior: "smooth",
-      });
-    }
+    if (!element) return;
+    const pinTop =
+      parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue("--pdp-pin-top"),
+      ) || 76;
+    const offset = pinTop + (tabsBarRef.current?.offsetHeight || 67) + 12;
+    const top = element.getBoundingClientRect().top + window.scrollY - offset;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
   };
 
   const handleTabClick = (tab, sectionId) => {
-    spyLockUntilRef.current = Date.now() + 1000;
+    spyLockUntilRef.current = Date.now() + 900;
     setActiveTab(tab);
     scrollToSection(sectionId);
   };
 
-  // Scroll spy to update active tab based on scroll position
   useEffect(() => {
-    const handleScroll = () => {
+    const sections = [
+      { id: "overview-section", tab: "Overview" },
+      { id: "dealer-section", tab: "Dealer Details" },
+      { id: "price-trends-section", tab: "Price Trends" },
+      { id: "locality-section", tab: "Explore Locality" },
+    ];
+
+    const onScroll = () => {
       if (Date.now() < spyLockUntilRef.current) return;
+      const pinTop =
+        parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue("--pdp-pin-top"),
+        ) || 76;
+      const threshold =
+        window.scrollY + pinTop + (tabsBarRef.current?.offsetHeight || 67) + 24;
 
-      // Articles lives in the sticky sidebar, so its position can't drive the spy.
-      const sections = [
-        { id: "overview-section", tab: "Overview" },
-        { id: "dealer-section", tab: "Dealer Details" },
-        { id: "price-trends-section", tab: "Price Trends" },
-        { id: "locality-section", tab: "Explore Locality" },
-      ];
-
-      const scrollPosition =
-        window.scrollY +
-        (parseFloat(
-          getComputedStyle(document.documentElement).getPropertyValue(
-            "--pdp-pin-top",
-          ),
-        ) || 76) +
-        (tabsBarRef.current?.offsetHeight || 52) +
-        16;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const section = document.getElementById(sections[i].id);
-        if (section) {
-          const sectionTop =
-            section.getBoundingClientRect().top + window.scrollY;
-          if (scrollPosition >= sectionTop) {
+      for (let i = sections.length - 1; i >= 0; i -= 1) {
+        const el = document.getElementById(sections[i].id);
+        if (el) {
+          const top = el.getBoundingClientRect().top + window.scrollY;
+          if (threshold >= top) {
             setActiveTab(sections[i].tab);
             break;
           }
@@ -275,11 +187,22 @@ export default function PropertyDetailClient({
       }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, [property]);
 
-  // Function for handle submit contact form
+  const openEnquiry = (mode = "contact") => {
+    setContactModalMode(mode);
+    setSubmitError(null);
+    setSubmitSuccess(false);
+    setShowContactModal(true);
+  };
+
+  const handleContactFormChange = (e) => {
+    const { name, value } = e.target;
+    setContactForm((prev) => ({ ...prev, [name]: value }));
+  };
+
   const handleContactSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
@@ -294,11 +217,11 @@ export default function PropertyDetailClient({
           email: contactForm.email,
           phone: contactForm.phone,
           message: contactForm.message,
-          propertyId: propertyId,
+          propertyId,
         },
       );
 
-      if (response.data.success) {
+      if (response.data?.success) {
         if (typeof window !== "undefined" && typeof window.gtag === "function") {
           window.gtag("event", "generate_lead", {
             page_location: window.location.href,
@@ -306,340 +229,64 @@ export default function PropertyDetailClient({
         }
         setSubmitSuccess(true);
         setContactForm({ name: "", email: "", phone: "", message: "" });
-        setTimeout(() => {
+        window.setTimeout(() => {
           setShowContactModal(false);
           setSubmitSuccess(false);
         }, 2000);
       } else {
         setSubmitError(
-          response.data.message ||
-          "Failed to submit inquiry. Please try again.",
+          response.data?.message || "Failed to submit inquiry. Please try again.",
         );
       }
     } catch (err) {
-      console.error("Error submitting contact form:", err);
       setSubmitError(
         err.response?.data?.message ||
-        "Failed to submit inquiry. Please try again.",
+          "Failed to submit inquiry. Please try again.",
       );
     } finally {
       setSubmitting(false);
     }
   };
 
-  // Setting form data from input fields
-  const handleContactFormChange = (e) => {
-    const { name, value } = e.target;
-    setContactForm((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  // Function for getting image URL
-  const getImageUrl = (imageUrl) => {
-    if (!imageUrl) return null;
-    if (imageUrl.startsWith("http://") || imageUrl.startsWith("https://")) {
-      return imageUrl;
-    }
-
-    let cleanImageUrl = imageUrl;
-    if (cleanImageUrl.match(/^[A-Za-z]:[\/\\]/)) {
-      const propertyListingsIndex = cleanImageUrl
-        .toLowerCase()
-        .indexOf("property-listings");
-      if (propertyListingsIndex !== -1) {
-        cleanImageUrl = cleanImageUrl.substring(propertyListingsIndex);
-      } else {
-        return null;
-      }
-    }
-
-    cleanImageUrl = cleanImageUrl.replace(/\\/g, "/");
-    if (cleanImageUrl.startsWith("/")) {
-      cleanImageUrl = cleanImageUrl.slice(1);
-    }
-    if (cleanImageUrl.startsWith("uploads/")) {
-      cleanImageUrl = cleanImageUrl.replace("uploads/", "");
-    }
-
-    const pathParts = cleanImageUrl.split("/");
-    if (pathParts.length >= 3 && pathParts[0] === "property-listings") {
-      const listingId = pathParts[1];
-      const filename = pathParts.slice(2).join("/");
-      return `${API_BASE_URL}get/images/property-listings/${listingId}/${filename}`;
-    }
-    return null;
-  };
-
-  // Function for formatting price
-  const formatPrice = (price) => {
-    if (!price && price !== 0) return "Price on request";
-    const numPrice = typeof price === "string" ? parseFloat(price) : price;
-    if (isNaN(numPrice)) return "Price on request";
-    if (numPrice >= 10000000) {
-      return `₹${(numPrice / 10000000).toFixed(2)} Cr`;
-    } else if (numPrice >= 100000) {
-      return `₹${(numPrice / 100000).toFixed(2)} L`;
-    }
-    return `₹${Math.round(numPrice).toLocaleString("en-IN")}`;
-  };
-
-  // Function for formatting area
-  const formatArea = (area, showSqM = false) => {
-    if (area === null || area === undefined || area === "") return null;
-    const numericArea = typeof area === "string" ? parseFloat(area) : area;
-    if (Number.isNaN(numericArea)) return null;
-    if (showSqM) {
-      const sqM = (numericArea * 0.092903).toFixed(2);
-      return `${numericArea.toLocaleString("en-IN")} sq.ft. (${sqM} sq.m.)`;
-    }
-    return `${numericArea.toLocaleString("en-IN")} sq.ft.`;
-  };
-
-  // Function for formatting price per square foot
-  const formatPricePerSqft = (price, perSqM = false) => {
-    if (!price) return null;
-    if (perSqM) {
-      const pricePerSqM = (price * 10.764).toFixed(0);
-      return `₹${pricePerSqM}`;
-    }
-    return `₹${Math.round(price).toLocaleString("en-IN")} per sq.ft.`;
-  };
-
-  // Function for getting bedroom label
-  const getBedroomLabel = (bedrooms) => {
-    if (!bedrooms) return null;
-    if (bedrooms === 1) return "1 RK/1 BHK";
-    return `${bedrooms} BHK`;
-  };
-
-  // Function for getting amenity image URL
-  const getAmenityImageUrl = (amenityImageUrl) => {
-    if (!amenityImageUrl) return null;
-    if (
-      amenityImageUrl.startsWith("http://") ||
-      amenityImageUrl.startsWith("https://")
-    ) {
-      return amenityImageUrl;
-    }
-    let cleanImageUrl = amenityImageUrl;
-
-    // Handle Windows paths
-    if (cleanImageUrl.match(/^[A-Za-z]:[\/\\]/)) {
-      const amenityIndex = cleanImageUrl.toLowerCase().indexOf("amenity");
-      if (amenityIndex !== -1) {
-        cleanImageUrl = cleanImageUrl.substring(amenityIndex);
-      }
-    }
-
-    cleanImageUrl = cleanImageUrl.replace(/\\/g, "/");
-
-    // Remove leading slashes
-    if (cleanImageUrl.startsWith("/")) {
-      cleanImageUrl = cleanImageUrl.slice(1);
-    }
-
-    // Extract just the filename if there's a path
-    const pathParts = cleanImageUrl.split("/");
-    const filename = pathParts[pathParts.length - 1];
-
-    // Use the amenity image endpoint
-    return `${API_BASE_URL}fetch-image/amenity/${filename}`;
-  };
-
-  // Function for getting feature image URL
-  const getFeatureImageUrl = (featureImageUrl) => {
-    if (!featureImageUrl) return null;
-    if (
-      featureImageUrl.startsWith("http://") ||
-      featureImageUrl.startsWith("https://")
-    ) {
-      return featureImageUrl;
-    }
-    let cleanImageUrl = featureImageUrl;
-
-    // Handle Windows paths
-    if (cleanImageUrl.match(/^[A-Za-z]:[\/\\]/)) {
-      const featureIndex = cleanImageUrl.toLowerCase().indexOf("feature");
-      if (featureIndex !== -1) {
-        cleanImageUrl = cleanImageUrl.substring(featureIndex);
-      }
-    }
-
-    cleanImageUrl = cleanImageUrl.replace(/\\/g, "/");
-
-    // Remove leading slashes
-    if (cleanImageUrl.startsWith("/")) {
-      cleanImageUrl = cleanImageUrl.slice(1);
-    }
-
-    // Extract just the filename if there's a path
-    const pathParts = cleanImageUrl.split("/");
-    const filename = pathParts[pathParts.length - 1];
-
-    // Use the feature image endpoint
-    return `${API_BASE_URL}fetch-image/feature/${filename}`;
-  };
-
-  // Function for getting nearby benefit image URL
-  const getNearbyBenefitImageUrl = (benefitImageUrl) => {
-    if (!benefitImageUrl) return null;
-    if (
-      benefitImageUrl.startsWith("http://") ||
-      benefitImageUrl.startsWith("https://")
-    ) {
-      return benefitImageUrl;
-    }
-    let cleanImageUrl = benefitImageUrl;
-
-    // Handle Windows paths
-    if (cleanImageUrl.match(/^[A-Za-z]:[\/\\]/)) {
-      const benefitIndex = cleanImageUrl
-        .toLowerCase()
-        .indexOf("nearby-benefit");
-      if (benefitIndex !== -1) {
-        cleanImageUrl = cleanImageUrl.substring(benefitIndex);
-      }
-    }
-
-    cleanImageUrl = cleanImageUrl.replace(/\\/g, "/");
-
-    // Remove leading slashes
-    if (cleanImageUrl.startsWith("/")) {
-      cleanImageUrl = cleanImageUrl.slice(1);
-    }
-
-    // Extract just the filename if there's a path
-    const pathParts = cleanImageUrl.split("/");
-    const filename = pathParts[pathParts.length - 1];
-
-    // Use the nearby benefit image endpoint
-    return `${API_BASE_URL}fetch-image/nearby-benefit/${filename}`;
-  };
-
-  // Function for getting amenities with images for the property
-  const getPropertyAmenities = () => {
-    if (!property || !allAmenities.length) return [];
-
-    // Try to match by IDs first
-    if (property.amenityIds && property.amenityIds.length > 0) {
-      return allAmenities.filter((amenity) =>
-        property.amenityIds.includes(amenity.id),
-      );
-    }
-
-    // Fallback to matching by names
-    if (property.amenityNames && property.amenityNames.length > 0) {
-      return allAmenities.filter((amenity) =>
-        property.amenityNames.some(
-          (name) => name.toLowerCase() === amenity.title?.toLowerCase(),
-        ),
-      );
-    }
-
-    return [];
-  };
-
-  // Function for getting features with images for the property
-  const getPropertyFeatures = () => {
-    if (!property || !allFeatures.length) return [];
-
-    // Try to match by IDs first
-    if (property.featureIds && property.featureIds.length > 0) {
-      return allFeatures.filter((feature) =>
-        property.featureIds.includes(feature.id),
-      );
-    }
-
-    // Fallback to matching by names
-    if (property.featureNames && property.featureNames.length > 0) {
-      return allFeatures.filter((feature) =>
-        property.featureNames.some(
-          (name) => name.toLowerCase() === feature.title?.toLowerCase(),
-        ),
-      );
-    }
-
-    return [];
-  };
-
-  // Get nearby benefits for the property (already includes distance from backend)
-  const getPropertyNearbyBenefits = () => {
-    if (!property || !property.nearbyBenefits) return [];
-    return property.nearbyBenefits;
-  };
-
-  const openLightbox = (index = 0) => {
-    setLightboxImageIndex(index);
-    setLightboxZoom(1);
-    setShowImageLightbox(true);
-  };
-
-  const relatedSlugOf = (related) =>
-    related?.title
-      ? `${related.title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/(^-|-$)/g, "")}-${related.id}`
-      : String(related?.id ?? "");
-
-  const relatedTitleOf = (related) =>
-    related?.projectName?.trim() ||
-    related?.title ||
-    [
-      related?.bedrooms ? `${related.bedrooms} BHK` : null,
-      related?.subType || related?.listingType || "Property",
-      related?.locality ? `in ${related.locality}` : null,
-    ]
-      .filter(Boolean)
-      .join(" ");
-
-  if (loading) {
+  if (!property) {
     return (
-      <div className="container my-5">
-        <div className="text-center py-5">
-          <Spinner animation="border" role="status">
-            <span className="visually-hidden">Loading...</span>
-          </Spinner>
-          <p className="mt-3 text-muted">Loading property details...</p>
+      <div className={`pdpv2 ${openSans.variable}`}>
+        <div className="pdpv2-container" style={{ paddingBlock: "80px" }}>
+          <h1>Property Not Found</h1>
+          <p>The property you are looking for is currently unavailable.</p>
+          <button
+            type="button"
+            className="pdpv2-btn pdpv2-btn--forest"
+            onClick={() => router.push("/properties")}
+          >
+            Back to Properties
+          </button>
         </div>
       </div>
     );
   }
 
-  if (error || !property) {
-    return (
-      <div className="container my-5">
-        <Alert variant="danger">
-          <Alert.Heading>Property Not Found</Alert.Heading>
-          <p>
-            {error ||
-              "The property you are looking for does not exist or is not available."}
-          </p>
-          <Button
-            variant="outline-danger"
-            onClick={() => router.push("/properties")}
-          >
-            Back to Properties
-          </Button>
-        </Alert>
-      </div>
-    );
-  }
+  const allImageUrls = Array.isArray(property.imageUrls)
+    ? property.imageUrls.map((img) => getListingImageUrl(img)).filter(Boolean)
+    : [];
+  const activeHeroImage = allImageUrls[galleryIndex] || allImageUrls[0] || null;
 
-  const allImageUrls =
-    property.imageUrls && property.imageUrls.length > 0
-      ? property.imageUrls.map((img) => getImageUrl(img)).filter(Boolean)
-      : [];
+  const isBroker = resolveListerType(property) === "BROKER";
+  const posterName =
+    property.contactName ||
+    property.userName ||
+    (isBroker ? "Property Broker" : "Property Owner");
+  const posterInitial = posterName
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 1)
+    .map((w) => w[0]?.toUpperCase())
+    .join("");
 
-  const locationParts = [];
-  // Address removed - will be viewed elsewhere
-  if (property.locality) locationParts.push(property.locality);
-  if (property.city) locationParts.push(property.city);
-  if (property.pincode) locationParts.push(property.pincode);
+  const projectNameLabel = String(property.projectName || "")
+    .replace(/\s+/g, " ")
+    .trim();
 
-  const locationLabel = locationParts.filter(Boolean).join(", ");
   const fullAddress = (() => {
     const clean = (v) => String(v || "").replace(/\s+/g, " ").trim();
     const parts = [];
@@ -647,403 +294,457 @@ export default function PropertyDetailClient({
       .map(clean)
       .filter(Boolean)
       .forEach((part) => {
-        const joined = parts.join(", ").toLowerCase();
-        if (!joined.includes(part.toLowerCase())) parts.push(part);
+        if (!parts.join(", ").toLowerCase().includes(part.toLowerCase())) {
+          parts.push(part);
+        }
       });
     return parts.join(", ");
   })();
-  const projectNameLabel = String(property.projectName || "")
-    .replace(/\s+/g, " ")
-    .trim();
+
+  const localityDisplay = [property.locality, property.city, property.pincode]
+    .filter(Boolean)
+    .join(", ");
+
   const primaryArea =
     property.superBuiltUpArea ||
     property.builtUpArea ||
     property.carpetArea ||
     property.plotArea;
-  const areaLabel = formatArea(primaryArea, true) || "—";
+
+  const primaryAreaLabel = property.superBuiltUpArea
+    ? "Super Built-up Area"
+    : property.builtUpArea
+      ? "Built-up Area"
+      : property.carpetArea
+        ? "Carpet Area"
+        : "Plot Area";
+
+  const areaLines = [
+    property.carpetArea ? `Carpet ${formatAreaValue(property.carpetArea)}` : null,
+    property.superBuiltUpArea
+      ? `Super Built-up ${formatAreaValue(property.superBuiltUpArea)}`
+      : property.builtUpArea
+        ? `Built-up ${formatAreaValue(property.builtUpArea)}`
+        : null,
+  ].filter(Boolean);
+
   const configLabel = [
     property.bedrooms != null ? `${property.bedrooms} Beds` : null,
-    property.bathrooms != null ? `${property.bathrooms} Baths` : null,
+    property.bathrooms != null
+      ? `${property.bathrooms} ${property.bathrooms === 1 ? "Bath" : "Baths"}`
+      : null,
     property.balconies ? `${property.balconies} Balcony` : null,
   ]
     .filter(Boolean)
     .join(" · ");
+
   const floorLabel =
     property.floorNumber || property.totalFloors
       ? `${property.floorNumber || "—"} of ${property.totalFloors || "—"}`
       : null;
-  const propertyAmenities = getPropertyAmenities();
-  const propertyFeatures = getPropertyFeatures();
-  const propertyNearbyBenefits = getPropertyNearbyBenefits();
-  const listerType = resolveListerType(property);
-  const isBroker = listerType === "BROKER";
-  const posterName =
-    property.contactName ||
-    property.userName ||
-    (isBroker ? "Property Broker" : "Property Owner");
-  const ownerInitials = posterName
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase())
-    .join("");
-  const highlightChips = [
-    property.status,
-    property.transaction ? `For ${property.transaction}` : null,
-    property.furnished,
-    property.facing ? `${property.facing} facing` : null,
-    property.ownershipType,
-    property.listingType,
-    property.subType,
-  ].filter(Boolean);
-  const detailFacts = [
-    property.listingType && {
-      label: "Property Type",
-      value: `${property.listingType}${property.subType ? ` · ${property.subType}` : ""}`,
-    },
-    property.transaction && { label: "Transaction", value: property.transaction },
-    property.status && { label: "Status", value: property.status },
-    property.possession && { label: "Possession", value: property.possession },
-    property.occupancy && { label: "Occupancy", value: property.occupancy },
-    property.ownershipType && {
-      label: "Ownership",
-      value: property.ownershipType,
-    },
-    property.furnished && { label: "Furnishing", value: property.furnished },
-    property.parking && { label: "Parking", value: property.parking },
-    property.noticePeriod != null && {
-      label: "Notice Period",
-      value: `${property.noticePeriod} ${property.noticePeriod === 1 ? "Month" : "Months"}`,
-    },
-    floorLabel && { label: "Floor", value: floorLabel },
-    property.facing && { label: "Facing", value: property.facing },
-    property.ageOfConstruction != null && {
-      label: "Property Age",
-      value: formatAgeOfConstruction(property.ageOfConstruction),
-    },
-    property.maintenanceCharges && {
-      label: "Maintenance",
-      value: formatPrice(property.maintenanceCharges),
-    },
-    property.bookingAmount && {
-      label: "Booking Amount",
-      value: formatPrice(property.bookingAmount),
-    },
-    property.pricePerSqft && {
-      label: "Price per sq.ft",
-      value: formatPricePerSqft(property.pricePerSqft),
-    },
-    property.reraId && { label: "RERA", value: property.reraId },
-  ].filter(Boolean);
-  const navTabs = [
-    { id: "overview-section", tab: "Overview" },
-    { id: "dealer-section", tab: "Dealer Details" },
-    { id: "price-trends-section", tab: "Price Trends" },
-    { id: "locality-section", tab: "Explore Locality" },
-    relatedProperties.length
-      ? { id: "recommendation-section", tab: "Articles" }
-      : null,
-  ].filter(Boolean);
+
+  const propertyAgeLabel =
+    property.ageOfConstruction != null
+      ? formatAgeOfConstruction(property.ageOfConstruction)
+      : property.status || "—";
+
+  const highlightsLabel =
+    [
+      property.status,
+      property.transaction ? `For ${property.transaction}` : null,
+      property.listingType,
+      property.subType,
+    ]
+      .filter(Boolean)
+      .slice(0, 3)
+      .join(", ") || "—";
+
+  const rawAmenities = (() => {
+    if (allAmenities.length > 0) {
+      if (property.amenityIds?.length) {
+        const matched = allAmenities.filter((a) =>
+          property.amenityIds.includes(a.id),
+        );
+        if (matched.length) return matched;
+      }
+      if (property.amenityNames?.length) {
+        const matched = allAmenities.filter((a) =>
+          property.amenityNames.some(
+            (n) => n?.toLowerCase() === a.title?.toLowerCase(),
+          ),
+        );
+        if (matched.length) return matched;
+      }
+    }
+    return Array.isArray(property.amenityNames) ? property.amenityNames : [];
+  })();
+
+  const groupedAmenities = groupAmenitiesByCategory(rawAmenities);
+  const totalAmenityCount = groupedAmenities.reduce(
+    (sum, g) => sum + g.items.length,
+    0,
+  );
+  const visibleAmenityGroups =
+    selectedAmenityCategory === "all"
+      ? groupedAmenities
+      : groupedAmenities.filter((g) => g.key === selectedAmenityCategory);
+
+  const rawFeatures = (() => {
+    if (allFeatures.length > 0) {
+      if (property.featureIds?.length) {
+        const matched = allFeatures.filter((f) =>
+          property.featureIds.includes(f.id),
+        );
+        if (matched.length) return matched;
+      }
+      if (property.featureNames?.length) {
+        const matched = allFeatures.filter((f) =>
+          property.featureNames.some(
+            (n) => n?.toLowerCase() === f.title?.toLowerCase(),
+          ),
+        );
+        if (matched.length) return matched;
+      }
+    }
+    return Array.isArray(property.featureNames) ? property.featureNames : [];
+  })();
+
+  const detailFacts = buildDetailFacts(property);
+  const nearbyStops = groupNearbyStopsForTimeline(
+    property.nearbyBenefits || [],
+    allNearbyBenefits,
+  );
+
+  const pricePerSqftFormatted = formatPricePerSqft(property.pricePerSqft);
+  const totalPriceFormatted = formatPropertyPrice(property.totalPrice);
+  const primaryAreaFormatted = formatAreaValue(primaryArea);
+
   const descText = property.description || "No description available.";
-  const showReadMore = descText.length > 280;
-  const sideImg1 = allImageUrls[1] || allImageUrls[0];
-  const sideImg2 = allImageUrls[2] || allImageUrls[0];
-  const currentGallery = allImageUrls[galleryIndex] || allImageUrls[0];
-  const areaLines = [
-    property.carpetArea ? `Carpet ${formatArea(property.carpetArea)}` : null,
-    property.superBuiltUpArea
-      ? `Super Built-up ${formatArea(property.superBuiltUpArea)}`
-      : property.builtUpArea
-        ? `Built-up ${formatArea(property.builtUpArea)}`
-        : null,
-  ].filter(Boolean);
-  const highlightText =
-    highlightChips.slice(0, 3).join(", ") || property.furnished || null;
-  const goGallery = (dir) => {
-    if (allImageUrls.length < 2) return;
-    setGalleryIndex(
-      (i) => (i + dir + allImageUrls.length) % allImageUrls.length,
-    );
+  const showReadMore = descText.length > 420;
+  const videoCount = property.virtualTour ? 1 : 0;
+
+  const openGalleryModal = (tab = "photos", index = galleryIndex) => {
+    setGalleryMediaTab(tab);
+    setGalleryIndex(index);
+    setGalleryOpen(true);
   };
 
   return (
-    <div className={`pdp99 ${isBroker ? "pdp99--broker" : "pdp99--owner"}`}>
-      <div className="pdp99-wrap pdp99-hero-block">
-        <nav className="pdp99-crumb" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span className="pdp99-crumb__sep">›</span>
-          <Link href="/properties">Properties</Link>
-          {property.city && (
-            <>
-              <span className="pdp99-crumb__sep">›</span>
-              <span>{property.city}</span>
-            </>
-          )}
-          <span className="pdp99-crumb__sep">›</span>
-          <span>{property.title || "Listing"}</span>
-        </nav>
-
-        <div className="pdp99-poster-row">
-          <span className={`pdp99-poster-pill ${isBroker ? "is-broker" : "is-owner"}`}>
-            <FontAwesomeIcon icon={isBroker ? faBriefcase : faHouseChimney} />
-            {isBroker ? "Broker listing" : "Owner listing"}
-          </span>
-          {property.userVerified ? (
-            <span className="pdp99-poster-pill is-verified">
-              <FontAwesomeIcon icon={faShieldHalved} />
-              Verified
-            </span>
-          ) : null}
-          <h1
-            className={`pdp99-title pdp99-title--inline${fullAddress || projectNameLabel ? " has-address" : ""
-              }`}
-          >
-            {property.title || "Property for sale"}
-          </h1>
-          {(projectNameLabel || fullAddress) && (
-            <div className="pdp99-meta">
-              {projectNameLabel && (
-                <p className="pdp99-address pdp99-project">
-                  <FontAwesomeIcon icon={faBuilding} />
-                  <span>{projectNameLabel}</span>
-                </p>
-              )}
-              {fullAddress && (
-                <p className="pdp99-address">
-                  <FontAwesomeIcon icon={faMapMarkerAlt} />
-                  <span>{fullAddress}</span>
-                </p>
-              )}
-            </div>
-          )}
-        </div>
-
-        <section className="pdp99-hero" aria-label="Property overview">
-          <div className="pdp99-carousel">
-            {currentGallery ? (
+    <div className={`pdpv2 ${openSans.variable}`}>
+      {/* HERO SPLIT BAND */}
+      <section className="pdpv2-hero" aria-label="Property overview">
+        <div className="pdpv2-hero__panel">
+          <nav className="pdpv2-crumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">›</span>
+            <Link href="/properties">Properties</Link>
+            {property.city ? (
               <>
+                <span aria-hidden="true">›</span>
+                <span>{property.city}</span>
+              </>
+            ) : null}
+            <span aria-hidden="true">›</span>
+            <span className="pdpv2-crumb__current">
+              {property.title || "Listing"}
+            </span>
+          </nav>
+
+          <div className="pdpv2-hero__title-block">
+            <div className="pdpv2-badges">
+              <span className="pdpv2-badge-pill">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={currentGallery}
-                  alt={property.title || "Property"} title={property.title || "Property"}
-                  width={800}
-                  height={460}
-                  onClick={() => openLightbox(galleryIndex)}
-                />
-                <div className="pdp99-carousel__pills">
+                <img src="/pdp-icons/briefcase-light.svg" alt="" width={16} height={16} />
+                {isBroker ? "Broker listing" : "Owner listing"}
+              </span>
+              {property.userVerified ? (
+                <span className="pdpv2-badge-pill">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/pdp-icons/shield-check-light.svg"
+                    alt=""
+                    width={16}
+                    height={16}
+                  />
+                  Verified
+                </span>
+              ) : null}
+            </div>
+
+            <h1 className="pdpv2-hero__h1">
+              {property.title || "Property for sale"}
+            </h1>
+
+            {(projectNameLabel || fullAddress) && (
+              <div className="pdpv2-hero__place">
+                {projectNameLabel ? (
+                  <p className="pdpv2-hero__project">{projectNameLabel}</p>
+                ) : null}
+                {fullAddress ? (
                   <button
                     type="button"
-                    className="pdp99-pill is-on"
-                    onClick={() => openLightbox(galleryIndex)}
+                    className="pdpv2-hero__address-btn"
+                    onClick={() => scrollToSection("locality-section")}
                   >
-                    <FontAwesomeIcon icon={faCamera} />
-                    Photos ({allImageUrls.length})
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/pdp-icons/map-pin-light.svg"
+                      alt=""
+                      width={20}
+                      height={20}
+                    />
+                    <span>{fullAddress}</span>
                   </button>
-                  <span className="pdp99-pill">
-                    <FontAwesomeIcon icon={faVideo} />
-                    Videos (0)
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  className="pdp99-viewall"
-                  onClick={() => openLightbox(galleryIndex)}
-                >
-                  View all photos
-                </button>
-                {allImageUrls.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      className="pdp99-carousel__nav is-prev"
-                      aria-label="Previous photo"
-                      onClick={() => goGallery(-1)}
-                    >
-                      <FontAwesomeIcon icon={faChevronLeft} />
-                    </button>
-                    <button
-                      type="button"
-                      className="pdp99-carousel__nav is-next"
-                      aria-label="Next photo"
-                      onClick={() => goGallery(1)}
-                    >
-                      <FontAwesomeIcon icon={faChevronRight} />
-                    </button>
-                    <div className="pdp99-dots">
-                      {allImageUrls.map((_, i) => (
-                        <button
-                          key={i}
-                          type="button"
-                          className={i === galleryIndex ? "is-on" : ""}
-                          aria-label={`Photo ${i + 1}`}
-                          onClick={() => setGalleryIndex(i)}
-                        />
-                      ))}
-                    </div>
-                  </>
-                )}
-              </>
-            ) : (
-              <div className="pdp99-gallery__empty">No photos available</div>
+                ) : null}
+              </div>
             )}
           </div>
 
-          <div className="pdp99-hero__info">
-            <div className="pdp99-kvgrid">
-              <div className="pdp99-kv">
-                <FontAwesomeIcon icon={faRulerCombined} />
-                <div>
-                  <span>Area</span>
-                  <strong>{formatArea(primaryArea) || "—"}</strong>
-                  {areaLines.length > 0 && <em>{areaLines.join(" · ")}</em>}
-                </div>
-              </div>
-              <div className="pdp99-kv">
-                <FontAwesomeIcon icon={faBed} />
-                <div>
-                  <span>Configuration</span>
-                  <strong>{configLabel || "—"}</strong>
-                </div>
-              </div>
-              <div className="pdp99-kv">
-                <FontAwesomeIcon icon={faIndianRupeeSign} />
-                <div>
-                  <span>Price</span>
-                  <strong>{formatPrice(property.totalPrice)}</strong>
-                  {property.pricePerSqft && (
-                    <em>@ {formatPricePerSqft(property.pricePerSqft)}</em>
-                  )}
-                </div>
-              </div>
-              <div className="pdp99-kv">
-                <FontAwesomeIcon icon={faMapMarkerAlt} />
-                <div>
-                  <span>Address</span>
-                  <strong>{locationLabel || "—"}</strong>
-                </div>
-              </div>
-              <div className="pdp99-kv">
-                <FontAwesomeIcon icon={faBuilding} />
-                <div>
-                  <span>Floor Number</span>
-                  <strong>{floorLabel || "—"}</strong>
-                </div>
-              </div>
-              {highlightText && (
-                <div className="pdp99-kv">
-                  <FontAwesomeIcon icon={faStar} />
-                  <div>
-                    <span>Highlights</span>
-                    <strong>{highlightText}</strong>
-                  </div>
-                </div>
-              )}
-              {property.facing && (
-                <div className="pdp99-kv">
-                  <FontAwesomeIcon icon={faRoad} />
-                  <div>
-                    <span>Facing / Overlooking</span>
-                    <strong>{property.facing}</strong>
-                  </div>
-                </div>
-              )}
-              <div className="pdp99-kv">
-                <FontAwesomeIcon icon={faClock} />
-                <div>
-                  <span>Property Age</span>
-                  <strong>
-                    {property.ageOfConstruction != null
-                      ? formatAgeOfConstruction(property.ageOfConstruction)
-                      : property.status || "—"}
-                  </strong>
-                </div>
-              </div>
+          <div className="pdpv2-hero__price-block">
+            <div className="pdpv2-hero__price-row">
+              <p className="pdpv2-hero__price">{totalPriceFormatted}</p>
+              {pricePerSqftFormatted ? (
+                <p className="pdpv2-hero__rate">@ {pricePerSqftFormatted}</p>
+              ) : null}
             </div>
-            <div className="pdp99-hero__actions">
+
+            <div className="pdpv2-hero__actions">
               <button
                 type="button"
-                className="pdp99-btn pdp99-btn--outline"
-                onClick={() => setShowContactModal(true)}
+                className="pdpv2-btn pdpv2-btn--gold"
+                onClick={() => openEnquiry("contact")}
               >
-                <FontAwesomeIcon icon={faPhone} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/pdp-icons/phone-dark.svg" alt="" width={18} height={18} />
                 {isBroker ? "Contact Broker" : "Contact Owner"}
               </button>
               <button
                 type="button"
-                className="pdp99-btn pdp99-btn--primary"
-                onClick={() => setShowContactModal(true)}
+                className="pdpv2-btn pdpv2-btn--outline-light"
+                onClick={() => openEnquiry("phone")}
               >
                 View Number
               </button>
             </div>
           </div>
-        </section>
+        </div>
 
-        <div className="pdp99-statbar">
-          <div className="pdp99-stat">
-            <FontAwesomeIcon icon={faIndianRupeeSign} />
-            <strong>{formatPrice(property.totalPrice)}</strong>
-            <span>Price</span>
-          </div>
-          <div className="pdp99-stat">
-            <FontAwesomeIcon icon={faRulerCombined} />
-            <strong>{formatArea(primaryArea) || "—"}</strong>
-            <span>Super Built-up Area</span>
-          </div>
-          <div className="pdp99-stat">
-            <FontAwesomeIcon icon={faBath} />
-            <strong>{property.bathrooms ? `${property.bathrooms} Baths` : "—"}</strong>
-            <span>Bathrooms</span>
-          </div>
-          <div className="pdp99-stat">
-            <FontAwesomeIcon icon={faBuilding} />
-            <strong>{floorLabel || "—"}</strong>
-            <span>Floor</span>
-          </div>
-          <div className="pdp99-stat">
-            <FontAwesomeIcon icon={faClock} />
-            <strong>{property.status || property.possession || "—"}</strong>
-            <span>Possession</span>
+        <div className="pdpv2-hero__media">
+          {activeHeroImage ? (
+            <>
+              <button
+                type="button"
+                className="pdpv2-hero__img-trigger"
+                aria-label="Open property image gallery"
+                onClick={() => openGalleryModal("photos", galleryIndex)}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={activeHeroImage}
+                  alt={property.title || "Property photo"}
+                  title={property.title || "Property photo"}
+                  className="pdpv2-hero__img"
+                />
+              </button>
+              <div className="pdpv2-hero__media-scrim" aria-hidden="true" />
+              {allImageUrls.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    className="pdpv2-hero__nav-arrow pdpv2-hero__nav-arrow--prev"
+                    aria-label="Previous property image"
+                    onClick={() =>
+                      setGalleryIndex(
+                        (i) => (i - 1 + allImageUrls.length) % allImageUrls.length,
+                      )
+                    }
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/pdp-icons/chevron-left-dark.svg"
+                      alt=""
+                      width={18}
+                      height={18}
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    className="pdpv2-hero__nav-arrow pdpv2-hero__nav-arrow--next"
+                    aria-label="Next property image"
+                    onClick={() =>
+                      setGalleryIndex((i) => (i + 1) % allImageUrls.length)
+                    }
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/pdp-icons/chevron-right-dark.svg"
+                      alt=""
+                      width={18}
+                      height={18}
+                    />
+                  </button>
+                </>
+              )}
+            </>
+          ) : (
+            <p className="pdpv2-hero__empty-media">No photos available</p>
+          )}
+
+          <div className="pdpv2-hero__controls-wrap">
+            {allImageUrls.length > 1 && (
+              <div
+                className="pdpv2-hero__thumbs"
+                role="list"
+                aria-label="Select property image"
+              >
+                {allImageUrls.map((src, idx) => (
+                  <button
+                    key={`${src}-${idx}`}
+                    type="button"
+                    className={`pdpv2-hero__thumb${idx === galleryIndex ? " is-active" : ""}`}
+                    aria-label={`View photo ${idx + 1}`}
+                    aria-current={idx === galleryIndex ? "true" : undefined}
+                    onClick={() => setGalleryIndex(idx)}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={src}
+                      alt={`${property.title || "Property"} thumbnail ${idx + 1}`}
+                      loading="lazy"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div className="pdpv2-hero__controls">
+              <div className="pdpv2-media-tabs">
+                <button
+                  type="button"
+                  className="pdpv2-media-tab is-active"
+                  onClick={() => openGalleryModal("photos", galleryIndex)}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/pdp-icons/images-white.svg" alt="" width={18} height={18} />
+                  <span>Photos ({allImageUrls.length})</span>
+                </button>
+                <button
+                  type="button"
+                  className="pdpv2-media-tab"
+                  onClick={() => openGalleryModal("videos", 0)}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/pdp-icons/video-slate.svg" alt="" width={18} height={18} />
+                  <span>Videos ({videoCount})</span>
+                </button>
+              </div>
+
+              {allImageUrls.length > 0 && (
+                <button
+                  type="button"
+                  className="pdpv2-view-photos-btn"
+                  onClick={() => openGalleryModal("photos", galleryIndex)}
+                >
+                  View all photos
+                </button>
+              )}
+            </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div
-        ref={tabsSlotRef}
-        className={`pdp99-tabsbar-slot${tabsPinned ? " is-pinned" : ""}`}
-      >
+      {/* KEY FACTS 5-COLUMN BAND */}
+      <section className="pdpv2-facts-band" aria-label="Key property facts">
+        <div className="pdpv2-facts-grid">
+          <div className="pdpv2-fact-item">
+            <p className="pdpv2-fact-item__label">Area</p>
+            <p className="pdpv2-fact-item__value">{primaryAreaFormatted || "—"}</p>
+            {areaLines.length > 0 ? (
+              <p className="pdpv2-fact-item__note">{areaLines.join(" · ")}</p>
+            ) : null}
+          </div>
+
+          <div className="pdpv2-fact-item">
+            <p className="pdpv2-fact-item__label">Configuration</p>
+            <p className="pdpv2-fact-item__value">{configLabel || "—"}</p>
+          </div>
+
+          <div className="pdpv2-fact-item">
+            <p className="pdpv2-fact-item__label">Floor Number</p>
+            <p className="pdpv2-fact-item__value">{floorLabel || "—"}</p>
+          </div>
+
+          <div className="pdpv2-fact-item">
+            <p className="pdpv2-fact-item__label">Property Age</p>
+            <p className="pdpv2-fact-item__value">{propertyAgeLabel}</p>
+          </div>
+
+          <div className="pdpv2-fact-item">
+            <p className="pdpv2-fact-item__label">Highlights</p>
+            <p className="pdpv2-fact-item__value">{highlightsLabel}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* STICKY SECTION TABS */}
+      <div ref={tabsSlotRef} className="pdpv2-tabs-slot">
         <nav
           ref={tabsBarRef}
-          className={`pdp99-tabsbar${tabsPinned ? " is-stuck" : ""}`}
+          className={`pdpv2-tabs-bar${tabsPinned ? " is-stuck" : ""}`}
           aria-label="Property sections"
         >
-          <div className="pdp99-wrap pdp99-tabsbar__inner">
-            {navTabs.map((item) => (
-              <button
-                key={item.tab}
-                type="button"
-                className={`pdp99-tab${activeTab === item.tab ? " is-active" : ""}`}
-                onClick={() => handleTabClick(item.tab, item.id)}
-              >
-                {item.tab}
-              </button>
-            ))}
+          <div className="pdpv2-tabs-bar__inner">
+            <button
+              type="button"
+              className={`pdpv2-tab${activeTab === "Overview" ? " is-active" : ""}`}
+              onClick={() => handleTabClick("Overview", "overview-section")}
+            >
+              Overview
+            </button>
+            <button
+              type="button"
+              className={`pdpv2-tab${activeTab === "Dealer Details" ? " is-active" : ""}`}
+              onClick={() => handleTabClick("Dealer Details", "dealer-section")}
+            >
+              Dealer Details
+            </button>
+            <button
+              type="button"
+              className={`pdpv2-tab${activeTab === "Price Trends" ? " is-active" : ""}`}
+              onClick={() => handleTabClick("Price Trends", "price-trends-section")}
+            >
+              Price Trends
+            </button>
+            <button
+              type="button"
+              className={`pdpv2-tab${activeTab === "Explore Locality" ? " is-active" : ""}`}
+              onClick={() => handleTabClick("Explore Locality", "locality-section")}
+            >
+              Explore Locality
+            </button>
+            <Link href="/blog" className="pdpv2-tab">
+              Articles
+            </Link>
           </div>
         </nav>
       </div>
 
-      <div className="pdp99-wrap pdp99-body-block">
-        <div className="pdp99-layout">
-          <div className="pdp99-main">
-            <section id="overview-section" className="pdp99-card">
-              <p className={`pdp99-desc${showReadMore && !descExpanded ? " is-clamp" : ""}`}>
-                {descText}
-              </p>
-              <div className="pdp99-desc-links">
+      {/* MAIN TWO-COLUMN BODY */}
+      <div className="pdpv2-main">
+        <div className="pdpv2-details-col">
+          <section id="overview-section" className="pdpv2-overview">
+            <h2 className="pdpv2-h2">Overview</h2>
+            <p
+              className={`pdpv2-overview__text${showReadMore && !descExpanded ? " is-clamped" : ""}`}
+            >
+              {descText}
+            </p>
+            {(showReadMore || property.virtualTour) && (
+              <div className="pdpv2-overview__links">
                 {showReadMore && (
                   <button
                     type="button"
-                    className="pdp99-readmore"
+                    className="pdpv2-text-link"
                     onClick={() => setDescExpanded((v) => !v)}
                   >
                     {descExpanded ? "Read less" : "Read more"}
@@ -1054,643 +755,551 @@ export default function PropertyDetailClient({
                     href={property.virtualTour}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="pdp99-readmore"
+                    className="pdpv2-text-link"
                   >
                     View Virtual Tour
                   </a>
                 )}
               </div>
-            </section>
+            )}
+          </section>
 
-            <section id="dealer-section" className="pdp99-card pdp99-dealer">
-              <div className={`pdp99-lister pdp99-lister--flat ${isBroker ? "is-broker" : "is-owner"}`}>
-                <div className="pdp99-lister__banner">
-                  {isBroker ? "Broker / Dealer" : "Direct Owner"}
-                </div>
-                <div className="pdp99-owner__row">
-                  <div className="pdp99-avatar">
-                    {property.userAvatar ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={property.userAvatar} alt="Owner Avatar" title="Owner Avatar" width={52} height={52} />
-                    ) : (
-                      ownerInitials || (isBroker ? "B" : "O")
-                    )}
-                  </div>
-                  <div>
-                    <p className="pdp99-owner__name">{posterName}</p>
-                    <span className="pdp99-owner__tag">
-                      <FontAwesomeIcon icon={isBroker ? faBriefcase : faUser} />
-                      {isBroker ? "Broker" : "Owner"}
-                    </span>
-                  </div>
-                </div>
-                <p className="pdp99-owner__note">
-                  {isBroker
-                    ? "This property is listed by a broker. Request a callback for inventory, pricing, and site visits."
-                    : "Listed directly by the owner. Confirm availability and the final quoted price with the owner."}
-                </p>
-                <div className="pdp99-owner__actions pdp99-owner__actions--inline">
-                  <button
-                    type="button"
-                    className="pdp99-btn pdp99-btn--outline"
-                    onClick={() => setShowContactModal(true)}
-                  >
-                    View Number
-                  </button>
-                  <button
-                    type="button"
-                    className="pdp99-btn pdp99-btn--primary"
-                    onClick={() => setShowContactModal(true)}
-                  >
-                    {isBroker ? "Contact Broker" : "Contact Owner"}
-                  </button>
-                </div>
-              </div>
-            </section>
-
-            <section id="details-section" className="pdp99-card">
-              <h2 className="pdp99-card__title">More Details</h2>
-              <dl className="pdp99-facts">
+          {detailFacts.length > 0 && (
+            <section id="details-section" className="pdpv2-more-details">
+              <h2 className="pdpv2-h2">More Details</h2>
+              <dl className="pdpv2-facts-pairs">
                 {detailFacts.map((fact) => (
-                  <div key={fact.label} className="pdp99-fact">
+                  <div key={fact.label} className="pdpv2-fact-pair">
                     <dt>{fact.label}</dt>
                     <dd>{fact.value}</dd>
                   </div>
                 ))}
               </dl>
             </section>
+          )}
 
-            {(propertyAmenities.length > 0 || property.amenityNames?.length > 0) && (
-              <section className="pdp99-card">
-                <div className="pdp99-card__head">
-                  <h2 className="pdp99-card__title">Amenities</h2>
-                  <OverlayTrigger placement="top" overlay={AmenitiesTooltip}>
-                    <FontAwesomeIcon icon={faCircleInfo} className="pdp99-info" />
-                  </OverlayTrigger>
-                </div>
-                <div className="pdp99-grid">
-                  {propertyAmenities.length > 0
-                    ? propertyAmenities.map((amenity, index) => {
-                      const imageUrl = getAmenityImageUrl(amenity.amenityImageUrl);
-                      return (
-                        <div key={amenity.id || index} className="pdp99-amenity">
-                          {imageUrl ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={imageUrl} alt={amenity.title || "Amenity"} title={amenity.title || "Amenity"} width={36} height={36} />
-                          ) : (
-                            <span className="pdp99-amenity-ico">
-                              <FontAwesomeIcon icon={faCheck} />
-                            </span>
-                          )}
-                          <span>{amenity.title || property.amenityNames?.[index]}</span>
-                        </div>
-                      );
-                    })
-                    : property.amenityNames.map((amenity, index) => (
-                      <div key={index} className="pdp99-amenity">
-                        <span className="pdp99-amenity-ico">
-                          <FontAwesomeIcon icon={faCheck} />
-                        </span>
-                        <span>{amenity}</span>
-                      </div>
-                    ))}
-                </div>
-              </section>
-            )}
+          {rawFeatures.length > 0 && (
+            <section id="furnishings-section" className="pdpv2-furnishings">
+              <h2 className="pdpv2-h2">Furnishings</h2>
+              <div className="pdpv2-furnishings__grid">
+                {rawFeatures.map((feature, index) => {
+                  const title = feature?.title || String(feature || "");
+                  const iconUrl = feature?.iconImageUrl
+                    ? getCatalogIconUrl(
+                        feature.iconImageUrl,
+                        "feature",
+                        "fetch-image/feature",
+                      )
+                    : null;
+                  return (
+                    <div key={feature?.id ?? index} className="pdpv2-furnishing-pill">
+                      <span className="pdpv2-furnishing-pill__ico">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={iconUrl || "/pdp-icons/amenity-solar.svg"}
+                          alt=""
+                          width={22}
+                          height={22}
+                        />
+                      </span>
+                      <span>{title}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          )}
 
-            {(propertyFeatures.length > 0 || property.featureNames?.length > 0) && (
-              <section className="pdp99-card">
-                <div className="pdp99-card__head">
-                  <h2 className="pdp99-card__title">Furnishings</h2>
-                  <OverlayTrigger placement="top" overlay={FeaturesTooltip}>
-                    <FontAwesomeIcon icon={faCircleInfo} className="pdp99-info" />
-                  </OverlayTrigger>
+          {property.projectName && (
+            <section id="society-section" className="pdpv2-society">
+              <h2 className="pdpv2-h2">Society</h2>
+              <div className="pdpv2-society__row">
+                <div className="pdpv2-society__icon-box">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/pdp-icons/building-gold.svg"
+                    alt=""
+                    width={26}
+                    height={26}
+                  />
                 </div>
-                <div className="pdp99-grid">
-                  {propertyFeatures.length > 0
-                    ? propertyFeatures.map((feature, index) => {
-                      const imageUrl = getFeatureImageUrl(feature.iconImageUrl);
-                      return (
-                        <div key={feature.id || index} className="pdp99-amenity">
-                          {imageUrl ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={imageUrl} alt={feature.title || "Feature"} title={feature.title || "Feature"} width={36} height={36} />
-                          ) : (
-                            <span className="pdp99-amenity-ico">
-                              <FontAwesomeIcon icon={faCheck} />
-                            </span>
-                          )}
-                          <span>{feature.title || property.featureNames?.[index]}</span>
-                        </div>
-                      );
-                    })
-                    : property.featureNames.map((feature, index) => (
-                      <div key={index} className="pdp99-amenity">
-                        <span className="pdp99-amenity-ico">
-                          <FontAwesomeIcon icon={faCheck} />
-                        </span>
-                        <span>{feature}</span>
-                      </div>
-                    ))}
+                <div>
+                  <p className="pdpv2-society__name">{property.projectName}</p>
+                  {(projectDetails?.builderName || property.builderName) && (
+                    <p className="pdpv2-society__builder">
+                      Developed / built by{" "}
+                      {projectDetails?.builderName || property.builderName}
+                    </p>
+                  )}
                 </div>
-              </section>
-            )}
-
-            {property.projectName && (
-              <section id="society-section" className="pdp99-card pdp99-society">
-                <h2 className="pdp99-card__title">Society</h2>
-                <h5>{property.projectName}</h5>
-                {(projectDetails?.builderName || property.builderName) && (
-                  <p>
-                    Developed / built by{" "}
-                    {projectDetails?.builderName || property.builderName}
-                  </p>
-                )}
-                {projectDetails?.projectDescription && (
-                  <p>{projectDetails.projectDescription}</p>
-                )}
-                {projectDetails?.projectType && (
-                  <p>
-                    <strong>Project Type:</strong> {projectDetails.projectType}
-                  </p>
-                )}
-                {projectDetails?.totalUnits && (
-                  <p>
-                    <strong>Total Units:</strong> {projectDetails.totalUnits}
-                  </p>
-                )}
-                {projectDetails?.constructionStatus && (
-                  <p>
-                    <strong>Construction Status:</strong>{" "}
-                    {projectDetails.constructionStatus}
-                  </p>
-                )}
-                {loadingProject && (
-                  <p className="pdp99-price-sub">Loading project details…</p>
-                )}
-              </section>
-            )}
-
-            <section id="price-trends-section" className="pdp99-card">
-              <h2 className="pdp99-card__title">Price Trends</h2>
-              <p className="pdp99-desc">
-                Indicative pricing for this listing. Confirm current rates with
-                the owner before making a decision.
-              </p>
-              {property.totalPrice && (
-                <div className="pdp99-trend-row">
-                  <span>Current Price</span>
-                  <strong>{formatPrice(property.totalPrice)}</strong>
-                </div>
-              )}
-              {property.pricePerSqft && (
-                <div className="pdp99-trend-row">
-                  <span>Price per sq.ft</span>
-                  <strong>{formatPricePerSqft(property.pricePerSqft)}</strong>
+              </div>
+              {(projectDetails?.projectDescription ||
+                projectDetails?.projectType ||
+                projectDetails?.totalUnits) && (
+                <div className="pdpv2-society__extra">
+                  {projectDetails.projectDescription && (
+                    <p>{projectDetails.projectDescription}</p>
+                  )}
+                  {(projectDetails.projectType || projectDetails.totalUnits) && (
+                    <p>
+                      {[
+                        projectDetails.projectType
+                          ? `Project Type: ${projectDetails.projectType}`
+                          : null,
+                        projectDetails.totalUnits
+                          ? `Total Units: ${projectDetails.totalUnits}`
+                          : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </p>
+                  )}
                 </div>
               )}
             </section>
+          )}
+        </div>
 
-            <section id="locality-section" className="pdp99-card">
-              <div className="pdp99-card__head">
-                <h2 className="pdp99-card__title">Explore Locality</h2>
-                <OverlayTrigger placement="top" overlay={NearbyBenefitsTooltip}>
-                  <FontAwesomeIcon icon={faCircleInfo} className="pdp99-info" />
-                </OverlayTrigger>
+        <aside id="dealer-section" className="pdpv2-broker-card">
+          <h2 className="pdpv2-broker-card__heading">
+            {isBroker ? "Broker / Dealer" : "Direct Owner"}
+          </h2>
+
+          <div className="pdpv2-broker-card__profile">
+            <div className="pdpv2-broker-card__avatar">
+              {property.userAvatar ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={property.userAvatar}
+                  alt={posterName}
+                  width={56}
+                  height={56}
+                />
+              ) : (
+                posterInitial || (isBroker ? "B" : "O")
+              )}
+            </div>
+            <div>
+              <p className="pdpv2-broker-card__name">{posterName}</p>
+              <span className="pdpv2-broker-card__role">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/pdp-icons/briefcase-gold.svg"
+                  alt=""
+                  width={16}
+                  height={16}
+                />
+                {isBroker ? "Broker" : "Owner"}
+              </span>
+            </div>
+          </div>
+
+          <p className="pdpv2-broker-card__note">
+            {isBroker
+              ? "This property is listed by a broker. Request a callback for inventory, pricing, and site visits."
+              : "Listed directly by the owner. Confirm availability and the final quoted price with the owner."}
+          </p>
+
+          <div className="pdpv2-broker-card__actions">
+            <button
+              type="button"
+              className="pdpv2-btn pdpv2-btn--forest pdpv2-btn--full"
+              onClick={() => openEnquiry("contact")}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/pdp-icons/phone-light.svg" alt="" width={18} height={18} />
+              {isBroker ? "Contact Broker" : "Contact Owner"}
+            </button>
+            <button
+              type="button"
+              className="pdpv2-btn pdpv2-btn--outline-dark pdpv2-btn--full"
+              onClick={() => openEnquiry("phone")}
+            >
+              View Number
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      {/* AMENITIES BAND */}
+      {groupedAmenities.length > 0 && (
+        <section id="amenities-section" className="pdpv2-amenities">
+          <div className="pdpv2-container">
+            <div className="pdpv2-amenities__head">
+              <h2 className="pdpv2-h2">Amenities</h2>
+              <p className="pdpv2-amenities__sub">
+                {totalAmenityCount} {totalAmenityCount === 1 ? "amenity" : "amenities"} in{" "}
+                {groupedAmenities.length}{" "}
+                {groupedAmenities.length === 1 ? "category" : "categories"}. Choose a category to filter.
+              </p>
+            </div>
+
+            <div className="pdpv2-amenity-chips" role="tablist" aria-label="Filter amenities by category">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={selectedAmenityCategory === "all"}
+                className={`pdpv2-amenity-chip${selectedAmenityCategory === "all" ? " is-selected" : ""}`}
+                onClick={() => setSelectedAmenityCategory("all")}
+              >
+                <span>All</span>
+                <span className="pdpv2-amenity-chip__count">{totalAmenityCount}</span>
+              </button>
+              {groupedAmenities.map((group) => (
+                <button
+                  key={group.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={selectedAmenityCategory === group.key}
+                  className={`pdpv2-amenity-chip${selectedAmenityCategory === group.key ? " is-selected" : ""}`}
+                  onClick={() => setSelectedAmenityCategory(group.key)}
+                >
+                  <span>{group.chipLabel}</span>
+                  <span className="pdpv2-amenity-chip__count">{group.items.length}</span>
+                </button>
+              ))}
+            </div>
+
+            <div className="pdpv2-amenity-groups">
+              {selectedAmenityCategory === "all" ? (
+                <>
+                  {visibleAmenityGroups.slice(0, 3).length > 0 && (
+                    <div
+                      className={`pdpv2-amenity-row pdpv2-amenity-row--${visibleAmenityGroups.slice(0, 3).length}`}
+                    >
+                      {visibleAmenityGroups.slice(0, 3).map((group) => (
+                        <div key={group.key} className="pdpv2-amenity-card">
+                          <div className="pdpv2-amenity-card__head">
+                            <h3 className="pdpv2-amenity-card__title">{group.label}</h3>
+                            <span className="pdpv2-amenity-card__count">
+                              {group.items.length}
+                            </span>
+                          </div>
+                          <div className="pdpv2-amenity-card__list">
+                            {group.items.map((item) => (
+                              <div key={item.id} className="pdpv2-amenity-item">
+                                <span className="pdpv2-amenity-item__ico">
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img src={item.icon} alt="" width={22} height={22} />
+                                </span>
+                                <span className="pdpv2-amenity-item__name">
+                                  {item.title}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {visibleAmenityGroups.slice(3).length > 0 && (
+                    <div
+                      className={`pdpv2-amenity-row pdpv2-amenity-row--${Math.min(2, visibleAmenityGroups.slice(3).length)}`}
+                    >
+                      {visibleAmenityGroups.slice(3).map((group) => (
+                        <div key={group.key} className="pdpv2-amenity-card">
+                          <div className="pdpv2-amenity-card__head">
+                            <h3 className="pdpv2-amenity-card__title">{group.label}</h3>
+                            <span className="pdpv2-amenity-card__count">
+                              {group.items.length}
+                            </span>
+                          </div>
+                          <div
+                            className={`pdpv2-amenity-card__list${group.items.length > 3 ? " pdpv2-amenity-card__list--2col" : ""}`}
+                          >
+                            {group.items.map((item) => (
+                              <div key={item.id} className="pdpv2-amenity-item">
+                                <span className="pdpv2-amenity-item__ico">
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img src={item.icon} alt="" width={22} height={22} />
+                                </span>
+                                <span className="pdpv2-amenity-item__name">
+                                  {item.title}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </>
+              ) : (
+                <div className="pdpv2-amenity-row pdpv2-amenity-row--1">
+                  {visibleAmenityGroups.map((group) => (
+                    <div key={group.key} className="pdpv2-amenity-card">
+                      <div className="pdpv2-amenity-card__head">
+                        <h3 className="pdpv2-amenity-card__title">{group.label}</h3>
+                        <span className="pdpv2-amenity-card__count">
+                          {group.items.length}
+                        </span>
+                      </div>
+                      <div className="pdpv2-amenity-card__list pdpv2-amenity-card__list--2col">
+                        {group.items.map((item) => (
+                          <div key={item.id} className="pdpv2-amenity-item">
+                            <span className="pdpv2-amenity-item__ico">
+                              {/* eslint-disable-next-line @next/next/no-img-element */}
+                              <img src={item.icon} alt="" width={22} height={22} />
+                            </span>
+                            <span className="pdpv2-amenity-item__name">
+                              {item.title}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* PRICE TRENDS EQUATION BAND */}
+      <section id="price-trends-section" className="pdpv2-price-trends">
+        <div className="pdpv2-price-trends__intro">
+          <h2 className="pdpv2-h2">Price Trends</h2>
+          <p className="pdpv2-price-trends__note">
+            Indicative pricing for this listing. Confirm current rates with the{" "}
+            {isBroker ? "broker" : "owner"} before making a decision.
+          </p>
+        </div>
+
+        <div className="pdpv2-equation">
+          {primaryAreaFormatted && pricePerSqftFormatted ? (
+            <>
+              <div className="pdpv2-eq-card">
+                <p className="pdpv2-eq-card__value">{primaryAreaFormatted}</p>
+                <p className="pdpv2-eq-card__label">{primaryAreaLabel}</p>
               </div>
-              {locationLabel && (
-                <p className="pdp99-desc">
-                  <strong>Location:</strong> {locationLabel}
-                </p>
+              <span className="pdpv2-eq-op" aria-hidden="true">
+                ×
+              </span>
+              <div className="pdpv2-eq-card pdpv2-eq-card--rate">
+                <p className="pdpv2-eq-card__value">{pricePerSqftFormatted}</p>
+                <p className="pdpv2-eq-card__label">Price per sq.ft</p>
+              </div>
+              <span className="pdpv2-eq-op" aria-hidden="true">
+                =
+              </span>
+            </>
+          ) : null}
+
+          <div className="pdpv2-eq-card pdpv2-eq-card--total">
+            <p className="pdpv2-eq-card__value">{totalPriceFormatted}</p>
+            <p className="pdpv2-eq-card__label">Current Price</p>
+          </div>
+        </div>
+      </section>
+
+      {/* EXPLORE LOCALITY DARK TIMELINE BAND */}
+      <section id="locality-section" className="pdpv2-locality">
+        <div className="pdpv2-container">
+          <div className="pdpv2-locality__head">
+            <h2 className="pdpv2-h2">Explore Locality</h2>
+            <div className="pdpv2-locality__subrow">
+              {localityDisplay && (
+                <div className="pdpv2-locality__loc">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/pdp-icons/map-pin-muted.svg"
+                    alt=""
+                    width={20}
+                    height={20}
+                  />
+                  <span>Location: {localityDisplay}</span>
+                </div>
               )}
               {property.latitude && property.longitude && (
                 <a
                   href={`https://www.google.com/maps?q=${property.latitude},${property.longitude}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="pdp99-map"
+                  className="pdpv2-locality__map-link"
                 >
-                  <FontAwesomeIcon icon={faMapMarkerAlt} />
-                  View on Map
+                  View on Google Maps ↗
                 </a>
               )}
-              {propertyNearbyBenefits.length > 0 && (
-                <div className="pdp99-grid mt-4">
-                  {propertyNearbyBenefits.map((benefit, index) => {
-                    const fullBenefit = allNearbyBenefits.find(
-                      (b) => b.id === benefit.id,
-                    );
-                    const benefitIcon =
-                      benefit.benefitIcon || fullBenefit?.benefitIcon;
-                    const imageUrl = benefitIcon
-                      ? getNearbyBenefitImageUrl(benefitIcon)
-                      : null;
-                    const benefitName =
-                      benefit.benefitName ||
-                      fullBenefit?.benefitName ||
-                      "Nearby";
-                    const distance = benefit.distance
-                      ? `~ ${benefit.distance} KM`
-                      : "";
-                    return (
-                      <div key={benefit.id || index} className="pdp99-amenity">
-                        {imageUrl ? (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={imageUrl} alt={benefitName} title={benefitName} width={36} height={36} />
-                        ) : (
-                          <span className="pdp99-amenity-ico">
-                            <FontAwesomeIcon icon={faMapMarkerAlt} />
-                          </span>
-                        )}
-                        <span>{benefitName}</span>
-                        {distance ? <span className="sub">{distance}</span> : null}
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </section>
+            </div>
           </div>
 
-          <aside className="pdp99-aside">
-            {relatedProperties.length > 0 && (
-              <div id="recommendation-section" className="pdp99-aside-list">
-                <div className="pdp99-aside-list__head">
-                  <h3>Similar Properties</h3>
-                  <Link href="/properties">View All</Link>
+          {nearbyStops.length > 0 && (
+            <div className="pdpv2-timeline">
+              <div className="pdpv2-timeline__rail">
+                <div className="pdpv2-timeline__line" aria-hidden="true" />
+                <div className="pdpv2-timeline__origin" aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/pdp-icons/building-dark.svg"
+                    alt=""
+                    width={24}
+                    height={24}
+                  />
                 </div>
-                {relatedProperties.slice(0, 4).map((related) => {
-                  const relatedImageUrl =
-                    related.imageUrls && related.imageUrls.length > 0
-                      ? getImageUrl(related.imageUrls[0])
-                      : null;
-                  const relatedTitle = relatedTitleOf(related);
-                  return (
-                    <Link
-                      key={`aside-${related.id}`}
-                      href={`/properties/${relatedSlugOf(related)}`}
-                      className="pdp99-aside-item"
-                    >
-                      {relatedImageUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={relatedImageUrl}
-                          alt={relatedTitle}
-                          title={relatedTitle}
-                          width={72}
-                          height={54}
-                        />
-                      ) : (
-                        <div className="pdp99-aside-ph" />
-                      )}
-                      <div className="pdp99-aside-item__body">
-                        <p className="pdp99-aside-item__title" title={relatedTitle}>
-                          {relatedTitle}
-                        </p>
-                        <strong className="pdp99-aside-item__price">
-                          {formatPrice(related.totalPrice)}
-                        </strong>
-                        <span className="pdp99-aside-item__loc">
-                          {[related.locality, related.city]
-                            .map((part) => String(part || "").replace(/\s+/g, " ").trim())
-                            .filter(Boolean)
-                            .join(", ")}
-                        </span>
-                        {/* <span>
-                          {[
-                            formatArea(related.carpetArea || related.builtUpArea),
-                            related.subType || related.listingType || "Property",
-                          ]
-                            .filter(Boolean)
-                            .join(" · ")}
-                        </span> */}
+                <div className="pdpv2-timeline__stops">
+                  {nearbyStops.map((stop) => (
+                    <div key={stop.key} className="pdpv2-timeline__stop">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="/pdp-icons/locality-stop.svg"
+                        alt=""
+                        width={18}
+                        height={18}
+                        className="pdpv2-timeline__dot"
+                      />
+                      <div className="pdpv2-timeline__places">
+                        {stop.items.map((place) => (
+                          <div key={place.id} className="pdpv2-timeline__place">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={place.icon} alt="" width={24} height={24} />
+                            <span>{place.name}</span>
+                            {place.distanceLabel ? (
+                              <span className="pdpv2-timeline__dist">
+                                {place.distanceLabel}
+                              </span>
+                            ) : null}
+                          </div>
+                        ))}
                       </div>
-                    </Link>
-                  );
-                })}
+                    </div>
+                  ))}
+                </div>
               </div>
-            )}
-
-            <div className="pdp99-aside-cta">
-              <p className="pdp99-aside-cta__title">Interested in this property?</p>
-              <p className="pdp99-aside-cta__text">
-                {isBroker
-                  ? "Get price details, inventory and a site visit from the broker."
-                  : "Connect directly with the owner for price and availability."}
-              </p>
-              <button
-                type="button"
-                className="pdp99-aside-cta__btn"
-                onClick={() => setShowContactModal(true)}
-              >
-                <span className="pdp99-aside-cta__icon">
-                  <FontAwesomeIcon icon={faPhone} />
-                </span>
-                {isBroker ? "Contact Broker" : "Contact Owner"}
-              </button>
             </div>
-          </aside>
+          )}
         </div>
-      </div>
+      </section>
 
-      <div className="pdp99-mobile-cta">
+      {/* SIMILAR PROPERTIES */}
+      {relatedProperties.length > 0 && (
+        <section id="recommendation-section" className="pdpv2-similar">
+          <div className="pdpv2-similar__head">
+            <h2 className="pdpv2-h2">Similar Properties</h2>
+            <Link href="/properties" className="pdpv2-similar__viewall">
+              View All
+            </Link>
+          </div>
+
+          <div className="pdpv2-similar__grid">
+            {relatedProperties.slice(0, 4).map((related) => {
+              const imgUrl =
+                related.imageUrls?.length > 0
+                  ? getListingImageUrl(related.imageUrls[0])
+                  : null;
+              const relTitle = buildRelatedTitle(related);
+              const relLoc = [related.locality, related.city]
+                .map((p) => String(p || "").replace(/\s+/g, " ").trim())
+                .filter(Boolean)
+                .join(", ");
+
+              return (
+                <Link
+                  key={related.id}
+                  href={`/properties/${buildRelatedSlug(related)}`}
+                  className="pdpv2-similar-card"
+                >
+                  <div className="pdpv2-similar-card__media">
+                    {imgUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={imgUrl} alt={relTitle} loading="lazy" />
+                    ) : null}
+                  </div>
+                  <p className="pdpv2-similar-card__price">
+                    {formatPropertyPrice(related.totalPrice)}
+                  </p>
+                  <p className="pdpv2-similar-card__title" title={relTitle}>
+                    {relTitle}
+                  </p>
+                  {relLoc ? (
+                    <p className="pdpv2-similar-card__loc" title={relLoc}>
+                      {relLoc}
+                    </p>
+                  ) : null}
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* BOTTOM ENQUIRY PANEL */}
+      <section className="pdpv2-enquiry-band" aria-label="Property enquiry">
+        <div className="pdpv2-enquiry-panel">
+          <div>
+            <h2 className="pdpv2-enquiry-panel__title">
+              Interested in this property?
+            </h2>
+            <p className="pdpv2-enquiry-panel__sub">
+              {isBroker
+                ? "Get price details, inventory and a site visit from the broker."
+                : "Connect directly with the owner for pricing and a site visit."}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            className="pdpv2-btn pdpv2-btn--forest"
+            onClick={() => openEnquiry("contact")}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/pdp-icons/phone-light.svg" alt="" width={18} height={18} />
+            {isBroker ? "Contact Broker" : "Contact Owner"}
+          </button>
+        </div>
+      </section>
+
+      {/* MOBILE STICKY CTA BAR */}
+      <div className="pdpv2-mobile-bar">
         <button
           type="button"
-          className="pdp99-btn pdp99-btn--outline"
-          onClick={() => setShowContactModal(true)}
+          className="pdpv2-btn pdpv2-btn--outline-dark"
+          onClick={() => openEnquiry("phone")}
         >
           View Number
         </button>
         <button
           type="button"
-          className="pdp99-btn pdp99-btn--primary"
-          onClick={() => setShowContactModal(true)}
+          className="pdpv2-btn pdpv2-btn--forest"
+          onClick={() => openEnquiry("contact")}
         >
-          Contact
+          {isBroker ? "Contact Broker" : "Contact Owner"}
         </button>
       </div>
 
-      {/* Contact Form Modal - Compact Modern Design */}
-      <Modal
-        show={showContactModal}
-        onHide={() => {
+      {/* ENQUIRY MODAL */}
+      <PdpEnquiryModal
+        open={showContactModal}
+        onClose={() => {
           setShowContactModal(false);
           setSubmitError(null);
           setSubmitSuccess(false);
         }}
-        centered
-        size="sm"
-        className="modern-contact-modal"
-        backdrop="static"
-        style={{ zIndex: 9999 }}
-      >
-        <Modal.Header className="modern-modal-header-compact" closeButton>
-          <Modal.Title className="modern-modal-title-compact">
-            <FontAwesomeIcon icon={faPhone} className="me-2" />
-            Contact {isBroker ? "Broker" : "Owner"}
-          </Modal.Title>
-        </Modal.Header>
-        <Modal.Body className="modern-modal-body-compact">
-          {submitSuccess ? (
-            <div className="success-message-compact">
-              <div className="success-icon-compact">
-                <FontAwesomeIcon icon={faCheck} />
-              </div>
-              <h5 className="mb-2">Thank You!</h5>
-              <p className="mb-0">
-                Your inquiry has been submitted. The owner will contact you
-                soon.
-              </p>
-            </div>
-          ) : (
-            <Form
-              onSubmit={handleContactSubmit}
-              className="modern-contact-form-compact"
-            >
-              {submitError && (
-                <Alert
-                  variant="danger"
-                  dismissible
-                  onClose={() => setSubmitError(null)}
-                  className="modern-alert-compact mb-3"
-                >
-                  <FontAwesomeIcon icon={faXmark} className="me-2" />
-                  {submitError}
-                </Alert>
-              )}
+        isBroker={isBroker}
+        contactForm={contactForm}
+        onFormChange={handleContactFormChange}
+        onSubmit={handleContactSubmit}
+        submitting={submitting}
+        submitSuccess={submitSuccess}
+        submitError={submitError}
+        onClearError={() => setSubmitError(null)}
+        initialMode={contactModalMode}
+        contactNumber={property.contactPhone || property.phone || ""}
+      />
 
-              <Form.Group className="modern-form-group-compact">
-                <Form.Label className="modern-form-label-compact">
-                  Name <span className="required-star">*</span>
-                </Form.Label>
-                <Form.Control
-                  type="text"
-                  name="name"
-                  value={contactForm.name}
-                  onChange={handleContactFormChange}
-                  required
-                  placeholder="Your full name"
-                  className="modern-form-control-compact"
-                />
-              </Form.Group>
-
-              <Form.Group className="modern-form-group-compact">
-                <Form.Label className="modern-form-label-compact">
-                  Email <span className="required-star">*</span>
-                </Form.Label>
-                <Form.Control
-                  type="email"
-                  name="email"
-                  value={contactForm.email}
-                  onChange={handleContactFormChange}
-                  required
-                  placeholder="your.email@example.com"
-                  className="modern-form-control-compact"
-                />
-              </Form.Group>
-
-              <Form.Group className="modern-form-group-compact">
-                <Form.Label className="modern-form-label-compact">
-                  Phone <span className="required-star">*</span>
-                </Form.Label>
-                <Form.Control
-                  type="tel"
-                  name="phone"
-                  value={contactForm.phone}
-                  onChange={handleContactFormChange}
-                  required
-                  placeholder="+91 98765 43210"
-                  className="modern-form-control-compact"
-                />
-              </Form.Group>
-
-              <Form.Group className="modern-form-group-compact">
-                <Form.Label className="modern-form-label-compact">
-                  Message
-                </Form.Label>
-                <Form.Control
-                  as="textarea"
-                  rows={2}
-                  name="message"
-                  value={contactForm.message}
-                  onChange={handleContactFormChange}
-                  placeholder="Your message (optional)"
-                  className="modern-form-control-compact modern-textarea-compact"
-                />
-              </Form.Group>
-
-              <div className="form-footer-compact">
-                <Button
-                  variant="outline-secondary"
-                  onClick={() => {
-                    setShowContactModal(false);
-                    setSubmitError(null);
-                    setSubmitSuccess(false);
-                  }}
-                  disabled={submitting}
-                  className="modern-cancel-btn-compact"
-                  size="sm"
-                >
-                  Cancel
-                </Button>
-                <Button
-                  variant="primary"
-                  type="submit"
-                  disabled={submitting}
-                  className="modern-submit-btn-compact"
-                  size="sm"
-                >
-                  {submitting ? (
-                    <>
-                      <Spinner size="sm" className="me-2" animation="border" />
-                      Sending...
-                    </>
-                  ) : (
-                    <>
-                      <FontAwesomeIcon icon={faCheck} className="me-2" />
-                      Send
-                    </>
-                  )}
-                </Button>
-              </div>
-            </Form>
-          )}
-        </Modal.Body>
-      </Modal>
-
-      {/* Image Lightbox Modal - click image to open, zoom in/out */}
-      <Modal
-        show={showImageLightbox}
-        onHide={() => {
-          setShowImageLightbox(false);
-          setLightboxZoom(1);
-        }}
-        centered
-        size="xl"
-        className="property-image-lightbox-modal"
-        backdrop="static"
-        style={{ zIndex: 10000 }}
-        aria-label="Image zoom viewer"
-      >
-        <Modal.Header className="property-lightbox-header">
-          <span className="property-lightbox-title">
-            Image {lightboxImageIndex + 1} of {allImageUrls.length}
-          </span>
-          <Button
-            variant="outline-light"
-            size="sm"
-            className="property-lightbox-close-btn"
-            onClick={() => {
-              setShowImageLightbox(false);
-              setLightboxZoom(1);
-            }}
-            aria-label="Close"
-          >
-            <FontAwesomeIcon icon={faXmark} />
-          </Button>
-        </Modal.Header>
-        <Modal.Body className="property-lightbox-body p-0">
-          <div className="property-lightbox-toolbar">
-            <Button
-              variant="outline-dark"
-              size="sm"
-              className="property-lightbox-zoom-btn"
-              onClick={() => setLightboxZoom((z) => Math.max(0.5, z - 0.25))}
-              aria-label="Zoom out"
-              title="Zoom out"
-            >
-              <FontAwesomeIcon icon={faSearchMinus} className="magnifier-icon" />
-              <span className="d-none d-sm-inline ms-1">Zoom out</span>
-            </Button>
-            <span className="property-lightbox-zoom-value">
-              {Math.round(lightboxZoom * 100)}%
-            </span>
-            <Button
-              variant="outline-dark"
-              size="sm"
-              className="property-lightbox-zoom-btn"
-              onClick={() => setLightboxZoom((z) => Math.min(4, z + 0.25))}
-              aria-label="Zoom in"
-              title="Zoom in"
-            >
-              <FontAwesomeIcon icon={faSearchPlus} className="magnifier-icon" />
-              <span className="d-none d-sm-inline ms-1">Zoom in</span>
-            </Button>
-            <Button
-              variant="outline-secondary"
-              size="sm"
-              onClick={() => setLightboxZoom(1)}
-              aria-label="Reset zoom"
-              title="Reset zoom"
-            >
-              <FontAwesomeIcon icon={faExpand} className="me-1" />
-              Reset
-            </Button>
-          </div>
-          <div className="property-lightbox-content">
-            {allImageUrls.length > 1 && (
-              <>
-                <Button
-                  variant="outline-light"
-                  className="property-lightbox-nav property-lightbox-prev"
-                  onClick={() => {
-                    setLightboxImageIndex((i) =>
-                      i === 0 ? allImageUrls.length - 1 : i - 1
-                    );
-                    setLightboxZoom(1);
-                  }}
-                  aria-label="Previous image"
-                >
-                  <FontAwesomeIcon icon={faChevronLeft} />
-                </Button>
-                <Button
-                  variant="outline-light"
-                  className="property-lightbox-nav property-lightbox-next"
-                  onClick={() => {
-                    setLightboxImageIndex((i) =>
-                      i === allImageUrls.length - 1 ? 0 : i + 1
-                    );
-                    setLightboxZoom(1);
-                  }}
-                  aria-label="Next image"
-                >
-                  <FontAwesomeIcon icon={faChevronRight} />
-                </Button>
-              </>
-            )}
-            <div
-              className="property-lightbox-image-wrap"
-              style={{ overflow: "auto" }}
-              onWheel={(e) => {
-                if (!e.ctrlKey && !e.metaKey) return;
-                e.preventDefault();
-                setLightboxZoom((z) =>
-                  e.deltaY < 0
-                    ? Math.min(4, z + 0.2)
-                    : Math.max(0.5, z - 0.2)
-                );
-              }}
-            >
-              <div
-                className="property-lightbox-image-scaler"
-                style={{
-                  transform: `scale(${lightboxZoom})`,
-                  transformOrigin: "center center",
-                }}
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={allImageUrls[lightboxImageIndex]}
-                  alt={`${property?.title || "Property"} - Image ${lightboxImageIndex + 1}`} title={`${property?.title || "Property"} - Image ${lightboxImageIndex + 1}`}
-                  width={1200}
-                  height={800}
-                  className="property-lightbox-img-normal"
-                />
-              </div>
-            </div>
-          </div>
-        </Modal.Body>
-      </Modal>
+      {/* PHOTO / VIDEO GALLERY LIGHTBOX */}
+      <PdpGalleryModal
+        open={galleryOpen}
+        onClose={() => setGalleryOpen(false)}
+        images={allImageUrls}
+        activeIndex={galleryIndex}
+        onSelectIndex={setGalleryIndex}
+        mediaTab={galleryMediaTab}
+        onChangeMediaTab={setGalleryMediaTab}
+        propertyTitle={property.title}
+        virtualTourUrl={property.virtualTour}
+      />
     </div>
   );
 }
