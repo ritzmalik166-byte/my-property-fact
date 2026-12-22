@@ -26,6 +26,7 @@ import NavratriPropertyPicks, {
 import { ENABLE_NAVRATRI_THEME } from "@/config/themeFlags";
 import { slimProjectListForListing } from "@/lib/slimProjectListing";
 import { fetchFeaturedProperties } from "./featured-properties/featuredPropertiesData";
+import { fetchHomePublicProperties } from "./public-properties/publicPropertiesData";
 import {
   slimCityForNav,
   slimProjectTypeForNav,
@@ -102,6 +103,7 @@ export default async function HomePage() {
     mpfTopPickProjectsRaw,
     homeBlogsRaw,
     featuredProperties,
+    publicProperties,
   ] = await Promise.all([
     getAllProjects(),
     fetchBuilderData(),
@@ -111,6 +113,7 @@ export default async function HomePage() {
     fetchTopPicksProjects(),
     fetchLatestBlogs(3),
     SHOW_FEATURED_PROPERTIES ? fetchFeaturedProperties() : [],
+    fetchHomePublicProperties(),
   ]);
 
   const cityList = Array.isArray(cityListRaw)
@@ -296,6 +299,7 @@ export default async function HomePage() {
           testimonials={testimonials}
           homeBlogs={homeBlogs}
           featuredProperties={featuredProperties}
+          publicProperties={publicProperties}
         />
       </>
     );

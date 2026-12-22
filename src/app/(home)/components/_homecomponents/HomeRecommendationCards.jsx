@@ -37,6 +37,7 @@ function formatCompactPrice(value) {
   if (/cr|lakh|lac|\bl\b/i.test(cleaned) && /[a-zA-Z]/.test(cleaned)) {
     return cleaned.startsWith("₹") ? cleaned : `₹ ${cleaned}`;
   }
+  if (cleaned.startsWith("₹")) return cleaned;
   const numericValue = Number.parseFloat(cleaned.replace(/,/g, ""));
   if (!Number.isFinite(numericValue) || numericValue <= 0) return "On request";
   if (numericValue < 1) return `₹ ${Math.round(numericValue * 100)} L`;

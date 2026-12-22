@@ -57,6 +57,10 @@ const DreamPropertySection = dynamic(
   () => import("./dream-project/DreamPropertySection"),
   { ssr: false, loading: () => sectionPlaceholder(200) },
 );
+const PublicPropertiesSection = dynamic(
+  () => import("./public-properties/PublicPropertiesSection"),
+  { ssr: false, loading: () => sectionPlaceholder(320) },
+);
 /** Client Featured UI — do not dynamic-import async RSC FeaturedPage (causes remount/fetch loops). */
 const Featured = dynamic(() => import("./featured/featured"), {
   ssr: false,
@@ -109,6 +113,7 @@ export default function HomeDeferredSections({
   testimonials,
   homeBlogs = [],
   featuredProperties = [],
+  publicProperties = [],
 }) {
   const [ready, setReady] = useState(false);
 
@@ -177,6 +182,12 @@ export default function HomeDeferredSections({
       <div className="position-relative">
         {row(6, <LazyViewportSection minHeight={520}><NewInsight /></LazyViewportSection>)}
         {row(7, <LazyViewportSection minHeight={200}><DreamPropertySection /></LazyViewportSection>)}
+        {row(
+          7.5,
+          <LazyViewportSection minHeight={320}>
+            <PublicPropertiesSection initialProperties={publicProperties} />
+          </LazyViewportSection>,
+        )}
         {row(
           8,
           <LazyViewportSection minHeight={360}>
