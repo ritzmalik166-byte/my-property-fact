@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { noCacheSrc } from "@/eld-g-noida/lib/noCacheSrc";
 import { lockScroll } from "@/eld-g-noida/components/SmoothScroll";
 
 const EASE = "cubic-bezier(0.22, 0.61, 0.36, 1)";
@@ -184,14 +184,14 @@ export default function Lightbox({ images, index, onChange, onClose }) {
               >
                 <div className="relative h-full w-full" onClick={(e) => e.stopPropagation()}>
                   {seen.has(i) ? (
-                    <Image
-                      src={image.src}
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={noCacheSrc(image.src)}
                       alt={image.alt}
-                      fill
-                      sizes="(min-width: 640px) calc(100vw - 176px), 100vw"
-                      priority={i === index}
+                      loading={i === index ? "eager" : "lazy"}
+                      decoding="async"
                       draggable={false}
-                      className="pointer-events-none object-contain"
+                      className="pointer-events-none absolute inset-0 h-full w-full object-contain"
                     />
                   ) : null}
                 </div>
