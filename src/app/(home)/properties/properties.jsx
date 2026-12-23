@@ -25,6 +25,8 @@ const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 export default function Properties({
   initialProperties = [],
   initialLoadError = null,
+  pageLabel = null,
+  breadcrumbLabel = "Properties",
 }) {
   const [activeTab, setActiveTab] = useState("All Properties");
   const [sortBy, setSortBy] = useState("");
@@ -767,8 +769,10 @@ export default function Properties({
     }
     const cityText =
       selectedCities.length >= 1 ? `in ${selectedCities[0]}` : "";
-    return `${[bedroomText, typeText].filter(Boolean).join(" ")} ${cityText}`.trim();
-  }, [selectedBedrooms, selectedPropertyTypes, selectedCities]);
+    const heading = `${[bedroomText, typeText].filter(Boolean).join(" ")} ${cityText}`.trim();
+    if (pageLabel && heading === "Properties") return pageLabel;
+    return heading;
+  }, [selectedBedrooms, selectedPropertyTypes, selectedCities, pageLabel]);
 
   return (
     <div className="properties-page">
@@ -784,7 +788,7 @@ export default function Properties({
                     Home
                   </Link>
                   <span className="breadcrumb-separator">/</span>
-                  <span className="breadcrumb-active">Properties</span>
+                  <span className="breadcrumb-active">{breadcrumbLabel}</span>
                 </div>
               </nav>
             </div>

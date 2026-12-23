@@ -18,6 +18,7 @@ export const PUBLIC_STATIC_EXACT = new Set([
   "/locate-score",
   "/privacy-policy",
   "/properties",
+  "/rent/properties",
   "/clients-speak",
   "/dashboard",
 ]);
@@ -36,6 +37,7 @@ export const PUBLIC_STATIC_SEGMENTS = [
   "locate-score",
   "privacy-policy",
   "properties",
+  "rent",
   "clients-speak",
   "dashboard",
   "city",
@@ -51,6 +53,7 @@ export const PUBLIC_KNOWN_PREFIXES = new Set([
   "projects",
   "projects-in",
   "properties",
+  "rent",
   "property-rate-and-trend",
   "detail",
   "landing-pages",
