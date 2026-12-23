@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Split from './MpfSplit';
@@ -10,6 +10,7 @@ import { EXPLORE_PROJECTS, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
+import { gsap, prefersReducedMotion } from '../animations/mpfGsap';
 
 const FILTER_TABS = ['All', 'Residential', 'Commercial'];
 
@@ -32,6 +33,31 @@ export default function ExploreProjectsSection({
     animateSplitHeading(el);
     animateSectionHeader(el);
     animateSectionCards(el, '.mpf-anim-card', 0.08);
+  }, []);
+
+  const isFirstFilterRenderRef = useRef(true);
+  useEffect(() => {
+    if (isFirstFilterRenderRef.current) {
+      isFirstFilterRenderRef.current = false;
+      return;
+    }
+    if (prefersReducedMotion() || !scrollRef.current) return;
+    const cards = scrollRef.current.querySelectorAll('.mpf-anim-card');
+    if (!cards.length) return;
+    gsap.killTweensOf(cards);
+    gsap.fromTo(
+      cards,
+      { y: 26, opacity: 0, transition: 'none', willChange: 'transform, opacity' },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.72,
+        stagger: { amount: Math.min(0.2, cards.length * 0.04), from: 'start' },
+        ease: 'power3.out',
+        force3D: true,
+        clearProps: 'transform,opacity,transition,willChange',
+      }
+    );
   }, [activeCategory, searchQuery]);
 
   const filteredProjects = sourceList.filter((proj) => {

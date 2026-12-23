@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { DEFAULT_PROJECT_CARD_IMAGE } from '@/lib/projectImageUrl';
 import { asset } from '../data/mpfData';
 import { formatCompactConfigLabel } from '../data/mpfLiveAdapters';
 
@@ -51,7 +52,16 @@ export default function PropertyCard({
           className="mpf-prop-media-link"
           aria-label={`View ${property.title}`}
         >
-          <img src={property.image} alt={property.title} />
+          <img
+            src={property.image || DEFAULT_PROJECT_CARD_IMAGE}
+            alt={property.title}
+            onError={(e) => {
+              if (!e.currentTarget.dataset.fbUsed) {
+                e.currentTarget.dataset.fbUsed = '1';
+                e.currentTarget.src = DEFAULT_PROJECT_CARD_IMAGE;
+              }
+            }}
+          />
         </Link>
 
         {property.badge && (
