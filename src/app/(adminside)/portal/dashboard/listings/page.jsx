@@ -449,9 +449,9 @@ export default function ListingPage() {
   const uniqueValues = useMemo(() => {
     if (action === 'add') {
       return {
-        listingTypes: [],
+        listingTypes: ["Residential", "Commercial"],
         subTypes: [],
-        transactions: [],
+        transactions: ["Sale", "Rent/Lease"],
         cities: [],
         localities: [],
         builderNames: [],
@@ -471,9 +471,9 @@ export default function ListingPage() {
     }
     if (!allListings || allListings.length === 0) {
       return {
-        listingTypes: [],
+        listingTypes: ["Residential", "Commercial"],
         subTypes: [],
-        transactions: [],
+        transactions: ["Sale", "Rent/Lease"],
         cities: [],
         localities: [],
         builderNames: [],
@@ -491,10 +491,14 @@ export default function ListingPage() {
         ageOfConstruction: []
       };
     }
+    // Always offer the standard choices, even if no listing uses them yet.
     const values = {
-      listingTypes: [],
-      subTypes: [],
-      transactions: [],
+      listingTypes: ["Residential", "Commercial"],
+      subTypes: [
+        "Apartment", "Villa", "Plot", "Studio", "Penthouse", "Independent House",
+        "Office", "Retail", "Co-working Space", "Showroom", "Warehouse",
+      ],
+      transactions: ["Sale", "Rent/Lease"],
       cities: [],
       localities: [],
       builderNames: [],
