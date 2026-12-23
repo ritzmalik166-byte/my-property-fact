@@ -2235,7 +2235,7 @@ function BasicInformationStep({
               >
                 <option value="">Choose transaction type</option>
                 <option value="Sale">💰 Sale</option>
-                {/* <option value="Rent">📋 Rent/Lease</option> */}
+                <option value="Rent/Lease">🔑 For Rent / Lease</option>
               </Form.Select>
               <div className="select-arrow"></div>
             </div>
@@ -3468,7 +3468,7 @@ function PricingDetailsStep({ data, onChange, errors }) {
         <Col md={6}>
           <Form.Group>
             <Form.Label>
-              Total Price (₹)
+              {data.transaction === "Rent/Lease" ? "Monthly Rent (₹)" : "Total Price (₹)"}
               {/* <span className="required-indicator">*</span> */}
             </Form.Label>
             <Form.Control

@@ -2055,7 +2055,7 @@ export default function Properties({
                                       src={imageUrl}
                                       alt={`${property.title} - Image ${index + 1}`} title={`${property.title} - Image ${index + 1}`}
                                       width={400}
-                                      height={200}
+                                      height={300}
                                       className="property-card-img"
                                       loading={index === 0 ? "eager" : "lazy"}
                                       decoding="async"
@@ -2079,17 +2079,31 @@ export default function Properties({
                           )}
 
                           {/* Image Overlays */}
-                          {property.verified && (
-                            <div className="new-verified-badge">
-                              <img
-                                src="/icon/verify.svg"
-                                alt="Verified" title="Verified"
-                                width={16}
-                                height={16}
-                              />
-                              <span>Verified</span>
-                            </div>
-                          )}
+                          <div className="property-top-left-badges">
+                            {(() => {
+                              const isRent = /rent|lease/i.test(
+                                property.transaction || "",
+                              );
+                              return (
+                                <span
+                                  className={`property-deal-tag ${isRent ? "property-deal-tag--rent" : "property-deal-tag--sale"}`}
+                                >
+                                  {isRent ? "For Rent" : "For Sale"}
+                                </span>
+                              );
+                            })()}
+                            {property.verified && (
+                              <div className="new-verified-badge">
+                                <img
+                                  src="/icon/verify.svg"
+                                  alt="Verified" title="Verified"
+                                  width={16}
+                                  height={16}
+                                />
+                                <span>Verified</span>
+                              </div>
+                            )}
+                          </div>
                           <div className="property-top-right-badges">
                             <button
                               className={`property-like-btn ${likedProperties.includes(property.id) ? "liked" : ""}`}

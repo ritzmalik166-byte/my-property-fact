@@ -1784,3 +1784,89 @@ body.properties-filter-modal-open [class*="launcher"] {
     font-size: 20px;
   }
 }
+
+/* ===== Card grid redesign: 3 cards per row on desktop, larger clear images ===== */
+.properties-page .properties-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 1.25rem;
+}
+
+.properties-page .new-property-card {
+  height: 100%;
+}
+
+.properties-page .property-card-image {
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+  background: #f1f3f5;
+}
+
+.properties-page .property-card-image .swiper,
+.properties-page .property-card-image .swiper-wrapper,
+.properties-page .property-card-image .swiper-slide,
+.properties-page .property-card-image-wrapper {
+  height: 100%;
+}
+
+.properties-page .property-card-img {
+  object-fit: cover;
+  object-position: center;
+  image-rendering: auto;
+}
+
+.properties-page .property-card-content {
+  padding: 14px 16px 16px;
+}
+
+/* Tablet: 2 per row */
+@media (max-width: 991.98px) {
+  .properties-page .properties-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Phone: 1 per row */
+@media (max-width: 575.98px) {
+  .properties-page .properties-list {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ===== For Rent / For Sale tag on card image (top-left) ===== */
+.property-top-left-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.property-top-left-badges .new-verified-badge {
+  position: static;
+}
+
+.property-deal-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.property-deal-tag--rent {
+  background: #d97706; /* amber */
+}
+
+.property-deal-tag--sale {
+  background: #0d5834; /* MPF green */
+}

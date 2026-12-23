@@ -63,7 +63,10 @@ export function transformPublicPropertyList(apiProperties) {
       title: propertyTitle,
       location:
         locationParts.filter(Boolean).join(", ") || "Location not specified",
-      price: formatPrice(property.totalPrice),
+      price:
+        /rent|lease/i.test(property.transaction || "") && property.totalPrice
+          ? `${formatPrice(property.totalPrice)}/month`
+          : formatPrice(property.totalPrice),
       pricePerSqft: formatPricePerSqft(property.pricePerSqft),
       area:
         property.carpetArea ||
