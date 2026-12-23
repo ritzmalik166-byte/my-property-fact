@@ -39,12 +39,10 @@ export default function PropertyCard({
       : rawTitle;
 
   return (
-    <motion.article
+    <article
       className={`mpf-prop-card mpf-anim-card ${
         isHorizontal ? 'mpf-prop-card--horizontal' : ''
       }`}
-      whileHover={{ y: -6 }}
-      transition={{ type: 'spring', stiffness: 340, damping: 25 }}
     >
       <div className="mpf-prop-media">
         <Link
@@ -159,6 +157,6 @@ export default function PropertyCard({
           View Property Details
         </Link>
       </div>
-    </motion.article>
+    </article>
   );
 }

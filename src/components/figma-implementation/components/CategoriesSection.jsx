@@ -8,7 +8,7 @@ import { CATEGORIES, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
-import { prefersReducedMotion } from '../animations/mpfGsap';
+import { ScrollTrigger, prefersReducedMotion } from '../animations/mpfGsap';
 
 function AnimatedCategoryCount({ countText, started }) {
   const raw = String(countText || '');
@@ -29,7 +29,7 @@ function AnimatedCategoryCount({ countText, started }) {
     }
 
     let rafId = 0;
-    const duration = 900;
+    const duration = 1250;
     const startTime = performance.now();
 
     const step = (now) => {
@@ -58,27 +58,21 @@ export default function CategoriesSection({ categories = CATEGORIES, onSelectCat
     animateSplitHeading(el);
     animateSectionHeader(el);
     animateSectionCards(el, '.mpf-category-card', 0.08);
+    if (scrollRef.current) {
+      ScrollTrigger.create({
+        trigger: scrollRef.current,
+        start: 'top 86%',
+        once: true,
+        onEnter: () => setCountStarted(true),
+      });
+    }
   }, []);
 
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || countStarted) return undefined;
-    if (typeof IntersectionObserver === 'undefined') {
+    if (prefersReducedMotion()) {
       setCountStarted(true);
-      return undefined;
     }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setCountStarted(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.18 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [sectionRef, countStarted]);
+  }, []);
 
   return (
     <section ref={sectionRef} className="mpf-categories" id="categories">

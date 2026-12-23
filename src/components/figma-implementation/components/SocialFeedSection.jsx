@@ -19,6 +19,7 @@ const SOCIAL_TABS = [
 
 export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo }) {
   const [platformFilter, setPlatformFilter] = useState('all');
+  const [videoDurations, setVideoDurations] = useState({});
   const scrollRef = useRef(null);
   const sourceList = feeds?.length ? feeds : SOCIAL_FEEDS;
 
@@ -85,6 +86,16 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
     }
   };
 
+  const handleVideoLoadedMetadata = (itemId, e) => {
+    const secs = e.currentTarget?.duration;
+    if (!Number.isFinite(secs) || secs <= 0) return;
+    const total = Math.round(secs);
+    const mins = Math.floor(total / 60);
+    const rem = String(total % 60).padStart(2, '0');
+    const formatted = `${mins}:${rem}`;
+    setVideoDurations((prev) => (prev[itemId] === formatted ? prev : { ...prev, [itemId]: formatted }));
+  };
+
   return (
     <section ref={sectionRef} className="mpf-social" id="social-feed">
       <div className="mpf-container">
@@ -130,7 +141,17 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
         <div className="mpf-social-filters" role="tablist" aria-label="Social Media Formats">
           {SOCIAL_TABS.map((tab) => {
             const isActive = platformFilter === tab.id;
-            return (
+            const handleVideoLoadedMetadata = (itemId, e) => {
+    const secs = e.currentTarget?.duration;
+    if (!Number.isFinite(secs) || secs <= 0) return;
+    const total = Math.round(secs);
+    const mins = Math.floor(total / 60);
+    const rem = String(total % 60).padStart(2, '0');
+    const formatted = `${mins}:${rem}`;
+    setVideoDurations((prev) => (prev[itemId] === formatted ? prev : { ...prev, [itemId]: formatted }));
+  };
+
+  return (
               <button
                 key={tab.id}
                 type="button"
@@ -159,22 +180,23 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
         </div>
 
         <div ref={scrollRef} className="mpf-social-grid mpf-social-grid--carousel">
-          {items.map((item, idx) => (
-            <motion.button
+          {items.map((item, idx) => {
+            const displayDuration = videoDurations[item.id] || item.duration;
+            return (
+            <button
               key={item.id}
               type="button"
               className="mpf-social-card"
-              whileHover={{ y: -6 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ type: 'spring', stiffness: 340, damping: 25 }}
               onMouseEnter={handleVideoHoverStart}
               onMouseLeave={handleVideoHoverEnd}
               onClick={() =>
                 onOpenVideo?.({
                   ...item,
+                  duration: displayDuration,
                   kind: item.platform === 'instagram' ? 'Instagram Reel' : 'YouTube Short',
                   playlist: items.map((entry) => ({
                     ...entry,
+                    duration: videoDurations[entry.id] || entry.duration,
                     kind: entry.platform === 'instagram' ? 'Instagram Reel' : 'YouTube Short',
                   })),
                   playlistIndex: idx,
@@ -190,6 +212,7 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
                   playsInline
                   preload="metadata"
                   aria-label={item.title}
+                  onLoadedMetadata={(e) => handleVideoLoadedMetadata(item.id, e)}
                 />
               ) : (
                 <img
@@ -227,7 +250,9 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
                   <span>{item.badge}</span>
                 </span>
 
-                <span className="mpf-social-duration">{item.duration}</span>
+                {displayDuration ? (
+                  <span className="mpf-social-duration">{displayDuration}</span>
+                ) : null}
               </div>
 
               <span className="mpf-play-orb" aria-hidden="true">
@@ -243,8 +268,9 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
                   <span>{item.views}</span>
                 </div>
               </div>
-            </motion.button>
-          ))}
+            </button>
+            );
+          })}
         </div>
         <MpfScrollNav
           contained
