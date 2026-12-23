@@ -45,7 +45,7 @@ export default function Builder({ list }) {
     {
       id: "builderDesc",
       label: "Builder description",
-      type: "editor",
+      type: "textarea",
     },
     {
       id: "metaTitle",
@@ -60,7 +60,7 @@ export default function Builder({ list }) {
     {
       id: "metaDesc",
       label: "Meta description",
-      type: "editor",
+      type: "textarea",
     },
   ];
 
@@ -86,6 +86,9 @@ export default function Builder({ list }) {
   const [bulkLogoZip, setBulkLogoZip] = useState(null);
   const [bulkUploading, setBulkUploading] = useState(false);
   const [rows, setRows] = useState(list);
+  const [selectedIds, setSelectedIds] = useState([]);
+  const [showBulkDelete, setShowBulkDelete] = useState(false);
+  const [bulkDeleting, setBulkDeleting] = useState(false);
 
   useEffect(() => {
     setRows(list);
@@ -250,6 +253,27 @@ export default function Builder({ list }) {
     }
   };
 
+  // No bulk API exists, so each selected builder goes through the single delete endpoint.
+  const bulkDeleteBuilders = async () => {
+    if (!selectedIds.length || bulkDeleting) return;
+    setBulkDeleting(true);
+    const results = await Promise.allSettled(
+      selectedIds.map((rowId) =>
+        axios.delete(`${process.env.NEXT_PUBLIC_API_URL}builder/delete/${rowId}`, {
+          withCredentials: true,
+        })
+      )
+    );
+    const failed = results.filter((r) => r.status === "rejected").length;
+    const done = results.length - failed;
+    if (done) toast.success(`${done} builder${done > 1 ? "s" : ""} deleted.`);
+    if (failed) toast.error(`${failed} builder${failed > 1 ? "s" : ""} could not be deleted.`);
+    setSelectedIds([]);
+    setShowBulkDelete(false);
+    setBulkDeleting(false);
+    await reloadBuilders();
+  };
+
   //Defining table columns
   const columns = [
     { field: "index", headerName: "S.no", width: 100, cellClassName: "centered-cell" },
@@ -343,8 +367,30 @@ export default function Builder({ list }) {
           setShowBulkLogoModal(true);
         }}
       />
+      <div className="d-flex align-items-center gap-2 mb-2">
+        <Button
+          variant="danger"
+          size="sm"
+          disabled={selectedIds.length === 0}
+          onClick={() => setShowBulkDelete(true)}
+        >
+          Bulk Delete{selectedIds.length ? ` (${selectedIds.length})` : ""}
+        </Button>
+        {selectedIds.length > 0 ? (
+          <Button variant="outline-secondary" size="sm" onClick={() => setSelectedIds([])}>
+            Clear selection
+          </Button>
+        ) : (
+          <span className="small text-muted">Tick builders in the table to delete them together.</span>
+        )}
+      </div>
       <div className="table-container">
-        <DataTable columns={columns} list={rows} />
+        <DataTable
+          columns={columns}
+          list={rows}
+          rowSelectionModel={selectedIds}
+          onRowSelectionModelChange={(ids) => setSelectedIds(ids)}
+        />
       </div>
       <GenerateForm
         buttonName={buttonName}
@@ -366,7 +412,26 @@ export default function Builder({ list }) {
         api={`${process.env.NEXT_PUBLIC_API_URL}builder/delete/${id}`}
         confirmBox={confirmBox}
         setConfirmBox={setConfirmBox}
+        onSuccess={reloadBuilders}
+        skipRefresh
       />
+
+      <Modal show={showBulkDelete} onHide={() => !bulkDeleting && setShowBulkDelete(false)} centered>
+        <Modal.Header closeButton={!bulkDeleting}>
+          <Modal.Title>Delete {selectedIds.length} builder{selectedIds.length > 1 ? "s" : ""}?</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <p className="mb-0">This action cannot be undone.</p>
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" disabled={bulkDeleting} onClick={() => setShowBulkDelete(false)}>
+            Cancel
+          </Button>
+          <Button variant="danger" disabled={bulkDeleting} onClick={bulkDeleteBuilders}>
+            {bulkDeleting ? "Deleting…" : "Delete"}
+          </Button>
+        </Modal.Footer>
+      </Modal>
 
       <Modal
         show={showMediaModal}

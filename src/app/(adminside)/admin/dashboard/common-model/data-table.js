@@ -109,6 +109,8 @@ export default function DataTable({
   loading = false,
   onSearchChange,
   showQuickFilter = true,
+  rowSelectionModel,
+  onRowSelectionModelChange,
 }) {
   const [mounted, setMounted] = useState(false);
   const [clientPaginationModel, setClientPaginationModel] = useState({
@@ -187,6 +189,9 @@ export default function DataTable({
           columnHeaderHeight={headerH}
           disableRowSelectionOnClick
           checkboxSelection={checkboxSelection}
+          {...(onRowSelectionModelChange
+            ? { rowSelectionModel: rowSelectionModel ?? [], onRowSelectionModelChange }
+            : {})}
           getRowClassName={
             getRowClassName
               ? (params) => getRowClassName(params.row) || ""
