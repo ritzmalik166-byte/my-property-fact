@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { MpfModalWrapper } from './MpfMotion';
 import { CITIES, asset } from '../data/mpfData';
+import { normalizeMediaUrl } from '../data/mpfLiveAdapters';
 
 export default function InteractiveModals({
   modalState,
@@ -28,8 +29,23 @@ export default function InteractiveModals({
       text: 'Hello! Ask me about RERA-verified projects in Noida, Greater Noida, Dwarka, or Gurugram.',
     },
   ]);
+  const [videoIdx, setVideoIdx] = useState(0);
+
+  useEffect(() => {
+    if (modalState?.type === 'video') {
+      setVideoIdx(Number.isInteger(modalState.video?.playlistIndex) ? modalState.video.playlistIndex : 0);
+    }
+  }, [modalState]);
 
   if (!modalState) return null;
+
+  const isVideoModal = modalState.type === 'video' && Boolean(modalState.video);
+  const videoPlaylist = Array.isArray(modalState.video?.playlist) && modalState.video.playlist.length
+    ? modalState.video.playlist
+    : modalState.video
+      ? [modalState.video]
+      : [];
+  const activeVideo = isVideoModal ? videoPlaylist[videoIdx] || modalState.video : null;
 
   // EMI calculation helper
   const monthlyRate = rate / 12 / 100;
@@ -104,30 +120,34 @@ export default function InteractiveModals({
     <MpfModalWrapper
       isOpen={Boolean(modalState)}
       onClose={handleClose}
+      maxWidth={isVideoModal ? 820 : 540}
+      cardClassName={isVideoModal ? 'mpf-modal-card--video' : ''}
       label={modalState.title || 'My Property Fact Dialog'}
     >
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-        <h3 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: '#12382c' }}>
-          {modalState.title}
-        </h3>
-        <button
-          type="button"
-          onClick={handleClose}
-          aria-label="Close dialog"
-          style={{
-            width: 34,
-            height: 34,
-            borderRadius: 999,
-            border: '1px solid #e2e8f0',
-            background: '#f8fafc',
-            display: 'grid',
-            placeItems: 'center',
-            cursor: 'pointer',
-          }}
-        >
-          <X size={16} />
-        </button>
-      </div>
+      {!isVideoModal && (
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+          <h3 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: '#12382c' }}>
+            {modalState.title}
+          </h3>
+          <button
+            type="button"
+            onClick={handleClose}
+            aria-label="Close dialog"
+            style={{
+              width: 34,
+              height: 34,
+              borderRadius: 999,
+              border: '1px solid #e2e8f0',
+              background: '#f8fafc',
+              display: 'grid',
+              placeItems: 'center',
+              cursor: 'pointer',
+            }}
+          >
+            <X size={16} />
+          </button>
+        </div>
+      )}
 
       {modalState.type === 'property' && modalState.property && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -307,53 +327,93 @@ export default function InteractiveModals({
         </div>
       )}
 
-      {modalState.type === 'video' && modalState.video && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          {modalState.video.videoUrl ? (
-            <video
-              key={modalState.video.videoUrl}
-              src={encodeURI(modalState.video.videoUrl)}
-              poster={modalState.video.image}
-              controls
-              autoPlay
-              playsInline
-              preload="auto"
-              onCanPlay={(e) => {
-                e.currentTarget.play().catch(() => {});
-              }}
-              style={{
-                width: '100%',
-                height: 'min(70vh, 540px)',
-                objectFit: 'contain',
-                borderRadius: 14,
-                background: '#000',
-              }}
-            />
-          ) : modalState.video.embedUrl ? (
-            <iframe
-              src={modalState.video.embedUrl}
-              title={modalState.video.title}
-              allow="autoplay; encrypted-media"
-              allowFullScreen
-              style={{ width: '100%', height: 420, border: 0, borderRadius: 14, background: '#000' }}
-            />
-          ) : (
-            <img
-              src={modalState.video.image}
-              alt={modalState.video.title}
-              style={{ width: '100%', maxHeight: 320, objectFit: 'cover', borderRadius: 14 }}
-            />
-          )}
-          <div style={{ fontSize: 13, color: '#846325', fontWeight: 600 }}>
-            {modalState.video.kind} • {modalState.video.duration}
+      {isVideoModal && activeVideo && (
+        <div className="mpf-video-popup-shell">
+          <button
+            type="button"
+            className="mpf-video-popup-close"
+            onClick={handleClose}
+            aria-label="Close video player"
+          >
+            <X size={18} />
+          </button>
+
+          <div className="mpf-video-popup-stage">
+            {videoPlaylist.length > 1 && (
+              <button
+                type="button"
+                className="mpf-video-popup-arrow"
+                aria-label="Previous video"
+                disabled={videoIdx === 0}
+                onClick={() => setVideoIdx((i) => Math.max(0, i - 1))}
+              >
+                <ChevronLeft size={20} />
+              </button>
+            )}
+
+            <div className="mpf-video-popup-frame">
+              <div className="mpf-video-popup-topbar">
+                <img src="/logo.webp" alt="My Property Fact" width={26} height={26} />
+                <span>my.property.fact</span>
+              </div>
+
+              {activeVideo.videoUrl ? (
+                <video
+                  key={activeVideo.videoUrl}
+                  src={normalizeMediaUrl(activeVideo.videoUrl)}
+                  poster={activeVideo.image}
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="auto"
+                  className="mpf-video-popup-player"
+                  onCanPlay={(e) => {
+                    e.currentTarget.play().catch(() => {});
+                  }}
+                />
+              ) : activeVideo.embedUrl ? (
+                <iframe
+                  key={activeVideo.embedUrl}
+                  src={activeVideo.embedUrl}
+                  title={activeVideo.title}
+                  className="mpf-video-popup-iframe"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  allowFullScreen
+                  scrolling="no"
+                />
+              ) : (
+                <img
+                  src={activeVideo.image}
+                  alt={activeVideo.title}
+                  className="mpf-video-popup-player"
+                />
+              )}
+            </div>
+
+            {videoPlaylist.length > 1 && (
+              <button
+                type="button"
+                className="mpf-video-popup-arrow"
+                aria-label="Next video"
+                disabled={videoIdx === videoPlaylist.length - 1}
+                onClick={() => setVideoIdx((i) => Math.min(videoPlaylist.length - 1, i + 1))}
+              >
+                <ChevronRight size={20} />
+              </button>
+            )}
           </div>
-          <p style={{ margin: 0, fontSize: 15, color: '#1e293b', fontWeight: 600 }}>
-            {modalState.video.title}
-          </p>
-          <p style={{ margin: 0, fontSize: 13, color: '#475569' }}>
-            {modalState.video.topic ||
-              `${modalState.video.handle} (${modalState.video.views}) — Verified walkthrough by My Property Fact.`}
-          </p>
+
+          <div className="mpf-video-popup-cloud">
+            <div className="mpf-video-popup-cloud__badge">
+              {activeVideo.kind}
+              {activeVideo.duration ? ` • ${activeVideo.duration}` : ''}
+            </div>
+            <h4 className="mpf-video-popup-cloud__title">{activeVideo.title}</h4>
+            <p className="mpf-video-popup-cloud__text">
+              {activeVideo.topic ||
+                `${activeVideo.handle || '@my.property.fact'} — Verified property video by My Property Fact.`}
+            </p>
+          </div>
         </div>
       )}
 

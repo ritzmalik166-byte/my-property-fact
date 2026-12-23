@@ -66,7 +66,6 @@ export default function Navbar({
   const headerRef = useRef(null);
   const lastScrollYRef = useRef(0);
   const isScrolledRef = useRef(false);
-  const closeTimerRef = useRef(null);
   const builderSearchInputRef = useRef(null);
   const mobileBuilderSearchInputRef = useRef(null);
 
@@ -148,18 +147,7 @@ export default function Navbar({
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [activeMega]);
 
-  useEffect(
-    () => () => {
-      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    },
-    []
-  );
-
   const openMegaMenu = useCallback((menuKey) => {
-    if (closeTimerRef.current) {
-      clearTimeout(closeTimerRef.current);
-      closeTimerRef.current = null;
-    }
     setActiveMega((prev) => {
       if (prev !== menuKey && menuKey !== 'builder') {
         setBuilderSearchQuery('');
@@ -168,19 +156,7 @@ export default function Navbar({
     });
   }, []);
 
-  const scheduleCloseMegaMenu = useCallback(() => {
-    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
-    closeTimerRef.current = setTimeout(() => {
-      setActiveMega(null);
-      setBuilderSearchQuery('');
-    }, 90);
-  }, []);
-
   const closeMegaImmediate = useCallback(() => {
-    if (closeTimerRef.current) {
-      clearTimeout(closeTimerRef.current);
-      closeTimerRef.current = null;
-    }
     setActiveMega(null);
     setBuilderSearchQuery('');
   }, []);
@@ -255,13 +231,7 @@ export default function Navbar({
 
           <div
             className="mpf-nav-center"
-            onMouseLeave={scheduleCloseMegaMenu}
-            onMouseEnter={() => {
-              if (closeTimerRef.current) {
-                clearTimeout(closeTimerRef.current);
-                closeTimerRef.current = null;
-              }
-            }}
+            onMouseLeave={closeMegaImmediate}
           >
             <nav className="mpf-nav-pill" aria-label="Primary Navigation">
               {NAV_LINKS.map((item) => {
@@ -341,18 +311,13 @@ export default function Navbar({
               })}
             </nav>
 
-            <AnimatePresence>
-              {activeMega ? (
-                <motion.div
-                  key={activeMega}
-                  className={`mpf-mega-dropdown mpf-mega-dropdown--${activeMega}`}
-                  role="region"
-                  aria-label={activeMega === 'builder' ? 'Builders menu' : 'Cities menu'}
-                  initial={{ opacity: 0, y: -8, scale: 0.99 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -8, scale: 0.99 }}
-                  transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                >
+            {activeMega ? (
+              <div
+                key={activeMega}
+                className={`mpf-mega-dropdown mpf-mega-dropdown--${activeMega}`}
+                role="region"
+                aria-label={activeMega === 'builder' ? 'Builders menu' : 'Cities menu'}
+              >
                   <div className="mpf-mega-body">
                     <div className="mpf-mega-left">
                       <Link
@@ -504,9 +469,8 @@ export default function Navbar({
                       ) : null}
                     </div>
                   </div>
-                </motion.div>
+                </div>
               ) : null}
-            </AnimatePresence>
           </div>
 
           <div className="mpf-nav-actions">

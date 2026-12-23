@@ -67,27 +67,19 @@ export default function PropertyCard({
         )}
 
         <div className="mpf-prop-floating-btns">
-          <motion.button
-            type="button"
-            className={`mpf-card-icon-btn ${isCompared ? 'mpf-card-icon-btn--active' : ''}`}
-            aria-label={`Compare ${property.title}`}
-            title="Compare property"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.92 }}
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              onToggleCompare?.(property);
-            }}
+          <Link
+            href={href}
+            className="mpf-card-icon-btn"
+            aria-label={`View ${property.title}`}
+            title={`View ${property.title}`}
           >
             <img
               src={asset('2614e438e57fb42b.svg')}
               alt=""
               width={16}
               height={16}
-              style={{ filter: isCompared ? 'brightness(0) invert(1)' : 'none' }}
             />
-          </motion.button>
+          </Link>
           <motion.button
             type="button"
             className={`mpf-card-icon-btn ${isSaved ? 'mpf-card-icon-btn--active' : ''}`}

@@ -1,10 +1,11 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import Split from './MpfSplit';
 import MpfScrollNav from './MpfScrollNav';
 import { SOCIAL_FEEDS, asset } from '../data/mpfData';
+import { normalizeMediaUrl } from '../data/mpfLiveAdapters';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
@@ -30,6 +31,12 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
     platformFilter === 'all'
       ? sourceList
       : sourceList.filter((item) => item.platform === platformFilter);
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTo({ left: 0, behavior: 'auto' });
+    }
+  }, [platformFilter]);
 
   const handleVideoHoverStart = (e) => {
     const currentVid = e.currentTarget.querySelector('video.mpf-social-thumb');
@@ -125,8 +132,8 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
           })}
         </div>
 
-        <div ref={scrollRef} className="mpf-social-grid mpf-mobile-hscroll">
-          {items.map((item) => (
+        <div ref={scrollRef} className="mpf-social-grid mpf-social-grid--carousel">
+          {items.map((item, idx) => (
             <motion.button
               key={item.id}
               type="button"
@@ -140,12 +147,17 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
                 onOpenVideo?.({
                   ...item,
                   kind: item.platform === 'instagram' ? 'Instagram Reel' : 'YouTube Short',
+                  playlist: items.map((entry) => ({
+                    ...entry,
+                    kind: entry.platform === 'instagram' ? 'Instagram Reel' : 'YouTube Short',
+                  })),
+                  playlistIndex: idx,
                 })
               }
             >
               {item.videoUrl ? (
                 <video
-                  src={encodeURI(`${item.videoUrl}#t=0.1`)}
+                  src={`${normalizeMediaUrl(item.videoUrl)}#t=0.1`}
                   className="mpf-social-thumb"
                   muted
                   loop
@@ -154,7 +166,17 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
                   aria-label={item.title}
                 />
               ) : (
-                <img src={item.image} alt={item.title} className="mpf-social-thumb" />
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="mpf-social-thumb"
+                  onError={(e) => {
+                    if (item.fallbackImage && !e.currentTarget.dataset.fbUsed) {
+                      e.currentTarget.dataset.fbUsed = '1';
+                      e.currentTarget.src = item.fallbackImage;
+                    }
+                  }}
+                />
               )}
               <div className="mpf-social-scrim" aria-hidden="true" />
 
@@ -201,10 +223,9 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
         <MpfScrollNav
           contained
           scrollRef={scrollRef}
-          step={260}
+          step={300}
           label="Social feeds"
-          mobileOnly
-          watchKey={platformFilter}
+          watchKey={`${platformFilter}-${items.length}`}
         />
       </div>
     </section>

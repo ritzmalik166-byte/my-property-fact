@@ -15,7 +15,7 @@ export default function TopPicksSection({ topPick = TOP_PICK, onScheduleVisit })
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
     animateSectionHeader(el);
-    animateSectionCards(el, '.mpf-top-pick-card, .mpf-metric-box, .mpf-tag-chip', 0.06);
+    animateSectionCards(el, '.mpf-top-pick-card', 0.03);
   }, []);
 
   return (

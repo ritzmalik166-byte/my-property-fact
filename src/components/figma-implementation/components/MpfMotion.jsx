@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { MotionConfig, motion, AnimatePresence } from 'framer-motion';
 
 export function MpfMotionRoot({ children }) {
@@ -54,12 +55,38 @@ export function MpfAccordionBody({ isOpen, children }) {
   );
 }
 
-export function MpfModalWrapper({ isOpen, onClose, children, maxWidth = 540 }) {
+export function MpfModalWrapper({
+  isOpen,
+  onClose,
+  children,
+  maxWidth = 540,
+  cardClassName = '',
+  backdropClassName = '',
+}) {
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
+
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose?.();
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isOpen, onClose]);
+
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="mpf-modal-backdrop"
+          className={`mpf-modal-backdrop${backdropClassName ? ` ${backdropClassName}` : ''}`}
           role="dialog"
           aria-modal="true"
           initial={{ opacity: 0 }}
@@ -71,7 +98,7 @@ export function MpfModalWrapper({ isOpen, onClose, children, maxWidth = 540 }) {
           }}
         >
           <motion.div
-            className="mpf-modal-card"
+            className={`mpf-modal-card${cardClassName ? ` ${cardClassName}` : ''}`}
             style={{ maxWidth }}
             initial={{ opacity: 0, scale: 0.94, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}

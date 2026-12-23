@@ -1,49 +1,73 @@
 import { gsap, prefersReducedMotion } from './mpfGsap';
 
+const SMOOTH_EASE = 'power3.out';
+
+function smoothSlideFromBottom(targets, container, {
+  y = 30,
+  duration = 0.9,
+  stagger = 0,
+  start = 'top 92%',
+} = {}) {
+  if (!container || prefersReducedMotion()) return;
+  const nodes = typeof targets === 'string' ? container.querySelectorAll(targets) : targets;
+  if (!nodes || !nodes.length) return;
+
+  gsap.fromTo(
+    nodes,
+    {
+      y,
+      opacity: 0,
+      transition: 'none',
+      willChange: 'transform, opacity',
+    },
+    {
+      y: 0,
+      opacity: 1,
+      duration,
+      stagger,
+      ease: SMOOTH_EASE,
+      force3D: true,
+      clearProps: 'transform,opacity,transition,willChange',
+      scrollTrigger: {
+        trigger: container,
+        start,
+        once: true,
+        fastScrollEnd: true,
+      },
+    }
+  );
+}
+
 /**
- * High-craft staggered entrance for cards, media tiles, and feature boxes.
+ * Smooth bottom-to-top entrance for cards, media tiles, and feature boxes.
  */
-export function animateSectionCards(container, selector = '.mpf-anim-card', stagger = 0.07) {
+export function animateSectionCards(container, selector = '.mpf-anim-card', stagger = 0.04) {
   if (!container || prefersReducedMotion()) return;
   const targets = container.querySelectorAll(selector);
   if (!targets.length) return;
 
-  gsap.from(targets, {
-    y: 34,
-    scale: 0.96,
-    opacity: 0,
-    duration: 0.72,
-    stagger: { amount: Math.min(0.48, targets.length * stagger), from: 'start' },
-    ease: 'power3.out',
-    clearProps: 'transform,opacity',
-    scrollTrigger: {
-      trigger: container,
-      start: 'top 84%',
-      once: true,
-    },
+  const amount = targets.length > 1 ? Math.min(0.22, targets.length * Math.min(stagger, 0.045)) : 0;
+  smoothSlideFromBottom(targets, container, {
+    y: 32,
+    duration: 0.92,
+    stagger: amount ? { amount, from: 'start' } : 0,
+    start: 'top 92%',
   });
 }
 
 /**
- * Staggers section eyebrow + subtitle + action button cleanly.
+ * Smooth slide-up for section eyebrow + subtitle + action button cleanly.
  */
 export function animateSectionHeader(container) {
   if (!container || prefersReducedMotion()) return;
   const items = container.querySelectorAll('.mpf-eyebrow, .mpf-section-subtitle, .mpf-view-all-link');
   if (!items.length) return;
 
-  gsap.from(items, {
-    y: 18,
-    opacity: 0,
-    duration: 0.58,
-    stagger: 0.06,
-    ease: 'power2.out',
-    clearProps: 'transform,opacity',
-    scrollTrigger: {
-      trigger: container,
-      start: 'top 86%',
-      once: true,
-    },
+  smoothSlideFromBottom(items, container, {
+    y: 22,
+    duration: 0.82,
+    stagger: items.length > 1 ? 0.05 : 0,
+    start: 'top 93%',
   });
 }
 
@@ -119,8 +143,9 @@ export function animateDeveloperHoneycomb(container) {
   const tl = gsap.timeline({
     scrollTrigger: {
       trigger: container,
-      start: 'top 80%',
+      start: 'top 90%',
       once: true,
+      fastScrollEnd: true,
     },
   });
 
@@ -213,46 +238,21 @@ export function animateDeveloperHoneycomb(container) {
 }
 
 /**
- * Animates the interactive callout pins + visual frame over the tools section.
+ * Animates the interactive callout pins + visual frame over the tools section smoothly from bottom.
  */
 export function animateToolCalloutPins(container) {
   if (!container || prefersReducedMotion()) return;
-  const visual = container.querySelector('.mpf-tools-visual');
-  const pins = container.querySelectorAll('.mpf-tool-pin');
-
-  if (visual) {
-    gsap.from(visual, {
-      scale: 0.95,
-      y: 28,
-      opacity: 0,
-      duration: 0.8,
-      ease: 'power3.out',
-      clearProps: 'transform,opacity',
-      scrollTrigger: {
-        trigger: container,
-        start: 'top 80%',
-        once: true,
-      },
-    });
-  }
-
-  if (pins.length) {
-    gsap.from(pins, {
-      y: 22,
-      opacity: 0,
-      scale: 0.88,
-      duration: 0.6,
-      stagger: 0.11,
-      delay: 0.18,
-      ease: 'back.out(1.4)',
-      clearProps: 'transform,opacity',
-      scrollTrigger: {
-        trigger: container,
-        start: 'top 80%',
-        once: true,
-      },
-    });
-  }
+  smoothSlideFromBottom('.mpf-tools-visual', container, {
+    y: 30,
+    duration: 0.92,
+    start: 'top 92%',
+  });
+  smoothSlideFromBottom('.mpf-tool-pin', container, {
+    y: 22,
+    duration: 0.8,
+    stagger: 0.08,
+    start: 'top 92%',
+  });
 }
 
 /**
@@ -281,24 +281,18 @@ export function animateBannerParallax(container, imgSelector) {
 }
 
 /**
- * Smooth vertical divider & star rating reveal for Testimonials & directory rows.
+ * Smooth bottom-to-top reveal for directory rows and FAQ items.
  */
 export function animateRowsStagger(container, rowSelector) {
   if (!container || prefersReducedMotion()) return;
   const rows = container.querySelectorAll(rowSelector);
   if (!rows.length) return;
 
-  gsap.from(rows, {
-    x: -18,
-    opacity: 0,
-    duration: 0.55,
-    stagger: 0.08,
-    ease: 'power2.out',
-    clearProps: 'transform,opacity',
-    scrollTrigger: {
-      trigger: container,
-      start: 'top 84%',
-      once: true,
-    },
+  const amount = rows.length > 1 ? Math.min(0.2, rows.length * 0.04) : 0;
+  smoothSlideFromBottom(rows, container, {
+    y: 24,
+    duration: 0.84,
+    stagger: amount ? { amount, from: 'start' } : 0,
+    start: 'top 92%',
   });
 }

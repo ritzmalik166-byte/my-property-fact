@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Split from './MpfSplit';
 import MpfScrollNav from './MpfScrollNav';
@@ -8,9 +8,50 @@ import { CATEGORIES, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
+import { prefersReducedMotion } from '../animations/mpfGsap';
+
+function AnimatedCategoryCount({ countText, started }) {
+  const raw = String(countText || '');
+  const match = raw.match(/^([\d,]+)(.*)$/);
+  const target = match ? Number.parseInt(match[1].replace(/,/g, ''), 10) : null;
+  const suffix = match ? match[2] : '';
+  const [displayNum, setDisplayNum] = useState(0);
+
+  useEffect(() => {
+    if (!Number.isFinite(target) || target === null) return undefined;
+    if (!started) {
+      setDisplayNum(0);
+      return undefined;
+    }
+    if (prefersReducedMotion()) {
+      setDisplayNum(target);
+      return undefined;
+    }
+
+    let rafId = 0;
+    const duration = 900;
+    const startTime = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplayNum(Math.round(target * eased));
+      if (progress < 1) {
+        rafId = window.requestAnimationFrame(step);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [target, started]);
+
+  if (!Number.isFinite(target) || target === null) return raw;
+  return `${displayNum.toLocaleString('en-IN')}${suffix}`;
+}
 
 export default function CategoriesSection({ categories = CATEGORIES, onSelectCategory }) {
   const scrollRef = useRef(null);
+  const [countStarted, setCountStarted] = useState(false);
   const list = categories?.length ? categories : CATEGORIES;
 
   const sectionRef = useScrollAnimation((el) => {
@@ -18,6 +59,26 @@ export default function CategoriesSection({ categories = CATEGORIES, onSelectCat
     animateSectionHeader(el);
     animateSectionCards(el, '.mpf-category-card', 0.08);
   }, []);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || countStarted) return undefined;
+    if (typeof IntersectionObserver === 'undefined') {
+      setCountStarted(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setCountStarted(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.18 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [sectionRef, countStarted]);
 
   return (
     <section ref={sectionRef} className="mpf-categories" id="categories">
@@ -46,7 +107,9 @@ export default function CategoriesSection({ categories = CATEGORIES, onSelectCat
             >
               <img src={cat.image} alt={cat.title} className="mpf-category-bg" />
               <div className="mpf-category-scrim" aria-hidden="true" />
-              <span className="mpf-category-pill">{cat.count}</span>
+              <span className="mpf-category-pill">
+                <AnimatedCategoryCount countText={cat.count} started={countStarted} />
+              </span>
 
               <div className="mpf-category-bottom">
                 <div>

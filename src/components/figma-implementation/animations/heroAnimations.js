@@ -3,81 +3,74 @@ import { gsap, prefersReducedMotion } from './mpfGsap';
 export function runHeroAnimations(container) {
   if (!container || prefersReducedMotion()) return;
 
-  const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out', force3D: true } });
 
-  tl.from('.mpf-hero-bg-img', {
-    scale: 1.1,
-    duration: 1.45,
-    ease: 'power2.out',
-    clearProps: 'transform',
-  })
-    .from(
+  tl.fromTo(
+    '.mpf-hero-bg-img',
+    { scale: 1.06, transition: 'none', willChange: 'transform' },
+    {
+      scale: 1,
+      duration: 1.35,
+      clearProps: 'transform,transition,willChange',
+    },
+    0
+  )
+    .fromTo(
       '.mpf-navbar',
+      { y: -18, opacity: 0, transition: 'none', willChange: 'transform, opacity' },
       {
-        y: -26,
-        opacity: 0,
+        y: 0,
+        opacity: 1,
         duration: 0.72,
-        clearProps: 'transform,opacity',
+        clearProps: 'transform,opacity,transition,willChange',
       },
-      0.08
+      0.04
     )
-    .from(
-      '.mpf-nav-link, .mpf-nav-actions > button',
-      {
-        y: -12,
-        opacity: 0,
-        duration: 0.5,
-        stagger: 0.04,
-        clearProps: 'transform,opacity',
-      },
-      0.22
-    )
-    .from(
+    .fromTo(
       '.mpf-hero-search-card',
+      { y: 28, opacity: 0, transition: 'none', willChange: 'transform, opacity' },
       {
-        y: 44,
-        scale: 0.97,
-        opacity: 0,
+        y: 0,
+        opacity: 1,
         duration: 0.85,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
+        clearProps: 'transform,opacity,transition,willChange',
+      },
+      0.1
+    )
+    .fromTo(
+      '.mpf-hero-stagger',
+      { y: 16, opacity: 0, transition: 'none', willChange: 'transform, opacity' },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.65,
+        stagger: 0.05,
+        clearProps: 'transform,opacity,transition,willChange',
       },
       0.22
     )
-    .from(
-      '.mpf-hero-stagger',
-      {
-        y: 16,
-        opacity: 0,
-        duration: 0.5,
-        stagger: 0.07,
-        clearProps: 'transform,opacity',
-      },
-      0.38
-    )
-    .from(
+    .fromTo(
       '.mpf-hero-filters-row > *',
+      { y: 14, opacity: 0, transition: 'none', willChange: 'transform, opacity' },
       {
-        y: 14,
-        opacity: 0,
-        duration: 0.42,
-        stagger: 0.045,
-        clearProps: 'transform,opacity',
+        y: 0,
+        opacity: 1,
+        duration: 0.56,
+        stagger: 0.04,
+        clearProps: 'transform,opacity,transition,willChange',
       },
-      0.46
+      0.3
     )
-    .from(
+    .fromTo(
       '.mpf-hero-chatbot',
+      { y: 20, opacity: 0, transition: 'none', willChange: 'transform, opacity' },
       {
-        scale: 0.68,
-        y: 24,
-        rotation: -8,
-        opacity: 0,
-        duration: 0.7,
-        ease: 'back.out(1.7)',
-        clearProps: 'transform,opacity',
+        y: 0,
+        opacity: 1,
+        duration: 0.72,
+        clearProps: 'transform,opacity,transition,willChange',
       },
-      0.56
+      0.34
     );
 
   // Subtle ambient float on chatbot badge
@@ -87,7 +80,7 @@ export function runHeroAnimations(container) {
     repeat: -1,
     yoyo: true,
     ease: 'sine.inOut',
-    delay: 1.3,
+    delay: 0.85,
   });
 
   // Scroll-linked parallax on hero backdrop

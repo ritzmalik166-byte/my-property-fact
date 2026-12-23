@@ -28,14 +28,21 @@ export default function VaastuSection({ videos = VAASTU_VIDEOS, onOpenVideo }) {
           className="mpf-section-title"
         />
         <div ref={scrollRef} className="mpf-vaastu-strip">
-          {list.map((item) => (
+          {list.map((item, idx) => (
             <button
               key={item.id}
               type="button"
               className="mpf-vaastu-card"
               aria-label={`Play Vaastu insight: ${item.title}`}
               title={item.title}
-              onClick={() => onOpenVideo?.({ ...item, kind: 'Vaastu Insights' })}
+              onClick={() =>
+                onOpenVideo?.({
+                  ...item,
+                  kind: 'Vaastu Insights',
+                  playlist: list.map((entry) => ({ ...entry, kind: 'Vaastu Insights' })),
+                  playlistIndex: idx,
+                })
+              }
             >
               <img
                 src={item.image}

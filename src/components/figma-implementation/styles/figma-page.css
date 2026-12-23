@@ -51,9 +51,94 @@
   font-family: inherit;
 }
 
-:where(.mpf-page a) {
+:where(.mpf-page) a {
   color: inherit;
   text-decoration: none;
+}
+
+div:where(.mpf-page) a:not([class]),
+div:where(.mpf-page) a:not([class]):hover,
+div:where(.mpf-page) a:not([class]):focus-visible {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mpf-page a.mpf-category-card,
+.mpf-page a.mpf-category-card:hover,
+.mpf-page a.mpf-card-cta-btn,
+.mpf-page a.mpf-card-cta-btn:hover,
+.mpf-page a.mpf-faq-contact-btn,
+.mpf-page a.mpf-faq-contact-btn:hover,
+.mpf-page a.mpf-btn-primary,
+.mpf-page a.mpf-btn-primary:hover,
+.mpf-page a.mpf-google-source-btn,
+.mpf-page a.mpf-google-source-btn:hover,
+.mpf-page a.mpf-social-circle,
+.mpf-page a.mpf-social-circle:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.mpf-page a.mpf-prop-title-link,
+.mpf-page a.mpf-prop-title-link:hover,
+.mpf-page a.mpf-social-handle-btn,
+.mpf-page a.mpf-social-handle-btn:hover,
+.mpf-page a.mpf-btn-outline,
+.mpf-page a.mpf-btn-outline:hover,
+.mpf-page a.mpf-map-cta,
+.mpf-page a.mpf-map-cta:hover,
+.mpf-page .mpf-footer-links a,
+.mpf-page .mpf-footer-links a:hover,
+.mpf-page a.mpf-connect-row,
+.mpf-page a.mpf-connect-row:hover {
+  text-decoration: none;
+}
+
+.mpf-page a.mpf-tool-card,
+.mpf-page a.mpf-tool-card:hover,
+.mpf-page a.mpf-card-icon-btn,
+.mpf-page a.mpf-card-icon-btn:hover,
+.mpf-page a.mpf-hex-item,
+.mpf-page a.mpf-hex-item:hover,
+.mpf-page a.mpf-prop-media-link,
+.mpf-page a.mpf-prop-media-link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mpf-page a.mpf-view-all-link,
+.mpf-page a.mpf-view-all-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.mpf-page a.mpf-view-all-link,
+.mpf-page a.mpf-view-all-link:hover,
+.mpf-page a.mpf-prop-title-link,
+.mpf-page a.mpf-prop-title-link:hover {
+  color: #000000;
+}
+
+.mpf-page a.mpf-social-handle-btn,
+.mpf-page a.mpf-social-handle-btn:hover {
+  color: #1e293b;
+}
+
+.mpf-page a.mpf-btn-outline,
+.mpf-page a.mpf-btn-outline:hover {
+  color: #0f172a;
+}
+
+.mpf-page .mpf-footer-links a,
+.mpf-page .mpf-footer-links a:hover,
+.mpf-page a.mpf-connect-row,
+.mpf-page a.mpf-connect-row:hover,
+.mpf-page a.mpf-map-cta {
+  color: #000000;
+}
+
+.mpf-page a.mpf-map-cta:hover {
+  color: #ffffff;
 }
 
 .mpf-page h1,
@@ -120,7 +205,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 32px;
+  margin-bottom: 22px;
 }
 
 .mpf-section-header--center {
@@ -292,10 +377,12 @@
 }
 
 .mpf-nav-pill {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(104px, 1fr);
   align-items: center;
-  gap: 10px;
-  padding: 5px 12px;
+  gap: 4px;
+  padding: 5px;
   border-radius: 999px;
   background: rgba(10, 14, 18, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -305,12 +392,21 @@
 }
 
 .mpf-page .mpf-nav-link {
-  padding: 7px 14px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 36px;
+  padding: 0 12px;
+  margin: 0;
   border-radius: 999px;
   border: none;
   background: transparent;
+  font-family: inherit;
   font-size: 16px;
   font-weight: 500;
+  line-height: 1;
   color: rgba(255, 255, 255, 0.92);
   text-decoration: none;
   cursor: pointer;
@@ -771,7 +867,7 @@
 /* ---------- Section 2: Top Picks ---------- */
 .mpf-top-picks {
   position: relative;
-  padding: 68px 0;
+  padding: 40px 0;
   background: radial-gradient(circle at 8% 35%, rgba(232, 240, 237, 0.65) 0%, rgba(255, 255, 255, 1) 48%);
 }
 
@@ -1016,7 +1112,7 @@
 
 /* ---------- Section 3: Top Developers Honeycomb ---------- */
 .mpf-developers {
-  padding: 68px 0 76px;
+  padding: 40px 0 44px;
   background: radial-gradient(ellipse at 50% 48%, rgba(250, 241, 224, 0.72) 0%, rgba(255, 255, 255, 1) 70%);
 }
 
@@ -1275,7 +1371,7 @@
 /* ---------- Section 4, 6, 8: Property Card & Cream Bands ---------- */
 .mpf-cream-band {
   background: var(--mpf-cream);
-  padding: 58px 0 64px;
+  padding: 40px 0 44px;
 }
 
 .mpf-cards-scroll-row {
@@ -1581,27 +1677,31 @@
 
 /* ---------- Section 5: Categories ("What Are You Looking For?") ---------- */
 .mpf-categories {
-  padding: 64px 0 72px;
+  padding: 40px 0 44px;
   background: #ffffff;
+}
+
+.mpf-categories .mpf-container {
+  max-width: 1380px;
 }
 
 .mpf-categories-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 34px;
+  gap: 18px;
+  margin-top: 24px;
 }
 
 .mpf-category-card {
   position: relative;
-  height: 368px;
+  height: 356px;
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 18px;
+  padding: 18px 16px;
   text-align: left;
   border: none;
   cursor: pointer;
@@ -1656,18 +1756,22 @@
 }
 
 .mpf-category-title {
-  font-size: 24px;
-  font-weight: 700;
+  font-size: 22px;
+  font-weight: 600;
   color: #ffffff;
   margin: 0;
   line-height: 1.25;
 }
 
 .mpf-category-sub {
-  font-size: 14px;
+  font-size: 13.5px;
   color: rgba(255, 255, 255, 0.88);
-  margin: 4px 0 0;
-  line-height: 1.35;
+  margin: 5px 0 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .mpf-category-arrow {
@@ -1691,7 +1795,7 @@
 
 /* ---------- Section 7: Expert Insights & Resources (Tools) ---------- */
 .mpf-tools {
-  padding: 72px 0;
+  padding: 42px 0;
   background: #ffffff;
 }
 
@@ -1938,7 +2042,7 @@
 
 /* ---------- Section 9: Cities ---------- */
 .mpf-cities {
-  padding: 68px 0;
+  padding: 40px 0;
   background: #ffffff;
 }
 
@@ -2044,7 +2148,7 @@
 
 /* ---------- Section 10: FAQs ---------- */
 .mpf-faqs {
-  padding: 72px 0;
+  padding: 42px 0;
   background: var(--mpf-cream-light);
 }
 
@@ -2103,10 +2207,35 @@
 .mpf-faq-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
+  max-height: 446px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+  padding: 4px 10px 8px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(18, 56, 44, 0.28) transparent;
+}
+
+.mpf-faq-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mpf-faq-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mpf-faq-list::-webkit-scrollbar-thumb {
+  background: rgba(18, 56, 44, 0.24);
+  border-radius: 999px;
+}
+
+.mpf-faq-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(18, 56, 44, 0.42);
 }
 
 .mpf-faq-item {
+  flex-shrink: 0;
   background: #ffffff;
   border: 1px solid var(--mpf-border);
   border-radius: 14px;
@@ -2200,8 +2329,8 @@
 /* ---------- Section 11: Check Estimate Banner ---------- */
 .mpf-estimate {
   position: relative;
-  min-height: 326px;
-  padding: 52px 0;
+  min-height: 290px;
+  padding: 38px 0;
   overflow: visible;
   z-index: 20;
   display: flex;
@@ -2403,7 +2532,7 @@
 
 /* ---------- Section 12: Vaastu Insights ---------- */
 .mpf-vaastu {
-  padding: 64px 0 40px;
+  padding: 40px 0 28px;
   background: #ffffff;
 }
 
@@ -2496,7 +2625,7 @@
 
 /* ---------- Section 13: Social Feed ---------- */
 .mpf-social {
-  padding: 52px 0 72px;
+  padding: 36px 0 44px;
   background: #ffffff;
 }
 
@@ -2569,9 +2698,27 @@
   gap: 18px;
 }
 
+.mpf-social-grid.mpf-social-grid--carousel {
+  display: grid;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 54px) / 4);
+  gap: 18px;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 8px 6px 18px;
+}
+
+.mpf-social-grid.mpf-social-grid--carousel::-webkit-scrollbar {
+  display: none;
+}
+
 .mpf-social-card {
   position: relative;
-  aspect-ratio: 9 / 16;
+  height: 390px;
   border-radius: 16px;
   overflow: hidden;
   background: #0f172a;
@@ -2579,6 +2726,7 @@
   padding: 0;
   cursor: pointer;
   text-align: left;
+  scroll-snap-align: start;
   box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.05);
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
 }
@@ -2677,8 +2825,8 @@
 /* ---------- Section 14: Verified Property Banner ---------- */
 .mpf-verified {
   position: relative;
-  min-height: 300px;
-  padding: 56px 0;
+  min-height: 250px;
+  padding: 40px 0;
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -2748,12 +2896,12 @@
 
 /* ---------- Section 15: Testimonials ---------- */
 .mpf-testimonials {
-  padding: 72px 0;
+  padding: 42px 0;
   background: #ffffff;
 }
 
 .mpf-testimonials-layout {
-  margin-top: 32px;
+  margin-top: 22px;
   display: grid;
   grid-template-columns: 200px minmax(0, 1fr);
   align-items: center;
@@ -2811,8 +2959,8 @@
 
 .mpf-testimonial-col {
   position: relative;
-  height: 236px;
-  padding: 22px 24px;
+  height: 204px;
+  padding: 20px 22px;
   border-radius: 14px;
   border: 1px solid var(--mpf-border);
   background: #ffffff;
@@ -2820,8 +2968,8 @@
   scroll-snap-align: start;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: flex-start;
+  gap: 14px;
   transition:
     transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.32s ease,
@@ -2862,6 +3010,7 @@
 }
 
 .mpf-testimonial-author {
+  margin-top: auto;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -2895,7 +3044,7 @@
 
 /* ---------- Section 16: Explore Properties Across India ---------- */
 .mpf-directory {
-  padding: 68px 0;
+  padding: 42px 0;
   background: var(--mpf-cream-light);
 }
 
@@ -3044,7 +3193,7 @@
 .mpf-footer {
   position: relative;
   overflow: hidden;
-  padding: 58px 0 34px;
+  padding: 44px 0 28px;
   background: #ffffff;
 }
 
@@ -3087,10 +3236,10 @@
   margin: 14px 0 20px;
   font-size: 14px;
   line-height: 1.65;
-  color: #0f172a;
-  font-weight: 450;
+  color: #000000;
+  font-weight: 500;
   max-width: 340px;
-  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.8);
 }
 
 .mpf-google-source-btn {
@@ -3126,12 +3275,12 @@
 
 .mpf-follow-label {
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.4px;
   text-transform: uppercase;
-  color: #0f172a;
+  color: #000000;
   margin-bottom: 10px;
-  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.8);
 }
 
 .mpf-social-circles {
@@ -3163,7 +3312,7 @@
   font-weight: 700;
   color: #000000;
   margin: 0 0 14px;
-  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.82);
 }
 
 .mpf-footer-links {
@@ -3174,13 +3323,13 @@
   flex-direction: column;
   gap: 10px;
   font-size: 14px;
-  font-weight: 500;
-  color: #0f172a;
+  font-weight: 600;
+  color: #000000;
 }
 
 .mpf-footer-links a {
   display: inline-block;
-  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85);
   transition: color 0.18s ease, transform 0.18s ease;
 }
 
@@ -3200,10 +3349,10 @@
   align-items: center;
   gap: 12px;
   font-size: 14px;
-  font-weight: 500;
-  color: #0f172a;
+  font-weight: 600;
+  color: #000000;
   margin-bottom: 12px;
-  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85);
   transition: color 0.18s ease, transform 0.18s ease;
 }
 
@@ -3253,7 +3402,8 @@
 .mpf-address-text {
   font-size: 13px;
   line-height: 1.5;
-  color: #141b2b;
+  font-weight: 500;
+  color: #000000;
   margin: 2px 0 0;
 }
 
@@ -3261,13 +3411,17 @@
   position: relative;
   border-radius: 12px;
   overflow: hidden;
-  height: 148px;
+  height: 158px;
   border: 1px solid #e2e8f0;
+  background: #e2e8f0;
 }
 
-.mpf-map-preview>img {
+.mpf-map-preview > img,
+.mpf-map-preview > iframe {
   width: 100%;
   height: 100%;
+  border: 0;
+  display: block;
   object-fit: cover;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -3306,7 +3460,7 @@
 .mpf-footer-bottom {
   margin-top: 38px;
   padding-top: 18px;
-  border-top: 1px solid rgba(15, 23, 42, 0.12);
+  border-top: 1px solid rgba(0, 0, 0, 0.18);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3314,17 +3468,17 @@
   gap: 12px;
   font-family: var(--mpf-font-open-sans), 'Open Sans', sans-serif;
   font-size: 13px;
-  font-weight: 500;
-  color: #334155;
+  font-weight: 600;
+  color: #000000;
 }
 
 /* ---------- Modal Overlay ---------- */
 .mpf-modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 80;
-  background: rgba(15, 23, 42, 0.58);
-  backdrop-filter: blur(4px);
+  z-index: 220;
+  background: rgba(10, 15, 22, 0.72);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3343,11 +3497,199 @@
   position: relative;
 }
 
+.mpf-modal-card.mpf-modal-card--video {
+  width: auto;
+  max-width: min(820px, calc(100vw - 24px));
+  max-height: none;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+.mpf-video-popup-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.mpf-video-popup-close {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(15, 23, 28, 0.88);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.mpf-video-popup-close:hover {
+  transform: scale(1.06);
+  background: #12382c;
+}
+
+.mpf-video-popup-stage {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mpf-video-popup-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 23, 28, 0.78);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, opacity 0.18s ease;
+}
+
+.mpf-video-popup-arrow:hover:not(:disabled) {
+  background: #ca930b;
+  border-color: #ca930b;
+}
+
+.mpf-video-popup-arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.mpf-video-popup-frame {
+  position: relative;
+  height: min(82dvh, 620px);
+  aspect-ratio: 9 / 16;
+  max-width: calc(100vw - 120px);
+  border-radius: 18px;
+  overflow: hidden;
+  background: #05080b;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+  flex-shrink: 0;
+}
+
+.mpf-video-popup-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.68) 0%, transparent 100%);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.mpf-video-popup-topbar img {
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ffffff;
+}
+
+.mpf-video-popup-player,
+.mpf-video-popup-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  object-fit: cover;
+  background: #000000;
+}
+
+.mpf-video-popup-cloud {
+  width: 280px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.24);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mpf-video-popup-cloud__badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #846325;
+}
+
+.mpf-video-popup-cloud__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #0f172a;
+}
+
+.mpf-video-popup-cloud__text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+@media (max-width: 768px) {
+  .mpf-video-popup-shell {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mpf-video-popup-close {
+    top: -10px;
+    right: -4px;
+  }
+
+  .mpf-video-popup-frame {
+    height: min(64dvh, 480px);
+    max-width: calc(100vw - 110px);
+  }
+
+  .mpf-video-popup-cloud {
+    width: min(340px, calc(100vw - 40px));
+    padding: 14px 16px;
+  }
+}
+
 /* ==========================================================================
    Responsive Breakpoints: Laptop (<=1240), Tablet (<=1024), Mobile (<=768)
    ========================================================================== */
 
 @media (max-width: 1240px) {
+  .mpf-navbar {
+    gap: 12px;
+  }
+
+  .mpf-nav-pill {
+    grid-auto-columns: minmax(84px, 1fr);
+    gap: 2px;
+    padding: 4px;
+  }
+
+  .mpf-page .mpf-nav-link {
+    height: 34px;
+    padding: 0 8px;
+    font-size: 13.5px;
+  }
+
   .mpf-hero-filters-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -3379,8 +3721,9 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .mpf-social-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .mpf-social-grid,
+  .mpf-social-grid.mpf-social-grid--carousel {
+    grid-auto-columns: calc((100% - 18px) / 2);
   }
 
   .mpf-footer-grid {
@@ -3718,9 +4061,14 @@
     grid-auto-columns: calc((100% - 14px) / 2);
   }
 
-  .mpf-social-grid.mpf-mobile-hscroll {
+  .mpf-social-grid.mpf-mobile-hscroll,
+  .mpf-social-grid.mpf-social-grid--carousel {
     grid-template-columns: none;
     grid-auto-columns: calc((100% - 14px) / 2);
+  }
+
+  .mpf-social-card {
+    height: 310px;
   }
 
   .mpf-cards-grid-4,
@@ -3952,6 +4300,18 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
+  animation: mpfMegaFastIn 0.08s ease-out;
+}
+
+@keyframes mpfMegaFastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Invisible hover bridge so moving cursor from nav pill into mega panel never closes it */

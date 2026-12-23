@@ -1,12 +1,18 @@
 'use client';
 
 import Link from 'next/link';
+import { FaInstagram } from 'react-icons/fa';
 import { FOOTER_COMPANY_LINKS, FOOTER_RESOURCE_LINKS, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateSectionCards } from '../animations/scrollAnimations';
 
+const FOOTER_GMB_EMBED_SRC =
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.22059770138!2d77.411435!3d28.50301!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce9cc1ae0ebad%3A0xc60e4de11898150c!2sMy%20Property%20Fact!5e0!3m2!1sen!2sin!4v1796587314656!5m2!1sen!2sin';
+const FOOTER_GMB_HREF = 'https://maps.app.goo.gl/KDTyn61YoLTgAqdPA';
+
 function FooterLink({ item }) {
-  return item.href.startsWith('#') ? (
+  const isExternalOrProto = item.href.startsWith('#') || item.href.startsWith('tel:') || item.href.startsWith('mailto:');
+  return isExternalOrProto ? (
     <a href={item.href}>{item.label}</a>
   ) : (
     <Link href={item.href}>{item.label}</Link>
@@ -21,7 +27,7 @@ export default function FooterSection() {
   return (
     <footer ref={sectionRef} className="mpf-footer" id="mpf-footer">
       <img
-        src={asset('870cd592cceca6e0.png')}
+        src={asset('Footer_img2.png')}
         alt=""
         aria-hidden="true"
         className="mpf-footer-bg"
@@ -72,34 +78,43 @@ export default function FooterSection() {
                 <a
                   href="https://www.facebook.com/mypropertyfact1/"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="mpf-social-circle"
                   aria-label="My Property Fact on Facebook"
                 >
                   <img src={asset('59b5e4563c51ee99.svg')} alt="" width={16} height={16} />
                 </a>
                 <a
-                  href="https://x.com/my_propertyfact/"
+                  href="https://x.com/my_propertyfact"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="mpf-social-circle"
                   aria-label="My Property Fact on X"
                 >
                   <img src={asset('bf9bbc9a92544774.svg')} alt="" width={16} height={16} />
                 </a>
                 <a
+                  href="https://www.instagram.com/my.property.fact/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mpf-social-circle"
+                  aria-label="My Property Fact on Instagram"
+                >
+                  <FaInstagram size={16} aria-hidden="true" />
+                </a>
+                <a
                   href="https://www.linkedin.com/company/my-property-fact/"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="mpf-social-circle"
                   aria-label="My Property Fact on LinkedIn"
                 >
                   <img src={asset('ee1046ed9128d2a0.svg')} alt="" width={16} height={16} />
                 </a>
                 <a
-                  href="https://www.youtube.com/@mypropertyfact/"
+                  href="https://www.youtube.com/@my.propertyfact/"
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="mpf-social-circle"
                   aria-label="My Property Fact on YouTube"
                 >
@@ -165,25 +180,29 @@ export default function FooterSection() {
                 <img src={asset('0181ba42253b471c.svg')} alt="" width={18} height={18} />
               </div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: 14, color: '#0f172a' }}>Address</div>
+                <div style={{ fontWeight: 700, fontSize: 14, color: '#000000' }}>Address</div>
                 <p className="mpf-address-text">
-                  6th Floor, Tower A1, Corporate Park, Sector 142, Noida, Uttar Pradesh, India
+                  7th Floor, Tower A2, Corporate Park, Sector 142, Noida 201305, Uttar Pradesh, India
                 </p>
               </div>
             </div>
 
             <div className="mpf-map-preview">
-              <img
-                src={asset('0bdb6995b4e28457.png')}
-                alt="Office location map at Sector 142, Noida"
+              <iframe
+                src={FOOTER_GMB_EMBED_SRC}
+                title="My Property Fact office location on Google Maps"
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="strict-origin-when-cross-origin"
               />
               <a
-                href="https://maps.google.com/?q=Tower+A1+Corporate+Park+Sector+142+Noida"
+                href={FOOTER_GMB_HREF}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="mpf-map-cta"
+                aria-label="Open My Property Fact on Google Maps"
               >
-                <span>View on Map</span>
+                <span>View on Google Maps</span>
                 <img src={asset('0d77309dafa7e720.svg')} alt="" width={12} height={12} />
               </a>
             </div>
@@ -192,7 +211,7 @@ export default function FooterSection() {
 
         <div className="mpf-footer-bottom">
           <span>© 2026 - mypropertyfact. All rights reserved.</span>
-          <Link href="/" style={{ color: '#12382c', fontWeight: 500 }}>
+          <Link href="/" style={{ color: '#000000', fontWeight: 600 }}>
             Back to Main Website
           </Link>
         </div>

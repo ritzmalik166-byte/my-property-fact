@@ -611,7 +611,7 @@ export const DIRECTORY_ROWS = [
 ];
 
 export const FOOTER_COMPANY_LINKS = [
-  { label: 'About MPF', href: '/mpf/about' },
+  { label: 'About MPF', href: '/about-us' },
   { label: 'Commercial', href: '/projects/commercial' },
   { label: 'New Launches', href: '/projects/new-launches' },
   { label: 'Residential', href: '/projects/residential' },
@@ -622,5 +622,5 @@ export const FOOTER_RESOURCE_LINKS = [
   { label: 'Join Our Team', href: '/join-our-team' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact Us', href: '/contact-us' },
-  { label: 'Sales Enquiry', href: '/contact-us' },
+  { label: 'Sales Enquiry', href: 'tel:+918920024793' },
 ];

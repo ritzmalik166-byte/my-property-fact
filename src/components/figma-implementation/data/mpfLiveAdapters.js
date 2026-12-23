@@ -108,8 +108,21 @@ export const REAL_STATIC_TESTIMONIALS = [
 ];
 
 /**
- * Exact real Azure blob social reels from SocialFeedsOfMPF.jsx on /
- * (No mismatched stock images — cards render a live preview frame from the MP4 itself.)
+ * Normalize media URLs without double-encoding already-escaped sequences like %20 -> %2520.
+ */
+export function normalizeMediaUrl(url) {
+  const raw = String(url || '').trim();
+  if (!raw) return '';
+  try {
+    return encodeURI(decodeURI(raw));
+  } catch {
+    return raw.replace(/\s+/g, '%20');
+  }
+}
+
+/**
+ * Exact real Azure blob social reels from SocialFeedsOfMPF.jsx on / + YouTube Shorts
+ * (No mismatched stock images — MP4 cards render a live preview frame and Shorts use YT thumbnails.)
  */
 export const REAL_SOCIAL_POSTS = [
   {
@@ -151,6 +164,45 @@ export const REAL_SOCIAL_POSTS = [
     views: 'Watch Reel',
     duration: '0:38',
     videoUrl: 'https://otherassets.blob.core.windows.net/mpf/social-media/social44.mp4',
+  },
+  {
+    id: 'yt-short-a1b2ctsk6yw',
+    platform: 'youtube',
+    badge: 'Short',
+    title: 'My Property Fact — Smart Homebuying & RERA Insights',
+    handle: '@my.propertyfact',
+    views: 'Watch Short',
+    duration: 'Short',
+    youtubeId: 'a1B2Ctsk6Yw',
+    image: 'https://i.ytimg.com/vi/a1B2Ctsk6Yw/hq720.jpg',
+    fallbackImage: 'https://i.ytimg.com/vi/a1B2Ctsk6Yw/hqdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/a1B2Ctsk6Yw?autoplay=1&playsinline=1&rel=0',
+  },
+  {
+    id: 'yt-short-gcqtbnpgues',
+    platform: 'youtube',
+    badge: 'Short',
+    title: 'My Property Fact — Project Walkthrough & Locality Guide',
+    handle: '@my.propertyfact',
+    views: 'Watch Short',
+    duration: 'Short',
+    youtubeId: 'GCQTBnPgues',
+    image: 'https://i.ytimg.com/vi/GCQTBnPgues/hq720.jpg',
+    fallbackImage: 'https://i.ytimg.com/vi/GCQTBnPgues/hqdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/GCQTBnPgues?autoplay=1&playsinline=1&rel=0',
+  },
+  {
+    id: 'yt-short-geoyjhoqn7o',
+    platform: 'youtube',
+    badge: 'Short',
+    title: 'My Property Fact — Real Estate Investment & Price Trends',
+    handle: '@my.propertyfact',
+    views: 'Watch Short',
+    duration: 'Short',
+    youtubeId: 'GeOyJHoqN7o',
+    image: 'https://i.ytimg.com/vi/GeOyJHoqN7o/hq720.jpg',
+    fallbackImage: 'https://i.ytimg.com/vi/GeOyJHoqN7o/hqdefault.jpg',
+    embedUrl: 'https://www.youtube.com/embed/GeOyJHoqN7o?autoplay=1&playsinline=1&rel=0',
   },
 ];
 
