@@ -18,6 +18,7 @@ import {
   groupAmenitiesByCategory,
   groupNearbyStopsForTimeline,
   resolveListerType,
+  bathroomCountLabel,
 } from "./pdpHelpers";
 import { PdpEnquiryModal, PdpGalleryModal } from "./PdpOverlays";
 import "./property-pdp-v2.css";
@@ -358,13 +359,20 @@ export default function PropertyDetailClient({
         : null,
   ].filter(Boolean);
 
-  const configLabel = [
-    property.bedrooms != null ? `${property.bedrooms} Beds` : null,
-    property.bathrooms != null
-      ? `${property.bathrooms} ${property.bathrooms === 1 ? "Bath" : "Baths"}`
-      : null,
-    property.balconies ? `${property.balconies} Balcony` : null,
-  ]
+  const isCommercial = /commercial/i.test(String(property.listingType || ""));
+  // Commercial: show what the space is (sub-type + fit-out), not bed/bath counts.
+  const configLabel = (
+    isCommercial
+      ? [
+          property.subType || "Commercial",
+          property.furnished || property.fitOutStatus || null,
+        ]
+      : [
+          property.bedrooms != null ? `${property.bedrooms} Beds` : null,
+          property.bathrooms != null ? bathroomCountLabel(property) : null,
+          property.balconies ? `${property.balconies} Balcony` : null,
+        ]
+  )
     .filter(Boolean)
     .join(" · ");
 

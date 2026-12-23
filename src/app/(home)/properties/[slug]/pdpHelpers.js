@@ -282,8 +282,12 @@ export function buildDetailFacts(property) {
       ),
     },
     property?.bathrooms != null && {
-      label: "Bathrooms",
-      value: `${property.bathrooms} ${property.bathrooms === 1 ? "Bath" : "Baths"}`,
+      label: isCommercialListing(property) ? "Washrooms" : "Bathrooms",
+      value: bathroomCountLabel(property),
+    },
+    typeof property?.privateWashroom === "boolean" && {
+      label: "Private Washroom",
+      value: property.privateWashroom ? "Yes" : "No (shared)",
     },
     (property?.possession || property?.status) && {
       label: "Possession",
@@ -338,4 +342,20 @@ export function buildRelatedTitle(related) {
       .filter(Boolean)
       .join(" ")
   );
+}
+
+
+/** Commercial listings record washrooms in the `bathrooms` field. */
+export function isCommercialListing(property) {
+  return /commercial/i.test(String(property?.listingType || ""));
+}
+
+/** "1 Washroom" / "3 Washrooms" for commercial, "1 Bath" / "3 Baths" otherwise. */
+export function bathroomCountLabel(property) {
+  const n = property?.bathrooms;
+  if (n == null) return null;
+  const one = Number(n) === 1;
+  return isCommercialListing(property)
+    ? `${n} ${one ? "Washroom" : "Washrooms"}`
+    : `${n} ${one ? "Bath" : "Baths"}`;
 }

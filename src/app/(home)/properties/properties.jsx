@@ -2226,7 +2226,11 @@ export default function Properties({
                               height={18}
                             />
                             <div className="stat-info">
-                              <div className="stat-label">Bathrooms</div>
+                              <div className="stat-label">
+                                {/commercial/i.test(property.listingType || "")
+                                  ? "Washrooms"
+                                  : "Bathrooms"}
+                              </div>
                               <div className="stat-value">
                                 {property.bathrooms || "-"}
                               </div>
