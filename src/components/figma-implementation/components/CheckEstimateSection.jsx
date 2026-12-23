@@ -1,18 +1,32 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import Split from './MpfSplit';
 import MpfSelect from './MpfSelect';
-import { ESTIMATE_POPULAR_CHIPS, asset } from '../data/mpfData';
+import { asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateBannerParallax, animateSectionCards } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
-export default function CheckEstimateSection({ onBookAdvisory }) {
-  const [query, setQuery] = useState('');
+export default function CheckEstimateSection({ chips = [], onBookAdvisory }) {
+  const router = useRouter();
+  const chipList = Array.isArray(chips) ? chips : [];
+  const [selectedChip, setSelectedChip] = useState(() => chipList[0] || null);
+  const [query, setQuery] = useState(() => chipList[0]?.label || '');
   const [propType, setPropType] = useState('All Types');
-  const [selectedChip, setSelectedChip] = useState(ESTIMATE_POPULAR_CHIPS[0]);
-  const [showEstimateResult, setShowEstimateResult] = useState(false);
+  const [showEstimateResult, setShowEstimateResult] = useState(() => chipList.length > 0);
+
+  useEffect(() => {
+    if (!chipList.length) return;
+    setSelectedChip((prev) => {
+      if (prev && chipList.some((c) => c.label === prev.label)) return prev;
+      return chipList[0];
+    });
+    setQuery((prev) => prev || chipList[0].label);
+    setShowEstimateResult(true);
+  }, [chipList]);
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
@@ -28,22 +42,25 @@ export default function CheckEstimateSection({ onBookAdvisory }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const matched = ESTIMATE_POPULAR_CHIPS.find((c) =>
-      c.label.toLowerCase().includes(query.trim().toLowerCase())
+    const trimmed = query.trim();
+    const matched = chipList.find((c) =>
+      c.label.toLowerCase().includes(trimmed.toLowerCase())
     );
     if (matched) {
       setSelectedChip(matched);
-    } else if (query.trim()) {
-      setSelectedChip({
-        label: query.trim(),
-        type: propType === 'All Types' ? 'Verified Locality' : propType,
-        range: '₹14,800 – ₹19,600 / sq. ft.',
-        avgTicket: '₹1.2 Cr – ₹2.9 Cr',
-        yoy: '+13.4% YoY',
-        source: 'MPF Registry & Valuation Engine',
-      });
+      setShowEstimateResult(true);
+      return;
     }
-    setShowEstimateResult(true);
+    if (trimmed) {
+      const params = new URLSearchParams();
+      params.set('search', trimmed);
+      if (propType && propType !== 'All Types') {
+        params.set('propertyType', propType);
+      }
+      router.push(`/projects?${params.toString()}`);
+      return;
+    }
+    router.push('/property-rate-and-trend');
   };
 
   return (
@@ -113,26 +130,28 @@ export default function CheckEstimateSection({ onBookAdvisory }) {
             </button>
           </form>
 
-          <div className="mpf-estimate-popular">
-            <span className="mpf-estimate-popular-label">Popular:</span>
-            <div className="mpf-estimate-popular-chips">
-              {ESTIMATE_POPULAR_CHIPS.map((chip) => {
-                const isActive = selectedChip.label === chip.label;
-                return (
-                  <button
-                    key={chip.label}
-                    type="button"
-                    className={`mpf-estimate-chip ${isActive ? 'mpf-estimate-chip--active' : ''}`}
-                    onClick={() => handleChipClick(chip)}
-                  >
-                    {chip.label}
-                  </button>
-                );
-              })}
+          {chipList.length > 0 && (
+            <div className="mpf-estimate-popular">
+              <span className="mpf-estimate-popular-label">Popular:</span>
+              <div className="mpf-estimate-popular-chips">
+                {chipList.map((chip) => {
+                  const isActive = selectedChip?.label === chip.label;
+                  return (
+                    <button
+                      key={chip.label}
+                      type="button"
+                      className={`mpf-estimate-chip ${isActive ? 'mpf-estimate-chip--active' : ''}`}
+                      onClick={() => handleChipClick(chip)}
+                    >
+                      {chip.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          )}
 
-          {showEstimateResult && (
+          {showEstimateResult && selectedChip && (
             <div className="mpf-estimate-result">
               <div>
                 <div style={{ fontSize: 12, color: '#475569' }}>
@@ -142,18 +161,29 @@ export default function CheckEstimateSection({ onBookAdvisory }) {
                   {selectedChip.label} — {selectedChip.range}
                 </div>
                 <div style={{ fontSize: 13, color: '#334155', marginTop: 2 }}>
-                  Typical ticket size: <strong>{selectedChip.avgTicket}</strong> • Appreciation:{' '}
+                  Typical ticket range: <strong>{selectedChip.avgTicket}</strong> • Status:{' '}
                   <strong style={{ color: '#2d791c' }}>{selectedChip.yoy}</strong>
                 </div>
               </div>
-              <button
-                type="button"
-                className="mpf-btn-primary"
-                style={{ padding: '10px 18px', fontSize: 13 }}
-                onClick={() => onBookAdvisory?.(`Registry Report: ${selectedChip.label}`)}
-              >
-                Download Registry Report
-              </button>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                {selectedChip.href && (
+                  <Link
+                    href={selectedChip.href}
+                    className="mpf-btn-outline"
+                    style={{ padding: '10px 16px', fontSize: 13 }}
+                  >
+                    Explore {selectedChip.label}
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  className="mpf-btn-primary"
+                  style={{ padding: '10px 18px', fontSize: 13 }}
+                  onClick={() => onBookAdvisory?.(`Registry Report: ${selectedChip.label}`)}
+                >
+                  Request Valuation Report
+                </button>
+              </div>
             </div>
           )}
         </div>

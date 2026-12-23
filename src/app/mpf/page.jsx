@@ -1,6 +1,7 @@
 import MpfPage from '@/components/figma-implementation/MpfPage';
 import {
   fetchCityData,
+  fetchProjectTypes,
   getAllProjects,
   fetchBuilderData,
   fetchTopPicksProjects,
@@ -15,7 +16,7 @@ import {
   scopeHomeProjectsToDelhiNcr,
 } from '@/app/_global_components/popularRightNowProjects';
 import { slimProjectListForListing } from '@/lib/slimProjectListing';
-import { slimCityForNav } from '@/lib/slimSiteCatalog';
+import { slimCityForNav, slimProjectTypeForNav } from '@/lib/slimSiteCatalog';
 import { buildMpfLiveData } from '@/components/figma-implementation/data/mpfLiveAdapters';
 
 /** Match real homepage ISR caching (60s) */
@@ -46,6 +47,7 @@ export default async function MyPropertyFactRoutePage() {
     buildersRes,
     testimonialsRaw,
     cityListRaw,
+    projectTypeListRaw,
     mpfTopPickProjectsRaw,
     homeBlogsRaw,
   ] = await Promise.all([
@@ -53,11 +55,15 @@ export default async function MyPropertyFactRoutePage() {
     fetchBuilderData(),
     fetchHomeTestimonials(),
     fetchCityData(),
+    fetchProjectTypes(),
     fetchTopPicksProjects(),
     fetchLatestBlogs(3),
   ]);
 
   const cityList = Array.isArray(cityListRaw) ? cityListRaw.map(slimCityForNav) : [];
+  const projectTypes = Array.isArray(projectTypeListRaw)
+    ? projectTypeListRaw.map(slimProjectTypeForNav)
+    : [];
 
   const residentialSlugs = [
     'eldeco-camelot',
@@ -130,6 +136,7 @@ export default async function MyPropertyFactRoutePage() {
     commercialProjects: slimProjectListForListing(commercialProjects),
     allProjects: projects,
     cityList,
+    projectTypes,
     testimonialsRaw,
     homeBlogs: Array.isArray(homeBlogsRaw) ? homeBlogsRaw : [],
   });

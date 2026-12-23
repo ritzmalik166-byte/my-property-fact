@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { asset } from '../data/mpfData';
+import { formatCompactConfigLabel } from '../data/mpfLiveAdapters';
 
 function resolveBadgeTone(badge, explicitTone) {
   if (explicitTone) return explicitTone;
@@ -28,6 +29,13 @@ export default function PropertyCard({
   const isHorizontal = variant === 'horizontal';
   const href = property.href || (property.slugURL ? `/${property.slugURL}` : '/projects');
   const badgeTone = resolveBadgeTone(property.badge, property.badgeTone);
+
+  const rawTitle = String(property.title || '').trim();
+  const rawAddr = String(property.address || property.location || '').trim();
+  const displayTitle =
+    rawAddr && !rawTitle.toLowerCase().includes(rawAddr.toLowerCase())
+      ? `${rawTitle}, ${rawAddr}`
+      : rawTitle;
 
   return (
     <motion.article
@@ -106,18 +114,20 @@ export default function PropertyCard({
 
       <div className="mpf-prop-body">
         <div>
-          <h3 className="mpf-prop-title">
+          <h3 className="mpf-prop-title" title={displayTitle}>
             <Link href={href} className="mpf-prop-title-link">
-              {property.title}
+              {displayTitle}
             </Link>
           </h3>
-          <div className="mpf-prop-dev">{property.developer}</div>
+          {property.developer ? (
+            <div className="mpf-prop-dev">{property.developer}</div>
+          ) : null}
         </div>
 
         <div className="mpf-prop-specs">
           <span className="mpf-prop-spec">
             <img src={asset('f43da23a3758a86d.svg')} alt="" width={14} height={14} />
-            <span>{property.spec1}</span>
+            <span>{formatCompactConfigLabel(property.spec1, property.type)}</span>
           </span>
           <span className="mpf-prop-spec">
             <img src={asset('1d4ce4064024fe47.svg')} alt="" width={14} height={14} />
@@ -130,11 +140,13 @@ export default function PropertyCard({
             {property.pricePrefix}
             {property.priceSuffix ? <span>{property.priceSuffix}</span> : null}
           </div>
-          <div className="mpf-prop-rating">
-            <img src={asset('fb85ee8cc664c5de.svg')} alt="" width={14} height={14} />
-            <strong>{property.rating}</strong>
-            <span>{property.ratingOut}</span>
-          </div>
+          {property.rating ? (
+            <div className="mpf-prop-rating">
+              <img src={asset('fb85ee8cc664c5de.svg')} alt="" width={14} height={14} />
+              <strong>{property.rating}</strong>
+              {property.ratingOut ? <span>{property.ratingOut}</span> : null}
+            </div>
+          ) : null}
         </div>
 
         <Link

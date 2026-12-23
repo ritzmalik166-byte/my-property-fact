@@ -12,6 +12,8 @@ import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function PopularProjectsSection({
   projects = POPULAR_PROJECTS,
+  subtitle = 'Explore the Best-Selling Properties Today nearby Delhi NCR.',
+  viewAllHref = '/projects',
   savedIds,
   comparedIds,
   onToggleSave,
@@ -40,11 +42,11 @@ export default function PopularProjectsSection({
               className="mpf-section-title"
             />
             <p className="mpf-section-subtitle">
-              Explore the Best-Selling Properties Today nearby Delhi NCR.
+              {subtitle}
             </p>
           </div>
 
-          <Link href="/projects" className="mpf-view-all-link">
+          <Link href={viewAllHref || '/projects'} className="mpf-view-all-link">
             <span>View all properties</span>
             <span className="mpf-circle-arrow" aria-hidden="true">
               <img src={asset('5484f5dc146402d0.svg')} alt="" width={13} height={13} />

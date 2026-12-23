@@ -9,8 +9,8 @@ export const asset = (filename) => `${ASSET_BASE}/${filename}`;
 export const NAV_LINKS = [
   { label: 'Home', href: '/mpf', active: true },
   { label: 'About Us', href: '/mpf/about' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Cities', href: '/mpf#cities' },
+  { label: 'Builders', href: '#builders', megaMenu: 'builder' },
+  { label: 'Cities', href: '/mpf#cities', megaMenu: 'city' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/mpf/contact' },
 ];
@@ -23,9 +23,9 @@ export const HERO_TABS = [
   { id: 'projects', label: 'PROJECTS', filter: 'All' },
 ];
 
-export const HERO_LOCATIONS = ['Noida', 'Greater Noida', 'Gurugram', 'Delhi', 'Faridabad', 'Ghaziabad'];
-export const HERO_PROPERTY_TYPES = ['Apartment', 'Villa & Penthouse', 'Commercial Retail', 'SCO Plots', 'Luxury Residences'];
-export const HERO_BUDGETS = ['Min-Max', '₹50L – ₹1 Cr', '₹1 Cr – ₹2.5 Cr', '₹2.5 Cr – ₹5 Cr', '₹5 Cr+'];
+export const HERO_LOCATIONS = ['All Locations', 'Noida', 'Greater Noida', 'Gurugram', 'Delhi', 'Faridabad', 'Ghaziabad'];
+export const HERO_PROPERTY_TYPES = ['All Types', 'Residential', 'Commercial', 'New Launch', 'Plots'];
+export const HERO_BUDGETS = ['All Budgets', 'Under ₹50 L', '₹50L – ₹1 Cr', '₹1 Cr – ₹2.5 Cr', '₹2.5 Cr – ₹5 Cr', '₹5 Cr+'];
 
 export const TOP_PICK = {
   id: 'eldeco-7-peaks-hero',
@@ -34,17 +34,16 @@ export const TOP_PICK = {
   title: 'Eldeco 7 Peaks Residences',
   developer: 'By Eldeco Group',
   priceLabel: 'STARTING AT',
-  price: '₹2.2 Cr*',
+  price: 'On Request',
   possessionLabel: 'POSSESSION',
-  possession: 'Dec 2027',
+  possession: 'On Request',
   configurationLabel: 'CONFIGURATION',
-  configuration: '3 & 4 BHK Luxury',
-  tags: ['7 Iconic Towers', 'Lush Green Spaces', 'Club Lifestyle', 'RERA Certified'],
+  configuration: 'Residential',
+  tags: ['RERA Certified', 'Verified Listing'],
   image: asset('b3add1eb755cfefb.png'),
-  rera: 'UPRERAPRJ708214',
-  area: '1,950 – 3,100 sq. ft.',
-  description:
-    'Seven sculptural towers framed by landscaped greens in Sector Omicron 1A, offering cross-ventilated 3 & 4 BHK homes with a multi-level clubhouse and direct Yamuna Expressway access.',
+  rera: '',
+  area: '',
+  description: '',
 };
 
 // 9 left + 9 right developer honeycomb hexes (exactly matching steps/296/output.txt layout)
@@ -135,7 +134,7 @@ export const CATEGORIES = [
     id: 'cat-residential',
     title: 'Residential',
     subtitle: 'Apartments, flats and villas from trusted developers.',
-    count: '1,240+ Listings',
+    count: 'Residential Projects',
     image: asset('011bdee130f6664e.png'),
     filterValue: 'Residential',
     href: '/projects/residential',
@@ -144,7 +143,7 @@ export const CATEGORIES = [
     id: 'cat-commercial',
     title: 'Commercial',
     subtitle: 'Offices, retail shops and high-street spaces to invest in.',
-    count: '1,240+ Listings',
+    count: 'Commercial Projects',
     image: asset('b787652a40e6b4c2.png'),
     filterValue: 'Commercial',
     href: '/projects/commercial',
@@ -153,7 +152,7 @@ export const CATEGORIES = [
     id: 'cat-plots',
     title: 'New Launches',
     subtitle: 'Discover newly launched projects from leading developers.',
-    count: '1,240+ Listings',
+    count: 'New Launch Projects',
     image: asset('ee771cdfd7a65e6e.png'),
     filterValue: 'All',
     href: '/projects/new-launches',
@@ -162,7 +161,7 @@ export const CATEGORIES = [
     id: 'cat-projects',
     title: 'Projects',
     subtitle: 'Browse every verified project, from new launches to ready to move.',
-    count: '1,240+ Listings',
+    count: 'All Verified Projects',
     image: asset('aae195e75f069c50.png'),
     filterValue: 'All',
     href: '/projects',
@@ -244,7 +243,7 @@ export const PLATFORM_TOOLS = [
   {
     id: 'locate-score',
     title: 'Locate Score',
-    pinLabel: 'Locate Score · 9.2/10',
+    pinLabel: 'Locate Score',
     href: '/locate-score',
     description:
       'Assess growth potential, connectivity, and livability so you can invest in the right neighbourhood with a clearer picture of commute, amenities, and future value.',
@@ -346,14 +345,14 @@ export const EXPLORE_PROJECTS = [
 ];
 
 export const CITIES = [
-  { name: 'Bareilly', count: '180+ Verified Projects', image: asset('bf0f84193fbb3332.png'), href: '/city/bareilly' },
-  { name: 'Chandigarh', count: '340+ Verified Projects', image: asset('667a7aaff9245e68.png'), href: '/city/chandigarh' },
-  { name: 'Chennai', count: '420+ Verified Projects', image: asset('2dd330a4ec07481c.png'), href: '/city/chennai' },
-  { name: 'Dehradun', count: '150+ Verified Projects', image: asset('3f94c70123a69898.png'), href: '/city/dehradun' },
-  { name: 'Faridabad', count: '210+ Verified Projects', image: asset('8cbf6ae2fb87d3dd.png'), href: '/city/faridabad' },
-  { name: 'Goa', count: '130+ Luxury Villas', image: asset('685fca9ee00a9145.png'), href: '/city/goa' },
-  { name: 'Greater Noida', count: '390+ Verified Projects', image: asset('c0937d4a184a5def.png'), href: '/city/greater-noida' },
-  { name: 'Gurugram', count: '540+ Verified Projects', image: asset('e18bf158bd1ea0d3.png'), href: '/city/gurugram' },
+  { name: 'Bareilly', count: 'Explore Projects', image: asset('bf0f84193fbb3332.png'), href: '/city/bareilly' },
+  { name: 'Chandigarh', count: 'Explore Projects', image: asset('667a7aaff9245e68.png'), href: '/city/chandigarh' },
+  { name: 'Chennai', count: 'Explore Projects', image: asset('2dd330a4ec07481c.png'), href: '/city/chennai' },
+  { name: 'Dehradun', count: 'Explore Projects', image: asset('3f94c70123a69898.png'), href: '/city/dehradun' },
+  { name: 'Faridabad', count: 'Explore Projects', image: asset('8cbf6ae2fb87d3dd.png'), href: '/city/faridabad' },
+  { name: 'Goa', count: 'Explore Projects', image: asset('685fca9ee00a9145.png'), href: '/city/goa' },
+  { name: 'Greater Noida', count: 'Explore Projects', image: asset('c0937d4a184a5def.png'), href: '/city/greater-noida' },
+  { name: 'Gurugram', count: 'Explore Projects', image: asset('e18bf158bd1ea0d3.png'), href: '/city/gurugram' },
 ];
 
 export const FAQ_TOPICS = ['All Topics', 'Buying & RERA', 'Home Loans', 'Platform Tools'];

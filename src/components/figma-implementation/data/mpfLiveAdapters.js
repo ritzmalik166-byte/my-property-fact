@@ -1,6 +1,9 @@
 // src/components/figma-implementation/data/mpfLiveAdapters.js
 import { buildProjectImageUrl, DEFAULT_PROJECT_CARD_IMAGE } from '@/lib/projectImageUrl';
 import { buildTopDevelopersMarqueeItems } from '@/app/(home)/components/_homecomponents/topDevelopersMarqueeData';
+import { getTopPickEditorial } from '@/app/(home)/components/topPicksContent';
+import { getHubListingProjects } from '@/lib/listingProjectsViewConfig';
+import { formatNoidaExtensionText } from '@/lib/slimSiteCatalog';
 import {
   TOP_PICK,
   NEW_LAUNCHES,
@@ -11,6 +14,8 @@ import {
   TESTIMONIALS,
   SOCIAL_FEEDS,
   VAASTU_VIDEOS,
+  CATEGORIES,
+  DIRECTORY_ROWS,
 } from './mpfData';
 
 /**
@@ -250,6 +255,53 @@ export function getBadgeTone(badge) {
   return 'default';
 }
 
+export function formatCompactConfigLabel(config, category = '') {
+  const raw = String(config || '').trim();
+  const fallback = String(category || '').trim() || 'Residential';
+  if (!raw) return fallback;
+
+  const bhkNumbers = [];
+  const bhkPhraseRegex =
+    /(?:^|[\s,(;/|])((?:\d+(?:\.\d+)?)(?:\s*(?:,|&|\/|-|\bto\b|\band\b)\s*\d+(?:\.\d+)?)*)\s*BHK/gi;
+  for (const match of raw.matchAll(bhkPhraseRegex)) {
+    const nums = match[1].match(/\d+(?:\.\d+)?/g) || [];
+    for (const n of nums) bhkNumbers.push(n);
+  }
+  const uniqueBhks = [...new Set(bhkNumbers)].sort((a, b) => Number(a) - Number(b));
+
+  if (uniqueBhks.length === 1) {
+    return `${uniqueBhks[0]} BHK`;
+  }
+  if (uniqueBhks.length >= 2) {
+    return `${uniqueBhks[0]} & ${uniqueBhks[uniqueBhks.length - 1]} BHK`;
+  }
+
+  const cleanedSegments = raw
+    .split(/[,|/;]+/)
+    .map((part) =>
+      part
+        .replace(
+          /[-–—:\s]*\d[\d,.]*(?:\s*(?:-|–|to)\s*\d[\d,.]*)?\s*(?:sq\.?\s*ft\.?|sqft|sq\.?\s*feet|sq\.?\s*yd\.?|sq\.?\s*m\.?|sqm|acres?)\b/gi,
+          ''
+        )
+        .replace(/[-–—:\s]+$/g, '')
+        .trim()
+    )
+    .filter(Boolean);
+
+  const uniqueLabels = [];
+  const seen = new Set();
+  for (const label of cleanedSegments) {
+    const key = label.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      uniqueLabels.push(label);
+    }
+  }
+
+  return uniqueLabels.length > 0 ? uniqueLabels.slice(0, 2).join(', ') : fallback;
+}
+
 function getSlug(project) {
   return String(project?.slugURL || project?.slugUrl || project?.slug || '').trim();
 }
@@ -268,9 +320,12 @@ export function mapProjectToCard(project, fallback = null, index = 0) {
     preferThumbnail: true,
     fallback: fallback?.image || DEFAULT_PROJECT_CARD_IMAGE,
   });
-  const city = String(project.cityName || project.city || '').trim();
-  const locality = String(project.projectLocality || project.location || '').trim();
+  const city = formatNoidaExtensionText(String(project.cityName || project.city || '').trim());
+  const locality = formatNoidaExtensionText(String(project.projectLocality || project.location || '').trim());
   const locationText = [locality, city].filter(Boolean).join(', ') || fallback?.location || 'Delhi NCR';
+  const addressText =
+    formatNoidaExtensionText(String(project.projectAddress || project.address || '').trim()) ||
+    locationText;
   const category =
     /commercial/i.test(String(project.propertyTypeName || project.category || ''))
       ? 'Commercial'
@@ -285,33 +340,49 @@ export function mapProjectToCard(project, fallback = null, index = 0) {
   const badge = getBadgeLabel(rawStatus);
   const badgeTone = getBadgeTone(badge);
 
+  const rawConfig = project.projectConfiguration || project.bhk || fallback?.spec1 || category;
+  const compactConfig = formatCompactConfigLabel(rawConfig, category);
+
+  const listerName = String(
+    project.builderName || project.ownerName || project.postedBy || ''
+  )
+    .replace(/^by\s+/i, '')
+    .trim();
+
   return {
     id: slug || String(project.id ?? `proj-${index}`),
     slugURL: slug,
     href: slug ? `/${slug}` : '/projects',
-    title: String(project.projectName || project.title || fallback?.title || 'Featured Project').trim(),
-    developer: project.builderName
-      ? `By ${String(project.builderName).replace(/^by\s+/i, '').trim()}`
-      : fallback?.developer || 'Verified Developer',
+    title: formatNoidaExtensionText(
+      String(project.projectName || project.title || fallback?.title || 'Featured Project').trim()
+    ),
+    address: addressText,
+    developer: listerName ? `By ${listerName}` : fallback?.developer || '',
     type: category,
     category,
     badge,
     badgeTone,
-    spec1: String(project.projectConfiguration || project.bhk || fallback?.spec1 || category).trim(),
-    spec2: String(city || fallback?.spec2 || 'Verified Listing').trim(),
+    spec1: compactConfig,
+    spec2: city || category,
     pricePrefix: price.prefix,
     priceSuffix: price.suffix,
     price: price.full,
-    rating: String(project.rating || '4.9'),
-    ratingOut: '/5.0',
+    rawPrice: Number.parseFloat(String(rawPrice).replace(/,/g, '')) || null,
+    rating: project.rating ? String(project.rating) : '',
+    ratingOut: project.rating ? '/5.0' : '',
     image,
     rera: String(project.reraNo || project.reraNumber || project.rera || '').trim(),
     location: locationText,
     cityName: city,
     builderName: String(project.builderName || '').trim(),
-    possession: String(project.possession || project.possessionDate || fallback?.possession || 'On Request').trim(),
-    configuration: String(project.projectConfiguration || project.bhk || fallback?.configuration || 'Multiple Configurations').trim(),
-    area: String(project.projectArea || project.area || fallback?.area || 'On Request').trim(),
+    possession: String(
+      project.projectPossession || project.possession || project.possessionDate || fallback?.possession || ''
+    ).trim(),
+    configuration: formatCompactConfigLabel(
+      project.projectConfiguration || project.bhk || fallback?.configuration || category,
+      category
+    ),
+    area: String(project.projectArea || project.area || '').trim(),
     description: String(project.projectDescription || fallback?.description || '').trim(),
   };
 }
@@ -320,19 +391,27 @@ export function mapTopPickToCard(topPicksRaw = []) {
   const first = Array.isArray(topPicksRaw) ? topPicksRaw[0] : null;
   if (!first || typeof first !== 'object') return TOP_PICK;
   const mapped = mapProjectToCard(first, TOP_PICK, 0);
-  const tags = [
-    first.cityName || 'Prime Location',
-    first.propertyTypeName || 'Luxury Residences',
-    first.projectStatusName || first.projectStatus || 'RERA Certified',
-    'Verified Listing',
-  ].filter(Boolean);
+  const editorial = getTopPickEditorial(mapped.slugURL);
+  const usps = Array.isArray(editorial?.usps)
+    ? editorial.usps.map((u) => [u.title, u.note].filter(Boolean).join(' '))
+    : [];
+  const tags = (
+    usps.length > 0
+      ? [...usps, 'RERA Certified']
+      : [
+          first.cityName || 'Prime Location',
+          first.propertyTypeName || 'Residences',
+          mapped.badge || 'RERA Certified',
+        ]
+  ).filter(Boolean);
 
   return {
     ...TOP_PICK,
     ...mapped,
     badge: mapped.badge || 'Featured Prestige Pick',
     priceLabel: 'STARTING AT',
-    possessionLabel: 'POSSESSION',
+    possessionLabel: editorial?.possession || mapped.possession ? 'POSSESSION' : 'STATUS',
+    possession: editorial?.possession || mapped.possession || mapped.badge || 'RERA Verified',
     configurationLabel: 'CONFIGURATION',
     tags: tags.slice(0, 4),
   };
@@ -363,32 +442,237 @@ export function mapBuildersToHexes(buildersRes) {
 }
 
 export function mapCitiesWithCounts(cityList = [], projects = []) {
-  const counts = new Map();
+  const countsByName = new Map();
+  const countsById = new Map();
   for (const p of Array.isArray(projects) ? projects : []) {
-    const city = String(p?.cityName || p?.city || '').trim().toLowerCase();
-    if (!city) continue;
-    counts.set(city, (counts.get(city) || 0) + 1);
+    if (!p || p.status === false) continue;
+    const city = formatNoidaExtensionText(String(p?.cityName || p?.city || '').trim()).toLowerCase();
+    if (city) {
+      countsByName.set(city, (countsByName.get(city) || 0) + 1);
+    }
+    const cid = p?.cityId ?? p?.city?.id;
+    if (cid != null) {
+      countsById.set(String(cid), (countsById.get(String(cid)) || 0) + 1);
+    }
   }
 
   return CITIES.map((fallbackCity) => {
     const match = (Array.isArray(cityList) ? cityList : []).find((c) => {
-      const name = String(c?.cityName || c?.name || '').trim().toLowerCase();
+      const name = formatNoidaExtensionText(String(c?.cityName || c?.name || '').trim()).toLowerCase();
       return name === fallbackCity.name.toLowerCase() || name.includes(fallbackCity.name.toLowerCase());
     });
-    const key = String(match?.cityName || fallbackCity.name).trim().toLowerCase();
-    const realCount = counts.get(key) || 0;
+    const key = formatNoidaExtensionText(String(match?.cityName || fallbackCity.name).trim()).toLowerCase();
+    const byName = countsByName.get(key) || 0;
+    const byId = match?.id != null ? countsById.get(String(match.id)) || 0 : 0;
+    const realCount = Math.max(byName, byId);
     const slug = String(
       match?.slugURL || match?.slugUrl || match?.slug || fallbackCity.name.toLowerCase().replace(/\s+/g, '-')
     ).trim();
 
     return {
       ...fallbackCity,
-      name: match?.cityName || fallbackCity.name,
-      count: realCount > 0 ? `${realCount} Projects` : fallbackCity.count,
+      name: formatNoidaExtensionText(match?.cityName || fallbackCity.name),
+      count: realCount > 0 ? `${realCount} ${realCount === 1 ? 'Project' : 'Projects'}` : 'Explore Projects',
       slug,
       href: `/city/${slug}`,
     };
   });
+}
+
+export function mapCategoriesWithCounts(projects = []) {
+  const active = (Array.isArray(projects) ? projects : []).filter((p) => p && p.status !== false);
+  const residentialCount = active.filter((p) => /residential/i.test(String(p.propertyTypeName || ''))).length;
+  const commercialCount = active.filter((p) => /commercial/i.test(String(p.propertyTypeName || ''))).length;
+  const newLaunchCount = active.filter((p) =>
+    /new\s*launch/i.test(String(p.projectStatusName || p.projectStatus || ''))
+  ).length;
+  const totalCount = active.length;
+
+  const countById = {
+    'cat-residential': residentialCount,
+    'cat-commercial': commercialCount,
+    'cat-plots': newLaunchCount,
+    'cat-projects': totalCount,
+  };
+
+  return CATEGORIES.map((cat) => {
+    const count = countById[cat.id] || 0;
+    return {
+      ...cat,
+      count: count > 0 ? `${count} Projects` : cat.count,
+    };
+  });
+}
+
+const DELHI_NCR_CITY_NAMES = [
+  'Delhi',
+  'Noida',
+  'Gurugram',
+  'Faridabad',
+  'Ghaziabad',
+  'Greater Noida',
+  'Noida Extension',
+  'Sonipat',
+];
+const COMMERCIAL_HIDDEN_CITIES = [
+  'Agra', 'Bareilly', 'Chennai', 'Dehradun', 'Kochi',
+  'Thiruvananthapuram', 'Vrindavan', 'Sonipat', 'Panipat', 'Karnal', 'Meerut',
+];
+const APARTMENTS_HIDDEN_CITIES = ['Karnal'];
+const UAE_CITIES_SET = new Set([
+  'dubai', 'abu dhabi', 'sharjah', 'ajman', 'ras al khaimah', 'fujairah', 'umm al quwain', 'uae', 'united arab emirates',
+]);
+
+function isIndiaCityRow(city) {
+  const name = String(city?.cityName || '').trim().toLowerCase();
+  const country = String(city?.countryName || '').trim().toLowerCase();
+  if (country && country !== 'india') return false;
+  return !UAE_CITIES_SET.has(name);
+}
+
+function directoryCityFilterKey(cityName) {
+  const norm = String(cityName || '').trim().toLowerCase();
+  if (norm === 'noida' || norm === 'greater noida' || norm === 'noida extension') {
+    return 'Noida & Gr. Noida';
+  }
+  return formatNoidaExtensionText(cityName);
+}
+
+export function mapDirectoryData(cityList = [], projects = []) {
+  const safeCities = Array.isArray(cityList) ? cityList : [];
+  const safeProjects = Array.isArray(projects) ? projects : [];
+  if (!safeCities.length) return DIRECTORY_ROWS;
+
+  const hasProjects = safeProjects.length > 0;
+  const sortByNcr = (list) => {
+    const priority = new Set(DELHI_NCR_CITY_NAMES.map((n) => n.toLowerCase()));
+    return [...list].sort((a, b) => {
+      const aN = String(a.cityName || '').trim();
+      const bN = String(b.cityName || '').trim();
+      const aP = priority.has(aN.toLowerCase());
+      const bP = priority.has(bN.toLowerCase());
+      if (aP && !bP) return -1;
+      if (!aP && bP) return 1;
+      return aN.localeCompare(bN);
+    });
+  };
+
+  const buildRow = (id, title, prefix, hubPrefix, fallbackHidden) => {
+    const cities = sortByNcr(
+      safeCities.filter((c) => {
+        if (!c?.cityName || !c?.slugURL || !isIndiaCityRow(c)) return false;
+        if (!hasProjects) return !fallbackHidden.includes(c.cityName);
+        const hubProjects = getHubListingProjects({
+          slug: `${hubPrefix}${c.slugURL}`,
+          projects: safeProjects,
+          cityList: safeCities,
+        });
+        return !hubProjects || hubProjects.length > 0;
+      })
+    );
+    const links = cities.map((c) => {
+      const formattedName = formatNoidaExtensionText(c.cityName);
+      return {
+        label: `${prefix}${formattedName}`,
+        href: `/${hubPrefix}${c.slugURL}`,
+        city: directoryCityFilterKey(formattedName),
+      };
+    });
+    return {
+      id,
+      title,
+      count: `${links.length} ${links.length === 1 ? 'active market' : 'active markets'}`,
+      links,
+    };
+  };
+
+  return [
+    buildRow('apartments', 'Apartments in India', 'Apartments in ', 'apartments-in-', APARTMENTS_HIDDEN_CITIES),
+    buildRow('new-projects', 'New Projects in India', 'New Projects in ', 'new-projects-in-', ['Agra']),
+    buildRow('commercial-property', 'Commercial Property in India', 'Commercial Property in ', 'commercial-property-in-', COMMERCIAL_HIDDEN_CITIES),
+    buildRow('flats', 'Flats in India', 'Flats in ', 'flats-in-', []),
+  ].filter((row) => row.links.length > 0);
+}
+
+export function mapEstimateChips(cityList = [], projects = []) {
+  const active = (Array.isArray(projects) ? projects : []).filter((p) => p && p.status !== false);
+  const featuredCities = ['Gurugram', 'Noida', 'Greater Noida', 'Delhi'];
+
+  const parseCr = (raw) => {
+    const cleaned = String(raw || '').replace(/,/g, '').trim();
+    const num = Number.parseFloat(cleaned);
+    return Number.isFinite(num) && num > 0 ? num : null;
+  };
+
+  const formatCr = (num) => {
+    if (!Number.isFinite(num) || num <= 0) return 'On request';
+    if (num < 1) return `₹${Math.round(num * 100)}L`;
+    return `₹${num.toFixed(2).replace(/0+$/, '').replace(/\.$/, '')} Cr`;
+  };
+
+  return featuredCities
+    .map((targetCity) => {
+      const inCity = active.filter(
+        (p) => String(p.cityName || '').trim().toLowerCase() === targetCity.toLowerCase()
+      );
+      if (!inCity.length) return null;
+      const prices = inCity.map((p) => parseCr(p.projectPrice)).filter((n) => n !== null);
+      const minCr = prices.length ? Math.min(...prices) : null;
+      const maxCr = prices.length ? Math.max(...prices) : null;
+      const sqftNums = inCity
+        .map((p) => {
+          const v = Number.parseFloat(String(p.pricePerSqft || p.pricePerSqFt || '').replace(/[^0-9.]/g, ''));
+          return Number.isFinite(v) && v > 0 ? Math.round(v) : null;
+        })
+        .filter((n) => n !== null);
+
+      const cityObj = (Array.isArray(cityList) ? cityList : []).find(
+        (c) => String(c?.cityName || '').trim().toLowerCase() === targetCity.toLowerCase()
+      );
+      const slug = cityObj?.slugURL || targetCity.toLowerCase().replace(/\s+/g, '-');
+
+      return {
+        label: targetCity,
+        type: `${inCity.length} ${inCity.length === 1 ? 'Project' : 'Projects'}`,
+        range:
+          sqftNums.length > 0
+            ? `₹${Math.min(...sqftNums).toLocaleString('en-IN')} – ₹${Math.max(...sqftNums).toLocaleString('en-IN')} / sq. ft.`
+            : `${inCity.length} RERA-Verified Listings`,
+        avgTicket:
+          minCr !== null && maxCr !== null
+            ? minCr === maxCr
+              ? formatCr(minCr)
+              : `${formatCr(minCr)} – ${formatCr(maxCr)}`
+            : 'Price on Request',
+        yoy: `${inCity.filter((p) => /new\s*launch/i.test(String(p.projectStatusName || ''))).length || inCity.length} Active`,
+        source: `MyPropertyFact Live Catalog (${targetCity})`,
+        href: `/city/${slug}`,
+      };
+    })
+    .filter(Boolean);
+}
+
+export function mapHeroFilters(cityList = [], projectTypes = []) {
+  const locations = [
+    'All Locations',
+    ...(Array.isArray(cityList) ? cityList : [])
+      .map((c) => formatNoidaExtensionText(String(c?.cityName || '').trim()))
+      .filter(Boolean),
+  ];
+  const uniqueLocations = [...new Set(locations)];
+
+  const types = [
+    'All Types',
+    ...(Array.isArray(projectTypes) ? projectTypes : [])
+      .map((t) => String(t?.projectTypeName || t?.name || '').trim())
+      .filter(Boolean),
+  ];
+  const uniqueTypes = [...new Set(types)];
+
+  return {
+    locations: uniqueLocations,
+    propertyTypes: uniqueTypes,
+  };
 }
 
 export function mapTestimonials() {
@@ -418,17 +702,24 @@ export function buildMpfLiveData({
   commercialProjects = [],
   allProjects = [],
   cityList = [],
+  projectTypes = [],
   testimonialsRaw = [],
   homeBlogs = [],
 }) {
   const exploreRaw = [...residentialProjects, ...commercialProjects];
+  const heroFilters = mapHeroFilters(cityList, projectTypes);
   return {
     topPick: mapTopPickToCard(topPicksRaw),
     developerHexes: mapBuildersToHexes(buildersRes),
     newLaunches: mapProjectList(recommendedProperties, NEW_LAUNCHES),
     popularProjects: mapProjectList(recommendedProjects, POPULAR_PROJECTS),
     exploreProjects: mapProjectList(exploreRaw, EXPLORE_PROJECTS),
+    categories: mapCategoriesWithCounts(allProjects),
     cities: mapCitiesWithCounts(cityList, allProjects),
+    directoryRows: mapDirectoryData(cityList, allProjects),
+    estimateChips: mapEstimateChips(cityList, allProjects),
+    heroLocations: heroFilters.locations,
+    heroPropertyTypes: heroFilters.propertyTypes,
     testimonials: mapTestimonials(testimonialsRaw),
     socialFeeds: mapSocialFeeds(),
     vaastuVideos: mapVaastuVideos(),

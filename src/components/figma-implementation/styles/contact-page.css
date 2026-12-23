@@ -10,7 +10,7 @@
 
 .mpf-contact-page .mpf-navbar-wrap {
   position: relative;
-  z-index: 30;
+  z-index: 95;
 }
 
 .mpf-contact-accent {
@@ -24,13 +24,15 @@
 .mpf-contact-hero {
   position: relative;
   background-color: #ffffff;
+  z-index: 95;
 }
 
 .mpf-contact-hero__emerald-band {
   position: relative;
   background-color: #12382c;
   padding-bottom: 92px;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 .mpf-contact-hero__inner {

@@ -9,8 +9,9 @@ import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
-export default function CategoriesSection({ onSelectCategory }) {
+export default function CategoriesSection({ categories = CATEGORIES, onSelectCategory }) {
   const scrollRef = useRef(null);
+  const list = categories?.length ? categories : CATEGORIES;
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
@@ -36,7 +37,7 @@ export default function CategoriesSection({ onSelectCategory }) {
         </div>
 
         <div ref={scrollRef} className="mpf-categories-grid mpf-mobile-hscroll">
-          {CATEGORIES.map((cat) => (
+          {list.map((cat) => (
             <Link
               key={cat.id}
               href={cat.href || '/projects'}

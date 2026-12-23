@@ -41,6 +41,7 @@ export default function ExploreProjectsSection({
     const q = searchQuery.toLowerCase();
     return (
       proj.title.toLowerCase().includes(q) ||
+      (proj.address || '').toLowerCase().includes(q) ||
       proj.developer.toLowerCase().includes(q) ||
       proj.location.toLowerCase().includes(q)
     );

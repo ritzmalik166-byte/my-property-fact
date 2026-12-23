@@ -11,16 +11,14 @@
 /* Override Navbar bottom margin only on About Us hero so green hero starts flush at top */
 .mpf-about-page .mpf-navbar-wrap {
   position: relative;
-  z-index: 30;
+  z-index: 95;
 }
 
-/* --------------------------------------------------------------------------
-   1. Hero + 4 Showcase Cards
-   -------------------------------------------------------------------------- */
 .mpf-about-hero {
   position: relative;
   background-color: #ffffff;
   padding-bottom: 50px;
+  z-index: 95;
 }
 
 .mpf-about-hero__emerald-band {
@@ -28,7 +26,8 @@
   background-color: #12382c;
   min-height: 520px;
   padding-bottom: 164px;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 .mpf-about-hero__doodle {

@@ -24,10 +24,14 @@ export default function HeroSection({
   onOpenProfile,
   onOpenChatbot,
   savedCount,
+  locations = HERO_LOCATIONS,
+  propertyTypes = HERO_PROPERTY_TYPES,
 }) {
+  const locationOptions = locations?.length ? locations : HERO_LOCATIONS;
+  const typeOptions = propertyTypes?.length ? propertyTypes : HERO_PROPERTY_TYPES;
   const [activeTabId, setActiveTabId] = useState('all');
-  const [location, setLocation] = useState(HERO_LOCATIONS[0]);
-  const [propertyType, setPropertyType] = useState(HERO_PROPERTY_TYPES[0]);
+  const [location, setLocation] = useState(locationOptions[0] || 'All Locations');
+  const [propertyType, setPropertyType] = useState(typeOptions[0] || 'All Types');
   const [budget, setBudget] = useState(HERO_BUDGETS[0]);
   const [localQuery, setLocalQuery] = useState(searchQuery || '');
 
@@ -116,14 +120,14 @@ export default function HeroSection({
               <MpfSelect
                 label="Location"
                 value={location}
-                options={HERO_LOCATIONS}
+                options={locationOptions}
                 onChange={setLocation}
               />
 
               <MpfSelect
                 label="Property Type"
                 value={propertyType}
-                options={HERO_PROPERTY_TYPES}
+                options={typeOptions}
                 onChange={setPropertyType}
               />
 

@@ -9,9 +9,13 @@ import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateRowsStagger, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
-export default function ExploreByCitiesSection({ onSelectDirectoryLink }) {
+export default function ExploreByCitiesSection({
+  rows = DIRECTORY_ROWS,
+  onSelectDirectoryLink,
+}) {
   const [selectedCity, setSelectedCity] = useState('All Cities');
   const [modalRow, setModalRow] = useState(null);
+  const directoryRows = rows?.length ? rows : DIRECTORY_ROWS;
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
@@ -60,7 +64,7 @@ export default function ExploreByCitiesSection({ onSelectDirectoryLink }) {
         </div>
 
         <div className="mpf-directory-rows">
-          {DIRECTORY_ROWS.map((row) => {
+          {directoryRows.map((row) => {
             const filteredLinks =
               selectedCity === 'All Cities'
                 ? row.links
@@ -90,7 +94,7 @@ export default function ExploreByCitiesSection({ onSelectDirectoryLink }) {
                       key={link.label}
                       type="button"
                       className="mpf-directory-chip"
-                      onClick={() => onSelectDirectoryLink?.(link.label)}
+                      onClick={() => onSelectDirectoryLink?.(link.label, link.href)}
                     >
                       {link.label}
                     </button>
@@ -142,7 +146,7 @@ export default function ExploreByCitiesSection({ onSelectDirectoryLink }) {
                   type="button"
                   className="mpf-directory-chip mpf-directory-chip--modal"
                   onClick={() => {
-                    onSelectDirectoryLink?.(link.label);
+                    onSelectDirectoryLink?.(link.label, link.href);
                     setModalRow(null);
                   }}
                 >

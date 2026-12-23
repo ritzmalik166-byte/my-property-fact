@@ -3,15 +3,28 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Split from './MpfSplit';
-import { FAQ_TOPICS, FAQS, asset } from '../data/mpfData';
+import { FAQ_TOPICS, asset } from '../data/mpfData';
+import { HOME_FAQ_ITEMS } from '@/app/(home)/components/home/noida-projects/homeFaqItems';
 import { MpfAccordionBody } from './MpfMotion';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader, animateRowsStagger } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
+function resolveFaqTopic(faq) {
+  const blob = `${faq?.question || ''} ${faq?.answer || ''}`.toLowerCase();
+  if (/loan|emi|budget/.test(blob)) return 'Home Loans';
+  if (/compare|started|locate/.test(blob)) return 'Platform Tools';
+  return 'Buying & RERA';
+}
+
+const REAL_HOME_FAQS = HOME_FAQ_ITEMS.map((item) => ({
+  ...item,
+  topic: resolveFaqTopic(item),
+}));
+
 export default function FaqsSection() {
   const [selectedTopic, setSelectedTopic] = useState('All Topics');
-  const [openFaqId, setOpenFaqId] = useState('faq-1');
+  const [openFaqId, setOpenFaqId] = useState(REAL_HOME_FAQS[0]?.id || 'faq-1');
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
@@ -22,8 +35,8 @@ export default function FaqsSection() {
 
   const visibleFaqs =
     selectedTopic === 'All Topics'
-      ? FAQS
-      : FAQS.filter((item) => item.topic === selectedTopic);
+      ? REAL_HOME_FAQS
+      : REAL_HOME_FAQS.filter((item) => item.topic === selectedTopic);
 
   return (
     <section ref={sectionRef} className="mpf-faqs" id="faqs">

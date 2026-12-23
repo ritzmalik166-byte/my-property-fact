@@ -12,6 +12,8 @@ import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function NewLaunchesSection({
   projects = NEW_LAUNCHES,
+  subtitle = 'Explore new Residential & Commercial Properties near Delhi NCR.',
+  viewAllHref = '/projects/new-launches',
   savedIds,
   comparedIds,
   onToggleSave,
@@ -40,11 +42,11 @@ export default function NewLaunchesSection({
               className="mpf-section-title"
             />
             <p className="mpf-section-subtitle">
-              Explore new Residential & Commercial Properties near Delhi NCR.
+              {subtitle}
             </p>
           </div>
 
-          <Link href="/projects/new-launches" className="mpf-view-all-link">
+          <Link href={viewAllHref || '/projects/new-launches'} className="mpf-view-all-link">
             <span>View all properties</span>
             <span className="mpf-circle-arrow" aria-hidden="true">
               <img src={asset('5484f5dc146402d0.svg')} alt="" width={13} height={13} />
