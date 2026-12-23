@@ -2180,7 +2180,7 @@ export default function Properties({
                             width={14}
                             height={14}
                           />
-                          <span>{property.location}</span>
+                          <span title={property.location}>{property.location}</span>
                         </div>
 
                         {/* Property Stats */}

@@ -171,7 +171,8 @@ const HeaderComponent = () => {
       pathname.startsWith("/commercial-property-in-") ||
       pathname.startsWith("/offices-and-shop-in-")
     );
-  const isPropertiesRoute = pathname === "/properties";
+  const isPropertiesRoute =
+    pathname === "/properties" || pathname === "/rent/properties";
   const isAboutUsRoute = pathname === "/about-us";
   const isHomePage = pathname === "/";
   const logoOpensInNewTab = !isHomePage;
