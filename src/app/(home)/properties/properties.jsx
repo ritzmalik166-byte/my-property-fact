@@ -1,15 +1,6 @@
 "use client";
 import { useState, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Swiper, SwiperSlide } from "swiper/react";
-import {
-  Navigation,
-  Pagination as SwiperPagination,
-  Autoplay,
-} from "swiper/modules";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faChevronUp,
@@ -2028,50 +2019,24 @@ export default function Properties({
                         <div className="property-card-image">
                           {property.allImageUrls &&
                           property.allImageUrls.length > 0 ? (
-                            <Swiper
-                              modules={[Navigation, SwiperPagination, Autoplay]}
-                              spaceBetween={0}
-                              slidesPerView={1}
-                              navigation={false}
-                              pagination={{
-                                clickable: true,
-                                bulletClass:
-                                  "swiper-pagination-bullet property-slider-bullet",
-                                bulletActiveClass:
-                                  "swiper-pagination-bullet-active property-slider-bullet-active",
-                              }}
-                              autoplay={{
-                                delay: 3000,
-                                disableOnInteraction: false,
-                                pauseOnMouseEnter: true,
-                              }}
-                              loop={property.allImageUrls.length > 1}
-                              className="property-image-swiper"
-                            >
-                              {property.allImageUrls.map((imageUrl, index) => (
-                                <SwiperSlide key={index}>
-                                  <div className="property-card-image-wrapper">
-                                    <img
-                                      src={imageUrl}
-                                      alt={`${property.title} - Image ${index + 1}`} title={`${property.title} - Image ${index + 1}`}
-                                      width={400}
-                                      height={300}
-                                      className="property-card-img"
-                                      loading={index === 0 ? "eager" : "lazy"}
-                                      decoding="async"
-                                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                                      onError={(e) => {
-                                        console.error(
-                                          "Image load error:",
-                                          imageUrl,
-                                        );
-                                        e.target.style.display = "none";
-                                      }}
-                                    />
-                                  </div>
-                                </SwiperSlide>
-                              ))}
-                            </Swiper>
+                            /* Cover photo only (first image = cover chosen in the portal).
+                               The full slider is on the property detail page. */
+                            <div className="property-card-image-wrapper">
+                              <img
+                                src={property.allImageUrls[0]}
+                                alt={`${property.title} - Cover photo`}
+                                title={property.title}
+                                width={400}
+                                height={300}
+                                className="property-card-img"
+                                loading="lazy"
+                                decoding="async"
+                                style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                                onError={(e) => {
+                                  e.target.style.display = "none";
+                                }}
+                              />
+                            </div>
                           ) : (
                             <div className="property-card-image-wrapper placeholder-image">
                               No Image

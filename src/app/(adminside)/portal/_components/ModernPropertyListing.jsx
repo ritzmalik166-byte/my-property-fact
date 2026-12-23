@@ -254,6 +254,7 @@ export default function ModernPropertyListing({ listingId: propListingId }) {
     bedrooms: "",
     bathrooms: "",
     privateWashroom: "",
+    coverImageId: null,
     balconies: "",
     parking: [],
     furnished: "",
@@ -737,6 +738,7 @@ export default function ModernPropertyListing({ listingId: propListingId }) {
       return {
         ...prev,
         imagePreviews: prev.imagePreviews.filter((img) => img.id !== imageId),
+        coverImageId: prev.coverImageId === imageId ? null : prev.coverImageId,
         images: prev.images.filter((_, index) => {
           const previewIndex = prev.imagePreviews.findIndex(
             (img) => img.id === imageId,
@@ -1383,6 +1385,16 @@ export default function ModernPropertyListing({ listingId: propListingId }) {
           ? toInteger(formData.balconies)
           : null,
       furnishingLevel: emptyToNull(formData.furnished),
+      ...(() => {
+        // Cover photo: existing image -> its stored URL; new upload -> its index among uploaded files.
+        const previews = formData.imagePreviews || [];
+        const cover =
+          previews.find((p) => p.id === formData.coverImageId) || previews[0];
+        if (!cover) return {};
+        if (cover.isExisting) return { coverImageUrl: cover.url };
+        const newIndex = previews.filter((p) => p.file).indexOf(cover);
+        return newIndex >= 0 ? { coverNewImageIndex: newIndex } : {};
+      })(),
       privateWashroom:
         formData.privateWashroom === "Yes"
           ? true
@@ -4678,6 +4690,52 @@ function MediaContactStep({
                       >
                         <CIcon icon={cilX} style={{ fontSize: "14px" }} />
                       </button>
+                      {(() => {
+                        const isCover =
+                          data.coverImageId != null
+                            ? data.coverImageId === imageData.id
+                            : index === 0;
+                        return isCover ? (
+                          <span
+                            style={{
+                              position: "absolute",
+                              left: "4px",
+                              bottom: "4px",
+                              background: "#0d5834",
+                              color: "#fff",
+                              fontSize: "11px",
+                              fontWeight: 700,
+                              padding: "3px 8px",
+                              borderRadius: "999px",
+                              zIndex: 10,
+                            }}
+                          >
+                            ★ Cover photo
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => onChange("coverImageId", imageData.id)}
+                            title="Use this image as the cover photo on listing cards"
+                            style={{
+                              position: "absolute",
+                              left: "4px",
+                              bottom: "4px",
+                              background: "rgba(255,255,255,0.95)",
+                              color: "#0d5834",
+                              border: "1px solid #0d5834",
+                              fontSize: "11px",
+                              fontWeight: 600,
+                              padding: "2px 8px",
+                              borderRadius: "999px",
+                              cursor: "pointer",
+                              zIndex: 10,
+                            }}
+                          >
+                            Set as cover
+                          </button>
+                        );
+                      })()}
                       {/* Image Number Badge */}
                       <div
                         style={{
