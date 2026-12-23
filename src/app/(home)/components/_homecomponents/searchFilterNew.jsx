@@ -42,6 +42,7 @@ const HOME_HERO_TABS = [
   { key: "New Launched", label: "New Launch" },
   { key: "Commercial", label: "Commercial" },
   { key: "Plots", label: "Plots/Land" },
+  { key: "ForRent", label: "For Rent" },
   { key: "Projects", label: "Projects" },
 ];
 
@@ -51,6 +52,7 @@ const SEARCH_TABS = [
   { key: "Commercial", label: "Commercial" },
   { key: "New Launched", label: "New Launch" },
   { key: "Plots", label: "Plots" },
+  { key: "ForRent", label: "For Rent" },
   { key: "Projects", label: "Projects" },
 ];
 
@@ -1034,6 +1036,11 @@ useEffect(() => {
   const handleTabChange = (tab) => {
     if (tab === "Projects") {
       window.open("/projects", "_blank", "noopener,noreferrer");
+      return;
+    }
+
+    if (tab === "ForRent") {
+      router.push("/rent/properties");
       return;
     }
 

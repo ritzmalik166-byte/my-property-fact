@@ -253,6 +253,7 @@ export default function ModernPropertyListing({ listingId: propListingId }) {
     // Step 4: Features & Amenities
     bedrooms: "",
     bathrooms: "",
+    privateWashroom: "",
     balconies: "",
     parking: [],
     furnished: "",
@@ -1049,6 +1050,12 @@ export default function ModernPropertyListing({ listingId: propListingId }) {
               property.parking || property.parkingType || "",
             ),
             furnished: property.furnished || property.furnishingLevel || "",
+            privateWashroom:
+              property.privateWashroom === true
+                ? "Yes"
+                : property.privateWashroom === false
+                  ? "No"
+                  : "",
             amenityIds: Array.isArray(property.amenityIds)
               ? property.amenityIds
               : Array.isArray(property.amenities)
@@ -1376,6 +1383,12 @@ export default function ModernPropertyListing({ listingId: propListingId }) {
           ? toInteger(formData.balconies)
           : null,
       furnishingLevel: emptyToNull(formData.furnished),
+      privateWashroom:
+        formData.privateWashroom === "Yes"
+          ? true
+          : formData.privateWashroom === "No"
+            ? false
+            : null,
       additionalRooms:
         formData.features && formData.features.length
           ? formData.features.join(", ")
@@ -2235,7 +2248,7 @@ function BasicInformationStep({
               >
                 <option value="">Choose transaction type</option>
                 <option value="Sale">💰 Sale</option>
-                {/* <option value="Rent">📋 Rent/Lease</option> */}
+                <option value="Rent/Lease">🔑 For Rent / Lease</option>
               </Form.Select>
               <div className="select-arrow"></div>
             </div>
@@ -3468,7 +3481,7 @@ function PricingDetailsStep({ data, onChange, errors }) {
         <Col md={6}>
           <Form.Group>
             <Form.Label>
-              Total Price (₹)
+              {data.transaction === "Rent/Lease" ? "Monthly Rent (₹)" : "Total Price (₹)"}
               {/* <span className="required-indicator">*</span> */}
             </Form.Label>
             <Form.Control
@@ -3943,6 +3956,22 @@ function FeaturesAmenitiesStep({
               <Form.Control.Feedback type="invalid">
                 {errors.bathrooms}
               </Form.Control.Feedback>
+            </Form.Group>
+          </Col>
+        )}
+
+        {fieldVisibility.showBathrooms && !isResidential && (
+          <Col md={6}>
+            <Form.Group>
+              <Form.Label>Private Washroom</Form.Label>
+              <Form.Select
+                value={data.privateWashroom || ""}
+                onChange={(e) => onChange("privateWashroom", e.target.value)}
+              >
+                <option value="">Select</option>
+                <option value="Yes">Yes, private washroom</option>
+                <option value="No">No, shared washroom</option>
+              </Form.Select>
             </Form.Group>
           </Col>
         )}
