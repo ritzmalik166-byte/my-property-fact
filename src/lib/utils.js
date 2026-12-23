@@ -84,6 +84,7 @@ export function normalizeDistanceKm(value) {
 
 export const PARKING_OPTIONS = [
   "No Parking",
+  "Available",
   "1 Covered",
   "1 Open",
   "2 Covered",

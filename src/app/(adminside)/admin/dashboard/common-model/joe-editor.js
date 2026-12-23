@@ -1,7 +1,7 @@
 //components/Editor.js
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 // import JoditEditor from "jodit-react";
 import dynamic from "next/dynamic";
 const JoditEditor = dynamic(() => import("jodit-react"), { ssr: false });
@@ -118,12 +118,15 @@ const Editor = ({ value, onChange }) => {
     onChange?.(normalizedContent);
   };
 
+  const onChangeRef = useRef(onChange);
+  onChangeRef.current = onChange;
+
   const syncEditorChange = (jodit) => {
     const normalizedContent = normalizeHTMLValue(jodit.value);
 
     setEditorValue(normalizedContent);
     lastEmittedValue.current = normalizedContent;
-    onChange?.(normalizedContent);
+    onChangeRef.current?.(normalizedContent);
   };
 
   const createHTMLFragment = (jodit, html) => {
@@ -188,7 +191,8 @@ const Editor = ({ value, onChange }) => {
     }
   };
 
-  const config = {
+  // Memoised: jodit-react destroys and rebuilds the editor whenever config changes identity.
+  const config = useMemo(() => ({
     readonly: false,
     toolbar: true,
     askBeforePasteHTML: false,
@@ -236,7 +240,7 @@ const Editor = ({ value, onChange }) => {
         }
       },
     },
-  };
+  }), []);
 
   return (
     <JoditEditor

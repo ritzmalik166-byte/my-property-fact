@@ -13,7 +13,7 @@ const Editor = dynamic(() => import("./joe-editor"), {
 });
 
 export default function GenerateForm({ inputFields, showModal, setShowModal, validated, setValidated,
-    setShowLoading, setButtonName, buttonName, showLoading, formData, title, setFormData, api
+    setShowLoading, setButtonName, buttonName, showLoading, formData, title, setFormData, api, onSaved
 }) {
     const router = useRouter();
     const [editorErrors, setEditorErrors] = useState({});
@@ -66,7 +66,9 @@ export default function GenerateForm({ inputFields, showModal, setShowModal, val
                     }
                 );
                 if (response.data.isSuccess === 1) {
-                    router.refresh();
+                    // Pages that pass onSaved refresh their own rows, so the screen is not reloaded.
+                    if (onSaved) await onSaved(response.data);
+                    else router.refresh();
                     setShowModal(false);
                     setEditorErrors({});
                     toast.success(response.data.message);

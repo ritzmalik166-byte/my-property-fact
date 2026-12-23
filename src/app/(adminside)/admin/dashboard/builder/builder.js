@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import Cookies from "js-cookie";
 import { useRouter } from "next/navigation";
@@ -85,6 +85,22 @@ export default function Builder({ list }) {
   const [showBulkLogoModal, setShowBulkLogoModal] = useState(false);
   const [bulkLogoZip, setBulkLogoZip] = useState(null);
   const [bulkUploading, setBulkUploading] = useState(false);
+  const [rows, setRows] = useState(list);
+
+  useEffect(() => {
+    setRows(list);
+  }, [list]);
+
+  // Reload only the builders list after a save, so the page and table position stay put.
+  const reloadBuilders = useCallback(async () => {
+    try {
+      const res = await axios.get(`${process.env.NEXT_PUBLIC_API_URL}builder/get-all-builders`);
+      const data = Array.isArray(res.data) ? res.data : [];
+      setRows(data.map((item, index) => ({ ...item, index: index + 1 })));
+    } catch {
+      router.refresh();
+    }
+  }, [router]);
 
   //Handling opening of edit builer form
   const openEditPopUp = (data) => {
@@ -328,7 +344,7 @@ export default function Builder({ list }) {
         }}
       />
       <div className="table-container">
-        <DataTable columns={columns} list={list} />
+        <DataTable columns={columns} list={rows} />
       </div>
       <GenerateForm
         buttonName={buttonName}
@@ -344,6 +360,7 @@ export default function Builder({ list }) {
         validated={validated}
         setFormData={setFormData}
         api={"builder/add-update"}
+        onSaved={reloadBuilders}
       />
       <CommonModal
         api={`${process.env.NEXT_PUBLIC_API_URL}builder/delete/${id}`}
