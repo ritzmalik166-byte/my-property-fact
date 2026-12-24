@@ -8,7 +8,8 @@ import { usePathname } from "next/navigation";
 import HeaderAccountMenu from "./HeaderAccountMenu";
 import HeaderLatestSpark from "./HeaderLatestSpark";
 import NavratriTopStrip from "../festive/NavratriTopStrip";
-import { ENABLE_NAVRATRI_THEME } from "@/config/themeFlags";
+import ChristmasMarquee from "../festive/ChristmasMarquee";
+import { ENABLE_CHRISTMAS_THEME, ENABLE_DIWALI_THEME, ENABLE_NAVRATRI_THEME } from "@/config/themeFlags";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faSearch,
@@ -175,6 +176,7 @@ const HeaderComponent = () => {
     pathname === "/properties" || pathname === "/rent/properties";
   const isAboutUsRoute = pathname === "/about-us";
   const isHomePage = pathname === "/";
+  const showChristmas = isHomePage && ENABLE_CHRISTMAS_THEME && !ENABLE_DIWALI_THEME && !ENABLE_NAVRATRI_THEME;
   const logoOpensInNewTab = !isHomePage;
   //Defining scroll variable
   const [isScrolled, setIsScrolled] = useState(false);
@@ -1042,11 +1044,17 @@ const HeaderComponent = () => {
 
   return (
     <>
+      {showChristmas && (
+        <div className="mpf-winter" aria-hidden="true">
+          <div className="mpf-winter__snow" />
+        </div>
+      )}
       {ENABLE_NAVRATRI_THEME && isHomePage ? <NavratriTopStrip /> : null}
       <div
         className={`d-flex justify-content-between align-items-center px-2 px-lg-4 header ${isHomePage ? "header--home-ss" : ""} ${isScrolled ? "fixed-header" : ""
           } ${isOverLightSection ? "header--on-light" : ""} ${isPropertiesRoute ? "properties-header" : ""} ${isProjectTypeRoute || isCityRoute || isBuilderRoute ? "projects-header" : ""} ${isAboutUsRoute ? "about-us-header" : ""} ${pathname.includes("/properties/") ? "conditional-header" : ""} ${!headerVisible ? "header-hidden" : ""}`}
       >
+        {showChristmas && <ChristmasMarquee />}
         <div className={`container d-flex justify-content-between align-items-center${isHomePage ? " header-home-ss__container" : ""}`}>
           <div className="mpf-logo d-flex align-items-center gap-3">
             <Link
