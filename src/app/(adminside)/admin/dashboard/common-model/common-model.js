@@ -26,6 +26,12 @@ export default function CommonModal({ confirmBox, setConfirmBox, api, fetchAllHe
       });
       
       // Handle successful response (204 No Content or 200 OK with message)
+      // Some endpoints answer 200 with { isSuccess: 0, message } when the delete was refused.
+      if (response.data && (response.data.isSuccess === 0 || response.data.success === false)) {
+        toast.error(response.data.message || "Could not delete this record.");
+        setConfirmBox(false);
+        return;
+      }
       if (response.status === 204 || response.status === 200) {
         // Check if response has a message in data
         if (response.data && response.data.message) {
