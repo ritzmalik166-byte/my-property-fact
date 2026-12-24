@@ -139,12 +139,12 @@ export default function ManageProjectSeo() {
 
   const apply = async () => {
     if (!preview?.changed) return;
-    if (!window.confirm(`Update the meta title / description of ${preview.changed} property pages?`)) return;
+    if (!window.confirm(`Update the meta title / description of ${preview.changed} pages?`)) return;
     setBusy("apply");
     try {
       const res = await axios.post(`${API}/bulk-update`, { rows, dryRun: false }, REQ);
       setPreview(res.data);
-      toast.success(`${res.data.changed} property pages updated.`);
+      toast.success(`${res.data.changed} pages updated.`);
     } catch (e) {
       toast.error(apiError(e, "The update failed. Nothing was saved."));
     } finally {
@@ -196,8 +196,9 @@ export default function ManageProjectSeo() {
         <h5 className="mb-2">1. Prepare the sheet</h5>
         <p className="text-muted mb-0">
           The first row must have these column names: <b>Slug</b> (or <b>URL</b>), <b>Meta Title</b>,{" "}
-          <b>Meta Description</b>. Slug is the property page address, e.g. <code>eldeco-7-peaks</code>, or
-          the full link. Leave a title or description cell empty to keep the current one. Use{" "}
+          <b>Meta Description</b>. Paste the full page link: property pages (<code>/eldeco-7-peaks</code>), blogs
+          (<code>/blog/…</code>), builder pages (<code>/builder/…</code>) and city pages
+          (<code>/city/…</code>) are all recognised from the link. A bare slug is treated as a property page. Leave a title or description cell empty to keep the current one. Use{" "}
           <b>Download current data</b> above to get every property with its current values as a starting
           sheet.
         </p>
@@ -295,7 +296,8 @@ export default function ManageProjectSeo() {
                     <thead className="table-light" style={{ position: "sticky", top: 0 }}>
                       <tr>
                         <th style={{ width: 60 }}>Row</th>
-                        <th style={{ width: 220 }}>Slug</th>
+                        <th style={{ width: 90 }}>Page type</th>
+                        <th style={{ width: 220 }}>Page</th>
                         <th style={{ width: 110 }}>Status</th>
                         <th>Meta title</th>
                         <th>Meta description</th>
@@ -303,9 +305,10 @@ export default function ManageProjectSeo() {
                     </thead>
                     <tbody>
                       {shown.map((r) => (
-                        <tr key={`${r.rowNumber}-${r.slug}`}>
+                        <tr key={`${r.rowNumber}-${r.pageType}-${r.slug}`}>
                           <td>{r.rowNumber}</td>
-                          <td style={{ wordBreak: "break-all" }}>{r.slug || "—"}</td>
+                          <td>{r.pageType || "—"}</td>
+                          <td style={{ wordBreak: "break-all" }}>{r.path || r.slug || "—"}</td>
                           <td>
                             <Badge bg={STATUS_VARIANT[r.status] || "secondary"}>
                               {STATUS_LABEL[r.status] || r.status}
@@ -324,7 +327,7 @@ export default function ManageProjectSeo() {
                       ))}
                       {!shown.length && (
                         <tr>
-                          <td colSpan={5} className="text-center text-muted py-4">
+                          <td colSpan={6} className="text-center text-muted py-4">
                             Nothing to show.
                           </td>
                         </tr>

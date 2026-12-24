@@ -204,12 +204,22 @@ export default function City({ list, stateList }) {
     setShowLoading(true);
 
     try {
-      const payload = buildCitySaveFormData(formData, monumentImageFile);
-      const response = await axios.post(`${apiBase}city/save`, payload, {
-        withCredentials: true,
-        headers: {
-        },
-      });
+      const save = (replaceExisting) => {
+        const payload = buildCitySaveFormData(formData, monumentImageFile);
+        if (replaceExisting) payload.append("replaceExisting", "true");
+        return axios.post(`${apiBase}city/save`, payload, { withCredentials: true });
+      };
+      let response = await save(false);
+      // isSuccess 2: the new name belongs to another city. Offer to remove it and rename.
+      if (
+        response.data?.isSuccess === 2 &&
+        window.confirm(
+          `${response.data.message}\n\nRemove that other city and rename this one to "${formData.cityName?.trim()}"?\n\n` +
+            "This only works if the other city has no projects, localities or other data linked to it."
+        )
+      ) {
+        response = await save(true);
+      }
 
       if (response.data?.isSuccess === 1) {
         router.refresh();
