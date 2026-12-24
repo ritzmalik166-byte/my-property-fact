@@ -41,9 +41,6 @@ function buildContentSecurityPolicy() {
 }
 
 const nextConfig = {
-  // Keep title, description, and canonical in <head> for all requests (not streamed into <body>).
-  htmlLimitedBots: /.*/,
-
   async rewrites() {
     const apiOrigin = getBackendApiOrigin();
     return [
@@ -361,6 +358,25 @@ const nextConfig = {
           },
         ],
       },
+      // Public ISR routes: allow CDN edge cache without touching /admin, /portal, or /api
+      ...[
+        "/builder/:path*",
+        "/city/:path*",
+        "/blog",
+        "/blog/:path*",
+        "/projects",
+        "/projects/:path*",
+        "/about-us",
+        "/contact-us",
+      ].map((source) => ({
+        source,
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, s-maxage=120, stale-while-revalidate=300",
+          },
+        ],
+      })),
       {
         source: "/(.*)",
         headers: [

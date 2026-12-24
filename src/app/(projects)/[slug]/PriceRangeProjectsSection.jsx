@@ -6,6 +6,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowLeft, faArrowRight } from "@fortawesome/free-solid-svg-icons";
 import { buildProjectImageUrl } from "@/lib/projectImageUrl";
 import { buildProjectDisplayName } from "@/lib/projectDisplayName";
+import { getSafeOptimizedImageProps } from "@/lib/optimizedImage";
 
 function formatStartingPrice(price) {
   if (price == null || price === "") return "Price on Request";
@@ -127,11 +128,16 @@ export default function PriceRangeProjectsSection({
             >
               <div className="pd3-sim-card__img">
                 <img
-                  src={buildProjectImageUrl(p, { preferThumbnail: true })}
+                  {...getSafeOptimizedImageProps({
+                    src: buildProjectImageUrl(p, { preferThumbnail: true }),
+                    width: 400,
+                    height: 200,
+                    alt: imgMeta,
+                    sizes: "(max-width: 768px) 80vw, 320px",
+                    quality: 60,
+                  })}
                   alt={imgMeta}
                   title={imgMeta}
-                  width={320}
-                  height={150}
                   loading="lazy"
                   decoding="async"
                   style={{

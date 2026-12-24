@@ -2,10 +2,10 @@ import { getDisplayCityList } from "../cityAliasUtils";
 import { slimProjectListForListing } from "@/lib/slimProjectListing";
 import {
   slimBuilderListForNav,
-  slimCityListForNav,
   slimProjectStatusListForNav,
   slimProjectTypeListForNav,
 } from "@/lib/slimSiteCatalog";
+import { fetchCityData } from "../masterFunction";
 import {
   filterHiddenBuilders,
   filterHiddenProjects,
@@ -58,24 +58,31 @@ export async function fetchSiteMetaFromApi({ includeBuilders = false } = {}) {
   }
 
   const requests = [
-    fetch(`${apiBase}city/all`, fetchInit),
+    typeof window === "undefined"
+      ? fetchCityData()
+      : fetch(`${apiBase}city/all`, fetchInit).then((r) => parseJsonResponse(r, "city/all")),
     fetch(`${apiBase}project-types/get-all`, fetchInit),
     fetch(`${apiBase}project-status`, fetchInit),
     includeBuilders ? fetch(`${apiBase}builder/get-all`, fetchInit) : Promise.resolve(null),
   ];
 
-  const [citiesRes, typesRes, statusesRes, buildersRes] = await Promise.all(requests);
+  const [citiesRawOrSlim, typesRes, statusesRes, buildersRes] = await Promise.all(requests);
 
-  const [cities, typesData, statusesData, buildersData] = await Promise.all([
-    parseJsonResponse(citiesRes, "city/all"),
+  const [typesData, statusesData, buildersData] = await Promise.all([
     parseJsonResponse(typesRes, "project-types/get-all"),
     parseJsonResponse(statusesRes, "project-status"),
     buildersRes ? parseJsonResponse(buildersRes, "builder/get-all") : Promise.resolve(null),
   ]);
 
-  const allCities = slimCityListForNav(cities || []);
+  const allCities = Array.isArray(citiesRawOrSlim)
+    ? citiesRawOrSlim.map((c) => ({
+        id: c.id,
+        cityName: c.cityName || c.name || "",
+        slugURL: c.slugURL || c.slugUrl || "",
+      }))
+    : [];
   const result = {
-    cityList: getDisplayCityList(allCities),
+    cityList: typeof window === "undefined" ? allCities : getDisplayCityList(allCities),
     projectTypes: slimProjectTypeListForNav(typesData || []),
     projectStatuses: slimProjectStatusListForNav(statusesData || []),
   };
