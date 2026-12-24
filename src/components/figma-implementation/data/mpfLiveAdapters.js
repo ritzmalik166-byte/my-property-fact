@@ -429,8 +429,6 @@ export function mapProjectToCard(project, fallback = null, index = 0) {
     priceSuffix: price.suffix,
     price: price.full,
     rawPrice: Number.parseFloat(String(rawPrice).replace(/,/g, '')) || null,
-    rating: project.rating ? String(project.rating) : '',
-    ratingOut: project.rating ? '/5.0' : '',
     image,
     rera: String(project.reraNo || project.reraNumber || project.rera || '').trim(),
     location: locationText,

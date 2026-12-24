@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import ListingPageSeoContent from '@/app/(home)/components/common/ListingPageSeoContent';
+import { MpfPriceText } from '../PropertyCard';
 import { sanitizeCityDescriptionHtml } from '@/lib/cityMonumentImageUrl';
 import { formatNoidaExtensionText } from '@/lib/slimSiteCatalog';
 
@@ -84,7 +85,13 @@ export default function MpfCityGuideSection({
                           </td>
                           <td>{item.projectLocality || item.location || cityName}</td>
                           <td>{item.spec1 || item.configuration || item.category}</td>
-                          <td className="mpf-snapshot-table__price">{item.price}</td>
+                          <td className="mpf-snapshot-table__price">
+                            <MpfPriceText
+                              pricePrefix={item.pricePrefix}
+                              priceSuffix={item.priceSuffix}
+                              price={item.price}
+                            />
+                          </td>
                           <td>
                             <span className="mpf-snapshot-table__status">
                               {item.badge || 'Verified'}

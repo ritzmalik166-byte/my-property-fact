@@ -6,6 +6,54 @@ import { DEFAULT_PROJECT_CARD_IMAGE } from '@/lib/projectImageUrl';
 import { asset } from '../data/mpfData';
 import { formatCompactConfigLabel } from '../data/mpfLiveAdapters';
 
+export function MpfPriceText({
+  pricePrefix,
+  priceSuffix,
+  price,
+  wrapSuffix = false,
+}) {
+  const cleanText = (v) => String(v ?? '').replace(/\*/g, '').trim();
+  const isUnpriced = (v) => !v || /on\s*request|n\/?a|tbd|call/i.test(v);
+
+  if (pricePrefix != null && String(pricePrefix).trim() !== '') {
+    const cleanPrefix = cleanText(pricePrefix);
+    if (isUnpriced(cleanPrefix)) {
+      return <>{cleanPrefix || 'On request'}</>;
+    }
+    const suffixText = cleanText(priceSuffix);
+    return (
+      <>
+        {cleanPrefix}
+        <sup className="mpf-price-asterisk">*</sup>
+        {suffixText ? (wrapSuffix ? <span>{suffixText}</span> : ` ${suffixText}`) : null}
+      </>
+    );
+  }
+
+  const cleanFull = cleanText(price);
+  if (isUnpriced(cleanFull)) {
+    return <>{cleanFull || 'On Request'}</>;
+  }
+  const onwardsMatch = cleanFull.match(/^(.*?)\s+(onwards\.?)$/i);
+  if (onwardsMatch) {
+    const main = onwardsMatch[1].trim();
+    const tail = onwardsMatch[2].trim();
+    return (
+      <>
+        {main}
+        <sup className="mpf-price-asterisk">*</sup>
+        {wrapSuffix ? <span>{tail}</span> : ` ${tail}`}
+      </>
+    );
+  }
+  return (
+    <>
+      {cleanFull}
+      <sup className="mpf-price-asterisk">*</sup>
+    </>
+  );
+}
+
 function resolveBadgeTone(badge, explicitTone) {
   if (explicitTone) return explicitTone;
   const normalized = String(badge || '').trim().toLowerCase();
@@ -137,16 +185,13 @@ export default function PropertyCard({
 
         <div className="mpf-prop-price-row">
           <div className="mpf-prop-price">
-            {property.pricePrefix}
-            {property.priceSuffix ? <span>{property.priceSuffix}</span> : null}
+            <MpfPriceText
+              pricePrefix={property.pricePrefix}
+              priceSuffix={property.priceSuffix}
+              price={property.price}
+              wrapSuffix
+            />
           </div>
-          {property.rating ? (
-            <div className="mpf-prop-rating">
-              <img src={asset('fb85ee8cc664c5de.svg')} alt="" width={14} height={14} />
-              <strong>{property.rating}</strong>
-              {property.ratingOut ? <span>{property.ratingOut}</span> : null}
-            </div>
-          ) : null}
         </div>
 
         <Link

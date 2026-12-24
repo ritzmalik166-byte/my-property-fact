@@ -3,7 +3,6 @@ import {
   fetchAllProjects,
   fetchCityData,
 } from '@/app/_global_components/masterFunction';
-import { projectMatchesListingHubCategory } from '@/lib/listingFloorValidation';
 import { slimProjectListForListing } from '@/lib/slimProjectListing';
 import { slimCityForNav } from '@/lib/slimSiteCatalog';
 import { fetchListingPageContentBySlug } from '@/lib/fetchListingPageContent';
@@ -29,7 +28,7 @@ export default async function MpfResidentialProjectsPage() {
 
   const residentialProjects = slimProjectListForListing(
     (Array.isArray(allProjectsRaw) ? allProjectsRaw : []).filter((item) =>
-      projectMatchesListingHubCategory(item, 'residential')
+      String(item?.propertyTypeName || '').trim().toLowerCase() === 'residential'
     )
   );
   const cityList = Array.isArray(cityListRaw) ? cityListRaw.map(slimCityForNav) : [];

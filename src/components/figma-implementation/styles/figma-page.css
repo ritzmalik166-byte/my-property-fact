@@ -1684,6 +1684,15 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   margin-left: 3px;
 }
 
+.mpf-price-asterisk {
+  font-size: 0.65em;
+  line-height: 0;
+  vertical-align: super;
+  margin-left: 1px;
+  font-weight: 700;
+  color: inherit;
+}
+
 .mpf-prop-rating {
   display: inline-flex;
   align-items: center;

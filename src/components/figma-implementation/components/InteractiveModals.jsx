@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { MpfModalWrapper } from './MpfMotion';
+import { MpfPriceText } from './PropertyCard';
 import { CITIES, asset } from '../data/mpfData';
 import { normalizeMediaUrl } from '../data/mpfLiveAdapters';
 
@@ -161,7 +162,11 @@ export default function InteractiveModals({
               {modalState.property.developer} • {modalState.property.location}
             </span>
             <strong style={{ color: '#2d791c', fontSize: 18 }}>
-              {modalState.property.price || `${modalState.property.pricePrefix} ${modalState.property.priceSuffix}`}
+              <MpfPriceText
+                pricePrefix={modalState.property.pricePrefix}
+                priceSuffix={modalState.property.priceSuffix}
+                price={modalState.property.price}
+              />
             </strong>
           </div>
           <div
@@ -244,7 +249,11 @@ export default function InteractiveModals({
                       </div>
                     </div>
                     <strong style={{ color: '#2d791c', whiteSpace: 'nowrap' }}>
-                      {item.pricePrefix || item.price}
+                      <MpfPriceText
+                        pricePrefix={item.pricePrefix}
+                        priceSuffix={item.priceSuffix}
+                        price={item.price}
+                      />
                     </strong>
                     {comparedIds.includes(item.id) && (
                       <button
@@ -483,7 +492,13 @@ export default function InteractiveModals({
                   }}
                 >
                   <span style={{ fontWeight: 600, fontSize: 14 }}>{p.title}</span>
-                  <strong style={{ color: '#2d791c' }}>{p.pricePrefix || p.price}</strong>
+                  <strong style={{ color: '#2d791c' }}>
+                    <MpfPriceText
+                      pricePrefix={p.pricePrefix}
+                      priceSuffix={p.priceSuffix}
+                      price={p.price}
+                    />
+                  </strong>
                 </div>
               ))
           )}

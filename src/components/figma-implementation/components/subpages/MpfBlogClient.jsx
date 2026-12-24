@@ -9,6 +9,7 @@ import MpfDirectoryPagination from './MpfDirectoryPagination';
 import FaqsSection from '../FaqsSection';
 import VaastuSection from '../VaastuSection';
 import SocialFeedSection from '../SocialFeedSection';
+import { MpfPriceText } from '../PropertyCard';
 import { fetchMpfBlogsPageAction, fetchSavedBlogsAction } from '@/app/mpf/blog/actions';
 import { getBlogAuthorDisplayName } from '@/app/(home)/components/common/blogAuthor';
 import { formatCompactPrice, getBadgeLabel } from '../../data/mpfLiveAdapters';
@@ -593,7 +594,9 @@ export default function MpfBlogClient({
                 <div className="mpf-spotlight-card__footer">
                   <div>
                     <div className="mpf-spotlight-price-label">STARTING PRICE</div>
-                    <div className="mpf-spotlight-price-val">{spotlightPrice || 'On Request'}</div>
+                    <div className="mpf-spotlight-price-val">
+                      <MpfPriceText price={spotlightPrice || 'On Request'} />
+                    </div>
                   </div>
 
                   <Link

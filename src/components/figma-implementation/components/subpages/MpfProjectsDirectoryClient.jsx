@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, LayoutGrid, List, SlidersHorizontal, X } from 'lucide-react';
-import PropertyCard from '../PropertyCard';
+import PropertyCard, { MpfPriceText } from '../PropertyCard';
 import MpfSubpageShell from './MpfSubpageShell';
 import MpfSubHero from './MpfSubHero';
 import { MpfFilterSidebarContent } from './MpfDirectorySidebar';
@@ -617,7 +617,19 @@ export default function MpfProjectsDirectoryClient({
                     >
                       <span className="mpf-dir-search-suggest__title">{item.title}</span>
                       <span className="mpf-dir-search-suggest__meta">
-                        {[item.cityName, item.price].filter(Boolean).join(' • ')}
+                        {item.cityName ? (
+                          <>
+                            {item.cityName}
+                            {item.price ? ' • ' : ''}
+                          </>
+                        ) : null}
+                        {item.price ? (
+                          <MpfPriceText
+                            pricePrefix={item.pricePrefix}
+                            priceSuffix={item.priceSuffix}
+                            price={item.price}
+                          />
+                        ) : null}
                       </span>
                     </button>
                   ))}

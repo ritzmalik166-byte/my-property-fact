@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Split from './MpfSplit';
+import { MpfPriceText } from './PropertyCard';
 import { TOP_PICK, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
@@ -62,7 +63,13 @@ export default function TopPicksSection({ topPick = TOP_PICK, onScheduleVisit })
 
               <div className="mpf-top-pick-price-box">
                 <div className="mpf-starting-label">{item.priceLabel}</div>
-                <div className="mpf-top-pick-price">{item.price}</div>
+                <div className="mpf-top-pick-price">
+                  <MpfPriceText
+                    pricePrefix={item.pricePrefix}
+                    priceSuffix={item.priceSuffix}
+                    price={item.price}
+                  />
+                </div>
               </div>
             </div>
 
