@@ -447,7 +447,7 @@ export default function BlogDetail({
             )}
 
             <h1 className={detailStyles.articleTitle}>
-              {blogDetail.blogTitle.replace(/\u00A0/g, " ")}
+              {(blogDetail.blogH1?.trim() || blogDetail.blogTitle).replace(/\u00A0/g, " ")}
             </h1>
             <p className={detailStyles.articleByline}>
               By <span className={detailStyles.articleBylineName}>{authorLine}</span>

@@ -819,6 +819,20 @@ export default function SideNav({ onLinkClick }) {
                 <span>Manage Projects</span>
               </Link>
             </li>
+            <li
+              className={
+                isActive("/admin/dashboard/manage-project-seo") ? "active" : ""
+              }
+            >
+              <Link
+                title="Bulk Meta Titles"
+                href="/admin/dashboard/manage-project-seo"
+                onClick={handleLinkClick}
+              >
+                <FontAwesomeIcon icon={faFolderOpen} className="admin-nav-ico" />
+                <span>Bulk Meta Titles</span>
+              </Link>
+            </li>
           </>
         )}
         {hasPermission(ADMIN_PERMISSIONS.MANAGE_INSIGHTS) && (

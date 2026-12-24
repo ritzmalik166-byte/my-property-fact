@@ -260,6 +260,7 @@ function createBlogFormSnapshot(formData, blogDescription, currentBlogId) {
   return JSON.stringify({
     blogId: currentBlogId,
     blogTitle: formData.blogTitle || "",
+    blogH1: formData.blogH1 || "",
     blogKeywords: formData.blogKeywords || "",
     blogMetaDescription: formData.blogMetaDescription || "",
     slugUrl: formData.slugUrl || "",
@@ -273,6 +274,7 @@ function createBlogFormSnapshot(formData, blogDescription, currentBlogId) {
 function buildBlogFormData(payload, blogDescription, status, scheduledPublishAt = "") {
   const data = new FormData();
   data.append("blogTitle", payload.blogTitle);
+  data.append("blogH1", String(payload.blogH1 || "").trim());
   data.append("blogKeywords", payload.blogKeywords);
   data.append("blogMetaDescription", payload.blogMetaDescription);
   data.append("blogDescription", blogDescription || "");
@@ -444,6 +446,7 @@ export default function ManageBlogs({ list, categoryList, cityList }) {
 
   const inputFields = {
     blogTitle: "",
+    blogH1: "",
     blogKeywords: "",
     blogMetaDescription: "",
     blogDescription: "",
@@ -731,6 +734,7 @@ export default function ManageBlogs({ list, categoryList, cityList }) {
 
     setFormData({
       blogTitle: item.blogTitle,
+      blogH1: item.blogH1 || "",
       blogKeywords: item.blogKeywords,
       blogMetaDescription: item.blogMetaDescription,
       slugUrl: item.slugUrl,
@@ -763,6 +767,7 @@ export default function ManageBlogs({ list, categoryList, cityList }) {
     rememberModalSnapshot(
       {
         blogTitle: item.blogTitle,
+      blogH1: item.blogH1 || "",
         blogKeywords: item.blogKeywords,
         blogMetaDescription: item.blogMetaDescription,
         slugUrl: item.slugUrl,
@@ -818,6 +823,7 @@ export default function ManageBlogs({ list, categoryList, cityList }) {
     const importedFormData = {
       ...inputFields,
       blogTitle: imported.blogTitle || "",
+      blogH1: imported.blogH1 || "",
       blogKeywords: imported.blogKeywords || "",
       blogMetaDescription: imported.blogMetaDescription || "",
       slugUrl: imported.slugUrl || "",
@@ -1444,6 +1450,21 @@ export default function ManageBlogs({ list, categoryList, cityList }) {
                     required
                   />
                   <Form.Control.Feedback>Looks good!</Form.Control.Feedback>
+                </Form.Group>
+
+                <Form.Group className={styles.fieldGroup} controlId="blogH1">
+                  <Form.Label>Blog H1 (page heading)</Form.Label>
+                  <Form.Control
+                    type="text"
+                    placeholder="Heading shown on the blog page"
+                    name="blogH1"
+                    maxLength={255}
+                    value={formData.blogH1 || ""}
+                    onChange={handleChange}
+                  />
+                  <Form.Text muted>
+                    Optional. Leave empty to use the meta title as the H1.
+                  </Form.Text>
                 </Form.Group>
 
                 <Form.Group className={styles.fieldGroup} controlId="blogKeywords">
