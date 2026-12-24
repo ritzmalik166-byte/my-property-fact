@@ -1,5 +1,13 @@
-import { Poppins, Open_Sans, Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { Outfit, Poppins, Open_Sans, Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import '@/components/figma-implementation/styles/figma-page.css';
+import '@/components/figma-implementation/styles/mpf-subpages.css';
+
+const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--mpf-font-outfit',
+  display: 'swap',
+});
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -38,7 +46,7 @@ export const metadata = {
 export default function MpfLayout({ children }) {
   return (
     <div
-      className={`${poppins.variable} ${openSans.variable} ${inter.variable} ${jakarta.variable}`}
+      className={`${outfit.variable} ${poppins.variable} ${openSans.variable} ${inter.variable} ${jakarta.variable}`}
       style={{ margin: 0, padding: 0, backgroundColor: '#ffffff' }}
     >
       {children}

@@ -19,9 +19,15 @@ function resolveActiveLabel(pathname) {
   if (!pathname) return 'Home';
   if (pathname.startsWith('/mpf/about') || pathname.startsWith('/about-us')) return 'About Us';
   if (pathname.startsWith('/mpf/contact') || pathname.startsWith('/contact')) return 'Contact';
-  if (pathname.startsWith('/builder')) return 'Builders';
-  if (pathname.startsWith('/city')) return 'Cities';
-  if (pathname.startsWith('/blog')) return 'Blog';
+  if (
+    pathname.startsWith('/mpf/projects') ||
+    pathname.startsWith('/mpf/builder') ||
+    pathname.startsWith('/builder')
+  ) {
+    return 'Projects';
+  }
+  if (pathname.startsWith('/mpf/city') || pathname.startsWith('/city')) return 'Cities';
+  if (pathname.startsWith('/mpf/blog') || pathname.startsWith('/blog')) return 'Blog';
   if (pathname === '/mpf' || pathname === '/mpf/') return 'Home';
   return 'Home';
 }
@@ -76,7 +82,7 @@ export default function Navbar({
       const currentY = window.scrollY;
       const lastY = lastScrollYRef.current;
 
-      if (currentY <= 24) {
+      if (currentY <= 4) {
         if (isScrolledRef.current) {
           isScrolledRef.current = false;
           setIsScrolled(false);
@@ -89,7 +95,7 @@ export default function Navbar({
       if (currentY > 120) {
         if (!isScrolledRef.current) {
           if (headerRef.current) {
-            setSpacerHeight(headerRef.current.offsetHeight || 79);
+            setSpacerHeight(Math.round(headerRef.current.getBoundingClientRect().height) || 87);
           }
           isScrolledRef.current = true;
           setIsScrolled(true);
@@ -113,8 +119,8 @@ export default function Navbar({
     };
 
     const onResize = () => {
-      if (headerRef.current && window.scrollY <= 24) {
-        setSpacerHeight(headerRef.current.offsetHeight || 79);
+      if (headerRef.current && window.scrollY <= 4) {
+        setSpacerHeight(Math.round(headerRef.current.getBoundingClientRect().height) || 87);
       }
     };
 
@@ -179,7 +185,7 @@ export default function Navbar({
     if (filteredBuilderList.length === 1 && normalizedBuilderSearch) {
       const target = filteredBuilderList[0];
       closeMegaImmediate();
-      router.push(`/builder/${target.slugUrl}`);
+      router.push(`/mpf/builder/${target.slugUrl}`);
       return;
     }
     builderSearchInputRef.current?.focus();
@@ -192,7 +198,7 @@ export default function Navbar({
       setBuilderSearchQuery('');
       setMobileOpen(false);
       setMobileAccordion(null);
-      router.push(`/builder/${target.slugUrl}`);
+      router.push(`/mpf/builder/${target.slugUrl}`);
       return;
     }
     mobileBuilderSearchInputRef.current?.focus();
@@ -262,21 +268,20 @@ export default function Navbar({
 
                 if (item.megaMenu === 'city') {
                   return (
-                    <Link
+                    <button
                       key={item.label}
-                      href={item.href}
+                      type="button"
                       className={cls}
                       aria-haspopup="true"
                       aria-expanded={isMenuOpen}
                       onMouseEnter={() => openMegaMenu('city')}
                       onFocus={() => openMegaMenu('city')}
-                      onClick={() => {
-                        setActiveLabel(item.label);
-                        closeMegaImmediate();
-                      }}
+                      onClick={() =>
+                        setActiveMega((prev) => (prev === 'city' ? null : 'city'))
+                      }
                     >
                       <span>{item.label}</span>
-                    </Link>
+                    </button>
                   );
                 }
 
@@ -316,26 +321,26 @@ export default function Navbar({
                 key={activeMega}
                 className={`mpf-mega-dropdown mpf-mega-dropdown--${activeMega}`}
                 role="region"
-                aria-label={activeMega === 'builder' ? 'Builders menu' : 'Cities menu'}
+                aria-label={activeMega === 'builder' ? 'Projects and Builders menu' : 'Cities menu'}
               >
                   <div className="mpf-mega-body">
                     <div className="mpf-mega-left">
                       <Link
-                        href="/projects/commercial"
+                        href="/mpf/projects/commercial"
                         className="mpf-mega-cat-link"
                         onClick={closeMegaImmediate}
                       >
                         Commercial
                       </Link>
                       <Link
-                        href="/projects/residential"
+                        href="/mpf/projects/residential"
                         className="mpf-mega-cat-link"
                         onClick={closeMegaImmediate}
                       >
                         Residential
                       </Link>
                       <Link
-                        href="/projects/new-launches"
+                        href="/mpf/projects/new-launch"
                         className="mpf-mega-cat-link mpf-mega-cat-link--badge"
                         onClick={closeMegaImmediate}
                       >
@@ -343,7 +348,7 @@ export default function Navbar({
                         <MegaNewBadge />
                       </Link>
                       <Link
-                        href="/blog"
+                        href="/mpf/blog"
                         className="mpf-mega-cat-link"
                         onClick={closeMegaImmediate}
                       >
@@ -360,11 +365,11 @@ export default function Navbar({
                             {cityList.map((city) => (
                               <li key={city.id}>
                                 <Link
-                                  href={`/city/${city.slugURL}`}
+                                  href={`/mpf/city/${city.slugURL}`}
                                   prefetch={false}
                                   onClick={closeMegaImmediate}
                                   className={`mpf-mega-entity-link ${
-                                    pathname === `/city/${city.slugURL}`
+                                    pathname === `/mpf/city/${city.slugURL}`
                                       ? 'is-active'
                                       : ''
                                   }`}
@@ -380,6 +385,9 @@ export default function Navbar({
                         <div className="mpf-mega-loading">Loading builders…</div>
                       ) : (
                         <ul className="mpf-mega-grid mpf-mega-grid--builders">
+                          <li className="mpf-mega-sticky-strip" aria-hidden="true">
+                            <span>Builders</span>
+                          </li>
                           {filteredBuilderList.length === 0 ? (
                             <li className="mpf-mega-empty">
                               No builders found matching &ldquo;{builderSearchQuery.trim()}&rdquo;
@@ -388,11 +396,11 @@ export default function Navbar({
                             filteredBuilderList.map((builder) => (
                               <li key={builder.id}>
                                 <Link
-                                  href={`/builder/${builder.slugUrl}`}
+                                  href={`/mpf/builder/${builder.slugUrl}`}
                                   prefetch={false}
                                   onClick={closeMegaImmediate}
                                   className={`mpf-mega-entity-link mpf-mega-entity-link--builder ${
-                                    pathname === `/builder/${builder.slugUrl}`
+                                    pathname === `/mpf/builder/${builder.slugUrl}`
                                       ? 'is-active'
                                       : ''
                                   }`}
@@ -542,7 +550,7 @@ export default function Navbar({
                           setMobileAccordion((prev) => (prev === 'builder' ? null : 'builder'));
                         }}
                       >
-                        <span>Builders</span>
+                        <span>{item.label}</span>
                         <ChevronDown
                           size={16}
                           className={`mpf-mobile-chevron ${expanded ? 'is-open' : ''}`}
@@ -551,6 +559,12 @@ export default function Navbar({
 
                       {expanded ? (
                         <div className="mpf-mobile-submenu">
+                          <div className="mpf-mobile-quick-cats">
+                            <Link href="/mpf/projects/commercial" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Commercial</Link>
+                            <Link href="/mpf/projects/residential" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Residential</Link>
+                            <Link href="/mpf/projects/new-launch" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>New Launches</Link>
+                            <Link href="/mpf/blog" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Articles &amp; News</Link>
+                          </div>
                           <ul className="mpf-mobile-submenu-list">
                             {builderList.length === 0 ? (
                               <li className="mpf-mobile-submenu-empty">Loading builders…</li>
@@ -562,7 +576,7 @@ export default function Navbar({
                               filteredBuilderList.map((builder) => (
                                 <li key={builder.id}>
                                   <Link
-                                    href={`/builder/${builder.slugUrl}`}
+                                    href={`/mpf/builder/${builder.slugUrl}`}
                                     onClick={() => {
                                       setBuilderSearchQuery('');
                                       setMobileOpen(false);
@@ -637,6 +651,12 @@ export default function Navbar({
 
                       {expanded ? (
                         <div className="mpf-mobile-submenu">
+                          <div className="mpf-mobile-quick-cats">
+                            <Link href="/mpf/projects/commercial" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Commercial</Link>
+                            <Link href="/mpf/projects/residential" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Residential</Link>
+                            <Link href="/mpf/projects/new-launch" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>New Launches</Link>
+                            <Link href="/mpf/blog" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Articles &amp; News</Link>
+                          </div>
                           <ul className="mpf-mobile-submenu-list">
                             {cityList.length === 0 ? (
                               <li className="mpf-mobile-submenu-empty">Loading cities…</li>
@@ -644,7 +664,7 @@ export default function Navbar({
                               cityList.map((city) => (
                                 <li key={city.id}>
                                   <Link
-                                    href={`/city/${city.slugURL}`}
+                                    href={`/mpf/city/${city.slugURL}`}
                                     prefetch={false}
                                     onClick={() => {
                                       setMobileOpen(false);

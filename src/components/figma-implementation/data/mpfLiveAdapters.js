@@ -754,6 +754,26 @@ export function mapProjectList(rawList = [], fallbackList = []) {
   return rawList.map((proj, idx) => mapProjectToCard(proj, fallbackList[idx % fallbackList.length], idx));
 }
 
+export function mapProjectToListingItem(project, index = 0) {
+  const card = mapProjectToCard(project, null, index);
+  if (!card) return null;
+  return {
+    ...card,
+    rawConfig: String(project?.projectConfiguration || project?.bhk || '').trim(),
+    rawStatus: String(project?.projectStatusName || project?.projectStatus || '').trim(),
+    propertyTypeName: String(project?.propertyTypeName || card.category || '').trim(),
+    projectLocality: formatNoidaExtensionText(
+      String(project?.projectLocality || project?.location || '').trim()
+    ),
+    projectAddress: formatNoidaExtensionText(
+      String(project?.projectAddress || project?.address || '').trim()
+    ),
+    stateName: String(project?.stateName || project?.state || '').trim(),
+    projectPrice: project?.projectPrice ?? project?.price ?? null,
+    createdAt: project?.createdAt || project?.updatedAt || '',
+  };
+}
+
 export function buildMpfLiveData({
   topPicksRaw = [],
   buildersRes = null,

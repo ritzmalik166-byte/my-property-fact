@@ -22,8 +22,10 @@
   --mpf-border: #e2e8f0;
   --mpf-card-border: #d4dbd8;
   --mpf-container: 1312px;
+  --mpf-font-heading: var(--mpf-font-outfit), 'Outfit', 'Outfit Fallback', sans-serif;
+  --mpf-font-body: var(--mpf-font-poppins), 'Poppins', system-ui, -apple-system, sans-serif;
 
-  font-family: var(--mpf-font-poppins), 'Poppins', system-ui, -apple-system, sans-serif;
+  font-family: var(--mpf-font-body);
   color: #000000;
   background-color: #ffffff;
   overflow-x: clip;
@@ -141,13 +143,52 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   color: #ffffff;
 }
 
-.mpf-page h1,
-.mpf-page h2,
 .mpf-page h3,
 .mpf-page h4,
 .mpf-page h5,
-.mpf-page h6 {
-  font-family: var(--mpf-font-poppins), 'Poppins', system-ui, -apple-system, sans-serif !important;
+.mpf-page h6,
+.mpf-page button,
+.mpf-page input,
+.mpf-page select,
+.mpf-page textarea,
+.mpf-page p,
+.mpf-page li,
+.mpf-page td,
+.mpf-page th,
+.mpf-page a {
+  font-family: var(--mpf-font-poppins), 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+.mpf-page .mpf-section-title,
+.mpf-page .mpf-estimate-title,
+.mpf-page .mpf-verified-title,
+.mpf-page .mpf-sub-hero__title,
+.mpf-page .mpf-blog-section__title,
+.mpf-page .mpf-builder-hero__title,
+.mpf-page .mpf-builder-projects__title,
+.mpf-page .mpf-city-guide__header h2,
+.mpf-page .mpf-about-hero__title,
+.mpf-page .mpf-about-guesswork__title,
+.mpf-page .mpf-about-trust__heading,
+.mpf-page .mpf-about-opportunity__title,
+.mpf-page .mpf-about-why-mpf__title,
+.mpf-page .mpf-about-journey__title,
+.mpf-page .mpf-about-commitment__heading,
+.mpf-page .mpf-contact-hero__title,
+.mpf-page .mpf-contact-banner__heading {
+  font-family: var(--mpf-font-heading) !important;
+  font-size: 36px;
+}
+
+.mpf-page .mpf-section-title *,
+.mpf-page .mpf-estimate-title *,
+.mpf-page .mpf-verified-title *,
+.mpf-page .mpf-sub-hero__title *,
+.mpf-page .mpf-blog-section__title *,
+.mpf-page .mpf-builder-hero__title *,
+.mpf-page .mpf-builder-projects__title *,
+.mpf-page .mpf-city-guide__header h2 * {
+  font-family: var(--mpf-font-heading) !important;
 }
 
 .mpf-page .split-word,
@@ -185,7 +226,8 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 }
 
 .mpf-section-title {
-  font-size: clamp(24px, 2.3vw, 32px);
+  font-family: var(--mpf-font-heading);
+  font-size: 36px;
   font-weight: 600;
   line-height: 1.25;
   color: #000000;
@@ -289,8 +331,8 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 .mpf-navbar-wrap {
   position: relative;
   z-index: 95;
-  padding-top: 24px;
-  transition: transform 0.3s ease, padding 0.25s ease;
+  padding: 16px 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mpf-page .mpf-navbar-wrap.mpf-navbar-wrap--scrolled {
@@ -299,7 +341,7 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   left: 0;
   right: 0;
   z-index: 140;
-  padding: 14px 0;
+  padding: 16px 0;
   background: transparent;
   border-bottom: none;
   backdrop-filter: none;
@@ -320,17 +362,11 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 }
 
 .mpf-navbar-wrap--scrolled .mpf-brand-logo {
-  padding: 6px 14px;
-  border-radius: 999px;
   background: rgba(10, 14, 18, 0.66);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(22px) saturate(140%);
   -webkit-backdrop-filter: blur(22px) saturate(140%);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
-}
-
-.mpf-navbar-wrap--scrolled .mpf-brand-logo img {
-  height: 40px;
 }
 
 .mpf-navbar-wrap--scrolled .mpf-nav-pill,
@@ -361,17 +397,23 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
+  min-height: 58px;
 }
 
 .mpf-brand-logo {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
 }
 
 .mpf-brand-logo img {
-  height: 55px;
+  height: 46px;
   width: auto;
   object-fit: contain;
 }
@@ -379,7 +421,7 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 .mpf-nav-pill {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(104px, 1fr);
+  grid-auto-columns: minmax(94px, 1fr);
   align-items: center;
   gap: 4px;
   padding: 5px;
@@ -987,7 +1029,7 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 }
 
 .mpf-starting-label {
-  font-family: var(--mpf-font-inter), 'Inter', sans-serif;
+  font-family: var(--mpf-font-poppins), 'Poppins', sans-serif;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.4px;
@@ -996,7 +1038,7 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 }
 
 .mpf-top-pick-price {
-  font-family: var(--mpf-font-jakarta), 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--mpf-font-poppins), 'Poppins', sans-serif;
   font-size: 24px;
   font-weight: 800;
   color: var(--mpf-price-green);
@@ -2381,7 +2423,8 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 }
 
 .mpf-estimate-title {
-  font-size: clamp(24px, 2.5vw, 32px);
+  font-family: var(--mpf-font-heading);
+  font-size: 36px;
   font-weight: 600;
   color: #ffffff;
   margin: 0;
@@ -2855,7 +2898,8 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 }
 
 .mpf-verified-title {
-  font-size: clamp(24px, 2.5vw, 32px);
+  font-family: var(--mpf-font-heading);
+  font-size: 36px;
   font-weight: 600;
   color: #ffffff;
   margin: 0;
@@ -2934,7 +2978,7 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 }
 
 .mpf-rating-score {
-  font-family: var(--mpf-font-jakarta), 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--mpf-font-poppins), 'Poppins', sans-serif;
   font-size: 48px;
   font-weight: 800;
   line-height: 1;
@@ -3480,7 +3524,7 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  font-family: var(--mpf-font-open-sans), 'Open Sans', sans-serif;
+  font-family: var(--mpf-font-poppins), 'Poppins', sans-serif;
   font-size: 13px;
   font-weight: 600;
   color: #000000;
@@ -4460,6 +4504,25 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 .mpf-mega-grid--builders {
   grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
   gap: 8px 20px;
+  padding-top: 0;
+}
+
+.mpf-mega-sticky-strip {
+  grid-column: 1 / -1;
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  margin: 0 0 4px;
+  padding: 6px 10px 8px;
+  background: rgba(10, 14, 18, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ca930b;
 }
 
 .mpf-page .mpf-mega-entity-link {
@@ -5014,6 +5077,29 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+}
+
+.mpf-mobile-quick-cats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 10px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.mpf-mobile-quick-cats a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.mpf-mobile-quick-cats a:hover {
+  background: rgba(202, 147, 11, 0.28);
 }
 
 .mpf-mobile-submenu-list {
