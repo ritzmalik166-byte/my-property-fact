@@ -26,6 +26,7 @@ const NAV_INDEX = [
   { label: "Activity log", href: "/admin/dashboard/activity-log", tags: "management audit history superadmin actions" },
   { label: "Data backup", href: "/admin/dashboard/data-backup", tags: "backup dump database zip superadmin weekly" },
   { label: "Manage Projects", href: "/admin/dashboard/manage-projects", tags: "projects properties listings add edit delete" },
+  { label: "Bulk Meta Titles", href: "/admin/dashboard/manage-project-seo", tags: "seo meta title description bulk sheet projects" },
   { label: "Builders", href: "/admin/dashboard/builder", tags: "builder developer company" },
   { label: "Project Types", href: "/admin/dashboard/project-types", tags: "type residential commercial plot" },
   { label: "Project Status", href: "/admin/dashboard/manage-project-status", tags: "status ready under construction new launch" },

@@ -243,6 +243,13 @@ const standaloneItems = [
     permission: "MANAGE_PROJECTS",
   },
   {
+    id: "project-seo",
+    label: "Bulk Meta Titles",
+    icon: FolderOpen,
+    href: "/admin/dashboard/manage-project-seo",
+    permission: "MANAGE_PROJECTS",
+  },
+  {
     id: "amenities",
     label: "Amenities",
     icon: Layers,
