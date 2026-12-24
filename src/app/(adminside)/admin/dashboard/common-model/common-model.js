@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { Button, Modal, Spinner } from "react-bootstrap";
 import { toast } from "../../_lib/adminToast";
 
-export default function CommonModal({ confirmBox, setConfirmBox, api, fetchAllHeadersList, onSuccess }) {
+export default function CommonModal({ confirmBox, setConfirmBox, api, fetchAllHeadersList, onSuccess, skipRefresh = false }) {
   const router = useRouter();
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -46,7 +46,7 @@ export default function CommonModal({ confirmBox, setConfirmBox, api, fetchAllHe
           await onSuccess();
         }
         
-        router.refresh();
+        if (!skipRefresh) router.refresh();
       } else {
         toast.error("Unexpected response from server");
       }
