@@ -1478,7 +1478,7 @@ body:has(.mpf-navratri-strip) .header--home-ss .menu ul li.hasChild .dropdown.dr
 }
 
 .menu ul li.hasChild:hover .dropdown.dropdown-lg,
-.menu ul li.hasChild.header-nav-builders:not(.nav-dropdown-dismissed):focus-within .dropdown.dropdown-lg {
+.menu ul li.hasChild.header-nav-builders:not(.nav-dropdown-dismissed):has(.builder-dropdown-search-form:focus-within) .dropdown.dropdown-lg {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
