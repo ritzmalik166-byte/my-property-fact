@@ -231,10 +231,22 @@ const HeaderComponent = () => {
     setActiveDropdown(nextDropdown);
   };
 
+  const blurActiveMenuControl = () => {
+    builderSearchInputRef.current?.blur();
+    if (
+      typeof document !== "undefined" &&
+      document.activeElement instanceof HTMLElement &&
+      document.activeElement.closest(".header .menu")
+    ) {
+      document.activeElement.blur();
+    }
+  };
+
   const handleNavDropdownLinkClick = () => {
     setIsNavDropdownDismissed(true);
     setIsDropdownHovered(false);
     setBuilderSearchQuery("");
+    blurActiveMenuControl();
   };
 
   const handleNavDropdownMouseLeave = () => {
@@ -247,6 +259,7 @@ const HeaderComponent = () => {
     setIsNavDropdownDismissed(true);
     setIsDropdownHovered(false);
     setBuilderSearchQuery("");
+    blurActiveMenuControl();
   }, [pathname]);
 
   const normalizedBuilderSearch = builderSearchQuery.trim().toLowerCase();
@@ -1187,6 +1200,7 @@ const HeaderComponent = () => {
                             <Link
                               href="/projects/commercial"
                               className="city-dropdown-item plus-jakarta-sans-semi-bold"
+                              onClick={handleNavDropdownLinkClick}
                               title="Commercial projects"
                             >
                               Commercial
@@ -1194,6 +1208,7 @@ const HeaderComponent = () => {
                             <Link
                               href="/projects/residential"
                               className="city-dropdown-item plus-jakarta-sans-semi-bold"
+                              onClick={handleNavDropdownLinkClick}
                               title="Residential projects"
                             >
                               Residential
@@ -1201,6 +1216,7 @@ const HeaderComponent = () => {
                             <Link
                               href="/projects/new-launches"
                               className="city-dropdown-item with-badge plus-jakarta-sans-semi-bold"
+                              onClick={handleNavDropdownLinkClick}
                               title="New launch projects"
                             >
                               New Launches{" "}
@@ -1209,6 +1225,7 @@ const HeaderComponent = () => {
                             <Link
                               href="/blog"
                               className="city-dropdown-item plus-jakarta-sans-semi-bold"
+                              onClick={handleNavDropdownLinkClick}
                               title="Articles and news"
                             >
                               Articles &amp; News
@@ -1293,6 +1310,7 @@ const HeaderComponent = () => {
                               href="/projects/commercial"
                               className="city-dropdown-item plus-jakarta-sans-semi-bold"
                               prefetch={true}
+                              onClick={handleNavDropdownLinkClick}
                               title="Commercial projects"
                             >
                               Commercial
@@ -1301,6 +1319,7 @@ const HeaderComponent = () => {
                               href="/projects/residential"
                               className="city-dropdown-item plus-jakarta-sans-semi-bold"
                               prefetch={true}
+                              onClick={handleNavDropdownLinkClick}
                               title="Residential projects"
                             >
                               Residential
@@ -1309,6 +1328,7 @@ const HeaderComponent = () => {
                               href="/projects/new-launches"
                               className="city-dropdown-item with-badge plus-jakarta-sans-semi-bold"
                               prefetch={true}
+                              onClick={handleNavDropdownLinkClick}
                               title="New launch projects"
                             >
                               New Launches{" "}
@@ -1317,6 +1337,7 @@ const HeaderComponent = () => {
                             <Link
                               href="/blog"
                               className="city-dropdown-item plus-jakarta-sans-semi-bold"
+                              onClick={handleNavDropdownLinkClick}
                               title="Articles and news"
                             >
                               Articles &amp; News
