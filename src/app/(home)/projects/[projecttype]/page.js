@@ -6,7 +6,7 @@ import {
   resolveValidProjectTypeSlug,
 } from "@/app/_global_components/masterFunction";
 import { projectMatchesListingHubCategory } from "@/lib/listingFloorValidation";
-import { slimProjectForListing } from "@/lib/slimProjectListing";
+import { slimProjectForCard } from "@/lib/slimProjectListing";
 import { LoadingSpinner } from "@/app/_global_components/LoadingSpinner";
 import PropertyPage from "./propertypage";
 import ProjectsRedesigned from "../ProjectsRedesigned";
@@ -14,7 +14,6 @@ import CommonHeaderBanner from "../../components/common/commonheaderbanner";
 import ListingPageSeoContent from "../../components/common/ListingPageSeoContent";
 import {
   fetchListingPageContentBySlug,
-  slimListingContentForClient,
 } from "@/lib/fetchListingPageContent";
 import { getSeoTitleOverride } from "@/lib/seoTitleOverrides";
 import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
@@ -111,7 +110,7 @@ function RedesignedProjectTypePage({
         pageIntro={pageIntro}
         initialProjects={initialProjects}
       />
-      <ListingPageSeoContent content={slimListingContentForClient(listingContent)} />
+      <ListingPageSeoContent content={listingContent} />
     </main>
   );
 }
@@ -211,7 +210,7 @@ export default async function ProjectType({ params }) {
       .filter((item) =>
         projectMatchesListingHubCategory(item, redesignedConfig.hubCategory),
       )
-      .map(slimProjectForListing);
+      .map(slimProjectForCard);
 
     return (
       <RedesignedProjectTypePage

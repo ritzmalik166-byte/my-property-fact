@@ -502,6 +502,12 @@ export default function PropertyV3({
   nearbyBenefitsList,
   heroSlides: heroSlidesProp,
   heroPrimaryLcp,
+  whyBullets: whyBulletsProp,
+  overviewSlot = null,
+  amenityDescSlot = null,
+  floorPlanDescSlot = null,
+  locationDescSlot = null,
+  builderAboutDescSlot = null,
 }) {
   const [openFaq, setOpenFaq] = useState(null);
   const [activeBhk, setActiveBhk] = useState(null);
@@ -854,9 +860,13 @@ export default function PropertyV3({
   );
 
   const overviewHtml = projectDetail?.projectWalkthroughDescription || "";
-  const whyBullets = useMemo(() => extractBullets(overviewHtml, 4), [
+  const computedWhyBullets = useMemo(() => extractBullets(overviewHtml, 4), [
     overviewHtml,
   ]);
+  const whyBullets =
+    Array.isArray(whyBulletsProp) && whyBulletsProp.length > 0
+      ? whyBulletsProp
+      : computedWhyBullets;
 
   const scrollToSection = useCallback((id) => {
     const el = document.getElementById(id);
@@ -1207,7 +1217,7 @@ export default function PropertyV3({
         <div className="pd3-body">
           <main className="pd3-main">
             {/* Overview */}
-            {overviewHtml ? (
+            {overviewSlot || overviewHtml ? (
               <section
                 id="overview"
                 ref={(el) => (sectionRefs.current.overview = el)}
@@ -1218,12 +1228,14 @@ export default function PropertyV3({
                     About {projectDetail.projectName}
                   </h2>
                 </div>
-                <div
-                  className="pd3-card__body"
-                  dangerouslySetInnerHTML={{
-                    __html: sanitizeHtml(overviewHtml),
-                  }}
-                />
+                {overviewSlot || (
+                  <div
+                    className="pd3-card__body"
+                    dangerouslySetInnerHTML={{
+                      __html: sanitizeHtml(overviewHtml),
+                    }}
+                  />
+                )}
               </section>
             ) : null}
 
@@ -1240,14 +1252,15 @@ export default function PropertyV3({
                   <div className="amenities-head">
                     <h2 className="amenities-title">Amenities</h2>
                   </div>
-                  {amenityDescription ? (
-                    <div
-                      className="amenities-description text-center mb-4"
-                      dangerouslySetInnerHTML={{
-                        __html: amenityDescription,
-                      }}
-                    />
-                  ) : null}
+                  {amenityDescSlot ||
+                    (amenityDescription ? (
+                      <div
+                        className="amenities-description text-center mb-4"
+                        dangerouslySetInnerHTML={{
+                          __html: amenityDescription,
+                        }}
+                      />
+                    ) : null)}
                   <div className="amenities-preview-wrap">
                     <div className="amenities-grid amenities-grid--compact">
                       {amenitiesPreviewList.map((item, index) => (
@@ -1291,7 +1304,7 @@ export default function PropertyV3({
             ) : null}
 
             {/* Floor Plans with BHK tabs */}
-            {floorPlans.length || floorPlanDescription ? (
+            {floorPlans.length || floorPlanDescSlot || floorPlanDescription ? (
               <section
                 id="floorplan"
                 ref={(el) => (sectionRefs.current.floorplan = el)}
@@ -1300,14 +1313,15 @@ export default function PropertyV3({
                 <div className="pd3-card__head">
                   <h2 className="pd3-card__title">Floor Plans &amp; Pricing</h2>
                 </div>
-                {floorPlanDescription ? (
-                  <div
-                    className="pd3-card__body pd3-fp-description"
-                    dangerouslySetInnerHTML={{
-                      __html: sanitizeHtml(floorPlanDescription),
-                    }}
-                  />
-                ) : null}
+                {floorPlanDescSlot ||
+                  (floorPlanDescription ? (
+                    <div
+                      className="pd3-card__body pd3-fp-description"
+                      dangerouslySetInnerHTML={{
+                        __html: sanitizeHtml(floorPlanDescription),
+                      }}
+                    />
+                  ) : null)}
                 {floorPlans.length ? (
                   <>
                     <div className="pd3-bhk-tabs-row">
@@ -1500,8 +1514,9 @@ export default function PropertyV3({
                     </span>
                   ) : null}
                 </div>
-                {(projectDetail.locationDescription ||
-                  projectDetail.locationDesc) && (
+                {locationDescSlot ||
+                  ((projectDetail.locationDescription ||
+                    projectDetail.locationDesc) && (
                     <div
                       className="pd3-card__body"
                       style={{ marginBottom: 16 }}
@@ -1513,7 +1528,7 @@ export default function PropertyV3({
                         ),
                       }}
                     />
-                  )}
+                  ))}
                 {locationBenefits.length ? (
                   <div className="pd3-loc-grid">
                     {locationBenefits.map((b, i) => {
@@ -1648,14 +1663,16 @@ export default function PropertyV3({
                   About The Builder {projectDetail.builder.builderName}
                 </h2>
                 <div className="container mb-4">
-                  <div
-                    className="pd3-builder-hero__desc text-center"
-                    dangerouslySetInnerHTML={{
-                      __html: sanitizeHtml(
-                        projectDetail.builder.builderDescription || "",
-                      ),
-                    }}
-                  />
+                  {builderAboutDescSlot || (
+                    <div
+                      className="pd3-builder-hero__desc text-center"
+                      dangerouslySetInnerHTML={{
+                        __html: sanitizeHtml(
+                          projectDetail.builder.builderDescription || "",
+                        ),
+                      }}
+                    />
+                  )}
                 </div>
                 <div className="text-center">
                   <Link

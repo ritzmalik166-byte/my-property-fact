@@ -109,7 +109,19 @@ export function transformPublicPropertyList(apiProperties) {
         : null,
       verified: property.approvalStatus === "APPROVED",
       numericPrice: property.totalPrice || 0,
-      raw: property,
+      raw: {
+        imageUrls: property.imageUrls,
+        listingType: property.listingType,
+        subType: property.subType,
+        transaction: property.transaction,
+        city: property.city,
+        locality: property.locality,
+        builderName: property.builderName,
+        bathrooms: property.bathrooms,
+        furnished: property.furnished,
+        parking: property.parking,
+        facing: property.facing,
+      },
     };
   });
 }

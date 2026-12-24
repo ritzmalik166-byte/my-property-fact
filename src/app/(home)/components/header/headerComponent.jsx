@@ -112,7 +112,16 @@ const NewBadge = ({ isVisible }) => (
 );
 
 const HeaderComponent = () => {
-  const { cityList = [], projectTypes = [], builderList = [], projectList = [], searchProjects, ensureProjectCatalog } = useSiteData();
+  const {
+    cityList = [],
+    projectTypes = [],
+    builderList = [],
+    buildersLoading = false,
+    projectList = [],
+    searchProjects,
+    ensureProjectCatalog,
+    ensureBuilderList,
+  } = useSiteData();
   const [isMounted, setIsMounted] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [isDropdownHovered, setIsDropdownHovered] = useState(false);
@@ -225,6 +234,9 @@ const HeaderComponent = () => {
   };
   const openMenuMobile = (dropdown) => {
     const nextDropdown = activeDropdown === dropdown ? null : dropdown;
+    if (nextDropdown === "builder" && typeof ensureBuilderList === "function") {
+      ensureBuilderList();
+    }
     if (nextDropdown !== "builder") {
       setBuilderSearchQuery("");
     }
@@ -1285,6 +1297,9 @@ const HeaderComponent = () => {
                   onMouseEnter={() => {
                     setIsDropdownHovered(true);
                     setIsNavDropdownDismissed(false);
+                    if (typeof ensureBuilderList === "function") {
+                      ensureBuilderList();
+                    }
                   }}
                   onMouseLeave={handleNavDropdownMouseLeave}
                 >
@@ -2196,7 +2211,11 @@ const HeaderComponent = () => {
                       }`}
                   >
                     <ul className="list-inline list-unstyled">
-                      {!isMounted ? null : filteredBuilderList.length === 0 ? (
+                      {!isMounted || buildersLoading || builderList.length === 0 ? (
+                        <li className="d-flex align-items-center justify-content-center p-2">
+                          <span className="spinner-border spinner-border-sm text-dark" role="status" aria-hidden="true" />
+                        </li>
+                      ) : filteredBuilderList.length === 0 ? (
                         <li className="mobile-builder-empty">
                           No builders found matching &ldquo;{builderSearchQuery.trim()}&rdquo;
                         </li>

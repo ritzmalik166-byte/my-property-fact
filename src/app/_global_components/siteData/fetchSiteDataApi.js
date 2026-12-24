@@ -1,6 +1,7 @@
 import { getDisplayCityList } from "../cityAliasUtils";
 import { slimProjectListForListing } from "@/lib/slimProjectListing";
 import {
+  slimBuilderListForNav,
   slimCityListForNav,
   slimProjectStatusListForNav,
   slimProjectTypeListForNav,
@@ -21,60 +22,95 @@ function unwrapProjectList(payload) {
   return [];
 }
 
+async function parseJsonResponse(res, label) {
+  if (!res.ok) {
+    throw new Error(`${label} failed (${res.status})`);
+  }
+  const contentType = res.headers.get("content-type") || "";
+  if (!contentType.includes("application/json")) {
+    throw new Error(`${label} returned non-JSON (${contentType || "unknown"})`);
+  }
+  return res.json();
+}
+
 /**
- * Cities, builders, types, and statuses only — safe to embed in root layout HTML.
- * Project catalog is loaded client-side to keep document size under 2MB.
+ * Fetch builders list on demand (e.g. when Builders mega-menu opens)
+ * instead of serializing ~80KB into every SSR document.
  */
-export async function fetchSiteMetaFromApi() {
+export async function fetchBuildersForNavFromApi() {
+  const apiBase = process.env.NEXT_PUBLIC_API_URL || "";
+  if (!apiBase) {
+    throw new Error("NEXT_PUBLIC_API_URL is not defined");
+  }
+  const res = await fetch(`${apiBase}builder/get-all`, fetchInit);
+  const buildersData = await parseJsonResponse(res, "builder/get-all");
+  return slimBuilderListForNav(filterHiddenBuilders(buildersData?.builders || []));
+}
+
+/**
+ * Cities, types, and statuses only by default — keeps root layout HTML small.
+ * Builder directory is fetched lazily via fetchBuildersForNavFromApi().
+ */
+export async function fetchSiteMetaFromApi({ includeBuilders = false } = {}) {
   const apiBase = process.env.NEXT_PUBLIC_API_URL || "";
   if (!apiBase) {
     throw new Error("NEXT_PUBLIC_API_URL is not defined");
   }
 
-  const [citiesRes, buildersRes, typesRes, statusesRes] = await Promise.all([
+  const requests = [
     fetch(`${apiBase}city/all`, fetchInit),
-    fetch(`${apiBase}builder/get-all`, fetchInit),
     fetch(`${apiBase}project-types/get-all`, fetchInit),
     fetch(`${apiBase}project-status`, fetchInit),
-  ]);
+    includeBuilders ? fetch(`${apiBase}builder/get-all`, fetchInit) : Promise.resolve(null),
+  ];
 
-  const parseJson = async (res, label) => {
-    if (!res.ok) {
-      throw new Error(`${label} failed (${res.status})`);
-    }
-    const contentType = res.headers.get("content-type") || "";
-    if (!contentType.includes("application/json")) {
-      throw new Error(`${label} returned non-JSON (${contentType || "unknown"})`);
-    }
-    return res.json();
-  };
+  const [citiesRes, typesRes, statusesRes, buildersRes] = await Promise.all(requests);
 
-  const [cities, buildersData, typesData, statusesData] = await Promise.all([
-    parseJson(citiesRes, "city/all"),
-    parseJson(buildersRes, "builder/get-all"),
-    parseJson(typesRes, "project-types/get-all"),
-    parseJson(statusesRes, "project-status"),
+  const [cities, typesData, statusesData, buildersData] = await Promise.all([
+    parseJsonResponse(citiesRes, "city/all"),
+    parseJsonResponse(typesRes, "project-types/get-all"),
+    parseJsonResponse(statusesRes, "project-status"),
+    buildersRes ? parseJsonResponse(buildersRes, "builder/get-all") : Promise.resolve(null),
   ]);
 
   const allCities = slimCityListForNav(cities || []);
-  return {
+  const result = {
     cityList: getDisplayCityList(allCities),
-    allCityList: allCities,
-    builderList: filterHiddenBuilders(buildersData?.builders || []),
     projectTypes: slimProjectTypeListForNav(typesData || []),
     projectStatuses: slimProjectStatusListForNav(statusesData || []),
   };
+
+  if (includeBuilders) {
+    result.allCityList = allCities;
+    result.builderList = slimBuilderListForNav(
+      filterHiddenBuilders(buildersData?.builders || []),
+    );
+  }
+
+  return result;
 }
 
 /**
  * Full site data including slim project catalog.
  * Used client-side by SiteDataContext (not embedded in SSR HTML).
  */
-export async function fetchSiteDataFromApi() {
+export async function fetchSiteDataFromApi({ existingMeta = null } = {}) {
   const apiBase = process.env.NEXT_PUBLIC_API_URL || "";
-  const meta = await fetchSiteMetaFromApi();
+  const hasCoreMeta =
+    existingMeta &&
+    Array.isArray(existingMeta.cityList) &&
+    existingMeta.cityList.length > 0 &&
+    Array.isArray(existingMeta.projectTypes) &&
+    Array.isArray(existingMeta.projectStatuses);
 
-  const projectsRes = await fetch(`${apiBase}projects`, fetchInit);
+  const [meta, buildersList, projectsRes] = await Promise.all([
+    hasCoreMeta ? Promise.resolve(existingMeta) : fetchSiteMetaFromApi({ includeBuilders: false }),
+    existingMeta?.builderList?.length
+      ? Promise.resolve(existingMeta.builderList)
+      : fetchBuildersForNavFromApi(),
+    fetch(`${apiBase}projects`, fetchInit),
+  ]);
+
   if (!projectsRes.ok) {
     throw new Error(`Failed to load projects (${projectsRes.status})`);
   }
@@ -82,6 +118,8 @@ export async function fetchSiteDataFromApi() {
 
   return {
     ...meta,
+    allCityList: meta.allCityList || meta.cityList || [],
+    builderList: buildersList,
     projectList: slimProjectListForListing(
       filterHiddenProjects(unwrapProjectList(projectsData)),
     ),

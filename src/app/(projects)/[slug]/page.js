@@ -34,18 +34,18 @@ import {
 } from "@/app/_global_components/jsonLd/buildJsonLd";
 import { fetchListingPageFaqsBySlug } from "@/lib/fetchListingPageFaqs";
 import { fetchListingPageContentBySlug } from "@/lib/fetchListingPageContent";
-import { slimProjectForListing } from "@/lib/slimProjectListing";
+import { slimProjectForCard } from "@/lib/slimProjectListing";
 import { getProjectsInPriceRange } from "@/app/_global_components/projectFilterUtils";
 import { getHubListingProjects } from "@/lib/listingProjectsViewConfig";
 
 /** ISR-friendly cache for valid project/listing pages. */
 export const revalidate = 120;
 
-const SIMILAR_PROJECTS_MAX = 12;
+const SIMILAR_PROJECTS_MAX = 5;
 
 /** Only fields used by listing cards / similar-project carousel — avoids serializing full `/projects` rows. */
 function slimProjectCardForPayload(p) {
-  return slimProjectForListing(p);
+  return slimProjectForCard(p);
 }
 
 /**
