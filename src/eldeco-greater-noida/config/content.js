@@ -40,17 +40,17 @@ export const navLinks = [
 ];
 
 export const hero = {
-  eyebrow: "Unveiling Soon in Greater Noida",
+  eyebrow: "Sigma 3, Greater Noida",
   titleTop: "Eldeco Group",
   titleBottom: "A New Address of Elevated Living",
   tagline: "Inspired by the 5 Elements. Designed for Life.",
   /** Campaign banner artwork, one file per screen size (see Hero.jsx). */
   banner: {
-    desktop: { src: `${A}/desktop-eldeco-greater-noida.jpeg`, width: 5003, height: 2618 },
-    tablet: { src: `${A}/tab-eldeco-greater-noida.jpeg`, width: 5000, height: 5000 },
-    mobile: { src: `${A}/mobile-eldeco-greater-noida.jpeg`, width: 2813, height: 5000 },
+    desktop: { src: `${A}/desktop-joy-banner.jpg`, width: 1280, height: 669 },
+    tablet: { src: `${A}/tab-joy-banner.jpg`, width: 1280, height: 1280 },
+    mobile: { src: `${A}/mobile-joy-banner.jpg`, width: 720, height: 1280 },
   },
-  bannerAlt: "Eldeco — Wellness in its purest essence. 3 & 4 BR life-rich homes starting ₹ 1.89 Cr*, unveiling soon in Greater Noida",
+  bannerAlt: "Eldeco — Joy in its purest essence. 3 & 4 BR life-rich homes starting ₹ 1.89 Cr*, Sigma 3, Greater Noida",
   /** Still used by the enquiry popup's side panel. */
   imageDesktop: `${A}/banner-skyline.jpg`,
   imageMobile: `${A}/banner-skyline-mobile.jpg`,
@@ -75,14 +75,14 @@ export const marqueeItems = [
   "All Corner Residences",
   "Just 4 Residences per Floor",
   "4.42 Acres of Landscaped Greens",
-  "Unveiling Soon in Greater Noida",
+  "Sigma 3, Greater Noida",
 ];
 
 export const overview = {
   eyebrow: "About the Project",
   title: "A new address of elevated living",
   body:
-    "A new address of elevated living by Eldeco Group, unveiling soon in Greater Noida. Inspired by the 5 elements and designed for life, the community brings together spacious 3 & 4 BR life-rich homes in 7 standalone towers across 7.5 acres. Set on a 4-side open plot with a wide access road, every residence is a corner home — with just 4 residences per floor, 11 ft. clear floor-to-ceiling heights and uninterrupted green views over 4.42 acres of landscaped greens. A world of club and recreational amenities, from 3 swimming pools to a mini theatre and dance studio, completes everyday living.",
+    "A new address of elevated living by Eldeco Group in Sigma 3, Greater Noida. Inspired by the 5 elements and designed for life, the community brings together spacious 3 & 4 BR life-rich homes in 7 standalone towers across 7.5 acres. Set on a 4-side open plot with a wide access road, every residence is a corner home — with just 4 residences per floor, 11 ft. clear floor-to-ceiling heights and uninterrupted green views over 4.42 acres of landscaped greens. A world of club and recreational amenities, from 3 swimming pools to a mini theatre and dance studio, completes everyday living.",
   images: {
     main: `${A}/living-room.jpg`,
     tall: `${A}/architecture-mobile.jpg`,
