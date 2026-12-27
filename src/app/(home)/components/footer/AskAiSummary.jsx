@@ -55,7 +55,7 @@ const tools = (prompt) => {
   ];
 };
 
-export default function AskAiSummary({ name, url, className = '', style }) {
+function AskAiSummaryLinks({ name, url, className = '', style }) {
   const prompt = buildPrompt(name, url);
   const list = tools(prompt);
   const [copied, setCopied] = useState(false);
@@ -105,4 +105,11 @@ export default function AskAiSummary({ name, url, className = '', style }) {
       <style>{`.askai__btn:hover,.askai__btn:focus-visible{transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,.28)}.askai__btn svg{width:100%;height:100%;display:block}`}</style>
     </div>
   );
+}
+
+/** Hidden for now. Set to true to show the "Ask AI for a summary" links again. */
+const SHOW_AI_SUMMARY = false;
+
+export default function AskAiSummary(props) {
+  return SHOW_AI_SUMMARY ? <AskAiSummaryLinks {...props} /> : null;
 }
