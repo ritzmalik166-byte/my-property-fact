@@ -224,7 +224,7 @@ export const PLATFORM_TOOLS = [
     id: 'home-loan',
     title: 'Home Loan',
     pinLabel: 'Home Loan',
-    href: '/home-loan-calculator',
+    href: '/mpf/home-loan-calculator',
     description:
       'Explore loan options, interest rates, and eligibility from top banks in one place so you can choose a plan that fits your budget and timeline.',
     variant: 'mint',
@@ -234,7 +234,7 @@ export const PLATFORM_TOOLS = [
     id: 'emi-calculator',
     title: 'EMI Calculator',
     pinLabel: 'EMI Calculator',
-    href: '/emi-calculator',
+    href: '/mpf/emi-calculator',
     description:
       'Take the guesswork out of home financing. Our advanced EMI calculator provides a complete amortization schedule, helps you understand the impact of prepayments, and allows you to compare different loan offers side-by-side.',
     variant: 'sand',

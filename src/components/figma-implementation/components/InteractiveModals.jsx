@@ -188,7 +188,7 @@ export default function InteractiveModals({
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             {modalState.property.slugURL && (
               <Link
-                href={`/${modalState.property.slugURL}`}
+                href={`/mpf/${modalState.property.slugURL}`}
                 className="mpf-btn-primary"
                 style={{ flex: 1, textAlign: 'center', textDecoration: 'none' }}
                 onClick={handleClose}

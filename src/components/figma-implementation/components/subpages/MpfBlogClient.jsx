@@ -600,7 +600,7 @@ export default function MpfBlogClient({
                   </div>
 
                   <Link
-                    href={`/${latestProject.slugURL || latestProject.slugUrl}`}
+                    href={`/mpf/${latestProject.slugURL || latestProject.slugUrl}`}
                     className="mpf-spotlight-cta"
                   >
                     Get Details

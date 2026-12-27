@@ -11,7 +11,7 @@ import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function TopPicksSection({ topPick = TOP_PICK, onScheduleVisit }) {
   const item = topPick || TOP_PICK;
-  const href = item.href || (item.slugURL ? `/${item.slugURL}` : '/projects');
+  const href = item.href || (item.slugURL ? `/mpf/${item.slugURL}` : '/mpf/projects');
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);

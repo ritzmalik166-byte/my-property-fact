@@ -413,7 +413,7 @@ export function mapProjectToCard(project, fallback = null, index = 0) {
   return {
     id: slug || String(project.id ?? `proj-${index}`),
     slugURL: slug,
-    href: slug ? `/${slug}` : '/projects',
+    href: slug ? `/mpf/${slug}` : '/mpf/projects',
     title: formatNoidaExtensionText(
       String(project.projectName || project.title || fallback?.title || 'Featured Project').trim()
     ),

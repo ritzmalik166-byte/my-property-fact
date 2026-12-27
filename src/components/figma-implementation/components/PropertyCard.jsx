@@ -76,7 +76,7 @@ export default function PropertyCard({
   onViewDetails,
 }) {
   const isHorizontal = variant === 'horizontal';
-  const href = property.href || (property.slugURL ? `/${property.slugURL}` : '/projects');
+  const href = property.href || (property.slugURL ? `/mpf/${property.slugURL}` : '/mpf/projects');
   const badgeTone = resolveBadgeTone(property.badge, property.badgeTone);
 
   const rawTitle = String(property.title || '').trim();
