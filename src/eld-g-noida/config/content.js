@@ -45,12 +45,12 @@ export const hero = {
   image: `${IMG}/hero-bg.jpg`,
   /** Campaign creatives — text is baked into the artwork, so they are shown uncropped. */
   banners: {
-    alt: "Eldeco — Wellness in its purest essence. 3 & 4 BR life-rich homes starting ₹ 1.89 Cr*. Unveiling soon in Greater Noida.",
-    mobile: { src: `${BANNER}/mobile_updated.jpg`, width: 366, height: 650 },
-    tablet: { src: `${BANNER}/tab_updated.jpg`, width: 1023, height: 1023 },
-    desktop: { src: `${BANNER}/desktop_updated_compressed.jpg`, width: 1800, height: 942 },
+    alt: "Eldeco — Joy in its purest essence. 3 & 4 BR life-rich homes starting ₹ 1.89 Cr*. Sigma 3, Greater Noida.",
+    mobile: { src: `${BANNER}/mobile-joy-banner.jpg`, width: 720, height: 1280 },
+    tablet: { src: `${BANNER}/tab-joy-banner.jpg`, width: 1280, height: 1280 },
+    desktop: { src: `${BANNER}/desktop-joy-banner.jpg`, width: 1280, height: 669 },
   },
-  eyebrow: "Unveiling Soon in Greater Noida",
+  eyebrow: "Sigma 3, Greater Noida",
   title: "New Launch by Eldeco Group",
   tagline: "Inspired by the 5 Elements. Designed for Life.",
   body: "A new address of elevated living — 3 & 4 BR life-rich homes in 7 standalone towers across 7.5 acres, with 4.42 acres of landscaped greens and just 4 residences per floor.",
@@ -169,7 +169,7 @@ Object.assign(assets, {
 export const about = {
   eyebrow: "Overview",
   title: "A New Address of Elevated Living by Eldeco Group",
-  body: "Unveiling soon in Greater Noida, Eldeco Group's new launch is inspired by the 5 elements and designed for life. Seven standalone towers rise across 7.5 acres on a 4-side open plot with a wide access road. Every home is a corner residence, with just 4 residences per floor and uninterrupted views over 4.42 acres of landscaped greens. Inside, 3 & 4 BR homes offer 11 ft. clear ceiling heights, imported stone flooring and column-free bedrooms, with a full club of pools, courts, a gym and a mini theatre close at hand. Prices start at ₹ 1.89 Cr*.",
+  body: "In Sigma 3, Greater Noida, Eldeco Group's new launch is inspired by the 5 elements and designed for life. Seven standalone towers rise across 7.5 acres on a 4-side open plot with a wide access road. Every home is a corner residence, with just 4 residences per floor and uninterrupted views over 4.42 acres of landscaped greens. Inside, 3 & 4 BR homes offer 11 ft. clear ceiling heights, imported stone flooring and column-free bedrooms, with a full club of pools, courts, a gym and a mini theatre close at hand. Prices start at ₹ 1.89 Cr*.",
   photos: {
     living: { src: `/g-noida-updates/Joyful Stroll Through the Garden.png`, alt: "Spacious sunlit living room — concept visual" },
     bedroom: { src: `/g-noida-updates/Joyful Garden Ball Game.png`, alt: "Column-free bedroom with a view of the greens — concept visual" },
