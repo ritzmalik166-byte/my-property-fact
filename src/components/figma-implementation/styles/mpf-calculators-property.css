@@ -3164,3 +3164,51 @@
   border: 1px solid rgba(187, 247, 208, 0.5);
   color: #bbf7d0;
 }
+
+/* Calculator & Property Detail Micro-interactions */
+.mpf-hl-donut-wrap svg circle {
+  transition: stroke-dasharray 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mpf-hl-cta-banner__btn img,
+.mpf-pdp-view-more-btn img,
+.mpf-pdp-builder-more-link svg,
+.mpf-pdp-map-card__btn svg {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mpf-hl-cta-banner__btn:hover img,
+.mpf-pdp-view-more-btn:hover img,
+.mpf-pdp-builder-more-link:hover svg,
+.mpf-pdp-map-card__btn:hover svg {
+  transform: translateX(3px);
+}
+
+.mpf-emi-card {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.22s ease;
+}
+
+.mpf-emi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -10px rgba(18, 56, 44, 0.14);
+}
+
+.mpf-pdp-fp-card__img {
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mpf-pdp-fp-card:hover .mpf-pdp-fp-card__img {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mpf-hl-donut-wrap svg circle,
+  .mpf-hl-cta-banner__btn img,
+  .mpf-pdp-view-more-btn img,
+  .mpf-pdp-builder-more-link svg,
+  .mpf-pdp-map-card__btn svg,
+  .mpf-emi-card,
+  .mpf-pdp-fp-card__img {
+    transition-duration: 0.01ms !important;
+  }
+}

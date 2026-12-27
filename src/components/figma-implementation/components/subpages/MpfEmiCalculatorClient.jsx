@@ -8,6 +8,9 @@ import MpfFaqAccordionColumns from './MpfFaqAccordionColumns';
 import { MpfModalWrapper } from '../MpfMotion';
 import { EMI_CALCULATOR_FAQ_ITEMS } from '@/app/(home)/emi-calculator/emiCalculatorFaqItems';
 import { sanitizeHtml } from '@/app/_global_components/sanitize';
+import { useScrollAnimation } from '../../hooks/useScrollAnimation';
+import { animateSectionCards, animateStaggerElements } from '../../animations/scrollAnimations';
+import { animateMaskedHeadline, animateParagraphStagger } from '../../animations/textAnimations';
 
 const EMI_HERO_BADGES = {
   topLeft: '/figma-implementation/assets/calculators/emi-hero-calc.svg',
@@ -220,6 +223,18 @@ export default function MpfEmiCalculatorClient({ directoryRows }) {
   const [selectedCard, setSelectedCard] = useState(null);
   const [modalState, setModalState] = useState(null);
 
+  const emiPageRef = useScrollAnimation((el) => {
+    animateSectionCards(el, '.mpf-calc-workbench', 0.05, { y: 24, duration: 0.85, immediate: true });
+    animateStaggerElements(el, '.mpf-emi-card', { y: 22, stagger: 0.07, duration: 0.78 });
+    animateMaskedHeadline(el, '.mpf-emi-section-title, .mpf-faq-grid-section__title');
+    animateParagraphStagger(el, '.mpf-emi-section-sub, .mpf-faq-grid-section__sub');
+    animateStaggerElements(el, '.mpf-emi-calibration-card, .mpf-emi-list-card, .mpf-emi-scenario, .mpf-emi-next-step', {
+      y: 20,
+      stagger: 0.06,
+      duration: 0.78,
+    });
+  }, []);
+
   const breakdown = useMemo(
     () => computeEmiBreakdown(loanAmount, interestRate, loanTenure),
     [loanAmount, interestRate, loanTenure]
@@ -246,7 +261,7 @@ export default function MpfEmiCalculatorClient({ directoryRows }) {
 
   return (
     <MpfSubpageShell modalState={modalState} onCloseModal={() => setModalState(null)} directoryRows={directoryRows}>
-      <div className="mpf-calc-page">
+      <div ref={emiPageRef} className="mpf-calc-page">
         <MpfCalculatorHero
           breadcrumbs={[
             { label: 'Home', href: '/mpf' },

@@ -8,9 +8,14 @@ import PropertyCard from './PropertyCard';
 import MpfScrollNav from './MpfScrollNav';
 import { EXPLORE_PROJECTS, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
+import {
+  animateFilterEntrance,
+  animateImageMaskReveal,
+  animateSectionCards,
+  animateSectionHeader,
+} from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
-import { gsap, prefersReducedMotion } from '../animations/mpfGsap';
+import { prefersReducedMotion } from '../animations/mpfGsap';
 
 const FILTER_TABS = ['All', 'Residential', 'Commercial'];
 
@@ -32,7 +37,13 @@ export default function ExploreProjectsSection({
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
     animateSectionHeader(el);
-    animateSectionCards(el, '.mpf-anim-card', 0.08);
+    animateSectionCards(el, '.mpf-anim-card', 0.075);
+    animateImageMaskReveal(el, '.mpf-prop-media-link > img', {
+      direction: 'bottom',
+      scale: 1.08,
+      duration: 0.95,
+      stagger: 0.05,
+    });
   }, []);
 
   const isFirstFilterRenderRef = useRef(true);
@@ -42,22 +53,7 @@ export default function ExploreProjectsSection({
       return;
     }
     if (prefersReducedMotion() || !scrollRef.current) return;
-    const cards = scrollRef.current.querySelectorAll('.mpf-anim-card');
-    if (!cards.length) return;
-    gsap.killTweensOf(cards);
-    gsap.fromTo(
-      cards,
-      { y: 26, opacity: 0, transition: 'none', willChange: 'transform, opacity' },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.72,
-        stagger: { amount: Math.min(0.2, cards.length * 0.04), from: 'start' },
-        ease: 'power3.out',
-        force3D: true,
-        clearProps: 'transform,opacity,transition,willChange',
-      }
-    );
+    animateFilterEntrance(scrollRef.current, '.mpf-anim-card', { y: 24, duration: 0.68 });
   }, [activeCategory, searchQuery]);
 
   const filteredProjects = sourceList.filter((proj) => {

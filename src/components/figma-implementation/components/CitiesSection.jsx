@@ -5,7 +5,7 @@ import Split from './MpfSplit';
 import MpfScrollNav from './MpfScrollNav';
 import { CITIES, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
+import { animateImageMaskReveal, animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function CitiesSection({ cities = CITIES, onSelectCity }) {
@@ -16,6 +16,12 @@ export default function CitiesSection({ cities = CITIES, onSelectCity }) {
     animateSplitHeading(el);
     animateSectionHeader(el);
     animateSectionCards(el, '.mpf-city-card', 0.055);
+    animateImageMaskReveal(el, '.mpf-city-card > img', {
+      direction: 'bottom',
+      scale: 1.08,
+      duration: 0.96,
+      stagger: 0.05,
+    });
   }, []);
 
   return (

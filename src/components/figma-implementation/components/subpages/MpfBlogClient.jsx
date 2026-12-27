@@ -14,6 +14,14 @@ import { fetchMpfBlogsPageAction, fetchSavedBlogsAction } from '@/app/mpf/blog/a
 import { getBlogAuthorDisplayName } from '@/app/(home)/components/common/blogAuthor';
 import { formatCompactPrice, getBadgeLabel } from '../../data/mpfLiveAdapters';
 import { buildProjectImageUrl } from '@/lib/projectImageUrl';
+import { useScrollAnimation } from '../../hooks/useScrollAnimation';
+import {
+  animateFilterEntrance,
+  animateImageMaskReveal,
+  animateSectionCards,
+  animateStaggerElements,
+} from '../../animations/scrollAnimations';
+import { animateMaskedHeadline, animateParagraphStagger } from '../../animations/textAnimations';
 
 const SAVED_BLOGS_STORAGE_KEY = 'mpf_saved_blog_slugs';
 
@@ -157,6 +165,51 @@ export default function MpfBlogClient({
   const sortMenuRef = useRef(null);
   const searchDebounceRef = useRef(null);
   const isFirstLoadRef = useRef(true);
+  const gridListRef = useRef(null);
+
+  const blogBodyRef = useScrollAnimation((el) => {
+    animateSectionCards(el, '.mpf-blog-search-card, .mpf-blog-trending-bar', 0.06, {
+      y: 22,
+      duration: 0.78,
+      immediate: true,
+    });
+    animateMaskedHeadline(el, '.mpf-blog-section__title');
+    animateParagraphStagger(el, '.mpf-blog-section__subtitle');
+    animateSectionCards(el, '.mpf-article-card', 0.065);
+    animateImageMaskReveal(el, '.mpf-article-card__img', {
+      direction: 'bottom',
+      scale: 1.07,
+      duration: 0.94,
+      stagger: 0.05,
+    });
+  }, []);
+
+  const spotlightRef = useScrollAnimation((el) => {
+    animateMaskedHeadline(el, '.mpf-blog-section__title');
+    animateParagraphStagger(el, '.mpf-blog-section__subtitle');
+    animateSectionCards(el, '.mpf-spotlight-card', 0.04, { y: 26, duration: 0.88 });
+    animateImageMaskReveal(el, '.mpf-spotlight-card__img', {
+      direction: 'left',
+      scale: 1.08,
+      duration: 1.04,
+    });
+    animateStaggerElements(el, '.mpf-spotlight-tile, .mpf-spotlight-cta', {
+      y: 16,
+      stagger: 0.06,
+      duration: 0.72,
+    });
+  }, [latestProject?.id]);
+
+  const firstGridChangeRef = useRef(true);
+  useEffect(() => {
+    if (firstGridChangeRef.current) {
+      firstGridChangeRef.current = false;
+      return;
+    }
+    if (!loading && gridListRef.current) {
+      animateFilterEntrance(gridListRef.current, '.mpf-article-card', { y: 22, duration: 0.68 });
+    }
+  }, [blogs, savedArticles, showSavedOnly, loading, page]);
 
   useEffect(() => {
     try {
@@ -294,7 +347,8 @@ export default function MpfBlogClient({
       />
 
       {/* Overlapping Search & Trending Filters */}
-      <div className="mpf-blog-search-overlap">
+      <div ref={blogBodyRef}>
+        <div className="mpf-blog-search-overlap">
         <div className="mpf-container">
           <form
             className="mpf-blog-search-card"
@@ -506,7 +560,7 @@ export default function MpfBlogClient({
               </button>
             </div>
           ) : (
-            <div className="mpf-blog-cards-grid">
+            <div ref={gridListRef} className="mpf-blog-cards-grid">
               {displayedGridBlogs.map((blog) => (
                 <MpfBlogArticleCard
                   key={`grid-${blog.slugUrl || blog.id}`}
@@ -528,10 +582,11 @@ export default function MpfBlogClient({
           ) : null}
         </div>
       </section>
+      </div>
 
       {/* Section 3: Latest Property Spotlight */}
       {latestProject ? (
-        <section className="mpf-blog-section mpf-blog-section--bordered" aria-labelledby="mpf-spotlight-heading">
+        <section ref={spotlightRef} className="mpf-blog-section mpf-blog-section--bordered" aria-labelledby="mpf-spotlight-heading">
           <div className="mpf-container">
             <div className="mpf-blog-section__head">
               <div>

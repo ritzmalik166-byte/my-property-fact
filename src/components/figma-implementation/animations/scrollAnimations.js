@@ -1,4 +1,4 @@
-import { gsap, prefersReducedMotion } from './mpfGsap';
+import { gsap, isCompactViewport, prefersReducedMotion } from './mpfGsap';
 
 const SMOOTH_EASE = 'power3.out';
 
@@ -7,10 +7,32 @@ function smoothSlideFromBottom(targets, container, {
   duration = 0.9,
   stagger = 0,
   start = 'top 92%',
+  immediate = false,
+  delay = 0,
 } = {}) {
   if (!container || prefersReducedMotion()) return;
   const nodes = typeof targets === 'string' ? container.querySelectorAll(targets) : targets;
   if (!nodes || !nodes.length) return;
+
+  const toVars = {
+    y: 0,
+    opacity: 1,
+    duration,
+    delay,
+    stagger,
+    ease: SMOOTH_EASE,
+    force3D: true,
+    clearProps: 'transform,opacity,transition,willChange',
+  };
+
+  if (!immediate) {
+    toVars.scrollTrigger = {
+      trigger: container,
+      start,
+      once: true,
+      fastScrollEnd: true,
+    };
+  }
 
   gsap.fromTo(
     nodes,
@@ -20,38 +42,31 @@ function smoothSlideFromBottom(targets, container, {
       transition: 'none',
       willChange: 'transform, opacity',
     },
-    {
-      y: 0,
-      opacity: 1,
-      duration,
-      stagger,
-      ease: SMOOTH_EASE,
-      force3D: true,
-      clearProps: 'transform,opacity,transition,willChange',
-      scrollTrigger: {
-        trigger: container,
-        start,
-        once: true,
-        fastScrollEnd: true,
-      },
-    }
+    toVars
   );
 }
 
 /**
  * Smooth bottom-to-top entrance for cards, media tiles, and feature boxes.
  */
-export function animateSectionCards(container, selector = '.mpf-anim-card', stagger = 0.04) {
+export function animateSectionCards(
+  container,
+  selector = '.mpf-anim-card',
+  stagger = 0.04,
+  { y = 30, duration = 0.88, start = 'top 92%', immediate = false } = {}
+) {
   if (!container || prefersReducedMotion()) return;
   const targets = container.querySelectorAll(selector);
   if (!targets.length) return;
 
-  const amount = targets.length > 1 ? Math.min(0.22, targets.length * Math.min(stagger, 0.045)) : 0;
+  const amount =
+    targets.length > 1 ? Math.min(0.26, targets.length * Math.min(stagger, 0.055)) : 0;
   smoothSlideFromBottom(targets, container, {
-    y: 32,
-    duration: 0.92,
+    y,
+    duration,
     stagger: amount ? { amount, from: 'start' } : 0,
-    start: 'top 92%',
+    start,
+    immediate,
   });
 }
 
@@ -256,19 +271,39 @@ export function animateToolCalloutPins(container) {
 }
 
 /**
- * Subtle continuous scrub parallax for full-bleed architectural banners.
+ * Subtle continuous scrub parallax for full-bleed architectural banners on desktop/tablet.
+ * Skips continuous scroll scrub on compact viewports (< 768px) to preserve mobile 60fps.
  */
-export function animateBannerParallax(container, imgSelector) {
+export function animateBannerParallax(container, imgSelector, { yPercent = 6, scale = 1.08 } = {}) {
   if (!container || prefersReducedMotion()) return;
   const img = container.querySelector(imgSelector);
   if (!img) return;
 
+  if (isCompactViewport()) {
+    gsap.fromTo(
+      img,
+      { scale: 1.05 },
+      {
+        scale: 1,
+        duration: 1.05,
+        ease: SMOOTH_EASE,
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: container,
+          start: 'top 92%',
+          once: true,
+        },
+      }
+    );
+    return;
+  }
+
   gsap.fromTo(
     img,
-    { yPercent: -6, scale: 1.08 },
+    { yPercent: -yPercent, scale },
     {
-      yPercent: 6,
-      scale: 1.08,
+      yPercent,
+      scale,
       ease: 'none',
       scrollTrigger: {
         trigger: container,
@@ -281,6 +316,190 @@ export function animateBannerParallax(container, imgSelector) {
 }
 
 /**
+ * Architectural directional clip-path + scale settle reveal for imagery and media frames.
+ */
+export function animateImageMaskReveal(
+  container,
+  imgSelector,
+  {
+    direction = 'bottom',
+    scale = 1.08,
+    duration = 1.02,
+    stagger = 0.07,
+    start = 'top 91%',
+    immediate = false,
+    delay = 0,
+  } = {}
+) {
+  if (!container || prefersReducedMotion()) return;
+  const nodes = typeof imgSelector === 'string' ? container.querySelectorAll(imgSelector) : imgSelector;
+  if (!nodes || !nodes.length) return;
+
+  const fromClip =
+    direction === 'left'
+      ? 'inset(0% 100% 0% 0%)'
+      : direction === 'top'
+        ? 'inset(0% 0% 100% 0%)'
+        : 'inset(14% 0% 0% 0%)';
+
+  const staggerVal =
+    nodes.length > 1 ? Math.min(0.28, nodes.length * Math.min(stagger, 0.07)) : 0;
+
+  const toVars = {
+    clipPath: 'inset(0% 0% 0% 0%)',
+    scale: 1,
+    opacity: 1,
+    duration,
+    delay,
+    stagger: staggerVal ? { amount: staggerVal, from: 'start' } : 0,
+    ease: SMOOTH_EASE,
+    force3D: true,
+    clearProps: 'clipPath,transform,opacity,transition,willChange',
+  };
+
+  if (!immediate) {
+    toVars.scrollTrigger = {
+      trigger: container,
+      start,
+      once: true,
+      fastScrollEnd: true,
+    };
+  }
+
+  gsap.fromTo(
+    nodes,
+    {
+      clipPath: fromClip,
+      scale,
+      opacity: 0.72,
+      transition: 'none',
+      willChange: 'clip-path, transform, opacity',
+    },
+    toVars
+  );
+}
+
+/**
+ * Coordinated staggered reveal triggered on dynamic filter/tab/page updates (no ScrollTrigger).
+ */
+export function animateFilterEntrance(container, selector, { y = 22, duration = 0.68 } = {}) {
+  if (!container || prefersReducedMotion()) return;
+  const targets = container.querySelectorAll(selector);
+  if (!targets.length) return;
+
+  gsap.killTweensOf(targets);
+  gsap.fromTo(
+    targets,
+    { y, opacity: 0, transition: 'none', willChange: 'transform, opacity' },
+    {
+      y: 0,
+      opacity: 1,
+      duration,
+      stagger: targets.length > 1 ? { amount: Math.min(0.22, targets.length * 0.038), from: 'start' } : 0,
+      ease: SMOOTH_EASE,
+      force3D: true,
+      clearProps: 'transform,opacity,transition,willChange',
+    }
+  );
+}
+
+/**
+ * General-purpose staggered reveal for stats, feature checklists, amenities, and highlight tiles.
+ */
+export function animateStaggerElements(
+  container,
+  selector,
+  {
+    y = 20,
+    x = 0,
+    scale = 1,
+    duration = 0.76,
+    stagger = 0.05,
+    start = 'top 92%',
+    immediate = false,
+    delay = 0,
+  } = {}
+) {
+  if (!container || prefersReducedMotion()) return;
+  const targets = container.querySelectorAll(selector);
+  if (!targets.length) return;
+
+  const amount =
+    targets.length > 1 ? Math.min(0.32, targets.length * Math.min(stagger, 0.06)) : 0;
+
+  const toVars = {
+    y: 0,
+    x: 0,
+    scale: 1,
+    opacity: 1,
+    duration,
+    delay,
+    stagger: amount ? { amount, from: 'start' } : 0,
+    ease: SMOOTH_EASE,
+    force3D: true,
+    clearProps: 'transform,opacity,transition,willChange',
+  };
+
+  if (!immediate) {
+    toVars.scrollTrigger = {
+      trigger: container,
+      start,
+      once: true,
+      fastScrollEnd: true,
+    };
+  }
+
+  gsap.fromTo(
+    targets,
+    {
+      y,
+      x,
+      scale,
+      opacity: 0,
+      transition: 'none',
+      willChange: 'transform, opacity',
+    },
+    toVars
+  );
+}
+
+/**
+ * Architectural hairline / bar scale-X expansion.
+ */
+export function animateExpandHairline(
+  container,
+  selector,
+  { origin = 'left center', duration = 0.8, immediate = false, delay = 0.1 } = {}
+) {
+  if (!container || prefersReducedMotion()) return;
+  const lines = container.querySelectorAll(selector);
+  if (!lines.length) return;
+
+  const toVars = {
+    scaleX: 1,
+    opacity: 1,
+    duration,
+    delay,
+    ease: SMOOTH_EASE,
+    clearProps: 'transform,opacity,willChange',
+  };
+
+  if (!immediate) {
+    toVars.scrollTrigger = {
+      trigger: container,
+      start: 'top 92%',
+      once: true,
+    };
+  }
+
+  gsap.fromTo(
+    lines,
+    { scaleX: 0, opacity: 0.4, transformOrigin: origin, willChange: 'transform, opacity' },
+    toVars
+  );
+}
+
+/**
  * Smooth bottom-to-top reveal for directory rows and FAQ items.
  */
 export function animateRowsStagger(container, rowSelector) {
@@ -288,7 +507,7 @@ export function animateRowsStagger(container, rowSelector) {
   const rows = container.querySelectorAll(rowSelector);
   if (!rows.length) return;
 
-  const amount = rows.length > 1 ? Math.min(0.2, rows.length * 0.04) : 0;
+  const amount = rows.length > 1 ? Math.min(0.22, rows.length * 0.04) : 0;
   smoothSlideFromBottom(rows, container, {
     y: 24,
     duration: 0.84,

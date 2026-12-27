@@ -5,7 +5,7 @@ import Split from './MpfSplit';
 import MpfScrollNav from './MpfScrollNav';
 import { VAASTU_VIDEOS } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
+import { animateImageMaskReveal, animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function VaastuSection({ videos = VAASTU_VIDEOS, onOpenVideo }) {
@@ -16,6 +16,12 @@ export default function VaastuSection({ videos = VAASTU_VIDEOS, onOpenVideo }) {
     animateSplitHeading(el);
     animateSectionHeader(el);
     animateSectionCards(el, '.mpf-vaastu-card', 0.06);
+    animateImageMaskReveal(el, '.mpf-vaastu-thumb', {
+      direction: 'bottom',
+      scale: 1.07,
+      duration: 0.92,
+      stagger: 0.045,
+    });
   }, []);
 
   return (

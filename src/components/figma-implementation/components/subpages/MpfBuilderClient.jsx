@@ -1,13 +1,23 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import Navbar from '../Navbar';
+import Split from '../MpfSplit';
 import PropertyCard from '../PropertyCard';
 import MpfSubpageShell from './MpfSubpageShell';
 import MpfDirectoryPagination from './MpfDirectoryPagination';
 import { formatCompactPrice, mapProjectToListingItem } from '../../data/mpfLiveAdapters';
 import { parsePriceToCrore } from '@/app/_global_components/projectFilterUtils';
+import { useScrollAnimation } from '../../hooks/useScrollAnimation';
+import { runSubHeroEntrance } from '../../animations/heroAnimations';
+import {
+  animateExpandHairline,
+  animateFilterEntrance,
+  animateImageMaskReveal,
+  animateSectionCards,
+} from '../../animations/scrollAnimations';
+import { animateMaskedHeadline, animateParagraphStagger } from '../../animations/textAnimations';
 
 function BuilderSparkle({ side }) {
   return (
@@ -76,6 +86,49 @@ export default function MpfBuilderClient({
     safePage * ITEMS_PER_PAGE
   );
 
+  const heroRef = useScrollAnimation(
+    (el) =>
+      runSubHeroEntrance(el, {
+        variant: 'builder',
+        titleSelector: '.mpf-builder-hero__title',
+        subtitleSelector: '',
+        breadcrumbSelector: '.mpf-sub-hero__breadcrumb',
+        pillSelector: '.mpf-builder-hero__stat',
+        hairlineSelector: '.mpf-builder-hero__line',
+        floatSelector: '.mpf-builder-hero__sparkle',
+        useCharSplit: true,
+      }),
+    [builderName]
+  );
+
+  const aboutRef = useScrollAnimation((el) => {
+    animateExpandHairline(el, '.mpf-builder-about__bar', { origin: 'center center' });
+    animateParagraphStagger(el, '.mpf-builder-about__eyebrow, .mpf-builder-about__text, .mpf-builder-about__toggle');
+  }, [builderName]);
+
+  const gridWrapRef = useRef(null);
+  const projectsRef = useScrollAnimation((el) => {
+    animateMaskedHeadline(el, '.mpf-builder-projects__title');
+    animateSectionCards(el, '.mpf-anim-card', 0.065);
+    animateImageMaskReveal(el, '.mpf-prop-media-link > img', {
+      direction: 'bottom',
+      scale: 1.07,
+      duration: 0.92,
+      stagger: 0.05,
+    });
+  }, [builderName]);
+
+  const firstPageRenderRef = useRef(true);
+  useEffect(() => {
+    if (firstPageRenderRef.current) {
+      firstPageRenderRef.current = false;
+      return;
+    }
+    if (gridWrapRef.current) {
+      animateFilterEntrance(gridWrapRef.current, '.mpf-anim-card', { y: 24, duration: 0.68 });
+    }
+  }, [safePage]);
+
   const toggleSave = (property) => {
     setSavedIds((prev) =>
       prev.includes(property.id) ? prev.filter((id) => id !== property.id) : [...prev, property.id]
@@ -101,7 +154,7 @@ export default function MpfBuilderClient({
       directoryRows={directoryRows}
     >
       {/* Builder Hero (Figma 1983:11382) */}
-      <section className="mpf-builder-hero" aria-label={builderName}>
+      <section ref={heroRef} className="mpf-builder-hero" aria-label={builderName}>
         <div className="mpf-builder-hero__bg-layers" aria-hidden="true">
           <div className="mpf-builder-hero__glow" />
           <img
@@ -136,9 +189,13 @@ export default function MpfBuilderClient({
 
           <div className="mpf-builder-hero__heading-row">
             <span className="mpf-builder-hero__line" aria-hidden="true" />
-            <h1 id="mpf-page-heading" className="mpf-builder-hero__title">
-              {builderName}
-            </h1>
+            <Split
+              as="h1"
+              id="mpf-page-heading"
+              text={builderName}
+              by="chars"
+              className="mpf-builder-hero__title"
+            />
             <span className="mpf-builder-hero__line" aria-hidden="true" />
           </div>
 
@@ -160,7 +217,7 @@ export default function MpfBuilderClient({
 
       {/* About The Developer (Figma 1983:11414) */}
       {builderDescription ? (
-        <section className="mpf-builder-about" aria-label={`About ${builderName}`}>
+        <section ref={aboutRef} className="mpf-builder-about" aria-label={`About ${builderName}`}>
           <div className="mpf-builder-about__inner">
             <div className="mpf-builder-about__eyebrow-row">
               <span className="mpf-builder-about__bar" aria-hidden="true" />
@@ -190,7 +247,7 @@ export default function MpfBuilderClient({
       ) : null}
 
       {/* Projects by Builder (Figma 1983:11420) */}
-      <main className="mpf-builder-projects">
+      <main ref={projectsRef} className="mpf-builder-projects">
         <div className="mpf-container">
           <h2 className="mpf-builder-projects__title">Projects by {builderName}</h2>
 
@@ -203,7 +260,7 @@ export default function MpfBuilderClient({
               </Link>
             </div>
           ) : (
-            <div className="mpf-builder-projects__grid">
+            <div ref={gridWrapRef} className="mpf-builder-projects__grid">
               {pageItems.map((item) => (
                 <PropertyCard
                   key={item.id}

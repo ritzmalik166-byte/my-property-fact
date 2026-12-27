@@ -8,6 +8,15 @@ import PropertyCard, { MpfPriceText } from '../PropertyCard';
 import MpfSubpageShell from './MpfSubpageShell';
 import MpfFaqAccordionColumns from './MpfFaqAccordionColumns';
 import { MpfModalWrapper } from '../MpfMotion';
+import { useScrollAnimation } from '../../hooks/useScrollAnimation';
+import {
+  animateBannerParallax,
+  animateFilterEntrance,
+  animateImageMaskReveal,
+  animateSectionCards,
+  animateStaggerElements,
+} from '../../animations/scrollAnimations';
+import { animateMaskedHeadline, animateParagraphStagger } from '../../animations/textAnimations';
 import {
   findBestProjectBySearch,
   scoreProjectSearchMatch,
@@ -380,6 +389,54 @@ export default function MpfPropertyDetailClient({
   const [popupStatus, setPopupStatus] = useState({ loading: false, error: '', ok: '' });
 
   const sectionRefs = useRef({});
+  const floorGridRef = useRef(null);
+  const firstFloorTabRef = useRef(true);
+
+  const pdpRootRef = useScrollAnimation((el) => {
+    animateMaskedHeadline(el, '.mpf-pdp-summary__title', { immediate: true, delay: 0.06 });
+    animateParagraphStagger(el, '.mpf-pdp-breadcrumb, .mpf-pdp-summary__location, .mpf-pdp-price-strip', {
+      y: 12,
+      immediate: true,
+      delay: 0.1,
+    });
+    animateImageMaskReveal(el, '.mpf-pdp-hero-primary img, .mpf-pdp-hero-thumb img', {
+      direction: 'bottom',
+      scale: 1.07,
+      duration: 0.96,
+      stagger: 0.07,
+      immediate: true,
+    });
+    animateBannerParallax(el, '.mpf-pdp-hero-primary img', { yPercent: 5, scale: 1.05 });
+    animateStaggerElements(el, '.mpf-pdp-spec-box', {
+      y: 16,
+      stagger: 0.055,
+      immediate: true,
+      delay: 0.16,
+    });
+    animateMaskedHeadline(el, '.mpf-pdp-heading');
+    animateStaggerElements(el, '.mpf-pdp-why-list li', { y: 14, stagger: 0.05 });
+    animateStaggerElements(el, '.mpf-pdp-amenity-row', { y: 16, stagger: 0.04 });
+    animateStaggerElements(el, '.mpf-pdp-builder-stat', { y: 16, stagger: 0.06 });
+    animateSectionCards(el, '.mpf-pdp-touch-card, .mpf-pdp-map-card', 0.05, { y: 24, duration: 0.85 });
+    animateStaggerElements(el, '.mpf-pdp-touch-points li', { y: 12, stagger: 0.04 });
+    animateSectionCards(el, '.mpf-pdp-sim-grid .mpf-anim-card', 0.06);
+    animateImageMaskReveal(el, '.mpf-pdp-gallery-slide img', {
+      direction: 'bottom',
+      scale: 1.07,
+      duration: 0.9,
+      stagger: 0.06,
+    });
+  }, [slugURL]);
+
+  useEffect(() => {
+    if (firstFloorTabRef.current) {
+      firstFloorTabRef.current = false;
+      return;
+    }
+    if (floorGridRef.current) {
+      animateFilterEntrance(floorGridRef.current, '.mpf-pdp-fp-card', { y: 18, duration: 0.6 });
+    }
+  }, [activeBhk]);
 
   // Derived Media
   const desktopImages = Array.isArray(projectDetail?.desktopImages)
@@ -770,7 +827,7 @@ export default function MpfPropertyDetailClient({
       savedIds={savedIds}
       directoryRows={directoryRows}
     >
-      <div className="mpf-pdp">
+      <div ref={pdpRootRef} className="mpf-pdp">
         {/* Property Detail Top Header (Figma 2095:11892, stays strictly at top of page) */}
         <header className="mpf-pdp-topbar">
           <div className="mpf-pdp-topbar__inner">
@@ -1325,7 +1382,7 @@ export default function MpfPropertyDetailClient({
               </div>
 
               {activeBhkItems.length > 0 ? (
-                <div className="mpf-pdp-fp-grid">
+                <div ref={floorGridRef} className="mpf-pdp-fp-grid">
                   {activeBhkItems.map((plan, idx) => {
                     const fpImg = plan.floorPlanImage
                       ? projectImageSrc(plan.floorPlanImage)

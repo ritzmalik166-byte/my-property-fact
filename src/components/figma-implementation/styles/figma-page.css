@@ -191,9 +191,26 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   font-family: var(--mpf-font-heading) !important;
 }
 
+.mpf-page .split-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
 .mpf-page .split-word,
 .mpf-page .split-char {
   display: inline-block;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mpf-page *,
+  .mpf-page *::before,
+  .mpf-page *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
 .mpf-container {
@@ -4303,8 +4320,34 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   text-decoration: none;
   cursor: pointer;
+  transition: background-color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+
+.mpf-card-cta-btn:active {
+  transform: scale(0.985);
+}
+
+.mpf-verified-btn,
+.mpf-search-submit-btn,
+.mpf-quick-action-btn,
+.mpf-faq-contact-btn {
+  transition: background-color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.mpf-verified-btn .mpf-circle-arrow,
+.mpf-search-submit-btn img {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mpf-verified-btn:hover .mpf-circle-arrow {
+  transform: translateX(3px);
+}
+
+.mpf-search-submit-btn:hover img {
+  transform: translateX(2px) scale(1.06);
 }
 
 /* Status badge variants matching main homepage (PropertyContainer.jsx) */

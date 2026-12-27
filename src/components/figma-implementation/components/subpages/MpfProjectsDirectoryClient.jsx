@@ -9,6 +9,13 @@ import { MpfFilterSidebarContent } from './MpfDirectorySidebar';
 import MpfDirectoryPagination from './MpfDirectoryPagination';
 import MpfCityGuideSection from './MpfCityGuideSection';
 import { mapProjectToListingItem } from '../../data/mpfLiveAdapters';
+import { useScrollAnimation } from '../../hooks/useScrollAnimation';
+import {
+  animateFilterEntrance,
+  animateImageMaskReveal,
+  animateSectionCards,
+} from '../../animations/scrollAnimations';
+import { animateParagraphStagger } from '../../animations/textAnimations';
 import {
   matchesBudgetRangeForProject,
   parsePriceToCrore,
@@ -180,8 +187,32 @@ export default function MpfProjectsDirectoryClient({
   const resultsTopRef = useRef(null);
   const searchBoxRef = useRef(null);
   const sortBoxRef = useRef(null);
+  const gridContainerRef = useRef(null);
+  const firstFilterMountRef = useRef(true);
 
   const cityNameDisplay = formatNoidaExtensionText(cityData?.cityName?.trim()) || '';
+
+  const directoryAnimRef = useScrollAnimation((el) => {
+    animateSectionCards(el, '.mpf-filter-sidebar--desktop', 0.04, { y: 20, duration: 0.78, immediate: true });
+    animateParagraphStagger(el, '.mpf-dir-controls', { y: 14, duration: 0.68, immediate: true });
+    animateSectionCards(el, '.mpf-anim-card', 0.055);
+    animateImageMaskReveal(el, '.mpf-prop-media-link > img', {
+      direction: 'bottom',
+      scale: 1.07,
+      duration: 0.9,
+      stagger: 0.045,
+    });
+  }, [pageKey]);
+
+  useEffect(() => {
+    if (firstFilterMountRef.current) {
+      firstFilterMountRef.current = false;
+      return;
+    }
+    if (gridContainerRef.current) {
+      animateFilterEntrance(gridContainerRef.current, '.mpf-anim-card', { y: 22, duration: 0.64 });
+    }
+  }, [filters, sortBy, viewMode, currentPage]);
 
   useEffect(() => {
     const onDocClick = (e) => {
@@ -523,7 +554,7 @@ export default function MpfProjectsDirectoryClient({
       ) : null}
 
       <main className="mpf-directory-main" ref={resultsTopRef}>
-        <div className="mpf-container">
+        <div ref={directoryAnimRef} className="mpf-container">
           <div className="mpf-dir-controls">
             {showCategoryTabs ? (
               <div className="mpf-dir-status-group" role="tablist" aria-label="Project categories">
@@ -800,7 +831,7 @@ export default function MpfProjectsDirectoryClient({
                   </button>
                 </div>
               ) : (
-                <div className={`mpf-dir-grid ${viewMode === 'list' ? 'is-list' : ''}`}>
+                <div ref={gridContainerRef} className={`mpf-dir-grid ${viewMode === 'list' ? 'is-list' : ''}`}>
                   {pageItems.map((item) => (
                     <PropertyCard
                       key={item.id}

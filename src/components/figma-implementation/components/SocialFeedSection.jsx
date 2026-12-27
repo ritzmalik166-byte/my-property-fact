@@ -7,9 +7,14 @@ import MpfScrollNav from './MpfScrollNav';
 import { SOCIAL_FEEDS, asset } from '../data/mpfData';
 import { normalizeMediaUrl } from '../data/mpfLiveAdapters';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
+import {
+  animateFilterEntrance,
+  animateImageMaskReveal,
+  animateSectionCards,
+  animateSectionHeader,
+} from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
-import { gsap, prefersReducedMotion } from '../animations/mpfGsap';
+import { prefersReducedMotion } from '../animations/mpfGsap';
 
 const SOCIAL_TABS = [
   { id: 'all', label: 'All Feeds' },
@@ -27,6 +32,12 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
     animateSplitHeading(el);
     animateSectionHeader(el);
     animateSectionCards(el, '.mpf-social-card', 0.06);
+    animateImageMaskReveal(el, '.mpf-social-thumb', {
+      direction: 'bottom',
+      scale: 1.07,
+      duration: 0.92,
+      stagger: 0.045,
+    });
   }, []);
 
   const isFirstFilterRenderRef = useRef(true);
@@ -36,22 +47,7 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
       return;
     }
     if (prefersReducedMotion() || !scrollRef.current) return;
-    const cards = scrollRef.current.querySelectorAll('.mpf-social-card');
-    if (!cards.length) return;
-    gsap.killTweensOf(cards);
-    gsap.fromTo(
-      cards,
-      { y: 26, opacity: 0, transition: 'none', willChange: 'transform, opacity' },
-      {
-        y: 0,
-        opacity: 1,
-        duration: 0.72,
-        stagger: { amount: Math.min(0.2, cards.length * 0.04), from: 'start' },
-        ease: 'power3.out',
-        force3D: true,
-        clearProps: 'transform,opacity,transition,willChange',
-      }
-    );
+    animateFilterEntrance(scrollRef.current, '.mpf-social-card', { y: 24, duration: 0.68 });
   }, [platformFilter]);
 
   const items =

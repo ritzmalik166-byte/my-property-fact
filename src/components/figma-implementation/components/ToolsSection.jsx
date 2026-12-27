@@ -7,6 +7,7 @@ import Split from './MpfSplit';
 import { PLATFORM_TOOLS, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import {
+  animateImageMaskReveal,
   animateSectionCards,
   animateSectionHeader,
   animateToolCalloutPins,
@@ -27,7 +28,12 @@ export default function ToolsSection({ onOpenTool }) {
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
     animateSectionHeader(el);
-    animateSectionCards(el, '.mpf-tool-card', 0.09);
+    animateSectionCards(el, '.mpf-tool-card', 0.085);
+    animateImageMaskReveal(el, '.mpf-tools-visual > img', {
+      direction: 'left',
+      scale: 1.06,
+      duration: 0.96,
+    });
     animateToolCalloutPins(el);
   }, []);
 

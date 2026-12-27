@@ -7,7 +7,7 @@ import PropertyCard from './PropertyCard';
 import MpfScrollNav from './MpfScrollNav';
 import { NEW_LAUNCHES, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
+import { animateImageMaskReveal, animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function NewLaunchesSection({
@@ -26,7 +26,13 @@ export default function NewLaunchesSection({
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
     animateSectionHeader(el);
-    animateSectionCards(el, '.mpf-anim-card', 0.08);
+    animateSectionCards(el, '.mpf-anim-card', 0.075);
+    animateImageMaskReveal(el, '.mpf-prop-media-link > img', {
+      direction: 'bottom',
+      scale: 1.08,
+      duration: 0.95,
+      stagger: 0.055,
+    });
   }, []);
 
   return (

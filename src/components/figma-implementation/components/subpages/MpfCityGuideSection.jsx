@@ -6,6 +6,9 @@ import ListingPageSeoContent from '@/app/(home)/components/common/ListingPageSeo
 import { MpfPriceText } from '../PropertyCard';
 import { sanitizeCityDescriptionHtml } from '@/lib/cityMonumentImageUrl';
 import { formatNoidaExtensionText } from '@/lib/slimSiteCatalog';
+import { useScrollAnimation } from '../../hooks/useScrollAnimation';
+import { animateMaskedHeadline, animateParagraphStagger } from '../../animations/textAnimations';
+import { animateRowsStagger, animateSectionCards, animateStaggerElements } from '../../animations/scrollAnimations';
 
 export default function MpfCityGuideSection({
   cityData,
@@ -19,9 +22,21 @@ export default function MpfCityGuideSection({
   const snapshotRows = Array.isArray(projects) ? projects.slice(0, 6) : [];
   const validFaqs = Array.isArray(faqs) ? faqs.filter((f) => f?.question && f?.answer) : [];
 
+  const guideRef = useScrollAnimation((el) => {
+    animateMaskedHeadline(el, '.mpf-city-guide__header h2, .mpf-city-guide__block h3');
+    animateParagraphStagger(el, '.mpf-city-guide__html p');
+    animateRowsStagger(el, '.mpf-snapshot-table tbody tr');
+    animateRowsStagger(el, '.mpf-city-faq-row');
+  }, [cityName]);
+
+  const bottomRef = useScrollAnimation((el) => {
+    animateSectionCards(el, '.mpf-city-check-box, .mpf-city-cta-banner', 0.09);
+    animateStaggerElements(el, '.mpf-city-check-grid > *', { y: 16, stagger: 0.05 });
+  }, [cityName]);
+
   return (
     <>
-      <section className="mpf-city-guide" aria-labelledby="mpf-city-guide-heading">
+      <section ref={guideRef} className="mpf-city-guide" aria-labelledby="mpf-city-guide-heading">
         <div className="mpf-container">
           <div className="mpf-city-guide__header">
             <h2 id="mpf-city-guide-heading">
@@ -136,7 +151,7 @@ export default function MpfCityGuideSection({
         </div>
       </section>
 
-      <div className="mpf-city-bottom-band">
+      <div ref={bottomRef} className="mpf-city-bottom-band">
         <div className="mpf-container">
           <div className="mpf-city-check-box">
             <h3>What to Check Before Buying in {cityName}</h3>

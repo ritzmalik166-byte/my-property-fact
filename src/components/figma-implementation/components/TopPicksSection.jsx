@@ -6,7 +6,7 @@ import Split from './MpfSplit';
 import { MpfPriceText } from './PropertyCard';
 import { TOP_PICK, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
+import { animateImageMaskReveal, animateSectionCards, animateSectionHeader, animateStaggerElements } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function TopPicksSection({ topPick = TOP_PICK, onScheduleVisit }) {
@@ -16,7 +16,17 @@ export default function TopPicksSection({ topPick = TOP_PICK, onScheduleVisit })
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
     animateSectionHeader(el);
-    animateSectionCards(el, '.mpf-top-pick-card', 0.03);
+    animateSectionCards(el, '.mpf-top-pick-card', 0.04, { y: 26, duration: 0.85 });
+    animateImageMaskReveal(el, '.mpf-top-pick-media img', {
+      direction: 'left',
+      scale: 1.09,
+      duration: 1.05,
+    });
+    animateStaggerElements(el, '.mpf-metric-box, .mpf-tag-chip', {
+      y: 16,
+      duration: 0.72,
+      stagger: 0.05,
+    });
   }, []);
 
   return (

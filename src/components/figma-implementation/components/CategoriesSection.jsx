@@ -6,7 +6,7 @@ import Split from './MpfSplit';
 import MpfScrollNav from './MpfScrollNav';
 import { CATEGORIES, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
+import { animateImageMaskReveal, animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 import { ScrollTrigger, prefersReducedMotion } from '../animations/mpfGsap';
 
@@ -58,6 +58,12 @@ export default function CategoriesSection({ categories = CATEGORIES, onSelectCat
     animateSplitHeading(el);
     animateSectionHeader(el);
     animateSectionCards(el, '.mpf-category-card', 0.08);
+    animateImageMaskReveal(el, '.mpf-category-bg', {
+      direction: 'bottom',
+      scale: 1.08,
+      duration: 0.98,
+      stagger: 0.06,
+    });
     if (scrollRef.current) {
       ScrollTrigger.create({
         trigger: scrollRef.current,

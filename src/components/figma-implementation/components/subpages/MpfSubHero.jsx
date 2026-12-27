@@ -3,6 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Navbar from '../Navbar';
+import Split from '../MpfSplit';
+import { useScrollAnimation } from '../../hooks/useScrollAnimation';
+import { runSubHeroEntrance } from '../../animations/heroAnimations';
 import {
   buildCityMonumentImageUrl,
   DEFAULT_CITY_MONUMENT_IMAGE,
@@ -66,8 +69,24 @@ export default function MpfSubHero({
   const isCity = mode === 'city';
   const icons = HERO_VARIANTS[variant] || HERO_VARIANTS.projects;
 
+  const heroRef = useScrollAnimation(
+    (el) =>
+      runSubHeroEntrance(el, {
+        variant,
+        titleSelector: '.mpf-sub-hero__title',
+        subtitleSelector: '.mpf-sub-hero__subtitle',
+        breadcrumbSelector: '.mpf-sub-hero__breadcrumb',
+        pillSelector: '.mpf-sub-hero__count-pill',
+        floatSelector: '.mpf-sub-hero__float, .mpf-sub-hero__sparkle',
+        bannerImgSelector: isCity ? '.mpf-city-hero__img' : '',
+        useCharSplit: false,
+      }),
+    [mode, variant]
+  );
+
   return (
     <section
+      ref={heroRef}
       className={
         isCity
           ? 'mpf-city-hero'
@@ -156,9 +175,13 @@ export default function MpfSubHero({
           </nav>
         ) : null}
 
-        <h1 id="mpf-page-heading" className="mpf-sub-hero__title">
-          {title}
-        </h1>
+        <Split
+          as="h1"
+          id="mpf-page-heading"
+          text={title}
+          by="words"
+          className="mpf-sub-hero__title"
+        />
 
         {subtitle ? <p className="mpf-sub-hero__subtitle">{subtitle}</p> : null}
 

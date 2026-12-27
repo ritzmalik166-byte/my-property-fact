@@ -2355,3 +2355,41 @@
   margin: 0 0 12px;
 }
 
+/* Micro-interactions across Subpages (Projects, Blog, City, Builder) */
+.mpf-city-guide__expert-link svg,
+.mpf-blog-view-all svg,
+.mpf-article-card__read-btn svg,
+.mpf-dir-search-btn,
+.mpf-spotlight-cta {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.mpf-city-guide__expert-link:hover svg,
+.mpf-blog-view-all:hover svg,
+.mpf-article-card__read-btn:hover svg {
+  transform: translateX(4px);
+}
+
+.mpf-article-card__img,
+.mpf-spotlight-card__img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mpf-article-card:hover .mpf-article-card__img,
+.mpf-spotlight-card:hover .mpf-spotlight-card__img {
+  transform: scale(1.045);
+}
+
+.mpf-dir-status-pill,
+.mpf-blog-trend-pill,
+.mpf-blog-saved-btn {
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mpf-dir-status-pill:active,
+.mpf-blog-trend-pill:active,
+.mpf-dir-search-btn:active,
+.mpf-spotlight-cta:active {
+  transform: scale(0.97);
+}
+

@@ -4,6 +4,9 @@ import { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import MpfSubpageShell from './MpfSubpageShell';
 import MpfCalculatorHero from './MpfCalculatorHero';
+import { useScrollAnimation } from '../../hooks/useScrollAnimation';
+import { animateImageMaskReveal, animateSectionCards, animateStaggerElements } from '../../animations/scrollAnimations';
+import { animateMaskedHeadline, animateParagraphStagger } from '../../animations/textAnimations';
 import {
   calculateEligibility,
   formatINR,
@@ -53,6 +56,16 @@ export default function MpfHomeLoanCalculatorClient({ directoryRows }) {
   const [error, setError] = useState('');
   const [modalState, setModalState] = useState(null);
   const readoutRef = useRef(null);
+
+  const calcMainRef = useScrollAnimation((el) => {
+    animateSectionCards(el, '.mpf-calc-workbench', 0.05, { y: 24, duration: 0.85, immediate: true });
+    animateStaggerElements(el, '.mpf-hl-kv-row', { y: 12, stagger: 0.05, immediate: true, delay: 0.16 });
+    animateMaskedHeadline(el, '.mpf-hl-how__heading, .mpf-hl-cta-banner__title');
+    animateParagraphStagger(el, '.mpf-hl-how__sub, .mpf-hl-cta-banner__sub');
+    animateStaggerElements(el, '.mpf-hl-step', { y: 22, stagger: 0.08, duration: 0.78 });
+    animateSectionCards(el, '.mpf-calc-note, .mpf-hl-cta-banner', 0.06);
+    animateImageMaskReveal(el, '.mpf-hl-cta-banner__bg', { direction: 'left', scale: 1.08, duration: 1.0 });
+  }, []);
 
   const liveValidationError = useMemo(() => validateInputs(form), [form]);
 
@@ -113,7 +126,7 @@ export default function MpfHomeLoanCalculatorClient({ directoryRows }) {
           onOpenProfile={() => setModalState({ type: 'profile', title: 'Your Saved Shortlist' })}
         />
 
-        <main className="mpf-calc-main">
+        <main ref={calcMainRef} className="mpf-calc-main">
           {/* 1. Interactive Loan Eligibility Workbench */}
           <section className="mpf-calc-workbench" aria-label="Loan eligibility calculator">
             <div className="mpf-calc-workbench__left">

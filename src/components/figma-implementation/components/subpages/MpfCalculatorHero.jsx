@@ -2,6 +2,9 @@
 
 import Link from 'next/link';
 import Navbar from '../Navbar';
+import Split from '../MpfSplit';
+import { useScrollAnimation } from '../../hooks/useScrollAnimation';
+import { runSubHeroEntrance } from '../../animations/heroAnimations';
 
 export default function MpfCalculatorHero({
   breadcrumbs = [],
@@ -20,8 +23,22 @@ export default function MpfCalculatorHero({
     bottomRight = '/figma-implementation/assets/calculators/hero-wallet.svg',
   } = badges;
 
+  const heroRef = useScrollAnimation(
+    (el) =>
+      runSubHeroEntrance(el, {
+        variant: 'calculator',
+        titleSelector: '.mpf-calc-hero__title',
+        subtitleSelector: '.mpf-calc-hero__subtitle',
+        breadcrumbSelector: '.mpf-calc-hero__breadcrumb',
+        pillSelector: '',
+        floatSelector: '.mpf-calc-hero__float, .mpf-calc-hero__sparkle',
+        useCharSplit: false,
+      }),
+    [title]
+  );
+
   return (
-    <section className="mpf-calc-hero" aria-label={title || 'Calculator'}>
+    <section ref={heroRef} className="mpf-calc-hero" aria-label={title || 'Calculator'}>
       <div className="mpf-calc-hero__ambient" aria-hidden="true">
         <div className="mpf-calc-hero__glow mpf-calc-hero__glow--center" />
         <div className="mpf-calc-hero__glow mpf-calc-hero__glow--top-left" />
@@ -96,7 +113,7 @@ export default function MpfCalculatorHero({
             </nav>
           ) : null}
 
-          <h1 className="mpf-calc-hero__title">{title}</h1>
+          <Split as="h1" text={title} by="words" className="mpf-calc-hero__title" />
 
           {subtitle ? <p className="mpf-calc-hero__subtitle">{subtitle}</p> : null}
         </div>
