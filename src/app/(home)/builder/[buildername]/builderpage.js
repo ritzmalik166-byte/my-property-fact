@@ -2,6 +2,7 @@ import "./builderpage.css";
 import PropertyContainer from "@/app/(home)/components/common/PropertyContainer";
 import CommonHeaderBanner from "../../components/common/commonheaderbanner";
 import { LoadingSpinner } from "@/app/_global_components/LoadingSpinner";
+import { slimProjectListForCards } from "@/lib/slimProjectListing";
 
 const HTML_ENTITIES = {
   "&nbsp;": " ",
@@ -38,6 +39,7 @@ function htmlToPlainText(html) {
 export default function BuilderPage({ builderDetail, projectsList }) {
   const builderName = builderDetail?.builderName?.trim() || "Builder";
   const builderDescriptionText = htmlToPlainText(builderDetail?.builderDescription);
+  const slimBuilderProjects = slimProjectListForCards(builderDetail?.projectList || []);
   const aboutBuilderLeftAlt = `${builderName} — about the builder section, left illustration on My Property Fact`;
   const aboutBuilderRightAlt = `${builderName} — about the builder section, right illustration on My Property Fact`;
  
@@ -101,9 +103,9 @@ export default function BuilderPage({ builderDetail, projectsList }) {
             Projects by {builderDetail?.builderName || "this builder"}
           </h2>
           <div className="row g-3 builder-projects-grid">
-            {builderDetail.projectList.length > 0 ? (
-              builderDetail.projectList.map((item, index) => (
-                <div key={index} className="col-12 col-sm-6 col-lg-4 builder-projects-grid__item">
+            {slimBuilderProjects.length > 0 ? (
+              slimBuilderProjects.map((item, index) => (
+                <div key={item.id ?? item.slugURL ?? index} className="col-12 col-sm-6 col-lg-4 builder-projects-grid__item">
                   <PropertyContainer data={item} badgeVariant="home-featured" />
                 </div>
               ))

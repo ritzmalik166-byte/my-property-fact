@@ -5,7 +5,7 @@ import { fetchSiteMetaFromApi } from "./siteData/fetchSiteDataApi";
 
 const getSiteMetaForRootLayout = cache(async () => {
   try {
-    return await fetchSiteMetaFromApi();
+    return await fetchSiteMetaFromApi({ includeBuilders: false });
   } catch (err) {
     console.error("Server site meta fetch failed:", err);
     return null;

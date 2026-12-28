@@ -34,18 +34,18 @@ import {
 } from "@/app/_global_components/jsonLd/buildJsonLd";
 import { fetchListingPageFaqsBySlug } from "@/lib/fetchListingPageFaqs";
 import { fetchListingPageContentBySlug } from "@/lib/fetchListingPageContent";
-import { slimProjectForListing } from "@/lib/slimProjectListing";
+import { slimProjectForCard } from "@/lib/slimProjectListing";
 import { getProjectsInPriceRange } from "@/app/_global_components/projectFilterUtils";
 import { getHubListingProjects } from "@/lib/listingProjectsViewConfig";
 
 /** ISR-friendly cache for valid project/listing pages. */
 export const revalidate = 120;
 
-const SIMILAR_PROJECTS_MAX = 12;
+const SIMILAR_PROJECTS_MAX = 5;
 
 /** Only fields used by listing cards / similar-project carousel — avoids serializing full `/projects` rows. */
 function slimProjectCardForPayload(p) {
-  return slimProjectForListing(p);
+  return slimProjectForCard(p);
 }
 
 /**
@@ -85,36 +85,58 @@ export default async function PropertyPage({ params }) {
     if (aliasResolvedSlug && aliasResolvedSlug !== slug) {
       redirect(`/${aliasResolvedSlug}`);
     }
-    const maybeCompoundListing = parseCompoundFloorListingSlug(slug);
-    const allProjectsForSlug = await fetchAllProjects();
-    const knownFloorSlugs = collectKnownFloorSlugs(allProjectsForSlug);
-    const parsedFloorCity = parseFloorInCitySlug(slug, knownFloorSlugs);
-    const canonicalFloorCity = buildCanonicalFloorInCitySlug(slug);
-    if (
-      !maybeCompoundListing &&
-      canonicalFloorCity &&
-      canonicalFloorCity !== slug
-    ) {
-      const canonicalParsed = parseFloorInCitySlug(
-        canonicalFloorCity,
-        knownFloorSlugs,
-      );
-      if (canonicalParsed) {
-        const hasCanonicalData =
-          getFloorListingProjectsInCity(
-            allProjectsForSlug,
-            canonicalParsed.citySlug,
-            canonicalParsed.floorSlug,
-          ).length > 0;
-        if (hasCanonicalData) {
-          redirect(`/${canonicalFloorCity}`);
+
+    const mayBeHubOrFloorListing = slug.includes("-in-");
+    const maybeCompoundListing = mayBeHubOrFloorListing
+      ? parseCompoundFloorListingSlug(slug)
+      : null;
+
+    let allProjectsForSlug = [];
+    let cityList = [];
+    let projectDetail = "";
+    let prefetchedNearbyAll = null;
+
+    if (!mayBeHubOrFloorListing) {
+      // Fast path for direct project detail slugs: resolve project details,
+      // similar/price-range pool, and nearby benefit icons in one parallel round-trip
+      // without waiting on city/all (1.44 MB).
+      [projectDetail, allProjectsForSlug, prefetchedNearbyAll] = await Promise.all([
+        fetchProjectDetailsBySlug(slug),
+        fetchAllProjects(),
+        fetchNearbyBenefitsAll(),
+      ]);
+    } else {
+      // Listing / hub / floor-in-city path: fetch all three sources concurrently.
+      [allProjectsForSlug, cityList, projectDetail] = await Promise.all([
+        fetchAllProjects(),
+        fetchCityData(),
+        fetchProjectDetailsBySlug(slug),
+      ]);
+
+      const knownFloorSlugs = collectKnownFloorSlugs(allProjectsForSlug);
+      const canonicalFloorCity = buildCanonicalFloorInCitySlug(slug);
+      if (
+        !maybeCompoundListing &&
+        canonicalFloorCity &&
+        canonicalFloorCity !== slug
+      ) {
+        const canonicalParsed = parseFloorInCitySlug(
+          canonicalFloorCity,
+          knownFloorSlugs,
+        );
+        if (canonicalParsed) {
+          const hasCanonicalData =
+            getFloorListingProjectsInCity(
+              allProjectsForSlug,
+              canonicalParsed.citySlug,
+              canonicalParsed.floorSlug,
+            ).length > 0;
+          if (hasCanonicalData) {
+            redirect(`/${canonicalFloorCity}`);
+          }
         }
       }
     }
-    const [cityList, projectDetail] = await Promise.all([
-      fetchCityData(),
-      fetchProjectDetailsBySlug(slug),
-    ]);
 
     const projectResolved =
       projectDetail &&
@@ -140,23 +162,29 @@ export default async function PropertyPage({ params }) {
 
     /** Compound `{floor}-{category}-in-{city}` must not be treated as city hub (`*-in-{city}`). */
     const isCitySlug =
-      !maybeCompoundListing && (await isCityTypeUrl(slug));
+      mayBeHubOrFloorListing &&
+      !maybeCompoundListing &&
+      (await isCityTypeUrl(slug));
 
     let floorListingProjects = [];
     let isKnownFloorCity = false;
-    if (!isCompoundFloorListing && !isCitySlug && parsedFloorCity) {
-      isKnownFloorCity = await isKnownCitySlug(parsedFloorCity.citySlug);
-      if (isKnownFloorCity) {
-        floorListingProjects = getFloorListingProjectsInCity(
-          allProjectsForSlug,
-          parsedFloorCity.citySlug,
-          parsedFloorCity.floorSlug,
-        );
+    if (mayBeHubOrFloorListing && !isCompoundFloorListing && !isCitySlug) {
+      const knownFloorSlugs = collectKnownFloorSlugs(allProjectsForSlug);
+      const parsedFloorCity = parseFloorInCitySlug(slug, knownFloorSlugs);
+      if (parsedFloorCity) {
+        isKnownFloorCity = await isKnownCitySlug(parsedFloorCity.citySlug);
+        if (isKnownFloorCity) {
+          floorListingProjects = getFloorListingProjectsInCity(
+            allProjectsForSlug,
+            parsedFloorCity.citySlug,
+            parsedFloorCity.floorSlug,
+          );
+        }
       }
     }
 
     const isFloorTypeSlug =
-      !isCompoundFloorListing && !isCitySlug && Boolean(parsedFloorCity) && isKnownFloorCity;
+      !isCompoundFloorListing && !isCitySlug && isKnownFloorCity;
 
     if (isCitySlug) {
       // City hub with no matching projects (e.g. commercial-property-in-south-goa) → 404, not an empty page.
@@ -236,8 +264,9 @@ export default async function PropertyPage({ params }) {
     ) {
       notFound();
     } else if (isProjectSlug) {
-      /** Full project list only needed for “similar projects” cards — skip for city/floor routes. */
-      const featuredProjects = await fetchAllProjects();
+      const featuredProjects = allProjectsForSlug.length
+        ? allProjectsForSlug
+        : await fetchAllProjects();
       const similarProjectsSlim = featuredProjects
         .filter(
           (item) =>
@@ -256,11 +285,11 @@ export default async function PropertyPage({ params }) {
       const hasLocationBenefits =
         Array.isArray(projectDetail.locationBenefits) &&
         projectDetail.locationBenefits.length > 0;
+      const nearbyCatalog = hasLocationBenefits
+        ? prefetchedNearbyAll ?? (await fetchNearbyBenefitsAll())
+        : [];
       const nearbyBenefitsList = hasLocationBenefits
-        ? selectNearbyCatalogForProject(
-            projectDetail,
-            await fetchNearbyBenefitsAll(),
-          )
+        ? selectNearbyCatalogForProject(projectDetail, nearbyCatalog)
         : [];
       const projectAddress =
         projectDetail.projectAddress ||
@@ -294,6 +323,9 @@ export default async function PropertyPage({ params }) {
   } catch (error) {
     if (error?.digest?.startsWith("NEXT_REDIRECT")) throw error;
     if (error?.digest === "NEXT_NOT_FOUND") throw error;
+    if (error?.digest?.startsWith("NEXT_HTTP_ERROR_FALLBACK")) throw error;
+    // Anything else is a real failure: log it, or it is invisible behind the 404.
+    console.error("[slug] page failed, showing 404:", error);
     notFound();
   }
 }

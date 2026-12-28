@@ -56,3 +56,17 @@ export function slimProjectStatusListForNav(list) {
   if (!Array.isArray(list)) return [];
   return list.map(slimProjectStatusForNav);
 }
+
+export function slimBuilderForNav(builder) {
+  if (!builder || typeof builder !== "object") return builder;
+  return {
+    id: builder.id,
+    builderName: builder.builderName || "",
+    slugUrl: builder.slugUrl || builder.slugURL || builder.slug || "",
+  };
+}
+
+export function slimBuilderListForNav(list) {
+  if (!Array.isArray(list)) return [];
+  return list.map(slimBuilderForNav);
+}

@@ -4,6 +4,7 @@ import {
   fetchAllProjects,
   getWeeklyProject,
 } from "@/app/_global_components/masterFunction";
+import { slimProjectForListing } from "@/lib/slimProjectListing";
 import Blog from "./blog";
 import JsonLdScript from "@/app/_global_components/jsonLd/JsonLdScript";
 import { buildFaqJsonLd } from "@/app/_global_components/jsonLd/buildJsonLd";
@@ -55,10 +56,32 @@ export default async function BlogPage({ searchParams }) {
     fetchAllProjects(),
   ]);
 
-  const blogsList = blogsData?.content ?? [];
+  const blogsList = (blogsData?.content ?? []).map((b) => ({
+    id: b?.id,
+    slugUrl: b?.slugUrl,
+    blogTitle: b?.blogTitle,
+    blogImage: b?.blogImage,
+    blogMetaDescription: b?.blogMetaDescription,
+    createdAt: b?.createdAt,
+    authorName: b?.authorName,
+    author: b?.author,
+    blogAuthor: b?.blogAuthor,
+  }));
+  const slimRecentPosts = (Array.isArray(sidebarRecentPosts) ? sidebarRecentPosts : []).map(
+    (b) => ({
+      id: b?.id,
+      slugUrl: b?.slugUrl,
+      blogTitle: b?.blogTitle,
+      blogImage: b?.blogImage,
+      createdAt: b?.createdAt,
+    }),
+  );
   const totalPages = Math.max(1, blogsData?.totalPages ?? 1);
   const projectArr = Array.isArray(projects) ? projects : [];
-  const sidebarLatestProject = getWeeklyProject(projectArr);
+  const rawLatestProject = getWeeklyProject(projectArr);
+  const sidebarLatestProject = rawLatestProject
+    ? slimProjectForListing(rawLatestProject)
+    : null;
 
   return (
     <>
@@ -67,7 +90,7 @@ export default async function BlogPage({ searchParams }) {
         initialBlogs={blogsList}
         initialPageIndex={pageIndex}
         totalPages={totalPages}
-        sidebarRecentPosts={sidebarRecentPosts}
+        sidebarRecentPosts={slimRecentPosts}
         sidebarLatestProject={sidebarLatestProject}
       />
     </>

@@ -14,7 +14,7 @@ import {
   fetchCityDetailsBySlug,
   isKnownCitySlug,
 } from "@/app/_global_components/masterFunction";
-import { slimProjectListForListing } from "@/lib/slimProjectListing";
+import { slimProjectListForCards } from "@/lib/slimProjectListing";
 import JsonLdScript from "@/app/_global_components/jsonLd/JsonLdScript";
 import {
   buildFaqJsonLd,
@@ -204,7 +204,7 @@ export default async function AllCityProjects({ params }) {
     if (!hubStateName) return project;
     return { ...project, stateName: hubStateName };
   });
-  const projectList = slimProjectListForListing(projectsForCards);
+  const projectList = slimProjectListForCards(projectsForCards);
   const faqItems = listingFaqs.length
     ? listingFaqs
     : resolveCityFaqItemsForSchema(cityMeta);
@@ -216,7 +216,7 @@ export default async function AllCityProjects({ params }) {
         citySlug={slugToCheck}
         cityData={cityMeta}
         initialProjects={projectList}
-        listingContent={slimListingContentForClient(listingContent)}
+        listingContent={listingContent}
       />
     </>
   );

@@ -42,6 +42,7 @@ import {
 } from "../../_global_components/projectSearchUtils";
 import { buildProjectImageUrl } from "@/lib/projectImageUrl";
 import { buildProjectDisplayName } from "@/lib/projectDisplayName";
+import { getSafeOptimizedImageProps } from "@/lib/optimizedImage";
 import "./propertyV3.css";
 /** Amenity grid + “View more” side panel + gallery lightbox (shared with V2). */
 import "./propertyV2.css";
@@ -418,15 +419,20 @@ function HeroMediaPrimary({ slides, totalCount, onOpenAtIndex, primaryLcp }) {
           aria-label="Open photo gallery"
         >
           <img
-            src={secondary}
+            {...getSafeOptimizedImageProps({
+              src: secondary,
+              width: 600,
+              height: 400,
+              alt: "Project secondary photo",
+              sizes: "(max-width: 767.98px) 50vw, 33vw",
+              quality: 60,
+            })}
             alt="Project secondary photo"
             title="Project secondary photo"
             className="pd3-tile-img"
             loading="lazy"
             decoding="async"
             fetchPriority="low"
-            width={600}
-            height={400}
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
         </button>
         <button
@@ -436,15 +442,20 @@ function HeroMediaPrimary({ slides, totalCount, onOpenAtIndex, primaryLcp }) {
           aria-label={`Open photo gallery${moreCount ? `, ${moreCount} more photos` : ""}`}
         >
           <img
-            src={tertiary}
+            {...getSafeOptimizedImageProps({
+              src: tertiary,
+              width: 600,
+              height: 400,
+              alt: "Project additional photo",
+              sizes: "(max-width: 767.98px) 50vw, 33vw",
+              quality: 60,
+            })}
             alt="Project additional photo"
             title="Project additional photo"
             className="pd3-tile-img"
             loading="lazy"
             decoding="async"
             fetchPriority="low"
-            width={600}
-            height={400}
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
           {moreCount > 0 ? (
             <span className="pd3-hero-more-overlay">
@@ -502,6 +513,12 @@ export default function PropertyV3({
   nearbyBenefitsList,
   heroSlides: heroSlidesProp,
   heroPrimaryLcp,
+  whyBullets: whyBulletsProp,
+  overviewSlot = null,
+  amenityDescSlot = null,
+  floorPlanDescSlot = null,
+  locationDescSlot = null,
+  builderAboutDescSlot = null,
 }) {
   const [openFaq, setOpenFaq] = useState(null);
   const [activeBhk, setActiveBhk] = useState(null);
@@ -854,9 +871,13 @@ export default function PropertyV3({
   );
 
   const overviewHtml = projectDetail?.projectWalkthroughDescription || "";
-  const whyBullets = useMemo(() => extractBullets(overviewHtml, 4), [
+  const computedWhyBullets = useMemo(() => extractBullets(overviewHtml, 4), [
     overviewHtml,
   ]);
+  const whyBullets =
+    Array.isArray(whyBulletsProp) && whyBulletsProp.length > 0
+      ? whyBulletsProp
+      : computedWhyBullets;
 
   const scrollToSection = useCallback((id) => {
     const el = document.getElementById(id);
@@ -952,12 +973,18 @@ export default function PropertyV3({
               : {})}
           >
             <img
-              src={topbarDeveloperLogo}
+              {...getSafeOptimizedImageProps({
+                src: topbarDeveloperLogo,
+                width: 140,
+                height: 56,
+                alt: projectDetail?.builder?.builderName || projectDetail?.projectName || "Developer logo",
+                sizes: "140px",
+                quality: 65,
+              })}
               alt={projectDetail?.builder?.builderName || projectDetail?.projectName}
               title={projectDetail?.builder?.builderName || projectDetail?.projectName}
-              width={140}
-              height={56}
               className="pd3-topbar__dev-logo"
+              decoding="async"
             />
           </Link>
           <ProjectSearchBar />
@@ -1207,7 +1234,7 @@ export default function PropertyV3({
         <div className="pd3-body">
           <main className="pd3-main">
             {/* Overview */}
-            {overviewHtml ? (
+            {overviewSlot || overviewHtml ? (
               <section
                 id="overview"
                 ref={(el) => (sectionRefs.current.overview = el)}
@@ -1218,12 +1245,14 @@ export default function PropertyV3({
                     About {projectDetail.projectName}
                   </h2>
                 </div>
-                <div
-                  className="pd3-card__body"
-                  dangerouslySetInnerHTML={{
-                    __html: sanitizeHtml(overviewHtml),
-                  }}
-                />
+                {overviewSlot || (
+                  <div
+                    className="pd3-card__body"
+                    dangerouslySetInnerHTML={{
+                      __html: sanitizeHtml(overviewHtml),
+                    }}
+                  />
+                )}
               </section>
             ) : null}
 
@@ -1240,14 +1269,15 @@ export default function PropertyV3({
                   <div className="amenities-head">
                     <h2 className="amenities-title">Amenities</h2>
                   </div>
-                  {amenityDescription ? (
-                    <div
-                      className="amenities-description text-center mb-4"
-                      dangerouslySetInnerHTML={{
-                        __html: amenityDescription,
-                      }}
-                    />
-                  ) : null}
+                  {amenityDescSlot ||
+                    (amenityDescription ? (
+                      <div
+                        className="amenities-description text-center mb-4"
+                        dangerouslySetInnerHTML={{
+                          __html: amenityDescription,
+                        }}
+                      />
+                    ) : null)}
                   <div className="amenities-preview-wrap">
                     <div className="amenities-grid amenities-grid--compact">
                       {amenitiesPreviewList.map((item, index) => (
@@ -1258,11 +1288,20 @@ export default function PropertyV3({
                         >
                           <div className="amenity-modern-icon-wrap">
                             <img
-                              src={`${amenityIconBase}${item.image}`}
+                              {...getSafeOptimizedImageProps({
+                                src: `${amenityIconBase}${item.image}`,
+                                width: 64,
+                                height: 64,
+                                alt: item.altTag || item.title || "Amenity icon",
+                                sizes: "32px",
+                                quality: 65,
+                              })}
                               height={32}
                               width={32}
                               alt={item.altTag || item.title || "Amenity icon"}
                               title={item.altTag || item.title || "Amenity icon"}
+                              loading="lazy"
+                              decoding="async"
                               className="d-flex mx-auto amenity-modern-icon-img"
                             />
                           </div>
@@ -1291,7 +1330,7 @@ export default function PropertyV3({
             ) : null}
 
             {/* Floor Plans with BHK tabs */}
-            {floorPlans.length || floorPlanDescription ? (
+            {floorPlans.length || floorPlanDescSlot || floorPlanDescription ? (
               <section
                 id="floorplan"
                 ref={(el) => (sectionRefs.current.floorplan = el)}
@@ -1300,14 +1339,15 @@ export default function PropertyV3({
                 <div className="pd3-card__head">
                   <h2 className="pd3-card__title">Floor Plans &amp; Pricing</h2>
                 </div>
-                {floorPlanDescription ? (
-                  <div
-                    className="pd3-card__body pd3-fp-description"
-                    dangerouslySetInnerHTML={{
-                      __html: sanitizeHtml(floorPlanDescription),
-                    }}
-                  />
-                ) : null}
+                {floorPlanDescSlot ||
+                  (floorPlanDescription ? (
+                    <div
+                      className="pd3-card__body pd3-fp-description"
+                      dangerouslySetInnerHTML={{
+                        __html: sanitizeHtml(floorPlanDescription),
+                      }}
+                    />
+                  ) : null)}
                 {floorPlans.length ? (
                   <>
                     <div className="pd3-bhk-tabs-row">
@@ -1356,13 +1396,19 @@ export default function PropertyV3({
                           </div>
                           <div className="pd3-fp-card__img">
                             <img
-                              src={
-                                plan.floorPlanImage
+                              {...getSafeOptimizedImageProps({
+                                src: plan.floorPlanImage
                                   ? projectImageSrc(plan.floorPlanImage)
-                                  : defaultFloorPlanImage
-                              }
+                                  : defaultFloorPlanImage,
+                                width: 640,
+                                height: 360,
+                                alt: `${plan.planType} floor plan`,
+                                sizes: "(max-width: 768px) 100vw, 360px",
+                                quality: 65,
+                              })}
                               onError={(e) => {
                                 e.currentTarget.onerror = null;
+                                e.currentTarget.removeAttribute("srcset");
                                 e.currentTarget.src = defaultFloorPlanImage;
                                 if (isCommercialPropertyType) {
                                   e.currentTarget.classList.add(
@@ -1372,8 +1418,8 @@ export default function PropertyV3({
                               }}
                               alt={`${plan.planType} floor plan`}
                               title={`${plan.planType} floor plan`}
-                              width={640}
-                              height={360}
+                              loading="lazy"
+                              decoding="async"
                               className={`pd3-tile-img${
                                 isCommercialPropertyType && !plan.floorPlanImage
                                   ? " pd3-tile-img--commercial-blur"
@@ -1464,11 +1510,18 @@ export default function PropertyV3({
                           aria-label={`Open gallery image ${i + 1}`}
                         >
                           <img
-                            src={src}
+                            {...getSafeOptimizedImageProps({
+                              src,
+                              width: 440,
+                              height: 300,
+                              alt,
+                              sizes: "(max-width: 768px) 70vw, 240px",
+                              quality: 60,
+                            })}
                             alt={alt}
                             title={alt}
-                            width={220}
-                            height={150}
+                            loading="lazy"
+                            decoding="async"
                             className="pd3-tile-img"
                             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
                         </button>
@@ -1500,8 +1553,9 @@ export default function PropertyV3({
                     </span>
                   ) : null}
                 </div>
-                {(projectDetail.locationDescription ||
-                  projectDetail.locationDesc) && (
+                {locationDescSlot ||
+                  ((projectDetail.locationDescription ||
+                    projectDetail.locationDesc) && (
                     <div
                       className="pd3-card__body"
                       style={{ marginBottom: 16 }}
@@ -1513,7 +1567,7 @@ export default function PropertyV3({
                         ),
                       }}
                     />
-                  )}
+                  ))}
                 {locationBenefits.length ? (
                   <div className="pd3-loc-grid">
                     {locationBenefits.map((b, i) => {
@@ -1524,13 +1578,21 @@ export default function PropertyV3({
                           key={`${b.benefitName || "b"}-${i}`}
                         >
                           <img
+                            {...getSafeOptimizedImageProps({
+                              src: icon || "/icon/fallback-icon.png",
+                              width: 64,
+                              height: 64,
+                              alt: b.benefitName || "Nearby",
+                              sizes: "34px",
+                              quality: 65,
+                            })}
                             className="pd3-loc-item__icon"
-                            src={icon || "/icon/fallback-icon.png"}
                             alt={b.benefitName || "Nearby"}
                             title={b.benefitName || "Nearby"}
                             width={34}
                             height={34}
                             loading="lazy"
+                            decoding="async"
                           />
                           <div>
                             <div className="pd3-loc-item__name">
@@ -1605,11 +1667,18 @@ export default function PropertyV3({
                         </>
                       ) : (
                         <img
-                          src={projectImageSrc(projectDetail.locationMap)}
+                          {...getSafeOptimizedImageProps({
+                            src: projectImageSrc(projectDetail.locationMap),
+                            width: 640,
+                            height: 360,
+                            alt: "Project location map",
+                            sizes: "(max-width: 768px) 100vw, 640px",
+                            quality: 65,
+                          })}
                           alt="Project location map"
                           title="Project location map"
-                          width={640}
-                          height={360}
+                          loading="lazy"
+                          decoding="async"
                           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
                       )}
                     </div>
@@ -1648,14 +1717,16 @@ export default function PropertyV3({
                   About The Builder {projectDetail.builder.builderName}
                 </h2>
                 <div className="container mb-4">
-                  <div
-                    className="pd3-builder-hero__desc text-center"
-                    dangerouslySetInnerHTML={{
-                      __html: sanitizeHtml(
-                        projectDetail.builder.builderDescription || "",
-                      ),
-                    }}
-                  />
+                  {builderAboutDescSlot || (
+                    <div
+                      className="pd3-builder-hero__desc text-center"
+                      dangerouslySetInnerHTML={{
+                        __html: sanitizeHtml(
+                          projectDetail.builder.builderDescription || "",
+                        ),
+                      }}
+                    />
+                  )}
                 </div>
                 <div className="text-center">
                   <Link
@@ -1806,11 +1877,16 @@ export default function PropertyV3({
                     >
                       <div className="pd3-sim-card__img">
                         <img
-                          src={buildProjectImageUrl(p, { preferThumbnail: true })}
+                          {...getSafeOptimizedImageProps({
+                            src: buildProjectImageUrl(p, { preferThumbnail: true }),
+                            width: 400,
+                            height: 200,
+                            alt: simImgMeta,
+                            sizes: "(max-width: 768px) 80vw, 320px",
+                            quality: 60,
+                          })}
                           alt={simImgMeta}
                           title={simImgMeta}
-                          width={320}
-                          height={150}
                           loading="lazy"
                           decoding="async"
                          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}/>
@@ -1886,11 +1962,18 @@ export default function PropertyV3({
                     {projectDetail.builder.builderName}
                   </span>
                   <img
-                    src={projectImageSrc(projectDetail.projectLogo)}
+                    {...getSafeOptimizedImageProps({
+                      src: projectImageSrc(projectDetail.projectLogo),
+                      width: 174,
+                      height: 68,
+                      alt: projectDetail.builder.builderName || "Developer logo",
+                      sizes: "174px",
+                      quality: 65,
+                    })}
                     alt={projectDetail.builder.builderName}
                     title={projectDetail.builder.builderName}
-                    width={174}
-                    height={68}
+                    loading="lazy"
+                    decoding="async"
                     className="pd3-developer__logo"
                   />
                 </div>
@@ -1970,11 +2053,20 @@ export default function PropertyV3({
                   >
                     <div className="amenity-modern-icon-wrap">
                       <img
-                        src={`${amenityIconBase}${item.image}`}
+                        {...getSafeOptimizedImageProps({
+                          src: `${amenityIconBase}${item.image}`,
+                          width: 64,
+                          height: 64,
+                          alt: item.altTag || item.title || "Amenity icon",
+                          sizes: "28px",
+                          quality: 65,
+                        })}
                         height={28}
                         width={28}
                         alt={item.altTag || item.title || "Amenity icon"}
                         title={item.altTag || item.title || "Amenity icon"}
+                        loading="lazy"
+                        decoding="async"
                         className="d-flex mx-auto amenity-modern-icon-img"
                       />
                     </div>
@@ -2019,11 +2111,20 @@ export default function PropertyV3({
                   aria-label={`Open image ${idx + 1}`}
                 >
                   <img
-                    src={img}
+                    {...getSafeOptimizedImageProps({
+                      src: img,
+                      width: 96,
+                      height: 60,
+                      alt: `Thumbnail ${idx + 1}`,
+                      sizes: "88px",
+                      quality: 60,
+                    })}
                     alt={`Thumbnail ${idx + 1}`}
                     title={`Thumbnail ${idx + 1}`}
                     width={88}
                     height={52}
+                    loading="lazy"
+                    decoding="async"
                     className="gallery-zoom-thumb-img"
                   />
                 </button>
@@ -2055,11 +2156,17 @@ export default function PropertyV3({
             {allImagesForHero[activeGalleryIndex] ? (
               <img
                 key={`gallery-img-${activeGalleryIndex}`}
-                src={allImagesForHero[activeGalleryIndex]}
+                {...getSafeOptimizedImageProps({
+                  src: allImagesForHero[activeGalleryIndex],
+                  width: 1400,
+                  height: 1000,
+                  alt: `Gallery ${activeGalleryIndex + 1}`,
+                  sizes: "(max-width: 768px) 100vw, 1200px",
+                  quality: 75,
+                })}
                 alt={`Gallery ${activeGalleryIndex + 1}`}
                 title={`Gallery ${activeGalleryIndex + 1}`}
-                width={1400}
-                height={1000}
+                decoding="async"
                 className="gallery-zoom-image"
               />
             ) : null}

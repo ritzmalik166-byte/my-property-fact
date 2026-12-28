@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { sanitizeCityDescriptionHtml } from "@/lib/cityMonumentImageUrl";
 import { formatNoidaExtensionText } from "@/lib/slimSiteCatalog";
