@@ -1,18 +1,18 @@
+import { buildPropertyPath, buildPropertySlug } from "@/lib/propertySlug";
+
 /**
- * Generate a public /properties/[slug] URL segment from title + id.
+ * Generate a public /properties/[slug] URL segment from a property object or (title, id).
  */
-export function generatePropertySlug(title, id) {
-  if (!title) return String(id);
-  const slug =
-    title
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/(^-|-$)/g, "") +
-    "-" +
-    id;
-  return slug;
+export function generatePropertySlug(titleOrProperty, id) {
+  if (titleOrProperty && typeof titleOrProperty === "object") {
+    return buildPropertySlug(titleOrProperty);
+  }
+  return buildPropertySlug({ title: titleOrProperty, id });
 }
 
-export function getPublicPropertyUrl(title, id) {
-  return `/properties/${generatePropertySlug(title, id)}`;
+export function getPublicPropertyUrl(titleOrProperty, id) {
+  if (titleOrProperty && typeof titleOrProperty === "object") {
+    return buildPropertyPath(titleOrProperty);
+  }
+  return buildPropertyPath({ title: titleOrProperty, id });
 }

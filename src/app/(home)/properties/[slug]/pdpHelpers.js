@@ -1,4 +1,5 @@
 import { formatAgeOfConstruction } from "@/lib/utils";
+import { buildPropertySlug } from "@/lib/propertySlug";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "";
 
@@ -322,12 +323,7 @@ export function buildDetailFacts(property) {
 }
 
 export function buildRelatedSlug(related) {
-  return related?.title
-    ? `${related.title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/(^-|-$)/g, "")}-${related.id}`
-    : String(related?.id ?? "");
+  return buildPropertySlug(related);
 }
 
 export function buildRelatedTitle(related) {

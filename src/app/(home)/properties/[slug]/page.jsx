@@ -2,6 +2,7 @@ import { cache } from "react";
 import { notFound } from "next/navigation";
 import PropertyDetailClient from "./propertyDetailClient";
 import {
+  buildPropertySlug,
   getPropertyIdFromSlug,
   projectSlugFromPropertyName,
 } from "./propertySlugUtils";
@@ -77,16 +78,19 @@ export async function generateMetadata({ params }) {
     ? property.imageUrls[0]
     : undefined;
 
+  const canonicalSlug = buildPropertySlug(property) || slug;
+  const canonicalPath = `/properties/${canonicalSlug}`;
+
   return {
     title,
     description,
     alternates: {
-      canonical: `/properties/${slug}`,
+      canonical: canonicalPath,
     },
     ...buildSocialMetadata({
       title,
       description,
-      path: `/properties/${slug}`,
+      path: canonicalPath,
       image: featuredImage,
       imageAlt: rawTitle,
     }),
