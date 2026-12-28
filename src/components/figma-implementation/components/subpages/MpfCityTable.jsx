@@ -63,13 +63,20 @@ export default function MpfCityTable({
 export function normalizeMpfCityGuideHtml(rawHtml = '') {
   if (!rawHtml || typeof rawHtml !== 'string') return '';
 
-  // 1. Strip all inline style="...", <font>, and empty inline wrappers first
-  let html = sanitizeHtml(rawHtml);
+  // 1. Unwrap Google Docs pseudo-bold wrappers (`<strong style="font-weight:normal"...>...</strong>`)
+  // before sanitizeHtml strips their inline font-weight:normal style
+  let html = rawHtml.replace(
+    /<strong\b[^>]*font-weight\s*:\s*(?:normal|400)\b[^>]*>([\s\S]*?)<\/strong>/gi,
+    '$1'
+  );
 
-  // 2. Collapse HTML source indentation newlines/whitespace runs cleanly
+  // 2. Strip all inline style="...", <font>, and empty inline wrappers
+  html = sanitizeHtml(html);
+
+  // 3. Collapse HTML source indentation newlines/whitespace runs cleanly
   html = html.replace(/\r?\n\s*/g, ' ');
 
-  // 3. Remove Google Docs / MS Word presentational wrapper attributes and <colgroup>
+  // 4. Remove Google Docs / MS Word presentational wrapper attributes and <colgroup>
   html = html.replace(/<colgroup\b[^>]*>[\s\S]*?<\/colgroup>/gi, '');
   html = html.replace(/<\/?col\b[^>]*>/gi, '');
   html = html.replace(

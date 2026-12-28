@@ -1471,6 +1471,11 @@
   margin-bottom: 6px;
 }
 
+.mpf-city-guide__html li p,
+.mpf-city-guide .listing-seo-content__body li p {
+  margin: 0;
+}
+
 .mpf-city-guide__html a,
 .mpf-city-guide .listing-seo-content__body a {
   color: #12382c;
