@@ -184,7 +184,7 @@ export default async function PropertyPage({ params }) {
     }
 
     const isFloorTypeSlug =
-      !isCompoundFloorListing && !isCitySlug && Boolean(parsedFloorCity) && isKnownFloorCity;
+      !isCompoundFloorListing && !isCitySlug && isKnownFloorCity;
 
     if (isCitySlug) {
       // City hub with no matching projects (e.g. commercial-property-in-south-goa) → 404, not an empty page.
@@ -323,6 +323,9 @@ export default async function PropertyPage({ params }) {
   } catch (error) {
     if (error?.digest?.startsWith("NEXT_REDIRECT")) throw error;
     if (error?.digest === "NEXT_NOT_FOUND") throw error;
+    if (error?.digest?.startsWith("NEXT_HTTP_ERROR_FALLBACK")) throw error;
+    // Anything else is a real failure: log it, or it is invisible behind the 404.
+    console.error("[slug] page failed, showing 404:", error);
     notFound();
   }
 }
