@@ -8,6 +8,7 @@ import { FaXTwitter } from "react-icons/fa6";
 import { FiYoutube } from "react-icons/fi";
 import { useSiteData } from "@/app/_global_components/contexts/SiteDataContext";
 import FooterCityLinksSection from "./FooterCityLinksSection";
+import AskAiSummary from "./AskAiSummary";
 import { useDeferredStylesheet } from "@/lib/useDeferredStylesheet";
 import { ENABLE_NAVRATRI_THEME } from "@/config/themeFlags";
 import {
@@ -143,6 +144,11 @@ export default function NewFooterDesign({
                 </svg>
               </span>
             </a>
+            <AskAiSummary
+              name="My Property Fact"
+              url="https://www.mypropertyfact.com"
+              style={{ marginTop: 22, fontWeight: 600, color: "#7a1f2b" }}
+            />
           </div>
 
           <nav className="mpf-fv2__col" aria-label="Company">
