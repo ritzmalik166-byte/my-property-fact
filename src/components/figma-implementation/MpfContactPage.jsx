@@ -53,11 +53,7 @@ export default function MpfContactPage() {
             }
           />
 
-          <VerifiedPropertySection
-            onViewVerified={() => {
-              router.push('/projects');
-            }}
-          />
+          <VerifiedPropertySection href="/mpf/projects" />
 
           <ExploreByCitiesSection
             onSelectDirectoryLink={() => {

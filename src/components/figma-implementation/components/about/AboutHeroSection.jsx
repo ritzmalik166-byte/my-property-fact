@@ -3,8 +3,8 @@
 import Link from 'next/link';
 import Navbar from '../Navbar';
 import { ABOUT_HERO_CARDS, aboutAsset } from '../../data/mpfAboutData';
+import { gsap } from '../../animations/mpfGsap';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
-import { animateSectionCards, animateSectionHeader } from '../../animations/scrollAnimations';
 
 function HeroDoodleCluster({ variantClass }) {
   return (
@@ -59,8 +59,89 @@ export default function AboutHeroSection({
     return card;
   });
   const heroRef = useScrollAnimation((el) => {
-    animateSectionHeader(el, '.mpf-about-hero-anim');
-    animateSectionCards(el, '.mpf-about-hero__card', 0.08);
+    const breadcrumb = el.querySelector('.mpf-about-hero__breadcrumb');
+    const leftLine = el.querySelector('.mpf-about-hero__gold-line--left');
+    const rightLine = el.querySelector('.mpf-about-hero__gold-line--right');
+    const title = el.querySelector('.mpf-about-hero__title');
+    const subtitle = el.querySelector('.mpf-about-hero__subtitle');
+    const cards = el.querySelectorAll('.mpf-about-hero__card');
+
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+    if (breadcrumb) {
+      tl.fromTo(
+        breadcrumb,
+        { y: 12, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.55, clearProps: 'transform,opacity' },
+        0
+      );
+    }
+
+    if (leftLine) {
+      tl.fromTo(
+        leftLine,
+        { scaleX: 0, opacity: 0 },
+        {
+          scaleX: 1,
+          opacity: 1,
+          duration: 0.85,
+          ease: 'power3.inOut',
+          transformOrigin: 'right center',
+          clearProps: 'transform,opacity',
+        },
+        0.08
+      );
+    }
+
+    if (rightLine) {
+      tl.fromTo(
+        rightLine,
+        { scaleX: 0, opacity: 0 },
+        {
+          scaleX: 1,
+          opacity: 1,
+          duration: 0.85,
+          ease: 'power3.inOut',
+          transformOrigin: 'left center',
+          clearProps: 'transform,opacity',
+        },
+        0.08
+      );
+    }
+
+    if (title) {
+      tl.fromTo(
+        title,
+        { yPercent: 105, opacity: 0 },
+        { yPercent: 0, opacity: 1, duration: 0.75, clearProps: 'transform,opacity' },
+        0.06
+      );
+    }
+
+    if (subtitle) {
+      tl.fromTo(
+        subtitle,
+        { y: 18, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.65, clearProps: 'transform,opacity' },
+        0.22
+      );
+    }
+
+    if (cards.length) {
+      tl.fromTo(
+        cards,
+        { y: 36, scale: 0.96, opacity: 0 },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.72,
+          stagger: 0.08,
+          clearProps: 'transform,opacity',
+        },
+        0.26
+      );
+    }
   }, []);
 
   return (
@@ -90,16 +171,18 @@ export default function AboutHeroSection({
               width={187}
               height={2}
               aria-hidden="true"
-              className="mpf-about-hero__gold-line"
+              className="mpf-about-hero__gold-line mpf-about-hero__gold-line--left"
             />
-            <h1 className="mpf-about-hero__title">About Us</h1>
+            <span className="mpf-about-hero__title-clip">
+              <h1 className="mpf-about-hero__title">About Us</h1>
+            </span>
             <img
               src={aboutAsset('hero-gold-line.svg')}
               alt=""
               width={187}
               height={2}
               aria-hidden="true"
-              className="mpf-about-hero__gold-line"
+              className="mpf-about-hero__gold-line mpf-about-hero__gold-line--right"
             />
           </div>
 

@@ -2938,11 +2938,13 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   margin: 6px 0 0;
 }
 
+.mpf-page a.mpf-verified-btn,
 .mpf-verified-btn {
   margin-top: 26px;
   margin-left: 50px;
   background: #ffffff;
   color: var(--mpf-green);
+  text-decoration: none;
   border: none;
   border-radius: 999px;
   padding: 10px 10px 10px 22px;
@@ -2956,7 +2958,9 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   transition: transform 0.2s ease;
 }
 
+.mpf-page a.mpf-verified-btn:hover,
 .mpf-verified-btn:hover {
+  color: var(--mpf-green);
   transform: translateY(-2px);
 }
 

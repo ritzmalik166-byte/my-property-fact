@@ -1,13 +1,13 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import Link from 'next/link';
 import Split from './MpfSplit';
 import { asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateBannerParallax, animateSectionCards } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
-export default function VerifiedPropertySection({ onViewVerified }) {
+export default function VerifiedPropertySection({ href = '/mpf/projects' }) {
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
     animateBannerParallax(el, '.mpf-verified-bg');
@@ -41,16 +41,12 @@ export default function VerifiedPropertySection({ onViewVerified }) {
             </div>
           </div>
 
-          <button
-            type="button"
-            className="mpf-verified-btn"
-            onClick={onViewVerified}
-          >
+          <Link href={href} className="mpf-verified-btn">
             <span>View Properties</span>
             <span className="mpf-circle-arrow" aria-hidden="true">
               <img src={asset('5484f5dc146402d0.svg')} alt="" width={13} height={13} />
             </span>
-          </button>
+          </Link>
         </div>
       </div>
     </section>

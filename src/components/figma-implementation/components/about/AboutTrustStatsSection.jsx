@@ -1,8 +1,8 @@
 'use client';
 
 import { ABOUT_KPI_STATS, aboutAsset } from '../../data/mpfAboutData';
+import { gsap } from '../../animations/mpfGsap';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
-import { animateSectionCards, animateSectionHeader } from '../../animations/scrollAnimations';
 
 function KpiStatIcon({ id }) {
   if (id === 'cities') {
@@ -87,8 +87,98 @@ function KpiStatIcon({ id }) {
 
 export default function AboutTrustStatsSection({ platformStats = null }) {
   const sectionRef = useScrollAnimation((el) => {
-    animateSectionHeader(el, '.mpf-about-trust-anim');
-    animateSectionCards(el, '.mpf-about-kpi-card', 0.08);
+    const portraitBox = el.querySelector('.mpf-about-trust__portrait-box');
+    const portraitImg = el.querySelector('.mpf-about-trust__portrait-box img');
+    const quoteBadge = el.querySelector('.mpf-about-trust__quote-badge');
+    const copyItems = el.querySelectorAll(
+      '.mpf-about-trust__heading, .mpf-about-trust__intro, .mpf-about-trust__blockquote'
+    );
+    const kpiGrid = el.querySelector('.mpf-about-kpi-grid');
+    const kpiCards = el.querySelectorAll('.mpf-about-kpi-card');
+
+    const topTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 78%',
+        once: true,
+      },
+      defaults: { ease: 'power3.out' },
+    });
+
+    if (portraitBox) {
+      topTl.fromTo(
+        portraitBox,
+        { clipPath: 'inset(100% 0% 0% 0%)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          duration: 0.9,
+          ease: 'power3.inOut',
+          clearProps: 'clipPath',
+        },
+        0
+      );
+    }
+
+    if (portraitImg) {
+      topTl.fromTo(
+        portraitImg,
+        { scale: 1.1 },
+        { scale: 1, duration: 1.0, clearProps: 'transform' },
+        0
+      );
+    }
+
+    if (quoteBadge) {
+      topTl.fromTo(
+        quoteBadge,
+        { y: 42, opacity: 0, scale: 0.97 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.72,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        },
+        0.38
+      );
+    }
+
+    if (copyItems.length) {
+      topTl.fromTo(
+        copyItems,
+        { y: 22, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.68,
+          stagger: 0.1,
+          clearProps: 'transform,opacity',
+        },
+        0.1
+      );
+    }
+
+    if (kpiCards.length) {
+      gsap.fromTo(
+        kpiCards,
+        { y: 34, scale: 0.96, opacity: 0 },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: kpiGrid || kpiCards[0],
+            start: 'top 84%',
+            once: true,
+          },
+        }
+      );
+    }
   }, []);
 
   const kpiItems = ABOUT_KPI_STATS.map((item) => {

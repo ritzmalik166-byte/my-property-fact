@@ -291,11 +291,7 @@ export default function MpfPage({ liveData = null }) {
             }
           />
 
-          <VerifiedPropertySection
-            onViewVerified={() => {
-              router.push('/mpf/projects');
-            }}
-          />
+          <VerifiedPropertySection href="/mpf/projects" />
 
           <TestimonialsSection testimonials={liveData?.testimonials} />
 

@@ -1,13 +1,55 @@
 'use client';
 
 import { ABOUT_PILLARS, aboutAsset } from '../../data/mpfAboutData';
+import { gsap } from '../../animations/mpfGsap';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
-import { animateSectionCards, animateSectionHeader } from '../../animations/scrollAnimations';
 
 export default function AboutWhyMpfSection() {
   const sectionRef = useScrollAnimation((el) => {
-    animateSectionHeader(el, '.mpf-about-why-anim');
-    animateSectionCards(el, '.mpf-about-pillar-card', 0.08);
+    const header = el.querySelector('.mpf-about-why-anim');
+    const grid = el.querySelector('.mpf-about-why-mpf__grid');
+    const cards = el.querySelectorAll('.mpf-about-pillar-card');
+
+    if (header) {
+      gsap.fromTo(
+        header.children,
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: header,
+            start: 'top 84%',
+            once: true,
+          },
+        }
+      );
+    }
+
+    if (cards.length) {
+      gsap.fromTo(
+        cards,
+        { y: 40, scale: 0.96, opacity: 0 },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.72,
+          stagger: 0.14,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: grid || cards[0],
+            start: 'top 82%',
+            once: true,
+          },
+        }
+      );
+    }
   }, []);
 
   const topRow = ABOUT_PILLARS.slice(0, 3);

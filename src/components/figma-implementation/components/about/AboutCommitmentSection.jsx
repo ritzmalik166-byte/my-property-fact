@@ -2,13 +2,62 @@
 
 import Link from 'next/link';
 import { aboutAsset } from '../../data/mpfAboutData';
+import { gsap } from '../../animations/mpfGsap';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
-import { animateSectionCards, animateSectionHeader } from '../../animations/scrollAnimations';
 
-export default function AboutCommitmentSection({ onOpenContact }) {
+export default function AboutCommitmentSection() {
   const sectionRef = useScrollAnimation((el) => {
-    animateSectionHeader(el, '.mpf-about-commit-anim');
-    animateSectionCards(el, '.mpf-about-commitment__right', 0.08);
+    const left = el.querySelector('.mpf-about-commitment__left');
+    const right = el.querySelector('.mpf-about-commitment__right');
+    const rightImg = el.querySelector('.mpf-about-commitment__right img');
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: el,
+        start: 'top 80%',
+        once: true,
+      },
+      defaults: { ease: 'power3.out' },
+    });
+
+    if (left) {
+      tl.fromTo(
+        left.children,
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.68,
+          stagger: 0.1,
+          clearProps: 'transform,opacity',
+        },
+        0
+      );
+    }
+
+    if (right) {
+      tl.fromTo(
+        right,
+        { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0.8 },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          opacity: 1,
+          duration: 0.9,
+          ease: 'power3.inOut',
+          clearProps: 'clipPath,opacity',
+        },
+        0.08
+      );
+    }
+
+    if (rightImg) {
+      tl.fromTo(
+        rightImg,
+        { scale: 1.1 },
+        { scale: 1, duration: 1.0, clearProps: 'transform' },
+        0.08
+      );
+    }
   }, []);
 
   return (
@@ -45,13 +94,9 @@ export default function AboutCommitmentSection({ onOpenContact }) {
                 </Link>
               </div>
 
-              <button
-                type="button"
-                className="mpf-about-commitment__btn"
-                onClick={() => onOpenContact?.('Contact Us — My Property Fact')}
-              >
+              <Link href="/mpf/contact" className="mpf-about-commitment__btn">
                 Contact Us
-              </button>
+              </Link>
             </div>
           </div>
 
