@@ -49,6 +49,58 @@ export function getOptimizedImageProps({
   return props;
 }
 
+const ALLOWED_REMOTE_IMAGE_HOSTS = new Set([
+  "apis.mypropertyfact.in",
+  "localhost",
+  "127.0.0.1",
+]);
+
+/**
+ * Route local and known backend images through Next.js /_next/image optimizer
+ * while safely falling back to raw src for unconfigured external hosts or SVGs.
+ */
+export function getSafeOptimizedImageProps({
+  src,
+  width,
+  height,
+  alt = "",
+  sizes = "100vw",
+  quality = 65,
+}) {
+  const raw = String(src || "").trim();
+  if (!raw || /\.svg(?:\?|$)/i.test(raw)) {
+    return { src: raw || "/static/no_image.png", width, height, alt };
+  }
+
+  let canOptimize = raw.startsWith("/");
+  if (!canOptimize && /^https?:\/\//i.test(raw)) {
+    try {
+      const parsed = new URL(raw);
+      canOptimize = ALLOWED_REMOTE_IMAGE_HOSTS.has(parsed.hostname.toLowerCase());
+    } catch {
+      canOptimize = false;
+    }
+  }
+
+  if (!canOptimize) {
+    return { src: raw, width, height, alt };
+  }
+
+  try {
+    const { props } = getImageProps({
+      src: raw,
+      width,
+      height,
+      alt,
+      sizes,
+      quality,
+    });
+    return props;
+  } catch {
+    return { src: raw, width, height, alt };
+  }
+}
+
 /**
  * Primary hero image URL for project detail pages (server-side).
  */

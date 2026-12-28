@@ -2,14 +2,19 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
+import DreamPropertySection from "./dream-project/DreamPropertySection";
+import Featured from "./featured/featured";
+import NoidaProjectsSection from "./noida-projects/NoidaProjectsSection";
+import TestimonialSection from "./testimonials/TestimonialSection";
 
 const sectionPlaceholder = (minHeight) => (
   <section className="py-4" style={{ minHeight }} aria-busy="true" />
 );
 
 /**
- * Mounts deep below-fold sections only when they approach the viewport,
- * preventing 11 dynamic bundles from hydrating simultaneously in one TBT spike.
+ * Mounts heavy media/embed sections only when they approach the viewport,
+ * keeping text-bearing sections server-rendered while preventing heavy widgets
+ * from blocking initial load.
  */
 function LazyViewportSection({ minHeight, children }) {
   const hostRef = useRef(null);
@@ -53,38 +58,13 @@ const NewInsight = dynamic(() => import("../_homecomponents/NewInsight"), {
   ssr: false,
   loading: () => sectionPlaceholder(520),
 });
-const DreamPropertySection = dynamic(
-  () => import("./dream-project/DreamPropertySection"),
-  { ssr: false, loading: () => sectionPlaceholder(200) },
-);
-/** Client Featured UI — do not dynamic-import async RSC FeaturedPage (causes remount/fetch loops). */
-const Featured = dynamic(() => import("./featured/featured"), {
-  ssr: false,
-  loading: () => sectionPlaceholder(360),
-});
-// const FeaturedPropertiesSection = dynamic(
-//   () => import("./featured-properties/FeaturedPropertiesSection"),
-//   { ssr: false, loading: () => sectionPlaceholder(600) },
-// );
 const SocialFeedsOfMPF = dynamic(
   () => import("../_homecomponents/SocialFeedsOfMPF"),
   { ssr: false, loading: () => sectionPlaceholder(320) },
 );
-const LookingForSection = dynamic(
-  () => import("./looking-for/LookingForSection"),
-  { ssr: false, loading: () => sectionPlaceholder(200) },
-);
-const NoidaProjectsSection = dynamic(
-  () => import("./noida-projects/NoidaProjectsSection"),
-  { ssr: false, loading: () => sectionPlaceholder(400) },
-);
 const VaastuStripSection = dynamic(
   () => import("./vaastu-strip/VaastuStripSection"),
   { ssr: false, loading: () => sectionPlaceholder(160) },
-);
-const TestimonialSection = dynamic(
-  () => import("./testimonials/TestimonialSection"),
-  { ssr: false, loading: () => sectionPlaceholder(280) },
 );
 const RecommendedProjectsWithGeolocation = dynamic(
   () => import("../_homecomponents/RecommendedProjectsWithGeolocation"),
@@ -95,10 +75,6 @@ const SocialFeed = dynamic(() => import("./social-feed/socialfeed"), {
   loading: () => sectionPlaceholder(240),
 });
 
-/**
- * Below-fold homepage sections — client-only so heavy markup/videos stay out of first HTML.
- * Mount after idle so PSI/Lighthouse can finish first-paint work first.
- */
 export default function HomeDeferredSections({
   mpfTopPickProjects,
   slimRecommendedProjects,
@@ -108,7 +84,7 @@ export default function HomeDeferredSections({
   cityList,
   testimonials,
   homeBlogs = [],
-  featuredProperties = [],
+  lookingForSlot = null,
 }) {
   const [ready, setReady] = useState(false);
 
@@ -130,79 +106,64 @@ export default function HomeDeferredSections({
     return () => window.clearTimeout(timeoutId);
   }, []);
 
-  if (!ready) {
-    return (
-      <>
-        {sectionPlaceholder(180)}
-        {sectionPlaceholder(320)}
-        {sectionPlaceholder(320)}
-        {sectionPlaceholder(200)}
-        {sectionPlaceholder(360)}
-        {sectionPlaceholder(400)}
-        {sectionPlaceholder(280)}
-        {sectionPlaceholder(280)}
-        {sectionPlaceholder(160)}
-        {sectionPlaceholder(320)}
-        {sectionPlaceholder(200)}
-      </>
-    );
-  }
-
   const row = (i, node) => <div key={i}>{node}</div>;
 
   return (
     <>
-      {row(4, <TopPicksWithRotation initialProjects={mpfTopPickProjects} />)}
-      {row(
-        5,
-        <LazyViewportSection minHeight={320}>
-          <RecommendedProjectsWithGeolocation
-            title="Popular Projects"
-            fallbackItems={slimRecommendedProjects}
-            fallbackSubtitle={popularSubtitle}
-            kind="project"
-            locationIntent="latest-projects"
-            viewAllHref="/projects"
-            sectionId="popular-projects"
-            eagerImageCount={0}
-          />
-        </LazyViewportSection>,
-      )}
-      {/* {featuredProperties.length > 0 &&
-        row(
-          5.5,
-          <FeaturedPropertiesSection properties={featuredProperties} />,
-        )} */}
+      {ready ? row(4, <TopPicksWithRotation initialProjects={mpfTopPickProjects} />) : sectionPlaceholder(180)}
+      {ready
+        ? row(
+            5,
+            <LazyViewportSection minHeight={320}>
+              <RecommendedProjectsWithGeolocation
+                title="Popular Projects"
+                fallbackItems={slimRecommendedProjects}
+                fallbackSubtitle={popularSubtitle}
+                kind="project"
+                locationIntent="latest-projects"
+                viewAllHref="/projects"
+                sectionId="popular-projects"
+                eagerImageCount={0}
+              />
+            </LazyViewportSection>,
+          )
+        : sectionPlaceholder(320)}
 
       <div className="position-relative">
-        {row(6, <LazyViewportSection minHeight={520}><NewInsight /></LazyViewportSection>)}
-        {row(7, <LazyViewportSection minHeight={200}><DreamPropertySection /></LazyViewportSection>)}
+        {ready
+          ? row(6, <LazyViewportSection minHeight={520}><NewInsight /></LazyViewportSection>)
+          : sectionPlaceholder(520)}
+        {row(7, <DreamPropertySection />)}
         {row(
           8,
-          <LazyViewportSection minHeight={360}>
-            <Featured
-              title="Explore Our Premier Residential Projects"
-              autoPlay={true}
-              allProjects={[]}
-              badgeVariant="home-featured"
-              residentialProjects={slimResidential}
-              commercialProjects={slimCommercial}
-            />
-          </LazyViewportSection>,
+          <Featured
+            title="Explore Our Premier Residential Projects"
+            autoPlay={true}
+            allProjects={[]}
+            badgeVariant="home-featured"
+            residentialProjects={slimResidential}
+            commercialProjects={slimCommercial}
+          />,
         )}
-        {row(9, <LazyViewportSection minHeight={400}><NoidaProjectsSection cities={cityList} /></LazyViewportSection>)}
-        {row(
-          10,
-          homeBlogs?.length ? (
-            <LazyViewportSection minHeight={280}>
-              <SocialFeed data={homeBlogs} />
-            </LazyViewportSection>
-          ) : null,
-        )}
-        {row(11, <LazyViewportSection minHeight={280}><TestimonialSection testimonials={testimonials} /></LazyViewportSection>)}
-        {row(12, <LazyViewportSection minHeight={160}><VaastuStripSection /></LazyViewportSection>)}
-        {row(13, <LazyViewportSection minHeight={320}><SocialFeedsOfMPF /></LazyViewportSection>)}
-        {row(14, <LazyViewportSection minHeight={200}><LookingForSection /></LazyViewportSection>)}
+        {row(9, <NoidaProjectsSection cities={cityList} />)}
+        {ready && homeBlogs?.length
+          ? row(
+              10,
+              <LazyViewportSection minHeight={280}>
+                <SocialFeed data={homeBlogs} />
+              </LazyViewportSection>,
+            )
+          : homeBlogs?.length
+            ? sectionPlaceholder(280)
+            : null}
+        {row(11, <TestimonialSection testimonials={testimonials} />)}
+        {ready
+          ? row(12, <LazyViewportSection minHeight={160}><VaastuStripSection /></LazyViewportSection>)
+          : sectionPlaceholder(160)}
+        {ready
+          ? row(13, <LazyViewportSection minHeight={320}><SocialFeedsOfMPF /></LazyViewportSection>)
+          : sectionPlaceholder(320)}
+        {row(14, lookingForSlot)}
       </div>
     </>
   );

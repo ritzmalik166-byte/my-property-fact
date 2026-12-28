@@ -16,24 +16,6 @@ const VideoCTASection = dynamic(() => import("./components/VideoCTASection"), {
   loading: () => sectionPlaceholder("videoCTASection", 520),
 });
 
-const WhyChooseSection = dynamic(() => import("./components/WhyChooseSection"), {
-  ssr: false,
-  loading: () => sectionPlaceholder("whyChoose", 420),
-});
-
-const TimelineSection = dynamic(() => import("./components/TimelineSection"), {
-  ssr: false,
-  loading: () => sectionPlaceholder("timeline-section", 560),
-});
-
-const WhyMyPropertyFact = dynamic(
-  () => import("./components/WhyMyPropertyFact"),
-  {
-    ssr: false,
-    loading: () => sectionPlaceholder("commitment-section", 420),
-  },
-);
-
 const VaastuStripSection = dynamic(
   () => import("../components/home/vaastu-strip/VaastuStripSection"),
   {
@@ -84,54 +66,13 @@ function LazyMount({ children, minHeight, rootMargin = "400px 0px" }) {
   );
 }
 
-export default function AboutBelowFold() {
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    let idleId;
-    let timeoutId;
-    const reveal = () => setReady(true);
-
-    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
-      idleId = window.requestIdleCallback(reveal, { timeout: 1800 });
-      return () => {
-        if (typeof window.cancelIdleCallback === "function") {
-          window.cancelIdleCallback(idleId);
-        }
-      };
-    }
-
-    timeoutId = window.setTimeout(reveal, 900);
-    return () => window.clearTimeout(timeoutId);
-  }, []);
-
-  if (!ready) {
-    return (
-      <>
-        {sectionPlaceholder("videoCTASection", 520)}
-        {sectionPlaceholder("whyChoose", 420)}
-        {sectionPlaceholder("timeline-section", 560)}
-        {sectionPlaceholder("commitment-section", 420)}
-        {sectionPlaceholder("vaastu-strip", 220)}
-        {sectionPlaceholder("", 320)}
-      </>
-    );
-  }
-
+export default function AboutBelowFold({ middleSections = null }) {
   return (
     <>
       <LazyMount minHeight={520}>
         <VideoCTASection />
       </LazyMount>
-      <LazyMount minHeight={420}>
-        <WhyChooseSection />
-      </LazyMount>
-      <LazyMount minHeight={560}>
-        <TimelineSection />
-      </LazyMount>
-      <LazyMount minHeight={420}>
-        <WhyMyPropertyFact />
-      </LazyMount>
+      {middleSections}
       <LazyMount minHeight={220}>
         <VaastuStripSection ariaLabelledBy="our-commitment-heading" />
       </LazyMount>

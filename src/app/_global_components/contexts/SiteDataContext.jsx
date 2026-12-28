@@ -12,7 +12,11 @@ import {
 import { useSearchParams, usePathname } from "next/navigation";
 import { projectMatchesCityFilter } from "../cityAliasUtils";
 import { matchesBudgetRangeForProject } from "../projectFilterUtils";
-import { fetchSiteDataFromApi, fetchSiteMetaFromApi } from "../siteData/fetchSiteDataApi";
+import {
+  fetchBuildersForNavFromApi,
+  fetchSiteDataFromApi,
+  fetchSiteMetaFromApi,
+} from "../siteData/fetchSiteDataApi";
 import { projectNameMatchesSearch, scoreProjectFieldsSearchMatch } from "../projectSearchUtils";
 
 const DEFAULT_PROJECT_FILTERS = {
@@ -66,6 +70,8 @@ function createByIdMap(list) {
 
 let siteDataCache = null;
 let siteDataPromise = null;
+let builderListCache = null;
+let builderListPromise = null;
 
 const SiteDataContext = createContext({});
 
@@ -134,7 +140,37 @@ export function SiteDataProvider({ children, initialData = null }) {
   const [loading, setLoading] = useState(
     () => (!deferProjectCatalog && (!initialData || !initialHasProjects)),
   );
+  const [buildersLoading, setBuildersLoading] = useState(false);
   const [error, setError] = useState(null);
+
+  const ensureBuilderList = useCallback(async () => {
+    if (builderList.length > 0) return builderList;
+    if (builderListCache?.length) {
+      setBuilderList(builderListCache);
+      return builderListCache;
+    }
+    setBuildersLoading(true);
+    try {
+      if (!builderListPromise) {
+        builderListPromise = fetchBuildersForNavFromApi()
+          .then((list) => {
+            builderListCache = list;
+            return list;
+          })
+          .catch((err) => {
+            builderListPromise = null;
+            throw err;
+          });
+      }
+      const list = await builderListPromise;
+      setBuilderList(list);
+      return list;
+    } catch {
+      return [];
+    } finally {
+      setBuildersLoading(false);
+    }
+  }, [builderList]);
 
   const citiesById = useMemo(() => createByIdMap(cityList), [cityList]);
   const projectTypesById = useMemo(() => createByIdMap(projectTypes), [projectTypes]);
@@ -190,9 +226,12 @@ export function SiteDataProvider({ children, initialData = null }) {
         }
 
         if (!siteDataPromise) {
-          siteDataPromise = fetchSiteDataFromApi()
+          siteDataPromise = fetchSiteDataFromApi({ existingMeta: initialData })
             .then((data) => {
               siteDataCache = data;
+              if (data?.builderList?.length) {
+                builderListCache = data.builderList;
+              }
               return data;
             })
             .catch((err) => {
@@ -207,9 +246,11 @@ export function SiteDataProvider({ children, initialData = null }) {
           if (!initialData) {
             setCityList(data.cityList);
             setAllCityList(data.allCityList || data.cityList);
-            setBuilderList(data.builderList);
             setProjectTypes(data.projectTypes);
             setProjectStatuses(data.projectStatuses);
+          }
+          if (data.builderList?.length) {
+            setBuilderList(data.builderList);
           }
           setProjectList(data.projectList || []);
           setError(null);
@@ -234,7 +275,7 @@ export function SiteDataProvider({ children, initialData = null }) {
       return siteDataCache.projectList;
     }
     if (!siteDataPromise) {
-      siteDataPromise = fetchSiteDataFromApi()
+      siteDataPromise = fetchSiteDataFromApi({ existingMeta: initialData })
         .then((data) => {
           siteDataCache = data;
           return data;
@@ -247,7 +288,7 @@ export function SiteDataProvider({ children, initialData = null }) {
     const data = await siteDataPromise;
     setProjectList(data.projectList || []);
     return data.projectList || [];
-  }, []);
+  }, [initialData]);
 
   const setProjectFilters = useCallback((nextFilters) => {
     setProjectFiltersState((previous) => ({
@@ -494,6 +535,7 @@ export function SiteDataProvider({ children, initialData = null }) {
   const value = {
     cityList,
     builderList,
+    buildersLoading,
     projectTypes,
     projectStatuses,
     projectList,
@@ -513,6 +555,7 @@ export function SiteDataProvider({ children, initialData = null }) {
     error,
     searchProjects,
     ensureProjectCatalog,
+    ensureBuilderList,
   };
 
   return (

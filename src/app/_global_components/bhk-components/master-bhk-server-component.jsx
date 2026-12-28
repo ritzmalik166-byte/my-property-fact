@@ -4,7 +4,6 @@ import HeaderComponent from "@/app/(home)/components/header/headerComponent";
 import NewFooterDesign from "@/app/(home)/components/footer/NewFooterDesign";
 import ProjectsRedesigned from "@/app/(home)/projects/ProjectsRedesigned";
 import { buildListingProjectsViewConfig } from "@/lib/listingProjectsViewConfig";
-import { slimListingContentForClient } from "@/lib/fetchListingPageContent";
 
 export default function MasterBHKProjectsPage({
   slug,
@@ -36,7 +35,7 @@ export default function MasterBHKProjectsPage({
           pageIntro={pageIntro}
           initialProjects={initialProjects}
         />
-        <ListingPageSeoContent content={slimListingContentForClient(listingContent)} />
+        <ListingPageSeoContent content={listingContent} />
       </main>
       <BlogFaqSection
         faqItems={faqItems}

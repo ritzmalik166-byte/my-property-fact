@@ -1,9 +1,9 @@
-import { headers } from "next/headers";
 import PopularProjectPromo from "./PopularProjectPromo";
 
-/** Skips promo when middleware sets x-mpf-hide-popular-promo (e.g. Eldeco Terra & Sol landing). */
-export default async function PopularProjectPromoFromRequest() {
-  const h = await headers();
-  if (h.get("x-mpf-hide-popular-promo") === "1") return null;
+/**
+ * Renders the popular-projects promo without calling `headers()` so ISR/CDN
+ * caching on `/` stays enabled. Eldeco landing routes hide themselves client-side.
+ */
+export default function PopularProjectPromoFromRequest() {
   return <PopularProjectPromo />;
 }

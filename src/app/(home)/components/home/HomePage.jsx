@@ -24,7 +24,7 @@ import NavratriPropertyPicks, {
   pickNavratriProjects,
 } from "../festive/NavratriPropertyPicks";
 import { ENABLE_NAVRATRI_THEME } from "@/config/themeFlags";
-import { slimProjectListForListing } from "@/lib/slimProjectListing";
+import { slimProjectListForCards } from "@/lib/slimProjectListing";
 import { fetchFeaturedProperties } from "./featured-properties/featuredPropertiesData";
 import {
   slimCityForNav,
@@ -41,6 +41,7 @@ const HOME_NCR_LABEL = "Delhi NCR";
 const SHOW_FEATURED_PROPERTIES = false;
 
 import TopDevelopersShowcase from "../_homecomponents/TopDevelopersShowcase";
+import LookingForSection from "./looking-for/LookingForSection";
 
 const HomeDeferredSections = dynamic(() => import("./HomeDeferredSections"), {
   ssr: true,
@@ -213,12 +214,12 @@ export default async function HomePage() {
     ...pinnedMarqueeItems,
   ];
 
-  const slimResidential = slimProjectListForListing(residentialProjects);
-  const slimCommercial = slimProjectListForListing(commercialProjects);
-  const slimRecommendedProperties = slimProjectListForListing(recommendedProperties);
-  const slimRecommendedProjects = slimProjectListForListing(recommendedProjects);
+  const slimResidential = slimProjectListForCards(residentialProjects);
+  const slimCommercial = slimProjectListForCards(commercialProjects);
+  const slimRecommendedProperties = slimProjectListForCards(recommendedProperties);
+  const slimRecommendedProjects = slimProjectListForCards(recommendedProjects);
   const navratriPicks = ENABLE_NAVRATRI_THEME
-    ? slimProjectListForListing(pickNavratriProjects(projects))
+    ? slimProjectListForCards(pickNavratriProjects(projects))
     : [];
   const popularSubtitle = `Explore the Best-Selling Properties Today nearby ${HOME_NCR_LABEL}`;
 
@@ -296,6 +297,7 @@ export default async function HomePage() {
           testimonials={testimonials}
           homeBlogs={homeBlogs}
           featuredProperties={featuredProperties}
+          lookingForSlot={<LookingForSection />}
         />
       </>
     );
