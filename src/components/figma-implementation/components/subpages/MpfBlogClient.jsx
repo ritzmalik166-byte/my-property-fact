@@ -65,7 +65,7 @@ function blogImageSrc(imageName) {
 function MpfBlogArticleCard({ blog, isSaved, onToggleSave }) {
   const authorName = getBlogAuthorDisplayName(blog, 'Editorial Team');
   const initials = getInitials(authorName);
-  const href = blog?.slugUrl ? `/blog/${blog.slugUrl}` : '/mpf/blog';
+  const href = blog?.slugUrl ? `/mpf/blog/${blog.slugUrl}` : '/mpf/blog';
   const readMin = blog?.readMinutes || 5;
   const dateLabel = formatDateLabel(blog?.createdAt);
 

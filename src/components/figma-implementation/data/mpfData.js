@@ -244,7 +244,7 @@ export const PLATFORM_TOOLS = [
     id: 'locate-score',
     title: 'Locate Score',
     pinLabel: 'Locate Score',
-    href: '/locate-score',
+    href: '/mpf/locate-score',
     description:
       'Assess growth potential, connectivity, and livability so you can invest in the right neighbourhood with a clearer picture of commute, amenities, and future value.',
     variant: 'sand',

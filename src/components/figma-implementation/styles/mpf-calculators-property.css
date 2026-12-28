@@ -3212,3 +3212,48 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Complete Calculator & PDP Responsive Guard */
+@media (max-width: 1120px) {
+  .mpf-pdp-sticky-tabs-inner {
+    padding-left: 24px;
+    padding-right: 24px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .mpf-pdp-sticky-tabs-inner::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .mpf-pdp-sticky-tabs-inner {
+    padding-left: 16px;
+    padding-right: 16px;
+    gap: 14px;
+  }
+
+  .mpf-emi-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mpf-calc-slider-head {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .mpf-calc-donut-card {
+    width: 100%;
+  }
+
+  .mpf-pdp-sim-grid,
+  .mpf-pdp-fp-grid {
+    gap: 16px;
+  }
+}

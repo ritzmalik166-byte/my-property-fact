@@ -5633,3 +5633,139 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 .mpf-slider-input--dual::-moz-range-thumb {
   pointer-events: auto;
 }
+
+
+/* ==========================================================================
+   Complete Responsive Polish across Tablet & Mobile (Figma 1873:9886)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .mpf-section-title,
+  .mpf-faq-title {
+    font-size: clamp(24px, 3.2vw, 32px);
+  }
+
+  .mpf-mobile-drawer {
+    max-height: calc(100dvh - 84px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mpf-mega-dropdown {
+    display: none;
+  }
+
+  .mpf-hero-content {
+    padding-inline: 16px;
+  }
+
+  .mpf-directory-pills {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  .mpf-section-title,
+  .mpf-faq-title {
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  .mpf-section-subtitle,
+  .mpf-faq-subtitle {
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+
+  .mpf-hero-chatbot {
+    display: none;
+  }
+
+  .mpf-top-pick-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mpf-top-pick-actions > * {
+    width: 100%;
+    text-align: center;
+  }
+
+  .mpf-faq-contact-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .mpf-faq-contact-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .mpf-estimate-wrap {
+    padding-block: 36px;
+  }
+
+  .mpf-social-card {
+    height: 290px;
+  }
+
+  .mpf-footer {
+    padding-top: 36px;
+  }
+
+  .mpf-footer-map-card {
+    padding: 16px;
+  }
+
+  .mpf-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+  }
+
+  .mpf-modal-backdrop {
+    padding: 12px;
+  }
+
+  .mpf-modal-dialog {
+    width: 100%;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .mpf-navbar-brand-img {
+    width: 66px;
+    height: auto;
+  }
+
+  .mpf-icon-circle-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .mpf-hero-tabs {
+    gap: 4px;
+  }
+
+  .mpf-prop-actions {
+    flex-direction: column;
+  }
+
+  .mpf-prop-actions > * {
+    width: 100%;
+  }
+
+  .mpf-categories-grid.mpf-mobile-hscroll,
+  .mpf-cities-grid.mpf-mobile-hscroll,
+  .mpf-social-grid.mpf-mobile-hscroll,
+  .mpf-social-grid.mpf-social-grid--carousel,
+  .mpf-vaastu-strip {
+    grid-auto-columns: calc((100% - 12px) / 2);
+    gap: 12px;
+  }
+}
