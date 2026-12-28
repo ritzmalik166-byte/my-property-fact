@@ -5,6 +5,7 @@ import { X } from 'lucide-react';
 import MpfSubpageShell from './MpfSubpageShell';
 import MpfCalculatorHero from './MpfCalculatorHero';
 import MpfFaqAccordionColumns from './MpfFaqAccordionColumns';
+import MpfRangeSlider from '../MpfRangeSlider';
 import { MpfModalWrapper } from '../MpfMotion';
 import { EMI_CALCULATOR_FAQ_ITEMS } from '@/app/(home)/emi-calculator/emiCalculatorFaqItems';
 import { sanitizeHtml } from '@/app/_global_components/sanitize';
@@ -309,15 +310,20 @@ export default function MpfEmiCalculatorClient({ directoryRows }) {
                     />
                   </div>
                 </div>
-                <input
-                  type="range"
-                  className="mpf-emi-range"
+                <MpfRangeSlider
+                  variant="emi"
+                  thumbSize={20}
                   min={500000}
                   max={30000000}
                   step={100000}
                   value={amountSliderVal}
-                  aria-label="Loan Amount slider"
-                  onChange={(e) => setLoanAmount(e.target.value)}
+                  ariaLabel="Loan Amount slider"
+                  formatTooltip={(v) =>
+                    v >= 10000000
+                      ? `₹${(v / 10000000).toFixed(2).replace(/\.?0+$/, '')} Crore`
+                      : `₹${Math.round(v / 100000)} Lakh`
+                  }
+                  onChange={(val) => setLoanAmount(String(val))}
                 />
                 <div className="mpf-emi-range-minmax">
                   <span>₹5 Lakh</span>
@@ -350,15 +356,16 @@ export default function MpfEmiCalculatorClient({ directoryRows }) {
                     </span>
                   </div>
                 </div>
-                <input
-                  type="range"
-                  className="mpf-emi-range"
+                <MpfRangeSlider
+                  variant="emi"
+                  thumbSize={20}
                   min={6}
                   max={15}
                   step={0.1}
                   value={rateSliderVal}
-                  aria-label="Interest Rate slider"
-                  onChange={(e) => setInterestRate(e.target.value)}
+                  ariaLabel="Interest Rate slider"
+                  formatTooltip={(v) => `${Number(v).toFixed(2).replace(/\.?0+$/, '')}% p.a.`}
+                  onChange={(val) => setInterestRate(String(val))}
                 />
                 <div className="mpf-emi-range-minmax">
                   <span>6.0%</span>
@@ -390,15 +397,16 @@ export default function MpfEmiCalculatorClient({ directoryRows }) {
                     </span>
                   </div>
                 </div>
-                <input
-                  type="range"
-                  className="mpf-emi-range"
+                <MpfRangeSlider
+                  variant="emi"
+                  thumbSize={20}
                   min={12}
                   max={360}
                   step={6}
                   value={tenureSliderVal}
-                  aria-label="Loan Tenure slider"
-                  onChange={(e) => setLoanTenure(e.target.value)}
+                  ariaLabel="Loan Tenure slider"
+                  formatTooltip={(v) => `${v} mo (${Number((v / 12).toFixed(1))} yrs)`}
+                  onChange={(val) => setLoanTenure(String(val))}
                 />
                 <div className="mpf-emi-range-minmax">
                   <span>12 mo (1 yr)</span>

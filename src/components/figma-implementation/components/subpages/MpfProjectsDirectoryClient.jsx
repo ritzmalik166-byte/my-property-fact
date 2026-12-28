@@ -129,7 +129,9 @@ function matchesCategoryTab(item, categoryTab) {
   const typeNorm = String(item?.propertyTypeName || item?.category || '').toLowerCase();
   const statusNorm = String(item?.rawStatus || item?.badge || '').toLowerCase();
   if (categoryTab === 'commercial') return typeNorm.includes('commercial');
-  if (categoryTab === 'residential') return !typeNorm.includes('commercial');
+  if (categoryTab === 'residential') {
+    return typeNorm.includes('residential') || (!typeNorm.includes('commercial') && !typeNorm.includes('plot'));
+  }
   if (categoryTab === 'new-launch') return statusNorm.includes('new launch') || statusNorm.includes('pre launch');
   return true;
 }
@@ -154,6 +156,10 @@ export default function MpfProjectsDirectoryClient({
   heroSubtitle = '',
   breadcrumbs = [],
   initialProjects = [],
+  initialSearch = '',
+  initialCategory = 'all',
+  initialPropertyType = '',
+  initialCity = '',
   showCategoryTabs = false,
   searchPlaceholder = 'Search project, city, or builder (e.g. Gurugram, SCO, ACE)...',
   paginationLabel = 'Projects',
@@ -172,7 +178,13 @@ export default function MpfProjectsDirectoryClient({
     [initialProjects]
   );
 
-  const [filters, setFilters] = useState(EMPTY_FILTERS);
+  const [filters, setFilters] = useState(() => ({
+    ...EMPTY_FILTERS,
+    search: initialSearch || '',
+    category: initialCategory || 'all',
+    propertyTypes: initialPropertyType ? [initialPropertyType] : [],
+    cities: initialCity ? [initialCity] : [],
+  }));
   const [sortBy, setSortBy] = useState('relevance');
   const [viewMode, setViewMode] = useState('grid');
   const [currentPage, setCurrentPage] = useState(1);

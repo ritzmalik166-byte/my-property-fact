@@ -9,7 +9,7 @@ export const asset = (filename) => `${ASSET_BASE}/${filename}`;
 export const NAV_LINKS = [
   { label: 'Home', href: '/mpf', active: true },
   { label: 'About Us', href: '/mpf/about' },
-  { label: 'Projects', href: '#projects', megaMenu: 'builder' },
+  { label: 'Projects', href: '/mpf/projects', megaMenu: 'builder' },
   { label: 'Cities', href: '#cities', megaMenu: 'city' },
   { label: 'Blog', href: '/mpf/blog' },
   { label: 'Contact', href: '/mpf/contact' },
@@ -137,7 +137,7 @@ export const CATEGORIES = [
     count: 'Residential Projects',
     image: asset('011bdee130f6664e.png'),
     filterValue: 'Residential',
-    href: '/projects/residential',
+    href: '/mpf/projects/residential',
   },
   {
     id: 'cat-commercial',
@@ -146,7 +146,7 @@ export const CATEGORIES = [
     count: 'Commercial Projects',
     image: asset('b787652a40e6b4c2.png'),
     filterValue: 'Commercial',
-    href: '/projects/commercial',
+    href: '/mpf/projects/commercial',
   },
   {
     id: 'cat-plots',
@@ -155,7 +155,7 @@ export const CATEGORIES = [
     count: 'New Launch Projects',
     image: asset('ee771cdfd7a65e6e.png'),
     filterValue: 'All',
-    href: '/projects/new-launches',
+    href: '/mpf/projects/new-launch',
   },
   {
     id: 'cat-projects',
@@ -164,7 +164,7 @@ export const CATEGORIES = [
     count: 'All Verified Projects',
     image: asset('aae195e75f069c50.png'),
     filterValue: 'All',
-    href: '/projects',
+    href: '/mpf/projects',
   },
 ];
 

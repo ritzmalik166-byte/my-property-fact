@@ -293,7 +293,7 @@ export default function MpfPage({ liveData = null }) {
 
           <VerifiedPropertySection
             onViewVerified={() => {
-              router.push('/projects');
+              router.push('/mpf/projects');
             }}
           />
 
@@ -310,7 +310,7 @@ export default function MpfPage({ liveData = null }) {
                 .trim()
                 .toLowerCase()
                 .replace(/\s+/g, '-');
-              router.push(slug ? `/${slug}` : '/projects');
+              router.push(slug ? `/mpf/${slug}` : '/mpf/projects');
             }}
           />
         </main>

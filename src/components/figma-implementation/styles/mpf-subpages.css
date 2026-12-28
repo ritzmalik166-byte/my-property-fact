@@ -210,7 +210,7 @@
 /* City Monument Hero Variant */
 .mpf-city-hero {
   position: relative;
-  min-height: 390px;
+  min-height: 300px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -245,7 +245,7 @@
 }
 
 .mpf-city-hero__inner {
-  padding: 28px 24px 52px;
+  padding: 18px 24px 34px;
 }
 
 /* ==========================================================================
@@ -550,7 +550,7 @@
    Projects / Cities / Builders Directory Section
    ========================================================================== */
 .mpf-directory-main {
-  padding: 22px 0 60px;
+  padding: 20px 0 40px;
   background: #ffffff;
 }
 
@@ -864,12 +864,13 @@
   border-radius: 20px;
   background: #ffffff;
   box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-  overflow: hidden;
+  overflow: visible;
   border: 1px solid rgba(0, 0, 0, 0.2);
 }
 
 .mpf-filter-sidebar__head {
   background: #12382c;
+  border-radius: 19px 19px 0 0;
   padding: 16px 20px;
   display: flex;
   align-items: center;
@@ -920,7 +921,8 @@
 
 .mpf-filter-sidebar__body {
   max-height: none;
-  overflow-y: visible;
+  overflow: visible;
+  border-radius: 0 0 19px 19px;
 }
 
 .mpf-filter-sidebar__body::-webkit-scrollbar,
@@ -1370,13 +1372,13 @@
 .mpf-city-guide {
   background: #faf8f5;
   border-top: 1px solid #e7e2da;
-  padding: 48px 0 0;
+  padding: 30px 0 0;
 }
 
 .mpf-city-guide__header {
-  padding-bottom: 20px;
+  padding-bottom: 14px;
   border-bottom: 1px solid #e7e2da;
-  margin-bottom: 28px;
+  margin-bottom: 18px;
 }
 
 .mpf-city-guide__header h2 {
@@ -1388,20 +1390,31 @@
 }
 
 .mpf-city-guide__block {
-  margin-bottom: 32px;
+  margin-bottom: 22px;
+}
+
+.mpf-city-guide__block--faq {
+  margin-bottom: 24px;
 }
 
 .mpf-city-guide__block h3 {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   font-size: 20px;
-  line-height: 1.45;
+  line-height: 1.4;
   font-weight: 600;
   color: #12382c;
 }
 
+.mpf-city-guide__lead {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #0f172a;
+}
+
 .mpf-city-guide__html {
   font-size: 14.5px;
-  line-height: 1.7;
+  line-height: 1.65;
   color: #0f172a;
 }
 
@@ -1409,32 +1422,39 @@
 .mpf-city-guide__html h3,
 .mpf-city-guide__html h4 {
   color: #12382c;
-  margin: 18px 0 8px;
+  margin: 14px 0 6px;
   font-weight: 600;
 }
 
 .mpf-city-guide__html p {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
+}
+
+.mpf-city-guide__html p:last-child,
+.mpf-city-guide .listing-seo-content__body p:last-child {
+  margin-bottom: 0;
+}
+
+.mpf-city-guide__html p:empty,
+.mpf-city-guide .listing-seo-content__body p:empty {
+  display: none;
 }
 
 .mpf-city-guide__html ul,
 .mpf-city-guide__html ol {
-  margin: 0 0 12px;
+  margin: 0 0 10px;
   padding-left: 20px;
 }
 
-/* Unified City Page Table Styling (matches .mpf-snapshot-table across CMS & SEO tables) */
-.mpf-city-guide__html table,
-.mpf-city-guide .listing-seo-content__body table {
-  width: 100%;
-  margin: 18px 0;
-  border-collapse: separate;
-  border-spacing: 0;
-  border: 1px solid #e7e2da;
-  border-radius: 16px;
-  overflow: hidden;
-  background: #ffffff;
-  text-align: left;
+/* Unified City Page Table Styling (matches .mpf-snapshot-table across all city tables) */
+.mpf-city-guide__html .mpf-snapshot-card,
+.mpf-city-guide .listing-seo-content__body .mpf-snapshot-card {
+  margin: 12px 0;
+}
+
+.mpf-city-guide__html .mpf-snapshot-table,
+.mpf-city-guide .listing-seo-content__body .mpf-snapshot-table {
+  margin: 0;
 }
 
 .mpf-city-guide__html thead tr,
@@ -1450,7 +1470,7 @@
 .mpf-city-guide .listing-seo-content__body th,
 .mpf-city-guide__html table:not(:has(thead)) tbody > tr:first-child td,
 .mpf-city-guide .listing-seo-content__body table:not(:has(thead)) tbody > tr:first-child td {
-  padding: 13px 16px;
+  padding: 12px 16px;
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.58px;
@@ -1461,7 +1481,7 @@
 
 .mpf-city-guide__html td,
 .mpf-city-guide .listing-seo-content__body td {
-  padding: 12px 16px;
+  padding: 11px 16px;
   font-size: 13.5px;
   line-height: 1.5;
   color: #000000;
@@ -1480,20 +1500,11 @@
   font-weight: 600;
 }
 
-@media (max-width: 767px) {
-  .mpf-city-guide__html table,
-  .mpf-city-guide .listing-seo-content__body table {
-    display: block;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-}
-
 .mpf-city-guide__expert-link {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 6px;
+  margin-top: 10px;
   font-size: 14px;
   font-weight: 600;
   color: #12382c;
@@ -1516,11 +1527,12 @@
 
 .mpf-snapshot-scroll {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .mpf-snapshot-table {
   width: 100%;
-  min-width: 720px;
+  min-width: 680px;
   border-collapse: collapse;
   text-align: left;
 }
@@ -1530,7 +1542,7 @@
 }
 
 .mpf-snapshot-table th {
-  padding: 13px 16px;
+  padding: 12px 16px;
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.58px;
@@ -1539,10 +1551,16 @@
 }
 
 .mpf-snapshot-table td {
-  padding: 12px 16px;
+  padding: 11px 16px;
   font-size: 13.5px;
+  line-height: 1.5;
   color: #000000;
   border-top: 1px solid #e7e2da;
+  vertical-align: top;
+}
+
+.mpf-snapshot-table tbody tr:hover td {
+  background: #faf8f5;
 }
 
 .mpf-snapshot-table tbody tr:first-child td {
@@ -1561,6 +1579,7 @@
 .mpf-snapshot-table__price {
   font-weight: 600;
   color: #12382c;
+  white-space: nowrap;
 }
 
 .mpf-snapshot-table__status {
@@ -1574,15 +1593,15 @@
 }
 
 .mpf-city-faqs-box {
-  margin-top: 14px;
+  margin-top: 12px;
   background: #faf8f5;
   border: 1px solid #e7e2da;
   border-radius: 16px;
-  padding: 0 24px;
+  padding: 0 22px;
 }
 
 .mpf-city-faq-row {
-  padding: 16px 0;
+  padding: 13px 0;
   border-top: 1px solid #e7e2da;
 }
 
@@ -1591,7 +1610,7 @@
 }
 
 .mpf-city-faq-q {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-size: 14.5px;
   font-weight: 600;
   color: #12382c;
@@ -1600,7 +1619,7 @@
 .mpf-city-faq-a {
   margin: 0;
   font-size: 13.5px;
-  line-height: 1.65;
+  line-height: 1.6;
   color: #0f172a;
 }
 
@@ -1611,7 +1630,7 @@
 .mpf-city-bottom-band {
   background: #ffffff;
   border-top: 1px solid #e7e2da;
-  padding: 26px 0 48px;
+  padding: 22px 0 32px;
 }
 
 .mpf-city-check-box {
@@ -2285,7 +2304,7 @@
 }
 
 .mpf-city-guide .listing-seo-content__box {
-  padding: 24px 28px;
+  padding: 20px 24px;
   background: #ffffff;
   border: 1px solid #e7e2da;
   border-radius: 16px;

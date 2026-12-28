@@ -41,7 +41,7 @@ export default function CheckEstimateSection({ chips = [] }) {
       if (propType && propType !== 'All Types') {
         params.set('propertyType', propType);
       }
-      router.push(`/projects?${params.toString()}`);
+      router.push(`/mpf/projects?${params.toString()}`);
       return;
     }
     router.push('/property-rate-and-trend');

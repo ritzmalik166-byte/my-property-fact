@@ -139,10 +139,10 @@ export default function ExploreProjectsSection({
           <Link
             href={
               activeCategory === 'Residential'
-                ? '/projects/residential'
+                ? '/mpf/projects/residential'
                 : activeCategory === 'Commercial'
-                  ? '/projects/commercial'
-                  : '/projects'
+                  ? '/mpf/projects/commercial'
+                  : '/mpf/projects'
             }
             className="mpf-view-all-link"
           >

@@ -56,7 +56,12 @@ export default function Navbar({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { cityList = [], builderList = [] } = useSiteData();
+  const {
+    cityList = [],
+    builderList = [],
+    buildersLoading = false,
+    ensureBuilderList,
+  } = useSiteData();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileAccordion, setMobileAccordion] = useState(null);
@@ -153,14 +158,30 @@ export default function Navbar({
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [activeMega]);
 
-  const openMegaMenu = useCallback((menuKey) => {
-    setActiveMega((prev) => {
-      if (prev !== menuKey && menuKey !== 'builder') {
-        setBuilderSearchQuery('');
+  const openMegaMenu = useCallback(
+    (menuKey) => {
+      if (menuKey === 'builder' && typeof ensureBuilderList === 'function') {
+        ensureBuilderList();
       }
-      return menuKey;
-    });
-  }, []);
+      setActiveMega((prev) => {
+        if (prev !== menuKey && menuKey !== 'builder') {
+          setBuilderSearchQuery('');
+        }
+        return menuKey;
+      });
+    },
+    [ensureBuilderList]
+  );
+
+  useEffect(() => {
+    if (
+      (activeMega === 'builder' || mobileAccordion === 'builder') &&
+      builderList.length === 0 &&
+      typeof ensureBuilderList === 'function'
+    ) {
+      ensureBuilderList();
+    }
+  }, [activeMega, mobileAccordion, builderList.length, ensureBuilderList]);
 
   const closeMegaImmediate = useCallback(() => {
     setActiveMega(null);
@@ -249,20 +270,21 @@ export default function Navbar({
 
                 if (item.megaMenu === 'builder') {
                   return (
-                    <button
+                    <Link
                       key={item.label}
-                      type="button"
+                      href={item.href || '/mpf/projects'}
                       className={cls}
                       aria-haspopup="true"
                       aria-expanded={isMenuOpen}
                       onMouseEnter={() => openMegaMenu('builder')}
                       onFocus={() => openMegaMenu('builder')}
-                      onClick={() =>
-                        setActiveMega((prev) => (prev === 'builder' ? null : 'builder'))
-                      }
+                      onClick={() => {
+                        setActiveLabel(item.label);
+                        closeMegaImmediate();
+                      }}
                     >
                       <span>{item.label}</span>
-                    </button>
+                    </Link>
                   );
                 }
 
@@ -326,6 +348,13 @@ export default function Navbar({
                   <div className="mpf-mega-body">
                     <div className="mpf-mega-left">
                       <Link
+                        href="/mpf/projects"
+                        className="mpf-mega-cat-link"
+                        onClick={closeMegaImmediate}
+                      >
+                        All Projects
+                      </Link>
+                      <Link
                         href="/mpf/projects/commercial"
                         className="mpf-mega-cat-link"
                         onClick={closeMegaImmediate}
@@ -382,7 +411,9 @@ export default function Navbar({
                           </ul>
                         )
                       ) : builderList.length === 0 ? (
-                        <div className="mpf-mega-loading">Loading builders…</div>
+                        <div className="mpf-mega-loading">
+                          {buildersLoading ? 'Loading builders…' : 'No builders available right now.'}
+                        </div>
                       ) : (
                         <ul className="mpf-mega-grid mpf-mega-grid--builders">
                           <li className="mpf-mega-sticky-strip" aria-hidden="true">
@@ -560,6 +591,7 @@ export default function Navbar({
                       {expanded ? (
                         <div className="mpf-mobile-submenu">
                           <div className="mpf-mobile-quick-cats">
+                            <Link href="/mpf/projects" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>All Projects</Link>
                             <Link href="/mpf/projects/commercial" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Commercial</Link>
                             <Link href="/mpf/projects/residential" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Residential</Link>
                             <Link href="/mpf/projects/new-launch" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>New Launches</Link>
@@ -567,7 +599,9 @@ export default function Navbar({
                           </div>
                           <ul className="mpf-mobile-submenu-list">
                             {builderList.length === 0 ? (
-                              <li className="mpf-mobile-submenu-empty">Loading builders…</li>
+                              <li className="mpf-mobile-submenu-empty">
+                                {buildersLoading ? 'Loading builders…' : 'No builders available right now.'}
+                              </li>
                             ) : filteredBuilderList.length === 0 ? (
                               <li className="mpf-mobile-submenu-empty">
                                 No builders found matching &ldquo;{builderSearchQuery.trim()}&rdquo;
@@ -652,6 +686,7 @@ export default function Navbar({
                       {expanded ? (
                         <div className="mpf-mobile-submenu">
                           <div className="mpf-mobile-quick-cats">
+                            <Link href="/mpf/projects" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>All Projects</Link>
                             <Link href="/mpf/projects/commercial" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Commercial</Link>
                             <Link href="/mpf/projects/residential" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Residential</Link>
                             <Link href="/mpf/projects/new-launch" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>New Launches</Link>

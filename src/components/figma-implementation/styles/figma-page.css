@@ -2108,7 +2108,7 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 
 /* ---------- Section 9: Cities ---------- */
 .mpf-cities {
-  padding: 40px 0;
+  padding: 32px 0;
   background: #ffffff;
 }
 
@@ -3128,12 +3128,12 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 
 /* ---------- Section 16: Explore Properties Across India ---------- */
 .mpf-directory {
-  padding: 42px 0;
+  padding: 32px 0;
   background: var(--mpf-cream-light);
 }
 
 .mpf-directory-rows {
-  margin-top: 20px;
+  margin-top: 16px;
 }
 
 .mpf-directory-row {
@@ -5484,4 +5484,148 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   .mpf-phone-tooltip-wrap:focus-within .mpf-phone-tooltip {
     transform: translateX(0) translateY(0);
   }
+}
+
+/* ---------- Reusable Range Slider & Floating Thumb Tooltip ---------- */
+.mpf-slider-shell {
+  position: relative;
+  width: 100%;
+  padding-top: 8px;
+  overflow: visible;
+}
+
+.mpf-slider-tooltip-layer {
+  position: relative;
+  width: 100%;
+  height: 0;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.mpf-slider-tooltip {
+  position: absolute;
+  bottom: 8px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #12382c;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  border: 1px solid rgba(202, 147, 11, 0.55);
+  box-shadow: 0 8px 18px -6px rgba(18, 56, 44, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.16s ease,
+    visibility 0.16s ease,
+    background-color 0.16s ease,
+    bottom 0.16s ease;
+  pointer-events: none;
+}
+
+.mpf-slider-shell.is-tooltip-visible .mpf-slider-tooltip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mpf-slider-tooltip.is-active {
+  background: #0d2b21;
+  border-color: #ca930b;
+}
+
+.mpf-slider-tooltip.is-offset-up {
+  bottom: 34px;
+}
+
+.mpf-slider-track-wrap {
+  position: relative;
+  width: 100%;
+  height: 22px;
+  display: flex;
+  align-items: center;
+}
+
+.mpf-slider-track-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.mpf-slider-input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 22px;
+  margin: 0;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+}
+
+.mpf-slider-input::-webkit-slider-runnable-track {
+  height: 6px;
+  background: transparent;
+}
+
+.mpf-slider-input::-moz-range-track {
+  height: 6px;
+  background: transparent;
+}
+
+.mpf-slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--mpf-thumb-size, 20px);
+  height: var(--mpf-thumb-size, 20px);
+  margin-top: calc((6px - var(--mpf-thumb-size, 20px)) / 2);
+  border-radius: 9999px;
+  background: #ca930b;
+  border: 3px solid #12382c;
+  box-shadow: 0 2px 8px rgba(18, 56, 44, 0.3);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.mpf-slider-input::-moz-range-thumb {
+  width: var(--mpf-thumb-size, 20px);
+  height: var(--mpf-thumb-size, 20px);
+  border-radius: 9999px;
+  background: #ca930b;
+  border: 3px solid #12382c;
+  box-shadow: 0 2px 8px rgba(18, 56, 44, 0.3);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.mpf-slider-input:hover::-webkit-slider-thumb,
+.mpf-slider-input:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px rgba(202, 147, 11, 0.24), 0 3px 10px rgba(18, 56, 44, 0.35);
+}
+
+.mpf-slider-input:hover::-moz-range-thumb,
+.mpf-slider-input:focus-visible::-moz-range-thumb {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px rgba(202, 147, 11, 0.24), 0 3px 10px rgba(18, 56, 44, 0.35);
+}
+
+.mpf-slider-input--dual {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.mpf-slider-input--dual::-webkit-slider-thumb {
+  pointer-events: auto;
+}
+
+.mpf-slider-input--dual::-moz-range-thumb {
+  pointer-events: auto;
 }

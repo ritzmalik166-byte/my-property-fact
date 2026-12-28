@@ -18,7 +18,16 @@ export const metadata = {
   },
 };
 
-export default async function MpfAllProjectsPage() {
+export default async function MpfAllProjectsPage({ searchParams }) {
+  const resolvedParams = (await searchParams) || {};
+  const initialSearch = typeof resolvedParams.search === 'string' ? resolvedParams.search.trim() : '';
+  const initialCategoryRaw = typeof resolvedParams.category === 'string' ? resolvedParams.category.trim().toLowerCase() : '';
+  const initialPropertyType = typeof resolvedParams.propertyType === 'string' ? resolvedParams.propertyType.trim() : '';
+  const initialCity = typeof resolvedParams.city === 'string' ? resolvedParams.city.trim() : '';
+
+  const validCategories = new Set(['all', 'commercial', 'residential', 'new-launch']);
+  const initialCategory = validCategories.has(initialCategoryRaw) ? initialCategoryRaw : 'all';
+
   const [projectsRaw, cityListRaw] = await Promise.all([
     fetchAllProjects(),
     fetchCityData(),
@@ -40,6 +49,10 @@ export default async function MpfAllProjectsPage() {
         { label: 'Projects' },
       ]}
       initialProjects={projects}
+      initialSearch={initialSearch}
+      initialCategory={initialCategory}
+      initialPropertyType={initialPropertyType}
+      initialCity={initialCity}
       paginationLabel="Projects"
       directoryRows={directoryRows}
     />

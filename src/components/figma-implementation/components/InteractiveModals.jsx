@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { MpfModalWrapper } from './MpfMotion';
 import { MpfPriceText } from './PropertyCard';
+import MpfRangeSlider from './MpfRangeSlider';
 import { CITIES, asset } from '../data/mpfData';
 import { normalizeMediaUrl } from '../data/mpfLiveAdapters';
 
@@ -276,43 +277,59 @@ export default function InteractiveModals({
             </>
           ) : (
             <>
-              <div style={{ display: 'grid', gap: 12 }}>
-                <label style={{ fontSize: 13 }}>
-                  Loan Amount: <strong>₹{(loanAmount / 100000).toFixed(1)} Lakhs</strong>
-                  <input
-                    type="range"
+              <div style={{ display: 'grid', gap: 14 }}>
+                <div style={{ fontSize: 13 }}>
+                  <div style={{ marginBottom: 6 }}>
+                    Loan Amount: <strong>₹{(loanAmount / 100000).toFixed(1)} Lakhs</strong>
+                  </div>
+                  <MpfRangeSlider
+                    variant="modal"
+                    thumbSize={18}
                     min={2000000}
                     max={50000000}
                     step={500000}
                     value={loanAmount}
-                    onChange={(e) => setLoanAmount(Number(e.target.value))}
-                    style={{ width: '100%', accentColor: '#12382c' }}
+                    ariaLabel="Loan Amount"
+                    formatTooltip={(v) =>
+                      v >= 10000000
+                        ? `₹${(v / 10000000).toFixed(2).replace(/\.?0+$/, '')} Crore`
+                        : `₹${Math.round(v / 100000)} Lakh`
+                    }
+                    onChange={(val) => setLoanAmount(val)}
                   />
-                </label>
-                <label style={{ fontSize: 13 }}>
-                  Interest Rate: <strong>{rate.toFixed(2)}% p.a.</strong>
-                  <input
-                    type="range"
+                </div>
+                <div style={{ fontSize: 13 }}>
+                  <div style={{ marginBottom: 6 }}>
+                    Interest Rate: <strong>{rate.toFixed(2)}% p.a.</strong>
+                  </div>
+                  <MpfRangeSlider
+                    variant="modal"
+                    thumbSize={18}
                     min={7}
                     max={11.5}
                     step={0.1}
                     value={rate}
-                    onChange={(e) => setRate(Number(e.target.value))}
-                    style={{ width: '100%', accentColor: '#12382c' }}
+                    ariaLabel="Interest Rate"
+                    formatTooltip={(v) => `${Number(v).toFixed(2)}% p.a.`}
+                    onChange={(val) => setRate(val)}
                   />
-                </label>
-                <label style={{ fontSize: 13 }}>
-                  Tenure: <strong>{tenureYears} Years</strong>
-                  <input
-                    type="range"
+                </div>
+                <div style={{ fontSize: 13 }}>
+                  <div style={{ marginBottom: 6 }}>
+                    Tenure: <strong>{tenureYears} Years</strong>
+                  </div>
+                  <MpfRangeSlider
+                    variant="modal"
+                    thumbSize={18}
                     min={5}
                     max={30}
                     step={1}
                     value={tenureYears}
-                    onChange={(e) => setTenureYears(Number(e.target.value))}
-                    style={{ width: '100%', accentColor: '#12382c' }}
+                    ariaLabel="Tenure Years"
+                    formatTooltip={(v) => `${v} ${v === 1 ? 'Year' : 'Years'}`}
+                    onChange={(val) => setTenureYears(val)}
                   />
-                </label>
+                </div>
               </div>
               <div
                 style={{

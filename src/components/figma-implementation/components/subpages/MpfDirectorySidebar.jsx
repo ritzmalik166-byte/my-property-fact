@@ -11,6 +11,7 @@ import {
   Utensils,
   X,
 } from 'lucide-react';
+import MpfRangeSlider from '../MpfRangeSlider';
 
 const CONFIG_ICON_MAP = {
   office: Briefcase,
@@ -142,9 +143,9 @@ export function MpfFilterSidebarContent({
 
   const formatBudgetLabel = (lakhs) => {
     if (lakhs >= maxSlider) return 'Any Budget';
-    if (lakhs < 100) return `Up to ₹ ${lakhs}L`;
-    const cr = (lakhs / 100).toFixed(1).replace(/\.0$/, '');
-    return `Up to ₹ ${cr} Cr`;
+    if (lakhs < 100) return `₹${lakhs} Lakh`;
+    const cr = (lakhs / 100).toFixed(2).replace(/\.?0+$/, '');
+    return `₹${cr} Crore`;
   };
 
   return (
@@ -197,21 +198,21 @@ export function MpfFilterSidebarContent({
               <h3 className="mpf-filter-sec__title">BUDGET</h3>
             </div>
             <span className="mpf-filter-sec__hint">
-              {isAnyBudget ? 'Any Budget' : formatBudgetLabel(currentMax)}
+              {isAnyBudget ? 'Any Budget' : `Up to ${formatBudgetLabel(currentMax)}`}
             </span>
           </div>
 
           <div>
-            <input
-              type="range"
-              className="mpf-budget-range"
+            <MpfRangeSlider
+              variant="budget"
+              thumbSize={18}
               min={minSlider}
               max={maxSlider}
               step={mode === 'city' ? 5 : 25}
               value={currentMax}
-              aria-label="Maximum budget"
-              onChange={(e) => {
-                const val = Number(e.target.value);
+              ariaLabel="Maximum budget"
+              formatTooltip={formatBudgetLabel}
+              onChange={(val) => {
                 onSetMaxBudgetLakhs?.(val >= maxSlider ? null : val);
               }}
             />

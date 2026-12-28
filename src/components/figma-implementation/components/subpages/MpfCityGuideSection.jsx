@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import ListingPageSeoContent from '@/app/(home)/components/common/ListingPageSeoContent';
 import { MpfPriceText } from '../PropertyCard';
+import MpfCityTable, { normalizeMpfCityGuideHtml } from './MpfCityTable';
 import { sanitizeCityDescriptionHtml } from '@/lib/cityMonumentImageUrl';
 import { formatNoidaExtensionText } from '@/lib/slimSiteCatalog';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
@@ -18,7 +19,11 @@ export default function MpfCityGuideSection({
   onConsult,
 }) {
   const cityName = formatNoidaExtensionText(cityData?.cityName?.trim()) || 'City';
-  const descriptionHtml = sanitizeCityDescriptionHtml(cityData?.cityDescription || '', cityName);
+  const rawGuideHtml = sanitizeCityDescriptionHtml(cityData?.cityDescription || '', cityName);
+  const descriptionHtml = normalizeMpfCityGuideHtml(rawGuideHtml);
+  const normalizedListingContent = listingContent?.content
+    ? { ...listingContent, content: normalizeMpfCityGuideHtml(listingContent.content) }
+    : null;
   const snapshotRows = Array.isArray(projects) ? projects.slice(0, 6) : [];
   const validFaqs = Array.isArray(faqs) ? faqs.filter((f) => f?.question && f?.answer) : [];
 
@@ -33,6 +38,49 @@ export default function MpfCityGuideSection({
     animateSectionCards(el, '.mpf-city-check-box, .mpf-city-cta-banner', 0.09);
     animateStaggerElements(el, '.mpf-city-check-grid > *', { y: 16, stagger: 0.05 });
   }, [cityName]);
+
+  const snapshotColumns = [
+    {
+      key: 'project',
+      label: 'PROJECT',
+      render: (item) => (
+        <Link href={item.href} className="mpf-snapshot-table__project">
+          {item.title}
+        </Link>
+      ),
+    },
+    {
+      key: 'locality',
+      label: 'LOCALITY',
+      render: (item) => item.projectLocality || item.location || cityName,
+    },
+    {
+      key: 'config',
+      label: 'CONFIGURATION',
+      render: (item) => item.spec1 || item.configuration || item.category,
+    },
+    {
+      key: 'price',
+      label: 'STARTING PRICE',
+      cellClassName: 'mpf-snapshot-table__price',
+      render: (item) => (
+        <MpfPriceText
+          pricePrefix={item.pricePrefix}
+          priceSuffix={item.priceSuffix}
+          price={item.price}
+        />
+      ),
+    },
+    {
+      key: 'status',
+      label: 'STATUS',
+      render: (item) => (
+        <span className="mpf-snapshot-table__status">
+          {item.badge || 'Verified'}
+        </span>
+      ),
+    },
+  ];
 
   return (
     <>
@@ -74,63 +122,28 @@ export default function MpfCityGuideSection({
           {snapshotRows.length > 0 ? (
             <div className="mpf-city-guide__block">
               <h3>Current Listings Snapshot</h3>
-              <p style={{ margin: '0 0 14px', fontSize: 14, color: '#0f172a' }}>
+              <p className="mpf-city-guide__lead">
                 Verified projects currently listed on My Property Fact in {cityName}:
               </p>
 
-              <div className="mpf-snapshot-card">
-                <div className="mpf-snapshot-scroll">
-                  <table className="mpf-snapshot-table">
-                    <thead>
-                      <tr>
-                        <th>PROJECT</th>
-                        <th>LOCALITY</th>
-                        <th>CONFIGURATION</th>
-                        <th>STARTING PRICE</th>
-                        <th>STATUS</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {snapshotRows.map((item) => (
-                        <tr key={item.id}>
-                          <td>
-                            <Link href={item.href} className="mpf-snapshot-table__project">
-                              {item.title}
-                            </Link>
-                          </td>
-                          <td>{item.projectLocality || item.location || cityName}</td>
-                          <td>{item.spec1 || item.configuration || item.category}</td>
-                          <td className="mpf-snapshot-table__price">
-                            <MpfPriceText
-                              pricePrefix={item.pricePrefix}
-                              priceSuffix={item.priceSuffix}
-                              price={item.price}
-                            />
-                          </td>
-                          <td>
-                            <span className="mpf-snapshot-table__status">
-                              {item.badge || 'Verified'}
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+              <MpfCityTable
+                columns={snapshotColumns}
+                rows={snapshotRows}
+                ariaLabel={`Current listings snapshot in ${cityName}`}
+              />
             </div>
           ) : null}
 
-          {listingContent?.content ? (
+          {normalizedListingContent?.content ? (
             <div className="mpf-city-guide__block">
-              <ListingPageSeoContent content={listingContent} />
+              <ListingPageSeoContent content={normalizedListingContent} />
             </div>
           ) : null}
 
           {validFaqs.length > 0 ? (
-            <div className="mpf-city-guide__block" style={{ marginBottom: 42 }}>
+            <div className="mpf-city-guide__block mpf-city-guide__block--faq">
               <h3>Frequently Asked Questions</h3>
-              <p style={{ margin: 0, fontSize: 14, color: '#0f172a' }}>
+              <p className="mpf-city-guide__lead" style={{ marginBottom: 0 }}>
                 Common questions and answers for homebuyers exploring properties in {cityName}.
               </p>
 
