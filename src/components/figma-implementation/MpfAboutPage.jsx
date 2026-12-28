@@ -23,7 +23,13 @@ import {
   EXPLORE_PROJECTS,
 } from './data/mpfData';
 
-export default function MpfAboutPage() {
+export default function MpfAboutPage({
+  podcasts,
+  platformStats,
+  directoryRows,
+  vaastuVideos,
+  socialFeeds,
+}) {
   const router = useRouter();
   const [modalState, setModalState] = useState(null);
 
@@ -36,6 +42,7 @@ export default function MpfAboutPage() {
     <MpfMotionRoot>
       <div className="mpf-page mpf-about-page">
         <AboutHeroSection
+          platformStats={platformStats}
           onPostProperty={() => setModalState({ type: 'post' })}
           onOpenContact={(title) => setModalState({ type: 'lead', title })}
           onOpenProfile={() => setModalState({ type: 'profile' })}
@@ -45,9 +52,10 @@ export default function MpfAboutPage() {
         <main>
           <AboutGuessworkSection />
 
-          <AboutTrustStatsSection />
+          <AboutTrustStatsSection platformStats={platformStats} />
 
           <AboutOpportunitySection
+            podcasts={podcasts}
             onOpenVideo={(video) =>
               setModalState({ type: 'video', title: video.title, video })
             }
@@ -62,20 +70,31 @@ export default function MpfAboutPage() {
           />
 
           <VaastuSection
+            videos={vaastuVideos}
             onOpenVideo={(video) =>
               setModalState({ type: 'video', title: video.title, video })
             }
           />
 
           <SocialFeedSection
+            feeds={socialFeeds}
             onOpenVideo={(video) =>
               setModalState({ type: 'video', title: video.title, video })
             }
           />
 
           <ExploreByCitiesSection
-            onSelectDirectoryLink={() => {
-              router.push('/projects');
+            rows={directoryRows}
+            onSelectDirectoryLink={(label, href) => {
+              if (href) {
+                router.push(href);
+                return;
+              }
+              const slug = String(label || '')
+                .trim()
+                .toLowerCase()
+                .replace(/\s+/g, '-');
+              router.push(slug ? `/mpf/${slug}` : '/mpf/projects');
             }}
           />
         </main>

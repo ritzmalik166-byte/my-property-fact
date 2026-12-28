@@ -12,6 +12,10 @@ import { animateSplitHeading } from '../animations/textAnimations';
 export default function TopPicksSection({ topPick = TOP_PICK, onScheduleVisit }) {
   const item = topPick || TOP_PICK;
   const href = item.href || (item.slugURL ? `/mpf/${item.slugURL}` : '/mpf/projects');
+  const linkTabProps =
+    href !== '/mpf/projects'
+      ? { target: '_blank', rel: 'noopener noreferrer' }
+      : {};
 
   const sectionRef = useScrollAnimation((el) => {
     animateSplitHeading(el);
@@ -43,7 +47,7 @@ export default function TopPicksSection({ topPick = TOP_PICK, onScheduleVisit })
 
         <article className="mpf-top-pick-card">
           <div className="mpf-top-pick-media">
-            <Link href={href} className="mpf-prop-media-link" aria-label={`View ${item.title}`}>
+            <Link href={href} className="mpf-prop-media-link" aria-label={`View ${item.title}`} {...linkTabProps}>
               <img src={item.image} alt={item.title} />
             </Link>
             <motion.div
@@ -64,7 +68,7 @@ export default function TopPicksSection({ topPick = TOP_PICK, onScheduleVisit })
                   <span>{item.location}</span>
                 </div>
                 <h3 className="mpf-top-pick-name">
-                  <Link href={href} className="mpf-prop-title-link">
+                  <Link href={href} className="mpf-prop-title-link" {...linkTabProps}>
                     {item.title}
                   </Link>
                 </h3>
@@ -116,6 +120,7 @@ export default function TopPicksSection({ topPick = TOP_PICK, onScheduleVisit })
                 href={href}
                 className="mpf-btn-primary"
                 style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}
+                {...linkTabProps}
               >
                 View Property Details
               </Link>

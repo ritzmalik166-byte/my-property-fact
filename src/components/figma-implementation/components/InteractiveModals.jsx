@@ -190,6 +190,8 @@ export default function InteractiveModals({
             {modalState.property.slugURL && (
               <Link
                 href={`/mpf/${modalState.property.slugURL}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mpf-btn-primary"
                 style={{ flex: 1, textAlign: 'center', textDecoration: 'none' }}
                 onClick={handleClose}

@@ -44,7 +44,12 @@ export default function MpfCityGuideSection({
       key: 'project',
       label: 'PROJECT',
       render: (item) => (
-        <Link href={item.href} className="mpf-snapshot-table__project">
+        <Link
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mpf-snapshot-table__project"
+        >
           {item.title}
         </Link>
       ),

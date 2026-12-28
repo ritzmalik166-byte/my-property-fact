@@ -85,11 +85,25 @@ function KpiStatIcon({ id }) {
   );
 }
 
-export default function AboutTrustStatsSection() {
+export default function AboutTrustStatsSection({ platformStats = null }) {
   const sectionRef = useScrollAnimation((el) => {
     animateSectionHeader(el, '.mpf-about-trust-anim');
     animateSectionCards(el, '.mpf-about-kpi-card', 0.08);
   }, []);
+
+  const kpiItems = ABOUT_KPI_STATS.map((item) => {
+    if (!platformStats) return item;
+    if (item.id === 'cities' && platformStats.cities > 0) {
+      return { ...item, value: `${platformStats.cities}+` };
+    }
+    if (item.id === 'builders' && platformStats.builders > 0) {
+      return { ...item, value: `${platformStats.builders}+` };
+    }
+    if (item.id === 'projects' && platformStats.projects > 0) {
+      return { ...item, value: `${platformStats.projects.toLocaleString('en-IN')}+` };
+    }
+    return item;
+  });
 
   return (
     <section ref={sectionRef} className="mpf-about-trust">
@@ -135,7 +149,7 @@ export default function AboutTrustStatsSection() {
         </div>
 
         <div className="mpf-about-kpi-grid">
-          {ABOUT_KPI_STATS.map((item) => (
+          {kpiItems.map((item) => (
             <article key={item.id} className="mpf-about-kpi-card" tabIndex={0}>
               <div className="mpf-about-kpi-card__top">
                 <div className="mpf-about-kpi-card__icon-box" aria-hidden="true">

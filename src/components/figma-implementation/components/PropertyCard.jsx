@@ -77,6 +77,10 @@ export default function PropertyCard({
 }) {
   const isHorizontal = variant === 'horizontal';
   const href = property.href || (property.slugURL ? `/mpf/${property.slugURL}` : '/mpf/projects');
+  const opensNewTab = Boolean(property.slugURL) && href !== '/mpf/projects';
+  const linkTabProps = opensNewTab
+    ? { target: '_blank', rel: 'noopener noreferrer' }
+    : {};
   const badgeTone = resolveBadgeTone(property.badge, property.badgeTone);
 
   const rawTitle = String(property.title || '').trim();
@@ -97,6 +101,7 @@ export default function PropertyCard({
           href={href}
           className="mpf-prop-media-link"
           aria-label={`View ${property.title}`}
+          {...linkTabProps}
         >
           <img
             src={property.image || DEFAULT_PROJECT_CARD_IMAGE}
@@ -128,6 +133,7 @@ export default function PropertyCard({
             className="mpf-card-icon-btn"
             aria-label={`View ${property.title}`}
             title={`View ${property.title}`}
+            {...linkTabProps}
           >
             <img
               src={asset('2614e438e57fb42b.svg')}
@@ -163,7 +169,7 @@ export default function PropertyCard({
       <div className="mpf-prop-body">
         <div>
           <h3 className="mpf-prop-title" title={displayTitle}>
-            <Link href={href} className="mpf-prop-title-link">
+            <Link href={href} className="mpf-prop-title-link" {...linkTabProps}>
               {displayTitle}
             </Link>
           </h3>
@@ -198,6 +204,7 @@ export default function PropertyCard({
           href={href}
           className="mpf-card-cta-btn"
           title={`View ${property.title} on My Property Fact`}
+          {...linkTabProps}
         >
           View Property Details
         </Link>

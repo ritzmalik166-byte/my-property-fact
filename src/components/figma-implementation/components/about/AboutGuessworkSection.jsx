@@ -32,7 +32,7 @@ export default function AboutGuessworkSection() {
               </div>
             </div>
 
-            <Link href="/projects" className="mpf-about-guesswork__cta mpf-about-guesswork-anim">
+            <Link href="/mpf/projects" className="mpf-about-guesswork__cta mpf-about-guesswork-anim">
               <span>Search Your Dream Home</span>
               <span className="mpf-about-guesswork__cta-arrow" aria-hidden="true">
                 <img src={aboutAsset('arrow-diag.svg')} alt="" width={16} height={16} />

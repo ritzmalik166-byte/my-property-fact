@@ -805,6 +805,26 @@
   gap: 12px;
 }
 
+.mpf-about-yt-player__iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.mpf-about-yt-player__expand-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
 .mpf-about-yt-player__watch-pill {
   display: inline-flex;
   align-items: center;
@@ -824,6 +844,11 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  max-height: 430px;
+  overflow-y: auto;
+  padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(18, 56, 44, 0.25) transparent;
 }
 
 .mpf-about-yt-item {

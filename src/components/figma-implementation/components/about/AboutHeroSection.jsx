@@ -42,11 +42,22 @@ function HeroDoodleCluster({ variantClass }) {
 }
 
 export default function AboutHeroSection({
+  platformStats = null,
   onPostProperty,
   onOpenContact,
   onOpenProfile,
   savedCount = 0,
 }) {
+  const heroCards = ABOUT_HERO_CARDS.map((card) => {
+    if (!platformStats) return card;
+    if (card.id === 'cities-covered' && platformStats.cities > 0) {
+      return { ...card, label: `${platformStats.cities}+ Cities Covered` };
+    }
+    if (card.id === 'builders-network' && platformStats.builders > 0) {
+      return { ...card, label: `${platformStats.builders}+ Builders` };
+    }
+    return card;
+  });
   const heroRef = useScrollAnimation((el) => {
     animateSectionHeader(el, '.mpf-about-hero-anim');
     animateSectionCards(el, '.mpf-about-hero__card', 0.08);
@@ -103,7 +114,7 @@ export default function AboutHeroSection({
 
       <div className="mpf-about-hero__cards-wrap">
         <div className="mpf-about-hero__cards-grid">
-          {ABOUT_HERO_CARDS.map((card) => (
+          {heroCards.map((card) => (
             <div
               key={card.id}
               className={`mpf-about-hero__card mpf-about-hero__card--${card.variant}`}

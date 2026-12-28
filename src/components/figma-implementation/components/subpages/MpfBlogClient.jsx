@@ -656,6 +656,8 @@ export default function MpfBlogClient({
 
                   <Link
                     href={`/mpf/${latestProject.slugURL || latestProject.slugUrl}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="mpf-spotlight-cta"
                   >
                     Get Details

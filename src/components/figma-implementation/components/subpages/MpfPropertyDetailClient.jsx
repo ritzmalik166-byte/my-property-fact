@@ -138,6 +138,11 @@ function MpfPropertyTopSearch() {
     }
   }, [projects.length]);
 
+  const openProjectInNewTab = useCallback((slug) => {
+    if (!slug || typeof window === 'undefined') return;
+    window.open(`/mpf/${slug}`, '_blank', 'noopener,noreferrer');
+  }, []);
+
   const navigateToQueryOrMatch = useCallback(
     (rawText) => {
       const text = String(rawText || '').trim();
@@ -146,12 +151,12 @@ function MpfPropertyTopSearch() {
       const slug = match?.slugURL || match?.slug;
       setOpen(false);
       if (slug) {
-        router.push(`/mpf/${slug}`);
+        openProjectInNewTab(slug);
         return;
       }
       router.push(`/mpf/projects?search=${encodeURIComponent(text)}`);
     },
-    [projects, router]
+    [projects, router, openProjectInNewTab]
   );
 
   useEffect(() => {
@@ -231,7 +236,7 @@ function MpfPropertyTopSearch() {
       const slug = suggestions[0]?.slugURL || suggestions[0]?.slug;
       if (slug) {
         setOpen(false);
-        router.push(`/mpf/${slug}`);
+        openProjectInNewTab(slug);
         return;
       }
     }
@@ -324,7 +329,7 @@ function MpfPropertyTopSearch() {
                   onClick={() => {
                     if (slug) {
                       setOpen(false);
-                      router.push(`/mpf/${slug}`);
+                      openProjectInNewTab(slug);
                     }
                   }}
                 >
