@@ -7,6 +7,7 @@
 /* Shared Subpage Architectural Hero (Projects & Builders) */
 .mpf-sub-hero {
   position: relative;
+  z-index: 95;
   background-color: #12382c;
   color: #ffffff;
   overflow: visible;
@@ -53,7 +54,7 @@
 
 .mpf-sub-hero__nav {
   position: relative;
-  z-index: 30;
+  z-index: 140;
 }
 
 .mpf-sub-hero__inner {
@@ -210,6 +211,8 @@
 /* City Monument Hero Variant */
 .mpf-city-hero {
   position: relative;
+  z-index: 95;
+  overflow: visible;
   min-height: 300px;
   display: flex;
   flex-direction: column;
@@ -253,6 +256,7 @@
    ========================================================================== */
 .mpf-builder-hero {
   position: relative;
+  z-index: 95;
   min-height: 365px;
   background-color: #12382c;
   color: #ffffff;
@@ -1334,7 +1338,7 @@
   inset: 0;
   background: rgba(10, 20, 16, 0.58);
   backdrop-filter: blur(4px);
-  z-index: 90;
+  z-index: 300;
   display: flex;
   justify-content: flex-end;
 }
@@ -2484,6 +2488,7 @@
 
 .mpf-blog-detail-hero {
   position: relative;
+  z-index: 95;
   min-height: 360px;
   background-color: #12382c;
   color: #ffffff;
@@ -3291,6 +3296,7 @@
 
 .mpf-locate-hero {
   position: relative;
+  z-index: 95;
   min-height: 415px;
   background-color: #10352a;
   color: #ffffff;
@@ -4410,11 +4416,18 @@
     flex-wrap: wrap;
   }
 
-  .mpf-city-table-wrap {
+  .mpf-city-table-wrap,
+  .mpf-city-guide__html table {
     width: 100%;
     max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+
+  .mpf-dir-right-actions {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
   }
 }
 
@@ -4472,6 +4485,10 @@
 
   .mpf-blog-saved-btn {
     align-self: flex-start;
+  }
+
+  .mpf-locate-form__actions {
+    flex-wrap: wrap;
   }
 
   .mpf-builder-projects__title {

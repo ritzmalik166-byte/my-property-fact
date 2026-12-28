@@ -489,7 +489,7 @@ export function mapBuildersToHexes(buildersRes) {
     });
     return {
       ...hex,
-      href: match?.href || '/projects',
+      href: match?.href || '/mpf/projects',
     };
   };
 
@@ -533,7 +533,7 @@ export function mapCitiesWithCounts(cityList = [], projects = []) {
       name: formatNoidaExtensionText(match?.cityName || fallbackCity.name),
       count: realCount > 0 ? `${realCount} ${realCount === 1 ? 'Project' : 'Projects'}` : 'Explore Projects',
       slug,
-      href: `/city/${slug}`,
+      href: `/mpf/city/${slug}`,
     };
   });
 }
@@ -705,7 +705,7 @@ export function mapEstimateChips(cityList = [], projects = []) {
             : 'Price on Request',
         yoy: `${inCity.filter((p) => /new\s*launch/i.test(String(p.projectStatusName || ''))).length || inCity.length} Active`,
         source: `MyPropertyFact Live Catalog (${targetCity})`,
-        href: `/city/${slug}`,
+        href: `/mpf/city/${slug}`,
       };
     })
     .filter(Boolean);

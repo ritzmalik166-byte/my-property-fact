@@ -347,9 +347,13 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 
 .mpf-navbar-wrap {
   position: relative;
-  z-index: 95;
+  z-index: 140;
   padding: 16px 0;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mpf-navbar-wrap > .mpf-container {
+  position: relative;
 }
 
 .mpf-page .mpf-navbar-wrap.mpf-navbar-wrap--scrolled {
@@ -391,13 +395,20 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 .mpf-navbar-wrap--scrolled .mpf-mobile-toggle,
 .mpf-navbar-wrap--scrolled .mpf-mega-dropdown,
 .mpf-navbar-wrap--scrolled .mpf-phone-tooltip,
-.mpf-navbar-wrap--scrolled .mpf-glass-account-panel,
-.mpf-navbar-wrap--scrolled .mpf-mobile-drawer {
+.mpf-navbar-wrap--scrolled .mpf-glass-account-panel {
   background: rgba(10, 14, 18, 0.72);
   border-color: rgba(255, 255, 255, 0.2);
   backdrop-filter: blur(24px) saturate(140%);
   -webkit-backdrop-filter: blur(24px) saturate(140%);
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
+}
+
+.mpf-navbar-wrap--scrolled .mpf-mobile-drawer {
+  background: rgba(10, 14, 18, 0.92);
+  border-color: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(26px) saturate(140%);
+  -webkit-backdrop-filter: blur(26px) saturate(140%);
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.42);
 }
 
 .mpf-navbar-wrap--scrolled .mpf-icon-glass-btn:hover {
@@ -562,18 +573,26 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 }
 
 .mpf-mobile-drawer {
-  margin-top: 12px;
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 24px;
+  right: 24px;
+  z-index: 260;
+  margin-top: 0;
   padding: 18px;
   border-radius: 16px;
-  background: rgba(10, 14, 18, 0.76);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(10, 14, 18, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   backdrop-filter: blur(26px) saturate(140%);
   -webkit-backdrop-filter: blur(26px) saturate(140%);
-  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.34);
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.42);
   color: #ffffff;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .mpf-mobile-drawer a {
@@ -5639,13 +5658,29 @@ div:where(.mpf-page) a:not([class]):focus-visible {
    Complete Responsive Polish across Tablet & Mobile (Figma 1873:9886)
    ========================================================================== */
 @media (max-width: 1024px) {
-  .mpf-section-title,
+  .mpf-page .mpf-section-title,
+  .mpf-page .mpf-estimate-title,
+  .mpf-page .mpf-verified-title,
+  .mpf-page .mpf-sub-hero__title,
+  .mpf-page .mpf-blog-section__title,
+  .mpf-page .mpf-builder-hero__title,
+  .mpf-page .mpf-builder-projects__title,
+  .mpf-page .mpf-city-guide__header h2,
+  .mpf-page .mpf-about-hero__title,
+  .mpf-page .mpf-about-guesswork__title,
+  .mpf-page .mpf-about-trust__heading,
+  .mpf-page .mpf-about-opportunity__title,
+  .mpf-page .mpf-about-why-mpf__title,
+  .mpf-page .mpf-about-journey__title,
+  .mpf-page .mpf-about-commitment__heading,
+  .mpf-page .mpf-contact-hero__title,
+  .mpf-page .mpf-contact-banner__heading,
   .mpf-faq-title {
     font-size: clamp(24px, 3.2vw, 32px);
   }
 
   .mpf-mobile-drawer {
-    max-height: calc(100dvh - 84px);
+    max-height: calc(100dvh - 88px);
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
@@ -5664,9 +5699,30 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 }
 
 @media (max-width: 768px) {
-  .mpf-section-title,
+  .mpf-mobile-drawer {
+    left: 16px;
+    right: 16px;
+  }
+
+  .mpf-page .mpf-section-title,
+  .mpf-page .mpf-estimate-title,
+  .mpf-page .mpf-verified-title,
+  .mpf-page .mpf-sub-hero__title,
+  .mpf-page .mpf-blog-section__title,
+  .mpf-page .mpf-builder-hero__title,
+  .mpf-page .mpf-builder-projects__title,
+  .mpf-page .mpf-city-guide__header h2,
+  .mpf-page .mpf-about-hero__title,
+  .mpf-page .mpf-about-guesswork__title,
+  .mpf-page .mpf-about-trust__heading,
+  .mpf-page .mpf-about-opportunity__title,
+  .mpf-page .mpf-about-why-mpf__title,
+  .mpf-page .mpf-about-journey__title,
+  .mpf-page .mpf-about-commitment__heading,
+  .mpf-page .mpf-contact-hero__title,
+  .mpf-page .mpf-contact-banner__heading,
   .mpf-faq-title {
-    font-size: 24px;
+    font-size: 25px;
     line-height: 1.25;
   }
 

@@ -14,6 +14,7 @@
 
 .mpf-calc-hero {
   position: relative;
+  z-index: 95;
   background-color: #10352a;
   color: #ffffff;
   overflow: visible;
@@ -3243,7 +3244,8 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  .mpf-calc-slider-head {
+  .mpf-calc-slider-head,
+  .mpf-pdp-sim-head {
     flex-wrap: wrap;
     gap: 8px;
   }

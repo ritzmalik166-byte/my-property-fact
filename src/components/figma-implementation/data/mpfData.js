@@ -345,14 +345,14 @@ export const EXPLORE_PROJECTS = [
 ];
 
 export const CITIES = [
-  { name: 'Bareilly', count: 'Explore Projects', image: asset('bf0f84193fbb3332.png'), href: '/city/bareilly' },
-  { name: 'Chandigarh', count: 'Explore Projects', image: asset('667a7aaff9245e68.png'), href: '/city/chandigarh' },
-  { name: 'Chennai', count: 'Explore Projects', image: asset('2dd330a4ec07481c.png'), href: '/city/chennai' },
-  { name: 'Dehradun', count: 'Explore Projects', image: asset('3f94c70123a69898.png'), href: '/city/dehradun' },
-  { name: 'Faridabad', count: 'Explore Projects', image: asset('8cbf6ae2fb87d3dd.png'), href: '/city/faridabad' },
-  { name: 'Goa', count: 'Explore Projects', image: asset('685fca9ee00a9145.png'), href: '/city/goa' },
-  { name: 'Greater Noida', count: 'Explore Projects', image: asset('c0937d4a184a5def.png'), href: '/city/greater-noida' },
-  { name: 'Gurugram', count: 'Explore Projects', image: asset('e18bf158bd1ea0d3.png'), href: '/city/gurugram' },
+  { name: 'Bareilly', count: 'Explore Projects', image: asset('bf0f84193fbb3332.png'), href: '/mpf/city/bareilly' },
+  { name: 'Chandigarh', count: 'Explore Projects', image: asset('667a7aaff9245e68.png'), href: '/mpf/city/chandigarh' },
+  { name: 'Chennai', count: 'Explore Projects', image: asset('2dd330a4ec07481c.png'), href: '/mpf/city/chennai' },
+  { name: 'Dehradun', count: 'Explore Projects', image: asset('3f94c70123a69898.png'), href: '/mpf/city/dehradun' },
+  { name: 'Faridabad', count: 'Explore Projects', image: asset('8cbf6ae2fb87d3dd.png'), href: '/mpf/city/faridabad' },
+  { name: 'Goa', count: 'Explore Projects', image: asset('685fca9ee00a9145.png'), href: '/mpf/city/goa' },
+  { name: 'Greater Noida', count: 'Explore Projects', image: asset('c0937d4a184a5def.png'), href: '/mpf/city/greater-noida' },
+  { name: 'Gurugram', count: 'Explore Projects', image: asset('e18bf158bd1ea0d3.png'), href: '/mpf/city/gurugram' },
 ];
 
 export const FAQ_TOPICS = ['All Topics', 'Buying & RERA', 'Home Loans', 'Platform Tools'];
@@ -654,16 +654,16 @@ export const DIRECTORY_ROWS = [
 ];
 
 export const FOOTER_COMPANY_LINKS = [
-  { label: 'About MPF', href: '/about-us' },
-  { label: 'Commercial', href: '/projects/commercial' },
-  { label: 'New Launches', href: '/projects/new-launches' },
-  { label: 'Residential', href: '/projects/residential' },
+  { label: 'About MPF', href: '/mpf/about' },
+  { label: 'Commercial', href: '/mpf/projects/commercial' },
+  { label: 'New Launches', href: '/mpf/projects/new-launch' },
+  { label: 'Residential', href: '/mpf/projects/residential' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
 ];
 
 export const FOOTER_RESOURCE_LINKS = [
   { label: 'Join Our Team', href: '/join-our-team' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Contact Us', href: '/contact-us' },
+  { label: 'Blog', href: '/mpf/blog' },
+  { label: 'Contact Us', href: '/mpf/contact' },
   { label: 'Sales Enquiry', href: 'tel:+918920024793' },
 ];

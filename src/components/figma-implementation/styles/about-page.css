@@ -11,7 +11,7 @@
 /* Override Navbar bottom margin only on About Us hero so green hero starts flush at top */
 .mpf-about-page .mpf-navbar-wrap {
   position: relative;
-  z-index: 95;
+  z-index: 140;
 }
 
 .mpf-about-hero {
@@ -1182,11 +1182,65 @@
   justify-content: center;
 }
 
+.mpf-about-journey__dial-progress-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mpf-about-journey__dial-track {
+  fill: none;
+  stroke: rgba(251, 191, 36, 0.22);
+  stroke-width: 3;
+}
+
+.mpf-about-journey__dial-arc {
+  fill: none;
+  stroke: #ca930b;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 552.92;
+  stroke-dashoffset: 502.65;
+  will-change: stroke-dashoffset;
+}
+
 .mpf-about-journey__dial-ring {
   position: absolute;
-  inset: 8px;
+  inset: 14px;
   border-radius: 9999px;
-  border: 1px solid rgba(251, 191, 36, 0.5);
+  border: 1px solid rgba(251, 191, 36, 0.26);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mpf-about-journey__dial-stage {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 136px;
+  min-height: 62px;
+  overflow: hidden;
+}
+
+.mpf-about-journey__dial-pane {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  will-change: transform, opacity;
+}
+
+.mpf-about-journey__dial-pane--exit {
+  position: absolute;
+  inset: 0;
   pointer-events: none;
 }
 
@@ -1195,7 +1249,7 @@
   font-style: italic;
   font-weight: 500;
   line-height: 32px;
-  color: rgba(202, 147, 11, 0.72);
+  color: rgba(202, 147, 11, 0.85);
 }
 
 .mpf-about-journey__dial-year {
@@ -1261,63 +1315,36 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 14px 8px;
+  padding: 0;
+  width: 100%;
 }
 
 .mpf-about-journey__photo-card {
   position: relative;
   width: 100%;
-  max-width: 502px;
-  height: 340px;
+  max-width: 522px;
+  height: 372px;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-.mpf-about-journey__stack-photo {
+.mpf-about-journey__slide {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  inset: 16px 10px;
   border-radius: 16px;
   background-color: #faf8f5;
   border: 2px solid #f7f4ee;
+  box-shadow: 0 18px 34px -14px rgba(18, 60, 47, 0.24);
   overflow: hidden;
   will-change: transform, opacity;
   pointer-events: none;
 }
 
-.mpf-about-journey__stack-photo--depth-0 {
-  z-index: 40;
-  box-shadow: 0 24px 48px -16px rgba(18, 60, 47, 0.25);
-  transform: translate3d(0, 0, 0) rotate(-3.18deg) scale(1);
+.mpf-about-journey__slide--active {
   pointer-events: auto;
 }
 
-.mpf-about-journey__stack-photo--depth-1 {
-  z-index: 30;
-  box-shadow: 0 16px 32px -14px rgba(18, 60, 47, 0.2);
-  transform: translate3d(-7px, 7px, 0) rotate(-6.2deg) scale(0.98);
-  opacity: 0.95;
-}
-
-.mpf-about-journey__stack-photo--depth-2 {
-  z-index: 20;
-  box-shadow: 0 12px 26px -14px rgba(18, 60, 47, 0.16);
-  transform: translate3d(8px, 9px, 0) rotate(2.2deg) scale(0.96);
-  opacity: 0.88;
-}
-
-.mpf-about-journey__stack-photo--depth-3 {
-  z-index: 10;
-  box-shadow: 0 8px 20px -12px rgba(18, 60, 47, 0.14);
-  transform: translate3d(-3px, 12px, 0) rotate(-1.4deg) scale(0.94);
-  opacity: 0.78;
-}
-
-.mpf-about-journey__stack-photo--exiting {
-  z-index: 55;
-  box-shadow: 0 28px 54px -16px rgba(18, 60, 47, 0.28);
-}
-
-.mpf-about-journey__photo-card img {
+.mpf-about-journey__slide-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1328,10 +1355,35 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  width: 100%;
+}
+
+.mpf-about-journey__details-stage {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 280px;
+  overflow: hidden;
+}
+
+.mpf-about-journey__details-pane {
+  width: 100%;
+}
+
+.mpf-about-journey__details-pane--exit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
 }
 
 .mpf-about-journey__reveal-clip {
-  overflow: hidden;
+  overflow: visible;
+}
+
+.mpf-about-journey__details-item {
+  will-change: transform, opacity;
 }
 
 .mpf-about-journey__year-big {
@@ -1629,11 +1681,11 @@
   }
 
   .mpf-about-hero__gold-line {
-    width: 44px;
+    width: 34px;
   }
 
   .mpf-about-hero__heading-row {
-    gap: 14px;
+    gap: 10px;
   }
 
   .mpf-about-hero__title,
@@ -1711,7 +1763,11 @@
   }
 
   .mpf-about-journey__photo-card {
-    height: 240px;
+    height: 272px;
+  }
+
+  .mpf-about-journey__details-stage {
+    min-height: 215px;
   }
 
   .mpf-about-journey__milestone-title {

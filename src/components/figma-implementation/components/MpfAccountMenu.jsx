@@ -258,7 +258,7 @@ export default function MpfAccountMenu({
                 {recents.map((item) => (
                   <li key={item.id}>
                     <Link
-                      href={item.href || '/projects'}
+                      href={item.href || '/mpf/projects'}
                       className="mpf-glass-account-recent__link"
                       onClick={() => setOpen(false)}
                     >

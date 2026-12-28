@@ -101,7 +101,7 @@ export default function CategoriesSection({ categories = CATEGORIES, onSelectCat
           {list.map((cat) => (
             <Link
               key={cat.id}
-              href={cat.href || '/projects'}
+              href={cat.href || '/mpf/projects'}
               className="mpf-category-card"
               onClick={() => onSelectCategory?.(cat.filterValue)}
             >

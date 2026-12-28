@@ -69,7 +69,7 @@ export default function FaqsSection() {
               <p className="mpf-faq-advisory-text">
                 Speak with a verified property advisor for unbiased guidance on any project or locality.
               </p>
-              <Link href="/contact-us" className="mpf-faq-contact-btn">
+              <Link href="/mpf/contact" className="mpf-faq-contact-btn">
                 Contact Us
               </Link>
               <div className="mpf-faq-email">social@mypropertyfact.com</div>
