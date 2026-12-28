@@ -7,7 +7,6 @@
 /* Shared Subpage Architectural Hero (Projects & Builders) */
 .mpf-sub-hero {
   position: relative;
-  z-index: 95;
   background-color: #12382c;
   color: #ffffff;
   overflow: visible;
@@ -211,7 +210,6 @@
 /* City Monument Hero Variant */
 .mpf-city-hero {
   position: relative;
-  z-index: 95;
   overflow: visible;
   min-height: 300px;
   display: flex;
@@ -256,7 +254,6 @@
    ========================================================================== */
 .mpf-builder-hero {
   position: relative;
-  z-index: 95;
   min-height: 365px;
   background-color: #12382c;
   color: #ffffff;
@@ -1767,7 +1764,7 @@
 
 .mpf-blog-search-overlap {
   position: relative;
-  z-index: 20;
+  z-index: 30;
   margin-top: -28px;
 }
 
@@ -2488,7 +2485,6 @@
 
 .mpf-blog-detail-hero {
   position: relative;
-  z-index: 95;
   min-height: 360px;
   background-color: #12382c;
   color: #ffffff;
@@ -2507,8 +2503,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.42;
-  transform: scale(1.03);
+  object-position: center;
+  opacity: 0.72;
 }
 
 .mpf-blog-detail-hero__scrim {
@@ -2516,9 +2512,9 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(16, 53, 42, 0.72) 0%,
-    rgba(18, 56, 44, 0.68) 65%,
-    rgba(16, 53, 42, 0.84) 100%
+    rgba(16, 53, 42, 0.56) 0%,
+    rgba(18, 56, 44, 0.62) 65%,
+    rgba(16, 53, 42, 0.78) 100%
   );
 }
 
@@ -2554,12 +2550,27 @@
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
   gap: 32px;
-  align-items: start;
+  align-items: stretch;
+}
+
+.mpf-blog-detail-aside {
+  position: relative;
+  align-self: stretch;
+  height: 100%;
+}
+
+.mpf-blog-detail-aside--left {
+  z-index: 40;
+}
+
+.mpf-blog-detail-aside--right {
+  z-index: 20;
 }
 
 .mpf-blog-detail-sticky {
   position: sticky;
-  top: 104px;
+  top: 96px;
+  z-index: 30;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -2692,15 +2703,99 @@
   border-color: #12382c;
 }
 
-/* Sidebar Table of Contents Card */
-.mpf-blog-toc-sidebar {
+/* Hover Table of Contents Popover on Sticky Left Sidebar */
+.mpf-blog-toc-hover-wrap {
+  position: relative;
+  z-index: 50;
+}
+
+.mpf-blog-toc-hover-trigger {
+  width: 100%;
   background: #f3f9f6;
   border: 1px solid #dcebe4;
   border-radius: 16px;
-  padding: 17px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mpf-blog-toc-hover-trigger:hover,
+.mpf-blog-toc-hover-wrap.is-open .mpf-blog-toc-hover-trigger {
+  background: #e9f5ef;
+  border-color: #12382c;
+  box-shadow: 0 12px 26px -14px rgba(18, 56, 44, 0.25);
+}
+
+.mpf-blog-toc-hover-trigger__copy {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 2px;
+}
+
+.mpf-blog-toc-hover-trigger__title {
+  font-size: 14.5px;
+  line-height: 20px;
+  font-weight: 600;
+  color: #12382c;
+}
+
+.mpf-blog-toc-hover-trigger__meta {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.mpf-blog-toc-hover-trigger__chevron {
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.mpf-blog-toc-hover-wrap:hover .mpf-blog-toc-hover-trigger__chevron,
+.mpf-blog-toc-hover-wrap:focus-within .mpf-blog-toc-hover-trigger__chevron,
+.mpf-blog-toc-hover-wrap.is-open .mpf-blog-toc-hover-trigger__chevron {
+  transform: rotate(180deg);
+}
+
+.mpf-blog-toc-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(340px, calc(100vw - 48px));
+  z-index: 120;
+  background: #ffffff;
+  border: 1px solid #dcebe4;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.22), 0 4px 12px rgba(18, 56, 44, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: opacity 0.18s ease, visibility 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mpf-blog-toc-popover::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.mpf-blog-toc-hover-wrap:hover .mpf-blog-toc-popover,
+.mpf-blog-toc-hover-wrap:focus-within .mpf-blog-toc-popover,
+.mpf-blog-toc-hover-wrap.is-open .mpf-blog-toc-popover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .mpf-blog-toc-sidebar__head {
@@ -2709,6 +2804,7 @@
   justify-content: space-between;
   gap: 8px;
   padding-bottom: 10px;
+  margin-bottom: 8px;
   border-bottom: 1px solid #dcebe4;
 }
 
@@ -2720,21 +2816,6 @@
   color: #12382c;
 }
 
-.mpf-blog-toc-sidebar__close {
-  border: 0;
-  background: transparent;
-  padding: 2px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0.72;
-}
-
-.mpf-blog-toc-sidebar__close:hover {
-  opacity: 1;
-}
-
 .mpf-blog-toc-sidebar__list {
   margin: 0;
   padding: 0;
@@ -2742,44 +2823,32 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  max-height: 360px;
+  max-height: min(60vh, 380px);
   overflow-y: auto;
 }
 
 .mpf-blog-toc-sidebar__link {
   display: block;
-  padding: 6px 10px;
+  padding: 7px 10px;
   border-radius: 8px;
   border: 1px solid transparent;
   font-size: 12.5px;
-  line-height: 17.5px;
+  line-height: 18px;
   color: #334155;
   text-decoration: none;
   transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
 }
 
 .mpf-blog-toc-sidebar__link:hover {
-  background: rgba(255, 255, 255, 0.7);
+  background: #f3f9f6;
   color: #12382c;
 }
 
 .mpf-blog-toc-sidebar__link.is-active {
-  background: #ffffff;
+  background: #f3f9f6;
   border-color: #dcebe4;
   color: #12382c;
   font-weight: 600;
-}
-
-.mpf-blog-toc-restore-btn {
-  width: 100%;
-  padding: 10px 14px;
-  border-radius: 12px;
-  border: 1px solid #dcebe4;
-  background: #f3f9f6;
-  color: #12382c;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
 }
 
 /* Center Editorial Column */
@@ -3228,6 +3297,7 @@
   .mpf-blog-detail-aside--left {
     grid-column: 1 / -1;
     grid-row: 2;
+    height: auto;
   }
 
   .mpf-blog-detail-aside--left .mpf-blog-detail-sticky {
@@ -3245,6 +3315,10 @@
   .mpf-blog-detail-aside--right {
     grid-column: auto;
     grid-row: auto;
+  }
+
+  .mpf-blog-detail-aside {
+    height: auto;
   }
 
   .mpf-blog-detail-sticky {
@@ -3296,7 +3370,6 @@
 
 .mpf-locate-hero {
   position: relative;
-  z-index: 95;
   min-height: 415px;
   background-color: #10352a;
   color: #ffffff;

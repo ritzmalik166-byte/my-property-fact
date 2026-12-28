@@ -66,7 +66,7 @@ export default function MpfBlogDetailClient({
   const pathname = usePathname();
   const [modalState, setModalState] = useState(null);
   const [activeTocId, setActiveTocId] = useState(toc[0]?.id || '');
-  const [showFloatingToc, setShowFloatingToc] = useState(true);
+  const [tocHoverOpen, setTocHoverOpen] = useState(false);
   const [showAllTags, setShowAllTags] = useState(false);
   const [shareUrl, setShareUrl] = useState('');
 
@@ -303,16 +303,11 @@ export default function MpfBlogDetailClient({
         {/* Hero Header */}
         <section className="mpf-blog-detail-hero" aria-label="Blog article header">
           <div className="mpf-blog-detail-hero__bg" aria-hidden="true">
-            {featuredSrc ? (
-              <img
-                src={featuredSrc}
-                alt=""
-                className="mpf-blog-detail-hero__bg-img"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
-              />
-            ) : null}
+            <img
+              src="/figma-implementation/assets/pages/blog-detail-hero.jpg"
+              alt=""
+              className="mpf-blog-detail-hero__bg-img"
+            />
             <div className="mpf-blog-detail-hero__scrim" />
           </div>
 
@@ -423,51 +418,69 @@ export default function MpfBlogDetailClient({
                     </div>
                   </div>
 
-                  {toc.length > 0 && showFloatingToc ? (
-                    <nav
-                      className="mpf-blog-toc-sidebar"
-                      aria-label="Article table of contents"
+                  {toc.length > 0 ? (
+                    <div
+                      className={`mpf-blog-toc-hover-wrap ${tocHoverOpen ? 'is-open' : ''}`}
+                      onMouseEnter={() => setTocHoverOpen(true)}
+                      onMouseLeave={() => setTocHoverOpen(false)}
                     >
-                      <div className="mpf-blog-toc-sidebar__head">
-                        <h3 className="mpf-blog-toc-sidebar__title">Table of Contents</h3>
-                        <button
-                          type="button"
-                          className="mpf-blog-toc-sidebar__close"
-                          aria-label="Hide table of contents"
-                          onClick={() => setShowFloatingToc(false)}
-                        >
-                          <img
-                            src="/figma-implementation/assets/pages/blog-toc-close.svg"
-                            alt=""
-                            width={18}
-                            height={18}
-                          />
-                        </button>
-                      </div>
-                      <ol className="mpf-blog-toc-sidebar__list">
-                        {toc.map((item, idx) => (
-                          <li key={`side-${item.id}`}>
-                            <a
-                              href={`#${item.id}`}
-                              onClick={(e) => scrollToHeading(e, item.id)}
-                              className={`mpf-blog-toc-sidebar__link ${
-                                activeTocId === item.id ? 'is-active' : ''
-                              }`}
-                            >
-                              {idx + 1}. {item.text}
-                            </a>
-                          </li>
-                        ))}
-                      </ol>
-                    </nav>
-                  ) : toc.length > 0 ? (
-                    <button
-                      type="button"
-                      className="mpf-blog-toc-restore-btn"
-                      onClick={() => setShowFloatingToc(true)}
-                    >
-                      Show Table of Contents
-                    </button>
+                      <button
+                        type="button"
+                        className="mpf-blog-toc-hover-trigger"
+                        aria-expanded={tocHoverOpen}
+                        aria-controls="mpf-blog-toc-popover"
+                        onClick={() => setTocHoverOpen((prev) => !prev)}
+                      >
+                        <span className="mpf-blog-toc-hover-trigger__copy">
+                          <span className="mpf-blog-toc-hover-trigger__title">
+                            Table of Contents
+                          </span>
+                          <span className="mpf-blog-toc-hover-trigger__meta">
+                            Hover to jump across {toc.length}{' '}
+                            {toc.length === 1 ? 'section' : 'sections'}
+                          </span>
+                        </span>
+                        <img
+                          src="/figma-implementation/assets/pages/blog-tags-chevron.svg"
+                          alt=""
+                          width={18}
+                          height={18}
+                          aria-hidden="true"
+                          className="mpf-blog-toc-hover-trigger__chevron"
+                        />
+                      </button>
+
+                      <nav
+                        id="mpf-blog-toc-popover"
+                        className="mpf-blog-toc-popover"
+                        aria-label="Article table of contents"
+                      >
+                        <div className="mpf-blog-toc-sidebar__head">
+                          <h3 className="mpf-blog-toc-sidebar__title">Table of Contents</h3>
+                          <span className="mpf-blog-toc-inline__count">
+                            {toc.length} {toc.length === 1 ? 'Section' : 'Sections'}
+                          </span>
+                        </div>
+                        <ol className="mpf-blog-toc-sidebar__list">
+                          {toc.map((item, idx) => (
+                            <li key={`side-${item.id}`}>
+                              <a
+                                href={`#${item.id}`}
+                                onClick={(e) => {
+                                  scrollToHeading(e, item.id);
+                                  setTocHoverOpen(false);
+                                }}
+                                className={`mpf-blog-toc-sidebar__link ${
+                                  activeTocId === item.id ? 'is-active' : ''
+                                }`}
+                              >
+                                {idx + 1}. {item.text}
+                              </a>
+                            </li>
+                          ))}
+                        </ol>
+                      </nav>
+                    </div>
                   ) : null}
                 </div>
               </aside>

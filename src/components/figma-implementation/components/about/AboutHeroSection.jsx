@@ -60,19 +60,27 @@ export default function AboutHeroSection({
   });
   const heroRef = useScrollAnimation((el) => {
     const breadcrumb = el.querySelector('.mpf-about-hero__breadcrumb');
+    const headingRow = el.querySelector('.mpf-about-hero__heading-row');
     const leftLine = el.querySelector('.mpf-about-hero__gold-line--left');
     const rightLine = el.querySelector('.mpf-about-hero__gold-line--right');
     const title = el.querySelector('.mpf-about-hero__title');
     const subtitle = el.querySelector('.mpf-about-hero__subtitle');
     const cards = el.querySelectorAll('.mpf-about-hero__card');
 
-    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    const tl = gsap.timeline({
+      defaults: { ease: 'power3.out' },
+      scrollTrigger: {
+        trigger: headingRow || el,
+        start: 'top 95%',
+        once: true,
+      },
+    });
 
     if (breadcrumb) {
       tl.fromTo(
         breadcrumb,
         { y: 12, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.55, clearProps: 'transform,opacity' },
+        { y: 0, opacity: 1, duration: 0.65, clearProps: 'transform,opacity' },
         0
       );
     }
@@ -84,12 +92,12 @@ export default function AboutHeroSection({
         {
           scaleX: 1,
           opacity: 1,
-          duration: 0.85,
-          ease: 'power3.inOut',
+          duration: 1.65,
+          ease: 'power2.inOut',
           transformOrigin: 'right center',
           clearProps: 'transform,opacity',
         },
-        0.08
+        0.14
       );
     }
 
@@ -100,12 +108,12 @@ export default function AboutHeroSection({
         {
           scaleX: 1,
           opacity: 1,
-          duration: 0.85,
-          ease: 'power3.inOut',
+          duration: 1.65,
+          ease: 'power2.inOut',
           transformOrigin: 'left center',
           clearProps: 'transform,opacity',
         },
-        0.08
+        0.14
       );
     }
 
@@ -113,8 +121,8 @@ export default function AboutHeroSection({
       tl.fromTo(
         title,
         { yPercent: 105, opacity: 0 },
-        { yPercent: 0, opacity: 1, duration: 0.75, clearProps: 'transform,opacity' },
-        0.06
+        { yPercent: 0, opacity: 1, duration: 0.9, clearProps: 'transform,opacity' },
+        0.12
       );
     }
 
@@ -122,8 +130,8 @@ export default function AboutHeroSection({
       tl.fromTo(
         subtitle,
         { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.65, clearProps: 'transform,opacity' },
-        0.22
+        { y: 0, opacity: 1, duration: 0.75, clearProps: 'transform,opacity' },
+        0.32
       );
     }
 
@@ -135,11 +143,11 @@ export default function AboutHeroSection({
           y: 0,
           scale: 1,
           opacity: 1,
-          duration: 0.72,
-          stagger: 0.08,
+          duration: 0.8,
+          stagger: 0.1,
           clearProps: 'transform,opacity',
         },
-        0.26
+        0.36
       );
     }
   }, []);

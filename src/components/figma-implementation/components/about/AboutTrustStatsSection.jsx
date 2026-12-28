@@ -160,7 +160,15 @@ export default function AboutTrustStatsSection({ platformStats = null }) {
     }
 
     if (kpiCards.length) {
-      gsap.fromTo(
+      const kpiTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: kpiGrid || kpiCards[0],
+          start: 'top 84%',
+          once: true,
+        },
+      });
+
+      kpiTl.fromTo(
         kpiCards,
         { y: 34, scale: 0.96, opacity: 0 },
         {
@@ -171,15 +179,46 @@ export default function AboutTrustStatsSection({ platformStats = null }) {
           stagger: 0.12,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: kpiGrid || kpiCards[0],
-            start: 'top 84%',
-            once: true,
-          },
-        }
+        },
+        0
       );
+
+      const valueNodes = el.querySelectorAll('.mpf-about-kpi-card__value');
+      valueNodes.forEach((node, idx) => {
+        const raw = String(node.dataset.target || node.textContent || '').trim();
+        const match = raw.match(/[\d,]+/);
+        if (!match) return;
+        const targetNum = Number.parseInt(match[0].replace(/,/g, ''), 10);
+        if (!Number.isFinite(targetNum) || targetNum <= 0) return;
+
+        const prefix = raw.slice(0, match.index);
+        const suffix = raw.slice((match.index || 0) + match[0].length);
+        const useCommas = match[0].includes(',') || targetNum >= 1000;
+        const counterState = { value: 0 };
+
+        node.textContent = `${prefix}0${suffix}`;
+        kpiTl.to(
+          counterState,
+          {
+            value: targetNum,
+            duration: 1.45,
+            ease: 'power2.out',
+            onUpdate: () => {
+              const current = Math.round(counterState.value);
+              const formatted = useCommas
+                ? current.toLocaleString('en-IN')
+                : String(current);
+              node.textContent = `${prefix}${formatted}${suffix}`;
+            },
+            onComplete: () => {
+              node.textContent = raw;
+            },
+          },
+          0.08 + idx * 0.1
+        );
+      });
     }
-  }, []);
+  }, [platformStats]);
 
   const kpiItems = ABOUT_KPI_STATS.map((item) => {
     if (!platformStats) return item;
@@ -247,7 +286,9 @@ export default function AboutTrustStatsSection({ platformStats = null }) {
                 </div>
                 <span className="mpf-about-kpi-card__badge">{item.badge}</span>
               </div>
-              <div className="mpf-about-kpi-card__value">{item.value}</div>
+              <div className="mpf-about-kpi-card__value" data-target={item.value}>
+                {item.value}
+              </div>
               <div className="mpf-about-kpi-card__title">{item.title}</div>
               <div className="mpf-about-kpi-card__subtitle">{item.subtitle}</div>
               <div className="mpf-about-kpi-card__divider" aria-hidden="true" />

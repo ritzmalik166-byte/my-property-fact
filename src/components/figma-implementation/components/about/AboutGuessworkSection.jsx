@@ -89,13 +89,13 @@ export default function AboutGuessworkSection() {
 
       gsap.set(photoEl, {
         x: 24,
-        y: -22,
-        scale: 0.93,
-        transformOrigin: 'top right',
+        y: -24,
+        scale: 0.94,
+        transformOrigin: 'center center',
       });
       gsap.set(frameEl, {
         backgroundColor: '#ffffff',
-        borderColor: 'rgba(202, 147, 11, 0.55)',
+        borderColor: 'rgba(202, 147, 11, 0.7)',
       });
 
       const tl = gsap.timeline({
