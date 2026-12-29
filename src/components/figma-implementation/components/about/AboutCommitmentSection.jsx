@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { aboutAsset } from '../../data/mpfAboutData';
 import { gsap } from '../../animations/mpfGsap';
@@ -101,11 +102,14 @@ export default function AboutCommitmentSection() {
           </div>
 
           <div className="mpf-about-commitment__right">
-            <img
+            <Image
               src={aboutAsset('commitment-building.png')}
               alt="Modern luxury residential property towers"
               width={416}
               height={478}
+              sizes="(max-width: 960px) 100vw, 416px"
+              loading="lazy"
+              quality={75}
             />
           </div>
         </div>

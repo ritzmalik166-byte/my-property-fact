@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import Image from 'next/image';
 import Split from './MpfSplit';
 import MpfScrollNav from './MpfScrollNav';
 import { CITIES, asset } from '../data/mpfData';
@@ -59,7 +60,15 @@ export default function CitiesSection({ cities = CITIES, onSelectCity }) {
               className="mpf-city-card"
               onClick={() => onSelectCity?.(city.name, city)}
             >
-              <img src={city.image} alt={`${city.name} real estate`} />
+              <Image
+                src={city.image}
+                alt={`${city.name} real estate`}
+                width={1200}
+                height={896}
+                sizes="(max-width: 768px) 50vw, (max-width: 1024px) 48vw, 315px"
+                loading="lazy"
+                quality={75}
+              />
               <div className="mpf-city-scrim" aria-hidden="true" />
               <div className="mpf-city-content">
                 <div>

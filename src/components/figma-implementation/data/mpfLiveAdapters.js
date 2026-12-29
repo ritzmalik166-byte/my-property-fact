@@ -367,6 +367,42 @@ function getSlug(project) {
   return String(project?.slugURL || project?.slugUrl || project?.slug || '').trim();
 }
 
+export function resolveProjectCategoryLabel(project, fallbackLabel = '') {
+  const explicit = [
+    project?.projectCategoryName,
+    project?.projectCategory,
+    project?.propertyCategoryName,
+    project?.subCategoryName,
+  ]
+    .map((v) => String(v || '').trim())
+    .find((v) => v && v !== '/' && !/^null$/i.test(v));
+  if (explicit) return explicit;
+
+  const type = String(project?.propertyTypeName || project?.category || '').toLowerCase();
+  const name = String(project?.projectName || project?.title || '').toLowerCase();
+  const status = String(
+    project?.projectStatusName || project?.projectStatus || project?.status || ''
+  ).toLowerCase();
+  const blob = `${type} ${name}`;
+
+  if (/luxury|ultra/.test(`${blob} ${status}`)) return 'Luxury Residences';
+  if (/plot|land/.test(blob)) return 'Premium Plots';
+  if (/commercial|office|retail|sco/.test(blob)) return 'Modern Workspaces';
+  if (/ready|completed/.test(status)) return 'Premium Residences';
+  if (/under.?construction|new.?launch/.test(status)) return 'Green Community';
+
+  const fallbackClean = String(
+    fallbackLabel || project?.propertyTypeName || project?.category || ''
+  ).trim();
+  const cityClean = formatNoidaExtensionText(
+    String(project?.cityName || project?.city || '').trim()
+  ).toLowerCase();
+  if (fallbackClean && fallbackClean.toLowerCase() !== cityClean) {
+    return fallbackClean;
+  }
+  return 'Premium Residences';
+}
+
 export function mapProjectToCard(project, fallback = null, index = 0) {
   if (!project || typeof project !== 'object') return fallback;
   const slug = getSlug(project);
@@ -380,6 +416,10 @@ export function mapProjectToCard(project, fallback = null, index = 0) {
   const image = buildProjectImageUrl(project, {
     preferThumbnail: true,
     fallback: fallback?.image || DEFAULT_PROJECT_CARD_IMAGE,
+  });
+  const bannerImage = buildProjectImageUrl(project, {
+    preferThumbnail: false,
+    fallback: '',
   });
   const city = formatNoidaExtensionText(String(project.cityName || project.city || '').trim());
   const locality = formatNoidaExtensionText(String(project.projectLocality || project.location || '').trim());
@@ -424,12 +464,13 @@ export function mapProjectToCard(project, fallback = null, index = 0) {
     badge,
     badgeTone,
     spec1: compactConfig,
-    spec2: city || category,
+    spec2: resolveProjectCategoryLabel(project, fallback?.spec2),
     pricePrefix: price.prefix,
     priceSuffix: price.suffix,
     price: price.full,
     rawPrice: Number.parseFloat(String(rawPrice).replace(/,/g, '')) || null,
     image,
+    bannerImage: bannerImage && bannerImage !== image ? bannerImage : '',
     rera: String(project.reraNo || project.reraNumber || project.rera || '').trim(),
     location: locationText,
     cityName: city,

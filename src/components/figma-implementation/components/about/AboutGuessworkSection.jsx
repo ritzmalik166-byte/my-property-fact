@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { aboutAsset } from '../../data/mpfAboutData';
 import { gsap, prefersReducedMotion } from '../../animations/mpfGsap';
@@ -178,11 +179,14 @@ export default function AboutGuessworkSection() {
               aria-hidden="true"
             />
             <div ref={photoWrapRef} className="mpf-about-guesswork__photo-wrap">
-              <img
+              <Image
                 src={aboutAsset('guesswork-street.png')}
                 alt="Modern residential and commercial urban street corridor"
                 width={511}
                 height={350}
+                sizes="(max-width: 960px) 100vw, 511px"
+                loading="lazy"
+                quality={75}
               />
             </div>
           </div>

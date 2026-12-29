@@ -849,6 +849,7 @@ export default function MpfProjectsDirectoryClient({
                       key={item.id}
                       property={item}
                       variant={viewMode === 'list' ? 'horizontal' : 'vertical'}
+                      richListingCard={mode === 'projects'}
                       isSaved={savedIds.includes(item.id)}
                       isCompared={comparedIds.includes(item.id)}
                       onToggleSave={toggleSave}

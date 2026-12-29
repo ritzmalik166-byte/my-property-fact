@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import Split from './MpfSplit';
 import { DEVELOPER_HEXES } from '../data/mpfData';
@@ -41,9 +42,14 @@ function HexWing({ items, side, onHoverStart, onHoverEnd }) {
                       fill="#ffffff"
                     />
                   </svg>
-                  <img
+                  <Image
                     src={item.image}
                     alt={item.name}
+                    width={106}
+                    height={122}
+                    sizes="106px"
+                    loading="lazy"
+                    quality={75}
                     className={isPlainLogo ? 'mpf-hex-logo-img' : undefined}
                   />
                 </span>
@@ -295,7 +301,15 @@ export default function TopDevelopersSection({ developerHexes = DEVELOPER_HEXES 
                 className="mpf-hex-center-bg"
               />
               <div className="mpf-hex-center-crest">
-                <img src={data.center.logo} alt={data.center.name} />
+                <Image
+                  src={data.center.logo}
+                  alt={data.center.name}
+                  width={96}
+                  height={60}
+                  sizes="96px"
+                  loading="lazy"
+                  quality={88}
+                />
               </div>
             </div>
           </div>

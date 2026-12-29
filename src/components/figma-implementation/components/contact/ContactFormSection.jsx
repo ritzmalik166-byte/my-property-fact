@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { CheckCircle2, ChevronDown } from 'lucide-react';
 import { CONTACT_IMAGES, CONTACT_INTEREST_OPTIONS } from '../../data/mpfContactData';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
@@ -37,19 +38,29 @@ export default function ContactFormSection() {
     <section ref={sectionRef} className="mpf-contact-form-section" id="contact-form">
       <div className="mpf-container">
         <div className="mpf-contact-banner">
-          <img
+          <Image
             src={CONTACT_IMAGES.formBackground}
             alt=""
             aria-hidden="true"
+            width={1200}
+            height={896}
+            sizes="100vw"
+            loading="lazy"
+            quality={75}
             className="mpf-contact-banner__bg"
           />
           <div className="mpf-contact-banner__scrim" aria-hidden="true" />
 
           <div className="mpf-contact-form-card">
             <div className="mpf-contact-form-card__visual">
-              <img
+              <Image
                 src={CONTACT_IMAGES.formCardPhoto}
                 alt="Modern residential building"
+                width={896}
+                height={1200}
+                sizes="(max-width: 960px) 100vw, 460px"
+                loading="lazy"
+                quality={75}
                 className="mpf-contact-form-card__photo"
               />
               <div className="mpf-contact-form-card__overlay" aria-hidden="true" />

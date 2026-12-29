@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import Navbar from './Navbar';
 import MpfSelect from './MpfSelect';
@@ -58,9 +59,15 @@ export default function HeroSection({
   return (
     <section ref={heroRef} className="mpf-hero" id="mpf-hero">
       <div className="mpf-hero-bg" aria-hidden="true">
-        <img
-          src={asset('bbe9dd4f8aa094ad.png')}
+        <Image
+          src={asset('beautiful-view-city-twilight (1).jpg')}
           alt=""
+          // width={2507}
+          // height={1200}
+          fill
+          sizes="100vw"
+          priority
+          quality={75}
           className="mpf-hero-bg-img"
         />
         <div className="mpf-hero-scrim" />

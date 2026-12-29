@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { MpfModalWrapper } from './MpfMotion';
@@ -527,7 +528,15 @@ export default function InteractiveModals({
       {modalState.type === 'chatbot' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <img src={asset('169e8b75a45c575a.png')} alt="" width={40} height={40} />
+            <Image
+              src={asset('169e8b75a45c575a.png')}
+              alt=""
+              width={40}
+              height={40}
+              sizes="40px"
+              loading="lazy"
+              quality={75}
+            />
             <span style={{ fontSize: 13, color: '#475569' }}>
               Instant RERA & Locality Guidance
             </span>

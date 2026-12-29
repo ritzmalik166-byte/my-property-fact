@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { ChevronDown, Menu, Phone, Search, X } from 'lucide-react';
@@ -24,7 +25,7 @@ function resolveActiveLabel(pathname) {
     pathname.startsWith('/mpf/builder') ||
     pathname.startsWith('/builder')
   ) {
-    return 'Projects';
+    return 'Builders';
   }
   if (pathname.startsWith('/mpf/city') || pathname.startsWith('/city')) return 'Cities';
   if (pathname.startsWith('/mpf/blog') || pathname.startsWith('/blog')) return 'Blog';
@@ -241,119 +242,112 @@ export default function Navbar({
       ) : null}
       <header
         ref={headerRef}
-        className={`mpf-navbar-wrap${isScrolled ? ' mpf-navbar-wrap--scrolled' : ''}${
-          isScrolled && !navVisible && !mobileOpen ? ' mpf-navbar-wrap--hidden' : ''
-        }`}
+        className={`mpf-navbar-wrap${isScrolled ? ' mpf-navbar-wrap--scrolled' : ''}${isScrolled && !navVisible && !mobileOpen ? ' mpf-navbar-wrap--hidden' : ''
+          }`}
       >
-      <div className="mpf-container">
-        <div className="mpf-navbar">
-          <Link href="/mpf" className="mpf-brand-logo" aria-label="My Property Fact Home">
-            <img
-              src={asset('d3e523ead9464449.png')}
-              alt="My Property Fact Logo"
-              width={88}
-              height={55}
-            />
-          </Link>
+        <div className="mpf-container">
+          <div className="mpf-navbar">
+            <Link href="/mpf" className="mpf-brand-logo" aria-label="My Property Fact Home">
+              <Image
+                src={asset('d3e523ead9464449.png')}
+                alt="My Property Fact Logo"
+                width={88}
+                height={55}
+                sizes="88px"
+                priority
+                quality={88}
+              />
+            </Link>
 
-          <div
-            className="mpf-nav-center"
-            onMouseLeave={closeMegaImmediate}
-          >
-            <nav className="mpf-nav-pill" aria-label="Primary Navigation">
-              {NAV_LINKS.map((item) => {
-                const isActive = activeLabel === item.label;
-                const isMenuOpen = Boolean(item.megaMenu && activeMega === item.megaMenu);
-                const cls = `mpf-nav-link ${
-                  isActive || isMenuOpen ? 'mpf-nav-link--active' : ''
-                }`;
+            <div
+              className="mpf-nav-center"
+              onMouseLeave={closeMegaImmediate}
+            >
+              <nav className="mpf-nav-pill" aria-label="Primary Navigation">
+                {NAV_LINKS.map((item) => {
+                  const isActive = activeLabel === item.label;
+                  const isMenuOpen = Boolean(item.megaMenu && activeMega === item.megaMenu);
+                  const cls = `mpf-nav-link ${isActive || isMenuOpen ? 'mpf-nav-link--active' : ''
+                    }`;
 
-                if (item.megaMenu === 'builder') {
-                  return (
-                    <Link
+                  if (item.megaMenu === 'builder') {
+                    return (
+                      <button
+                        key={item.label}
+                        type="button"
+                        className={cls}
+                        aria-haspopup="true"
+                        aria-expanded={isMenuOpen}
+                        onMouseEnter={() => openMegaMenu('builder')}
+                        onFocus={() => openMegaMenu('builder')}
+                        onClick={() =>
+                          setActiveMega((prev) => (prev === 'builder' ? null : 'builder'))
+                        }
+                      >
+                        <span>{item.label}</span>
+                      </button>
+                    );
+                  }
+
+                  if (item.megaMenu === 'city') {
+                    return (
+                      <button
+                        key={item.label}
+                        type="button"
+                        className={cls}
+                        aria-haspopup="true"
+                        aria-expanded={isMenuOpen}
+                        onMouseEnter={() => openMegaMenu('city')}
+                        onFocus={() => openMegaMenu('city')}
+                        onClick={() =>
+                          setActiveMega((prev) => (prev === 'city' ? null : 'city'))
+                        }
+                      >
+                        <span>{item.label}</span>
+                      </button>
+                    );
+                  }
+
+                  const isExternalOrHash = item.href.startsWith('#');
+                  return isExternalOrHash ? (
+                    <a
                       key={item.label}
-                      href={item.href || '/mpf/projects'}
+                      href={item.href}
                       className={cls}
-                      aria-haspopup="true"
-                      aria-expanded={isMenuOpen}
-                      onMouseEnter={() => openMegaMenu('builder')}
-                      onFocus={() => openMegaMenu('builder')}
+                      onMouseEnter={closeMegaImmediate}
                       onClick={() => {
                         setActiveLabel(item.label);
                         closeMegaImmediate();
                       }}
                     >
-                      <span>{item.label}</span>
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      className={cls}
+                      onMouseEnter={closeMegaImmediate}
+                      onClick={() => {
+                        setActiveLabel(item.label);
+                        closeMegaImmediate();
+                      }}
+                    >
+                      {item.label}
                     </Link>
                   );
-                }
+                })}
+              </nav>
 
-                if (item.megaMenu === 'city') {
-                  return (
-                    <button
-                      key={item.label}
-                      type="button"
-                      className={cls}
-                      aria-haspopup="true"
-                      aria-expanded={isMenuOpen}
-                      onMouseEnter={() => openMegaMenu('city')}
-                      onFocus={() => openMegaMenu('city')}
-                      onClick={() =>
-                        setActiveMega((prev) => (prev === 'city' ? null : 'city'))
-                      }
-                    >
-                      <span>{item.label}</span>
-                    </button>
-                  );
-                }
-
-                const isExternalOrHash = item.href.startsWith('#');
-                return isExternalOrHash ? (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    className={cls}
-                    onMouseEnter={closeMegaImmediate}
-                    onClick={() => {
-                      setActiveLabel(item.label);
-                      closeMegaImmediate();
-                    }}
-                  >
-                    {item.label}
-                  </a>
-                ) : (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className={cls}
-                    onMouseEnter={closeMegaImmediate}
-                    onClick={() => {
-                      setActiveLabel(item.label);
-                      closeMegaImmediate();
-                    }}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            {activeMega ? (
-              <div
-                key={activeMega}
-                className={`mpf-mega-dropdown mpf-mega-dropdown--${activeMega}`}
-                role="region"
-                aria-label={activeMega === 'builder' ? 'Projects and Builders menu' : 'Cities menu'}
-              >
+              {activeMega ? (
+                <div
+                  key={activeMega}
+                  className={`mpf-mega-dropdown mpf-mega-dropdown--${activeMega}`}
+                  role="region"
+                  aria-label={activeMega === 'builder' ? 'Projects and Builders menu' : 'Cities menu'}
+                >
                   <div className="mpf-mega-body">
                     <div className="mpf-mega-left">
-                      <Link
-                        href="/mpf/projects"
-                        className="mpf-mega-cat-link"
-                        onClick={closeMegaImmediate}
-                      >
-                        All Projects
-                      </Link>
                       <Link
                         href="/mpf/projects/commercial"
                         className="mpf-mega-cat-link"
@@ -377,11 +371,25 @@ export default function Navbar({
                         <MegaNewBadge />
                       </Link>
                       <Link
+                        href="/rent/properties"
+                        className="mpf-mega-cat-link"
+                        onClick={closeMegaImmediate}
+                      >
+                        For Rent
+                      </Link>
+                      <Link
                         href="/mpf/blog"
                         className="mpf-mega-cat-link"
                         onClick={closeMegaImmediate}
                       >
                         Articles &amp; News
+                      </Link>
+                      <Link
+                        href="/mpf/projects"
+                        className="mpf-mega-all-projects-btn"
+                        onClick={closeMegaImmediate}
+                      >
+                        All Projects
                       </Link>
                     </div>
 
@@ -397,11 +405,10 @@ export default function Navbar({
                                   href={`/mpf/city/${city.slugURL}`}
                                   prefetch={false}
                                   onClick={closeMegaImmediate}
-                                  className={`mpf-mega-entity-link ${
-                                    pathname === `/mpf/city/${city.slugURL}`
-                                      ? 'is-active'
-                                      : ''
-                                  }`}
+                                  className={`mpf-mega-entity-link ${pathname === `/mpf/city/${city.slugURL}`
+                                    ? 'is-active'
+                                    : ''
+                                    }`}
                                   title={`${city.cityName} properties`}
                                 >
                                   {city.cityName}
@@ -416,9 +423,6 @@ export default function Navbar({
                         </div>
                       ) : (
                         <ul className="mpf-mega-grid mpf-mega-grid--builders">
-                          <li className="mpf-mega-sticky-strip" aria-hidden="true">
-                            <span>Builders</span>
-                          </li>
                           {filteredBuilderList.length === 0 ? (
                             <li className="mpf-mega-empty">
                               No builders found matching &ldquo;{builderSearchQuery.trim()}&rdquo;
@@ -430,11 +434,10 @@ export default function Navbar({
                                   href={`/mpf/builder/${builder.slugUrl}`}
                                   prefetch={false}
                                   onClick={closeMegaImmediate}
-                                  className={`mpf-mega-entity-link mpf-mega-entity-link--builder ${
-                                    pathname === `/mpf/builder/${builder.slugUrl}`
-                                      ? 'is-active'
-                                      : ''
-                                  }`}
+                                  className={`mpf-mega-entity-link mpf-mega-entity-link--builder ${pathname === `/mpf/builder/${builder.slugUrl}`
+                                    ? 'is-active'
+                                    : ''
+                                    }`}
                                   title={`${builder.builderName} projects`}
                                 >
                                   {builder.builderName.toLowerCase()}
@@ -510,264 +513,266 @@ export default function Navbar({
                   </div>
                 </div>
               ) : null}
-          </div>
-
-          <div className="mpf-nav-actions">
-            <div className="mpf-phone-tooltip-wrap">
-              <button
-                type="button"
-                className="mpf-icon-glass-btn"
-                aria-label={`Call ${CONTACT_PHONE_DISPLAY}`}
-                onClick={() => onOpenContact('Call Property Advisor')}
-              >
-                <img src={asset('9076c6684125ce2c.svg')} alt="" width={18} height={18} />
-              </button>
-              <a
-                href={CONTACT_PHONE_HREF}
-                className="mpf-phone-tooltip"
-                aria-label={`Call My Property Fact at ${CONTACT_PHONE_DISPLAY}`}
-              >
-                <Phone size={13} />
-                <span>{CONTACT_PHONE_DISPLAY}</span>
-              </a>
             </div>
 
-            <button type="button" className="mpf-post-prop-btn" onClick={onPostProperty}>
-              <span>Post Your Property</span>
-              <span className="mpf-post-prop-circle" aria-hidden="true">
-                <img src={asset('28ce9e167eb06532.svg')} alt="" width={16} height={16} />
-              </span>
-            </button>
-
-            <MpfAccountMenu
-              onRequestAuth={handleRequestAuth}
-              onOpenProfile={onOpenProfile}
-              savedCount={savedCount}
-            />
-
-            <button
-              type="button"
-              className="mpf-mobile-toggle"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileOpen}
-              onClick={() => setMobileOpen((prev) => !prev)}
-            >
-              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
-        </div>
-
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.nav
-              className="mpf-mobile-drawer"
-              aria-label="Mobile Navigation"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.2 }}
-            >
-              {NAV_LINKS.map((item) => {
-                if (item.megaMenu === 'builder') {
-                  const expanded = mobileAccordion === 'builder';
-                  return (
-                    <div key={item.label} className="mpf-mobile-accordion">
-                      <button
-                        type="button"
-                        className="mpf-mobile-accordion-trigger"
-                        aria-expanded={expanded}
-                        onClick={() => {
-                          if (expanded) setBuilderSearchQuery('');
-                          setMobileAccordion((prev) => (prev === 'builder' ? null : 'builder'));
-                        }}
-                      >
-                        <span>{item.label}</span>
-                        <ChevronDown
-                          size={16}
-                          className={`mpf-mobile-chevron ${expanded ? 'is-open' : ''}`}
-                        />
-                      </button>
-
-                      {expanded ? (
-                        <div className="mpf-mobile-submenu">
-                          <div className="mpf-mobile-quick-cats">
-                            <Link href="/mpf/projects" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>All Projects</Link>
-                            <Link href="/mpf/projects/commercial" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Commercial</Link>
-                            <Link href="/mpf/projects/residential" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Residential</Link>
-                            <Link href="/mpf/projects/new-launch" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>New Launches</Link>
-                            <Link href="/mpf/blog" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Articles &amp; News</Link>
-                          </div>
-                          <ul className="mpf-mobile-submenu-list">
-                            {builderList.length === 0 ? (
-                              <li className="mpf-mobile-submenu-empty">
-                                {buildersLoading ? 'Loading builders…' : 'No builders available right now.'}
-                              </li>
-                            ) : filteredBuilderList.length === 0 ? (
-                              <li className="mpf-mobile-submenu-empty">
-                                No builders found matching &ldquo;{builderSearchQuery.trim()}&rdquo;
-                              </li>
-                            ) : (
-                              filteredBuilderList.map((builder) => (
-                                <li key={builder.id}>
-                                  <Link
-                                    href={`/mpf/builder/${builder.slugUrl}`}
-                                    onClick={() => {
-                                      setBuilderSearchQuery('');
-                                      setMobileOpen(false);
-                                      setMobileAccordion(null);
-                                    }}
-                                  >
-                                    {builder.builderName}
-                                  </Link>
-                                </li>
-                              ))
-                            )}
-                          </ul>
-                          <form
-                            className="mpf-mobile-builder-search"
-                            onSubmit={handleMobileBuilderSearchSubmit}
-                            role="search"
-                          >
-                            <input
-                              ref={mobileBuilderSearchInputRef}
-                              type="text"
-                              className="mpf-mobile-builder-search__input"
-                              value={builderSearchQuery}
-                              onChange={(e) => setBuilderSearchQuery(e.target.value)}
-                              placeholder="Search builders..."
-                              aria-label="Search builders"
-                            />
-                            {builderSearchQuery ? (
-                              <button
-                                type="button"
-                                className="mpf-mobile-builder-search__clear"
-                                onClick={() => {
-                                  setBuilderSearchQuery('');
-                                  mobileBuilderSearchInputRef.current?.focus();
-                                }}
-                                aria-label="Clear builder search"
-                              >
-                                ×
-                              </button>
-                            ) : null}
-                            <button
-                              type="submit"
-                              className="mpf-mobile-builder-search__btn"
-                              aria-label="Search builders"
-                            >
-                              <Search size={13} />
-                            </button>
-                          </form>
-                        </div>
-                      ) : null}
-                    </div>
-                  );
-                }
-
-                if (item.megaMenu === 'city') {
-                  const expanded = mobileAccordion === 'city';
-                  return (
-                    <div key={item.label} className="mpf-mobile-accordion">
-                      <button
-                        type="button"
-                        className="mpf-mobile-accordion-trigger"
-                        aria-expanded={expanded}
-                        onClick={() =>
-                          setMobileAccordion((prev) => (prev === 'city' ? null : 'city'))
-                        }
-                      >
-                        <span>Cities</span>
-                        <ChevronDown
-                          size={16}
-                          className={`mpf-mobile-chevron ${expanded ? 'is-open' : ''}`}
-                        />
-                      </button>
-
-                      {expanded ? (
-                        <div className="mpf-mobile-submenu">
-                          <div className="mpf-mobile-quick-cats">
-                            <Link href="/mpf/projects" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>All Projects</Link>
-                            <Link href="/mpf/projects/commercial" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Commercial</Link>
-                            <Link href="/mpf/projects/residential" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Residential</Link>
-                            <Link href="/mpf/projects/new-launch" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>New Launches</Link>
-                            <Link href="/mpf/blog" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Articles &amp; News</Link>
-                          </div>
-                          <ul className="mpf-mobile-submenu-list">
-                            {cityList.length === 0 ? (
-                              <li className="mpf-mobile-submenu-empty">Loading cities…</li>
-                            ) : (
-                              cityList.map((city) => (
-                                <li key={city.id}>
-                                  <Link
-                                    href={`/mpf/city/${city.slugURL}`}
-                                    prefetch={false}
-                                    onClick={() => {
-                                      setMobileOpen(false);
-                                      setMobileAccordion(null);
-                                    }}
-                                  >
-                                    {city.cityName}
-                                  </Link>
-                                </li>
-                              ))
-                            )}
-                          </ul>
-                        </div>
-                      ) : null}
-                    </div>
-                  );
-                }
-
-                return item.href.startsWith('#') ? (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {item.label}
-                  </a>
-                ) : (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-
-              <div className="mpf-mobile-drawer-footer">
-                <a href={CONTACT_PHONE_HREF} className="mpf-mobile-phone-link">
-                  <Phone size={15} />
-                  <span>{CONTACT_PHONE_DISPLAY}</span>
-                </a>
+            <div className="mpf-nav-actions">
+              <div className="mpf-phone-tooltip-wrap">
                 <button
                   type="button"
-                  className="mpf-post-prop-btn"
-                  style={{ display: 'inline-flex', justifyContent: 'space-between', width: '100%' }}
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onPostProperty();
-                  }}
+                  className="mpf-icon-glass-btn"
+                  aria-label={`Call ${CONTACT_PHONE_DISPLAY}`}
+                  onClick={() => onOpenContact('Call Property Advisor')}
                 >
-                  <span>Post Your Property</span>
-                  <span className="mpf-post-prop-circle" aria-hidden="true">
-                    <img src={asset('28ce9e167eb06532.svg')} alt="" width={16} height={16} />
-                  </span>
+                  <img src={asset('9076c6684125ce2c.svg')} alt="" width={18} height={18} />
                 </button>
+                <a
+                  href={CONTACT_PHONE_HREF}
+                  className="mpf-phone-tooltip"
+                  aria-label={`Call My Property Fact at ${CONTACT_PHONE_DISPLAY}`}
+                >
+                  <Phone size={13} />
+                  <span>{CONTACT_PHONE_DISPLAY}</span>
+                </a>
               </div>
-            </motion.nav>
-          )}
-        </AnimatePresence>
-      </div>
 
-      <MpfOtpModal
-        show={authModalOpen}
-        onClose={setAuthModalOpen}
-        initialFlow={authFlow}
-      />
-    </header>
+              <button type="button" className="mpf-post-prop-btn" onClick={onPostProperty}>
+                <span>Post Your Property</span>
+                <span className="mpf-post-prop-circle" aria-hidden="true">
+                  <img src={asset('28ce9e167eb06532.svg')} alt="" width={16} height={16} />
+                </span>
+              </button>
+
+              <MpfAccountMenu
+                onRequestAuth={handleRequestAuth}
+                onOpenProfile={onOpenProfile}
+                savedCount={savedCount}
+              />
+
+              <button
+                type="button"
+                className="mpf-mobile-toggle"
+                aria-label="Toggle navigation menu"
+                aria-expanded={mobileOpen}
+                onClick={() => setMobileOpen((prev) => !prev)}
+              >
+                {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+              </button>
+            </div>
+          </div>
+
+          <AnimatePresence>
+            {mobileOpen && (
+              <motion.nav
+                className="mpf-mobile-drawer"
+                aria-label="Mobile Navigation"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.2 }}
+              >
+                {NAV_LINKS.map((item) => {
+                  if (item.megaMenu === 'builder') {
+                    const expanded = mobileAccordion === 'builder';
+                    return (
+                      <div key={item.label} className="mpf-mobile-accordion">
+                        <button
+                          type="button"
+                          className="mpf-mobile-accordion-trigger"
+                          aria-expanded={expanded}
+                          onClick={() => {
+                            if (expanded) setBuilderSearchQuery('');
+                            setMobileAccordion((prev) => (prev === 'builder' ? null : 'builder'));
+                          }}
+                        >
+                          <span>{item.label}</span>
+                          <ChevronDown
+                            size={16}
+                            className={`mpf-mobile-chevron ${expanded ? 'is-open' : ''}`}
+                          />
+                        </button>
+
+                        {expanded ? (
+                          <div className="mpf-mobile-submenu">
+                            <div className="mpf-mobile-quick-cats">
+                              <Link href="/mpf/projects/commercial" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Commercial</Link>
+                              <Link href="/mpf/projects/residential" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Residential</Link>
+                              <Link href="/mpf/projects/new-launch" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>New Launches</Link>
+                              <Link href="/rent/properties" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>For Rent</Link>
+                              <Link href="/mpf/blog" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Articles &amp; News</Link>
+                              <Link href="/mpf/projects" className="mpf-mobile-all-projects-btn" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>All Projects</Link>
+                            </div>
+                            <ul className="mpf-mobile-submenu-list">
+                              {builderList.length === 0 ? (
+                                <li className="mpf-mobile-submenu-empty">
+                                  {buildersLoading ? 'Loading builders…' : 'No builders available right now.'}
+                                </li>
+                              ) : filteredBuilderList.length === 0 ? (
+                                <li className="mpf-mobile-submenu-empty">
+                                  No builders found matching &ldquo;{builderSearchQuery.trim()}&rdquo;
+                                </li>
+                              ) : (
+                                filteredBuilderList.map((builder) => (
+                                  <li key={builder.id}>
+                                    <Link
+                                      href={`/mpf/builder/${builder.slugUrl}`}
+                                      onClick={() => {
+                                        setBuilderSearchQuery('');
+                                        setMobileOpen(false);
+                                        setMobileAccordion(null);
+                                      }}
+                                    >
+                                      {builder.builderName}
+                                    </Link>
+                                  </li>
+                                ))
+                              )}
+                            </ul>
+                            <form
+                              className="mpf-mobile-builder-search"
+                              onSubmit={handleMobileBuilderSearchSubmit}
+                              role="search"
+                            >
+                              <input
+                                ref={mobileBuilderSearchInputRef}
+                                type="text"
+                                className="mpf-mobile-builder-search__input"
+                                value={builderSearchQuery}
+                                onChange={(e) => setBuilderSearchQuery(e.target.value)}
+                                placeholder="Search builders..."
+                                aria-label="Search builders"
+                              />
+                              {builderSearchQuery ? (
+                                <button
+                                  type="button"
+                                  className="mpf-mobile-builder-search__clear"
+                                  onClick={() => {
+                                    setBuilderSearchQuery('');
+                                    mobileBuilderSearchInputRef.current?.focus();
+                                  }}
+                                  aria-label="Clear builder search"
+                                >
+                                  ×
+                                </button>
+                              ) : null}
+                              <button
+                                type="submit"
+                                className="mpf-mobile-builder-search__btn"
+                                aria-label="Search builders"
+                              >
+                                <Search size={13} />
+                              </button>
+                            </form>
+                          </div>
+                        ) : null}
+                      </div>
+                    );
+                  }
+
+                  if (item.megaMenu === 'city') {
+                    const expanded = mobileAccordion === 'city';
+                    return (
+                      <div key={item.label} className="mpf-mobile-accordion">
+                        <button
+                          type="button"
+                          className="mpf-mobile-accordion-trigger"
+                          aria-expanded={expanded}
+                          onClick={() =>
+                            setMobileAccordion((prev) => (prev === 'city' ? null : 'city'))
+                          }
+                        >
+                          <span>Cities</span>
+                          <ChevronDown
+                            size={16}
+                            className={`mpf-mobile-chevron ${expanded ? 'is-open' : ''}`}
+                          />
+                        </button>
+
+                        {expanded ? (
+                          <div className="mpf-mobile-submenu">
+                            <div className="mpf-mobile-quick-cats">
+                              <Link href="/mpf/projects/commercial" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Commercial</Link>
+                              <Link href="/mpf/projects/residential" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Residential</Link>
+                              <Link href="/mpf/projects/new-launch" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>New Launches</Link>
+                              <Link href="/rent/properties" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>For Rent</Link>
+                              <Link href="/mpf/blog" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Articles &amp; News</Link>
+                              <Link href="/mpf/projects" className="mpf-mobile-all-projects-btn" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>All Projects</Link>
+                            </div>
+                            <ul className="mpf-mobile-submenu-list">
+                              {cityList.length === 0 ? (
+                                <li className="mpf-mobile-submenu-empty">Loading cities…</li>
+                              ) : (
+                                cityList.map((city) => (
+                                  <li key={city.id}>
+                                    <Link
+                                      href={`/mpf/city/${city.slugURL}`}
+                                      prefetch={false}
+                                      onClick={() => {
+                                        setMobileOpen(false);
+                                        setMobileAccordion(null);
+                                      }}
+                                    >
+                                      {city.cityName}
+                                    </Link>
+                                  </li>
+                                ))
+                              )}
+                            </ul>
+                          </div>
+                        ) : null}
+                      </div>
+                    );
+                  }
+
+                  return item.href.startsWith('#') ? (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+
+                <div className="mpf-mobile-drawer-footer">
+                  <a href={CONTACT_PHONE_HREF} className="mpf-mobile-phone-link">
+                    <Phone size={15} />
+                    <span>{CONTACT_PHONE_DISPLAY}</span>
+                  </a>
+                  <button
+                    type="button"
+                    className="mpf-post-prop-btn"
+                    style={{ display: 'inline-flex', justifyContent: 'space-between', width: '100%' }}
+                    onClick={() => {
+                      setMobileOpen(false);
+                      onPostProperty();
+                    }}
+                  >
+                    <span>Post Your Property</span>
+                    <span className="mpf-post-prop-circle" aria-hidden="true">
+                      <img src={asset('28ce9e167eb06532.svg')} alt="" width={16} height={16} />
+                    </span>
+                  </button>
+                </div>
+              </motion.nav>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <MpfOtpModal
+          show={authModalOpen}
+          onClose={setAuthModalOpen}
+          initialFlow={authFlow}
+        />
+      </header>
     </>
   );
 }

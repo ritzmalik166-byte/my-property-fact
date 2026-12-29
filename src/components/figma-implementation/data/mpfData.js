@@ -9,7 +9,7 @@ export const asset = (filename) => `${ASSET_BASE}/${filename}`;
 export const NAV_LINKS = [
   { label: 'Home', href: '/mpf', active: true },
   { label: 'About Us', href: '/mpf/about' },
-  { label: 'Projects', href: '/mpf/projects', megaMenu: 'builder' },
+  { label: 'Builders', href: '#builders', megaMenu: 'builder' },
   { label: 'Cities', href: '#cities', megaMenu: 'city' },
   { label: 'Blog', href: '/mpf/blog' },
   { label: 'Contact', href: '/mpf/contact' },

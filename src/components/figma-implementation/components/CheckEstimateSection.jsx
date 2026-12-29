@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import Split from './MpfSplit';
 import MpfSelect from './MpfSelect';
@@ -50,9 +51,14 @@ export default function CheckEstimateSection({ chips = [] }) {
   return (
     <section ref={sectionRef} className="mpf-estimate" id="check-estimate">
       <div className="mpf-estimate-bg-wrap" aria-hidden="true">
-        <img
+        <Image
           src={asset('83c6d719d645da71.png')}
           alt=""
+          width={1196}
+          height={622}
+          sizes="100vw"
+          loading="lazy"
+          quality={75}
           className="mpf-estimate-bg"
         />
         <div className="mpf-estimate-scrim" />

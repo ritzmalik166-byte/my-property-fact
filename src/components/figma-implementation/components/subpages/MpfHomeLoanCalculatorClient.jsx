@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import MpfSubpageShell from './MpfSubpageShell';
 import MpfCalculatorHero from './MpfCalculatorHero';
@@ -431,10 +432,15 @@ export default function MpfHomeLoanCalculatorClient({ directoryRows }) {
 
           {/* 3. Ready to Get Started CTA Banner */}
           <section className="mpf-hl-cta-banner" aria-labelledby="mpf-hl-cta-heading">
-            <img
+            <Image
               src="/figma-implementation/assets/calculators/cta-banner.png"
               alt=""
               aria-hidden="true"
+              width={1280}
+              height={714}
+              sizes="(max-width: 1120px) 100vw, 1260px"
+              loading="lazy"
+              quality={75}
               className="mpf-hl-cta-banner__bg"
             />
             <div className="mpf-hl-cta-banner__overlay" aria-hidden="true" />

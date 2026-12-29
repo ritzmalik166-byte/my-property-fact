@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { ABOUT_KPI_STATS, aboutAsset } from '../../data/mpfAboutData';
 import { gsap } from '../../animations/mpfGsap';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
@@ -240,11 +241,14 @@ export default function AboutTrustStatsSection({ platformStats = null }) {
         <div className="mpf-about-trust__top">
           <div className="mpf-about-trust__media mpf-about-trust-anim">
             <div className="mpf-about-trust__portrait-box">
-              <img
+              <Image
                 src={aboutAsset('why-trust-portrait.png')}
                 alt="Buyer reviewing verified real estate research on My Property Fact"
                 width={511}
                 height={360}
+                sizes="(max-width: 960px) 100vw, 511px"
+                loading="lazy"
+                quality={75}
               />
             </div>
             <div className="mpf-about-trust__quote-badge">

@@ -1698,6 +1698,11 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   gap: 6px;
 }
 
+.mpf-prop-spec-icon {
+  color: #12382c;
+  flex-shrink: 0;
+}
+
 .mpf-prop-price-row {
   display: flex;
   align-items: center;
@@ -3301,6 +3306,7 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   position: relative;
   overflow: hidden;
   padding: 44px 0 28px;
+  min-height: 490px;
   background: #ffffff;
 }
 
@@ -3310,7 +3316,7 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 48%;
   opacity: 1;
 }
 
@@ -3319,11 +3325,11 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   inset: 0;
   z-index: 1;
   background: linear-gradient(180deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0) 42%,
-      rgba(255, 255, 255, 0.56) 66%,
-      rgba(255, 255, 255, 0.88) 86%,
-      rgba(255, 255, 255, 0.96) 100%);
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.24) 44%,
+      rgba(255, 255, 255, 0.64) 68%,
+      rgba(255, 255, 255, 0.9) 86%,
+      rgba(255, 255, 255, 0.97) 100%);
   pointer-events: none;
 }
 
@@ -3922,6 +3928,20 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   .mpf-footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .mpf-footer-bg {
+    height: clamp(340px, 48vw, 480px);
+    bottom: auto;
+    object-position: center center;
+  }
+
+  .mpf-footer-overlay {
+    background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.48) 220px,
+      rgba(255, 255, 255, 0.95) 380px,
+      #ffffff 460px);
+  }
 }
 
 @media (max-width: 768px) {
@@ -4502,6 +4522,36 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   transform: translateX(2px);
 }
 
+.mpf-page a.mpf-mega-all-projects-btn,
+.mpf-mega-all-projects-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #ca930b;
+  border: 1px solid #ca930b;
+  color: #12382c;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-align: center;
+  box-shadow: 0 8px 18px -6px rgba(202, 147, 11, 0.45);
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mpf-page a.mpf-mega-all-projects-btn:hover,
+.mpf-mega-all-projects-btn:hover {
+  background: #dfb024;
+  border-color: #dfb024;
+  color: #0e241e;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -6px rgba(202, 147, 11, 0.55);
+}
+
 .mpf-mega-new-badge {
   display: inline-flex;
   align-items: center;
@@ -4579,25 +4629,7 @@ div:where(.mpf-page) a:not([class]):focus-visible {
 .mpf-mega-grid--builders {
   grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
   gap: 8px 20px;
-  padding-top: 0;
-}
-
-.mpf-mega-sticky-strip {
-  grid-column: 1 / -1;
-  position: sticky;
-  top: 0;
-  z-index: 4;
-  margin: 0 0 4px;
-  padding: 6px 10px 8px;
-  background: rgba(10, 14, 18, 0.96);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #ca930b;
+  padding-top: 2px;
 }
 
 .mpf-page .mpf-mega-entity-link {

@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import Split from './MpfSplit';
 import { asset } from '../data/mpfData';
@@ -16,10 +17,15 @@ export default function VerifiedPropertySection({ href = '/mpf/projects' }) {
 
   return (
     <section ref={sectionRef} className="mpf-verified" id="verified-property">
-      <img
+      <Image
         src={asset('0541d884bb8b25cc.png')}
         alt=""
         aria-hidden="true"
+        width={1612}
+        height={860}
+        sizes="100vw"
+        loading="lazy"
+        quality={75}
         className="mpf-verified-bg"
       />
       <div className="mpf-verified-scrim" aria-hidden="true" />

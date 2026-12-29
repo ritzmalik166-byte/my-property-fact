@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '../Navbar';
 import { ABOUT_HERO_CARDS, aboutAsset } from '../../data/mpfAboutData';
@@ -210,7 +211,15 @@ export default function AboutHeroSection({
               key={card.id}
               className={`mpf-about-hero__card mpf-about-hero__card--${card.variant}`}
             >
-              <img src={card.image} alt={card.label} width={300} height={card.variant === 'tall' ? 240 : 196} />
+              <Image
+                src={card.image}
+                alt={card.label}
+                width={300}
+                height={card.variant === 'tall' ? 240 : 196}
+                sizes="(max-width: 640px) 50vw, 300px"
+                priority
+                quality={75}
+              />
               <div className="mpf-about-hero__card-gradient" aria-hidden="true" />
               <span className="mpf-about-hero__card-label">{card.label}</span>
             </div>

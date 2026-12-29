@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { FaInstagram } from 'react-icons/fa';
 import { FOOTER_COMPANY_LINKS, FOOTER_RESOURCE_LINKS, asset } from '../data/mpfData';
@@ -26,10 +27,15 @@ export default function FooterSection() {
 
   return (
     <footer ref={sectionRef} className="mpf-footer" id="mpf-footer">
-      <img
+      <Image
         src={asset('Footer_img2.png')}
         alt=""
         aria-hidden="true"
+        width={1438}
+        height={546}
+        sizes="100vw"
+        quality={75}
+        loading="lazy"
         className="mpf-footer-bg"
       />
       <div className="mpf-footer-overlay" aria-hidden="true" />
@@ -38,11 +44,14 @@ export default function FooterSection() {
         <div className="mpf-footer-grid">
           <div className="mpf-footer-col-left">
             <div className="mpf-footer-area-brand mpf-footer-anim">
-              <img
+              <Image
                 src={asset('d5856b2503334d00.png')}
                 alt="My Property Fact"
                 width={109}
                 height={86}
+                sizes="109px"
+                quality={88}
+                loading="lazy"
                 style={{ objectFit: 'contain' }}
               />
               <p className="mpf-footer-desc">

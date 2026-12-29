@@ -69,6 +69,14 @@ const FALLBACK_CITY_LOCALITIES = [
   },
 ];
 
+function resolveLocateScoreApiBase() {
+  const raw = String(process.env.NEXT_PUBLIC_LOCATE_SCORE_API_URL || '').trim();
+  if (!raw || /-$/.test(raw)) {
+    return 'https://location-intelligence1.onrender.com/';
+  }
+  return raw.endsWith('/') ? raw : `${raw}/`;
+}
+
 function scoreTierLabel(pct) {
   if (pct >= 75) return { label: 'Strong', tone: 'green' };
   if (pct >= 60) return { label: 'Moderate', tone: 'gold' };
@@ -215,8 +223,9 @@ export default function MpfLocateScoreClient({
     setIsSubmitting(true);
 
     try {
+      const apiBase = resolveLocateScoreApiBase();
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_LOCATE_SCORE_API_URL}api/input`,
+        `${apiBase}api/input`,
         { city: cityName, sector: localityName }
       );
       if (reqToken !== activeRequestIdRef.current) return;
@@ -236,9 +245,7 @@ export default function MpfLocateScoreClient({
       for (let attempt = 0; attempt < 60; attempt++) {
         if (reqToken !== activeRequestIdRef.current) return;
 
-        const scoreResponse = await axios.get(
-          `${process.env.NEXT_PUBLIC_LOCATE_SCORE_API_URL}api/reply/${id}`
-        );
+        const scoreResponse = await axios.get(`${apiBase}api/reply/${id}`);
         if (reqToken !== activeRequestIdRef.current) return;
 
         if (scoreResponse.status !== 200) {

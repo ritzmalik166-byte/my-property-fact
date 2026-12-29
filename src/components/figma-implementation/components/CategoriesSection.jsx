@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import Split from './MpfSplit';
 import MpfScrollNav from './MpfScrollNav';
@@ -105,7 +106,16 @@ export default function CategoriesSection({ categories = CATEGORIES, onSelectCat
               className="mpf-category-card"
               onClick={() => onSelectCategory?.(cat.filterValue)}
             >
-              <img src={cat.image} alt={cat.title} className="mpf-category-bg" />
+              <Image
+                src={cat.image}
+                alt={cat.title}
+                width={600}
+                height={700}
+                sizes="(max-width: 768px) 50vw, 315px"
+                loading="lazy"
+                quality={75}
+                className="mpf-category-bg"
+              />
               <div className="mpf-category-scrim" aria-hidden="true" />
               <span className="mpf-category-pill">
                 <AnimatedCategoryCount countText={cat.count} started={countStarted} />

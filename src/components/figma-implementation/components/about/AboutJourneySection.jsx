@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { ABOUT_JOURNEY_MILESTONES, aboutAsset } from '../../data/mpfAboutData';
 import { gsap, isCompactViewport, prefersReducedMotion } from '../../animations/mpfGsap';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
@@ -539,11 +540,14 @@ export default function AboutJourneySection() {
                     }`}
                     aria-hidden={!isCurrent}
                   >
-                    <img
+                    <Image
                       src={milestone.image}
                       alt={isCurrent ? `${milestone.year} — ${milestone.title}` : ''}
                       width={502}
                       height={340}
+                      sizes="(max-width: 640px) 100vw, 502px"
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      quality={75}
                       className="mpf-about-journey__slide-img"
                     />
                   </div>

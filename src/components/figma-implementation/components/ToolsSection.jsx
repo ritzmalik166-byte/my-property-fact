@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Split from './MpfSplit';
@@ -132,9 +133,14 @@ export default function ToolsSection({ onOpenTool }) {
           </div>
 
           <div className="mpf-tools-visual">
-            <img
+            <Image
               src={asset('c9f8252670e4d006.png')}
               alt="Smart Property Tools Interactive Preview"
+              width={819}
+              height={1024}
+              sizes="(max-width: 1024px) 100vw, 640px"
+              loading="lazy"
+              quality={75}
             />
 
             {PLATFORM_TOOLS.map((tool) => {
