@@ -22,6 +22,7 @@ import {
   POPULAR_PROJECTS,
   EXPLORE_PROJECTS,
 } from './data/mpfData';
+import { resolveMpfDirectoryHref } from './data/mpfLiveAdapters';
 
 export default function MpfAboutPage({
   podcasts,
@@ -86,15 +87,7 @@ export default function MpfAboutPage({
           <ExploreByCitiesSection
             rows={directoryRows}
             onSelectDirectoryLink={(label, href) => {
-              if (href) {
-                router.push(href);
-                return;
-              }
-              const slug = String(label || '')
-                .trim()
-                .toLowerCase()
-                .replace(/\s+/g, '-');
-              router.push(slug ? `/mpf/${slug}` : '/mpf/projects');
+              router.push(resolveMpfDirectoryHref(label, href));
             }}
           />
         </main>

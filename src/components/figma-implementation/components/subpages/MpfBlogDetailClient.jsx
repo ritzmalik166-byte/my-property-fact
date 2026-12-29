@@ -82,6 +82,8 @@ export default function MpfBlogDetailClient({
   const [submitting, setSubmitting] = useState(false);
   const leadOtp = useLeadOtp(formData.phone);
   const formRef = useRef(null);
+  const manualTocLockRef = useRef(false);
+  const manualTocTimerRef = useRef(null);
 
   const pageAnimRef = useScrollAnimation((el) => {
     const heroCopy = el.querySelectorAll('.mpf-blog-detail-hero__anim');
@@ -131,30 +133,52 @@ export default function MpfBlogDetailClient({
 
     const observer = new IntersectionObserver(
       (entries) => {
+        if (manualTocLockRef.current) return;
         const visible = entries
           .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (visible[0]) {
           setActiveTocId(visible[0].target.id);
         }
       },
-      { rootMargin: '-120px 0px -60% 0px', threshold: [0, 0.25, 0.5, 0.75] }
+      { rootMargin: '-96px 0px -62% 0px', threshold: [0, 0.25, 0.5, 0.75] }
     );
 
+    const onScroll = () => {
+      if (manualTocLockRef.current) return;
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 48) {
+        setActiveTocId(els[els.length - 1].id);
+      }
+    };
+
     els.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      if (manualTocTimerRef.current) {
+        clearTimeout(manualTocTimerRef.current);
+      }
+    };
   }, [toc]);
 
   const scrollToHeading = (e, id) => {
     e.preventDefault();
     const target = document.getElementById(id);
     if (!target) return;
-    const top = target.getBoundingClientRect().top + window.scrollY - 108;
+    manualTocLockRef.current = true;
+    if (manualTocTimerRef.current) {
+      clearTimeout(manualTocTimerRef.current);
+    }
+    manualTocTimerRef.current = setTimeout(() => {
+      manualTocLockRef.current = false;
+    }, 900);
+    setActiveTocId(id);
+    const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - 96);
     window.scrollTo({ top, behavior: 'smooth' });
     if (typeof window.history?.replaceState === 'function') {
       window.history.replaceState(null, '', `#${id}`);
     }
-    setActiveTocId(id);
   };
 
   const blogTitle = String(blogDetail?.blogTitle || '').replace(/\u00A0/g, ' ').trim();
@@ -455,30 +479,32 @@ export default function MpfBlogDetailClient({
                         className="mpf-blog-toc-popover"
                         aria-label="Article table of contents"
                       >
-                        <div className="mpf-blog-toc-sidebar__head">
-                          <h3 className="mpf-blog-toc-sidebar__title">Table of Contents</h3>
-                          <span className="mpf-blog-toc-inline__count">
-                            {toc.length} {toc.length === 1 ? 'Section' : 'Sections'}
-                          </span>
+                        <div className="mpf-blog-toc-popover__body">
+                          <div className="mpf-blog-toc-sidebar__head">
+                            <h3 className="mpf-blog-toc-sidebar__title">Table of Contents</h3>
+                            <span className="mpf-blog-toc-inline__count">
+                              {toc.length} {toc.length === 1 ? 'Section' : 'Sections'}
+                            </span>
+                          </div>
+                          <ol className="mpf-blog-toc-sidebar__list">
+                            {toc.map((item, idx) => (
+                              <li key={`side-${item.id}`}>
+                                <a
+                                  href={`#${item.id}`}
+                                  onClick={(e) => {
+                                    scrollToHeading(e, item.id);
+                                    setTocHoverOpen(false);
+                                  }}
+                                  className={`mpf-blog-toc-sidebar__link ${
+                                    activeTocId === item.id ? 'is-active' : ''
+                                  }`}
+                                >
+                                  {idx + 1}. {item.text}
+                                </a>
+                              </li>
+                            ))}
+                          </ol>
                         </div>
-                        <ol className="mpf-blog-toc-sidebar__list">
-                          {toc.map((item, idx) => (
-                            <li key={`side-${item.id}`}>
-                              <a
-                                href={`#${item.id}`}
-                                onClick={(e) => {
-                                  scrollToHeading(e, item.id);
-                                  setTocHoverOpen(false);
-                                }}
-                                className={`mpf-blog-toc-sidebar__link ${
-                                  activeTocId === item.id ? 'is-active' : ''
-                                }`}
-                              >
-                                {idx + 1}. {item.text}
-                              </a>
-                            </li>
-                          ))}
-                        </ol>
                       </nav>
                     </div>
                   ) : null}

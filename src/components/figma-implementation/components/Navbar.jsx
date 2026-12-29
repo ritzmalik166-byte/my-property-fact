@@ -7,9 +7,71 @@ import { usePathname, useRouter } from 'next/navigation';
 import { ChevronDown, Menu, Phone, Search, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useSiteData } from '@/app/_global_components/contexts/SiteDataContext';
+import { filterHiddenBuilders } from '@/app/_global_components/hiddenBuilderUtils';
+import { slimBuilderListForNav } from '@/lib/slimSiteCatalog';
 import { NAV_LINKS, asset } from '../data/mpfData';
 import MpfAccountMenu from './MpfAccountMenu';
 import MpfOtpModal from './MpfOtpModal';
+
+let mpfNavBuildersCache = null;
+let mpfNavBuildersInflight = null;
+
+async function fetchBuildersDirectFallback() {
+  if (Array.isArray(mpfNavBuildersCache) && mpfNavBuildersCache.length > 0) {
+    return mpfNavBuildersCache;
+  }
+  if (mpfNavBuildersInflight) {
+    return mpfNavBuildersInflight;
+  }
+
+  const apiBase = String(process.env.NEXT_PUBLIC_API_URL || '').trim();
+
+  mpfNavBuildersInflight = (async () => {
+    const normalize = (data) => {
+      const raw = Array.isArray(data?.builders)
+        ? data.builders
+        : Array.isArray(data)
+          ? data
+          : [];
+      return slimBuilderListForNav(filterHiddenBuilders(raw)).filter(
+        (b) => b?.builderName && b?.slugUrl
+      );
+    };
+
+    try {
+      const localRes = await fetch('/mpf/api/builders');
+      if (localRes.ok) {
+        const localData = await localRes.json();
+        const cleaned = normalize(localData);
+        if (cleaned.length > 0) {
+          mpfNavBuildersCache = cleaned;
+          return cleaned;
+        }
+      }
+    } catch {
+      // Fall back to direct backend API below
+    }
+
+    if (!apiBase) return [];
+
+    try {
+      const res = await fetch(`${apiBase}builder/get-all`);
+      if (!res.ok) return [];
+      const data = await res.json();
+      const cleaned = normalize(data);
+      if (cleaned.length > 0) {
+        mpfNavBuildersCache = cleaned;
+      }
+      return cleaned;
+    } catch {
+      return [];
+    } finally {
+      mpfNavBuildersInflight = null;
+    }
+  })();
+
+  return mpfNavBuildersInflight;
+}
 
 const CONTACT_PHONE_DISPLAY = '+91 8920024793';
 const CONTACT_PHONE_HREF = 'tel:+918920024793';
@@ -69,6 +131,8 @@ export default function Navbar({
   const [activeLabel, setActiveLabel] = useState(() => resolveActiveLabel(pathname));
   const [activeMega, setActiveMega] = useState(null);
   const [builderSearchQuery, setBuilderSearchQuery] = useState('');
+  const [localBuilders, setLocalBuilders] = useState(() => mpfNavBuildersCache || []);
+  const [localBuildersLoading, setLocalBuildersLoading] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authFlow, setAuthFlow] = useState('login');
   const [isScrolled, setIsScrolled] = useState(false);
@@ -159,10 +223,48 @@ export default function Navbar({
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [activeMega]);
 
+  const resolvedBuilderList = useMemo(() => {
+    if (Array.isArray(builderList) && builderList.length > 0) return builderList;
+    return Array.isArray(localBuilders) ? localBuilders : [];
+  }, [builderList, localBuilders]);
+
+  const isBuildersLoading = Boolean(buildersLoading || localBuildersLoading);
+
+  const loadBuildersResilient = useCallback(async () => {
+    if (resolvedBuilderList.length > 0) return resolvedBuilderList;
+    setLocalBuildersLoading(true);
+    try {
+      const directList = await fetchBuildersDirectFallback();
+      if (directList.length > 0) {
+        setLocalBuilders(directList);
+        return directList;
+      }
+      if (typeof ensureBuilderList === 'function') {
+        const ctxList = await ensureBuilderList().catch(() => []);
+        if (Array.isArray(ctxList) && ctxList.length > 0) {
+          mpfNavBuildersCache = ctxList;
+          setLocalBuilders(ctxList);
+          return ctxList;
+        }
+      }
+      return [];
+    } finally {
+      setLocalBuildersLoading(false);
+    }
+  }, [resolvedBuilderList, ensureBuilderList]);
+
+  useEffect(() => {
+    if (resolvedBuilderList.length > 0) return undefined;
+    const timer = setTimeout(() => {
+      loadBuildersResilient();
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [resolvedBuilderList.length, loadBuildersResilient]);
+
   const openMegaMenu = useCallback(
     (menuKey) => {
-      if (menuKey === 'builder' && typeof ensureBuilderList === 'function') {
-        ensureBuilderList();
+      if (menuKey === 'builder') {
+        loadBuildersResilient();
       }
       setActiveMega((prev) => {
         if (prev !== menuKey && menuKey !== 'builder') {
@@ -171,18 +273,17 @@ export default function Navbar({
         return menuKey;
       });
     },
-    [ensureBuilderList]
+    [loadBuildersResilient]
   );
 
   useEffect(() => {
     if (
       (activeMega === 'builder' || mobileAccordion === 'builder') &&
-      builderList.length === 0 &&
-      typeof ensureBuilderList === 'function'
+      resolvedBuilderList.length === 0
     ) {
-      ensureBuilderList();
+      loadBuildersResilient();
     }
-  }, [activeMega, mobileAccordion, builderList.length, ensureBuilderList]);
+  }, [activeMega, mobileAccordion, resolvedBuilderList.length, loadBuildersResilient]);
 
   const closeMegaImmediate = useCallback(() => {
     setActiveMega(null);
@@ -191,8 +292,8 @@ export default function Navbar({
 
   const normalizedBuilderSearch = builderSearchQuery.trim().toLowerCase();
   const filteredBuilderList = useMemo(() => {
-    if (!normalizedBuilderSearch) return builderList;
-    return builderList.filter((builder) => {
+    if (!normalizedBuilderSearch) return resolvedBuilderList;
+    return resolvedBuilderList.filter((builder) => {
       const name = String(builder?.builderName || '').toLowerCase();
       const slug = String(builder?.slugUrl || '').toLowerCase();
       return (
@@ -200,7 +301,7 @@ export default function Navbar({
         slug.includes(normalizedBuilderSearch)
       );
     });
-  }, [builderList, normalizedBuilderSearch]);
+  }, [resolvedBuilderList, normalizedBuilderSearch]);
 
   const handleBuilderSearchSubmit = (e) => {
     e.preventDefault();
@@ -280,9 +381,10 @@ export default function Navbar({
                         aria-expanded={isMenuOpen}
                         onMouseEnter={() => openMegaMenu('builder')}
                         onFocus={() => openMegaMenu('builder')}
-                        onClick={() =>
-                          setActiveMega((prev) => (prev === 'builder' ? null : 'builder'))
-                        }
+                        onClick={() => {
+                          loadBuildersResilient();
+                          setActiveMega((prev) => (prev === 'builder' ? null : 'builder'));
+                        }}
                       >
                         <span>{item.label}</span>
                       </button>
@@ -417,9 +519,9 @@ export default function Navbar({
                             ))}
                           </ul>
                         )
-                      ) : builderList.length === 0 ? (
+                      ) : resolvedBuilderList.length === 0 ? (
                         <div className="mpf-mega-loading">
-                          {buildersLoading ? 'Loading builders…' : 'No builders available right now.'}
+                          {isBuildersLoading ? 'Loading builders…' : 'No builders available right now.'}
                         </div>
                       ) : (
                         <ul className="mpf-mega-grid mpf-mega-grid--builders">
@@ -602,9 +704,9 @@ export default function Navbar({
                               <Link href="/mpf/projects" className="mpf-mobile-all-projects-btn" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>All Projects</Link>
                             </div>
                             <ul className="mpf-mobile-submenu-list">
-                              {builderList.length === 0 ? (
+                              {resolvedBuilderList.length === 0 ? (
                                 <li className="mpf-mobile-submenu-empty">
-                                  {buildersLoading ? 'Loading builders…' : 'No builders available right now.'}
+                                  {isBuildersLoading ? 'Loading builders…' : 'No builders available right now.'}
                                 </li>
                               ) : filteredBuilderList.length === 0 ? (
                                 <li className="mpf-mobile-submenu-empty">

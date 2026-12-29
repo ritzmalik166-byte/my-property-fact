@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ChevronDown } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { sanitizeHtml } from '@/app/_global_components/sanitize';
 import { MpfPriceText } from '../PropertyCard';
 import MpfCityTable, { normalizeMpfCityGuideHtml } from './MpfCityTable';
@@ -12,7 +12,7 @@ import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { animateMaskedHeadline } from '../../animations/textAnimations';
 import { animateRowsStagger, animateSectionCards, animateStaggerElements } from '../../animations/scrollAnimations';
 
-const CITY_COLLAPSED_HEIGHT = 56; // ~2 lines at 14.5px / 1.68 line-height
+const CITY_COLLAPSED_HEIGHT = 176; // ~6 lines before Read More
 
 function MpfCityExpandableHtml({
   html,
@@ -187,15 +187,6 @@ export default function MpfCityGuideSection({
                 </p>
               </div>
             )}
-
-            <button
-              type="button"
-              className="mpf-city-guide__expert-link"
-              onClick={() => onConsult?.(`Property Consultation — ${cityName}`)}
-            >
-              <span>Talk to a {cityName} property expert</span>
-              <ArrowRight size={15} aria-hidden="true" />
-            </button>
           </div>
 
           {snapshotRows.length > 0 ? (

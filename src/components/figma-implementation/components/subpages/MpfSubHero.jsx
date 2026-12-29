@@ -72,7 +72,7 @@ export default function MpfSubHero({
   const heroRef = useScrollAnimation(
     (el) =>
       runSubHeroEntrance(el, {
-        variant,
+        variant: isCity ? 'city' : variant,
         titleSelector: '.mpf-sub-hero__title',
         subtitleSelector: '.mpf-sub-hero__subtitle',
         breadcrumbSelector: '.mpf-sub-hero__breadcrumb',

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { ChevronLeft, ChevronRight, Mic, Square, X } from 'lucide-react';
 import PropertyCard, { MpfPriceText } from '../PropertyCard';
+import MpfScrollNav from '../MpfScrollNav';
 import MpfSubpageShell from './MpfSubpageShell';
 import MpfFaqAccordionColumns from './MpfFaqAccordionColumns';
 import { MpfModalWrapper } from '../MpfMotion';
@@ -396,6 +397,7 @@ export default function MpfPropertyDetailClient({
   const sectionRefs = useRef({});
   const floorGridRef = useRef(null);
   const firstFloorTabRef = useRef(true);
+  const similarScrollRef = useRef(null);
 
   const pdpRootRef = useScrollAnimation((el) => {
     animateMaskedHeadline(el, '.mpf-pdp-summary__title', { immediate: true, delay: 0.06 });
@@ -1889,7 +1891,7 @@ export default function MpfPropertyDetailClient({
 
               <MpfFaqAccordionColumns
                 items={faqs}
-                variant="neutral"
+                variant="gold"
                 initialOpen={{ 0: true, 1: true }}
                 isHtmlAnswer
                 style={{ marginTop: 28 }}
@@ -1919,8 +1921,8 @@ export default function MpfPropertyDetailClient({
                 </Link>
               </div>
 
-              <div className="mpf-pdp-sim-grid">
-                {mappedSimilar.slice(0, 4).map((item) => (
+              <div ref={similarScrollRef} className="mpf-pdp-sim-carousel">
+                {mappedSimilar.map((item) => (
                   <PropertyCard
                     key={item.id}
                     property={item}
@@ -1935,6 +1937,13 @@ export default function MpfPropertyDetailClient({
                   />
                 ))}
               </div>
+              <MpfScrollNav
+                contained
+                scrollRef={similarScrollRef}
+                step={560}
+                label="Similar projects"
+                watchKey={mappedSimilar.length}
+              />
             </div>
           </section>
         ) : null}

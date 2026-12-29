@@ -128,13 +128,44 @@ export function runSubHeroEntrance(
   if (!container || prefersReducedMotion()) return;
 
   if (bannerImgSelector) {
-    animateImageMaskReveal(container, bannerImgSelector, {
-      direction: 'top',
-      scale: 1.1,
-      duration: 1.15,
-      immediate: true,
-    });
-    animateBannerParallax(container, bannerImgSelector, { yPercent: 7, scale: 1.07 });
+    if (variant === 'city') {
+      const media = container.querySelector('.mpf-city-hero__media');
+      const img = container.querySelector(bannerImgSelector);
+      if (media) {
+        gsap.fromTo(
+          media,
+          { clipPath: 'inset(0% 0% 100% 0%)', willChange: 'clip-path' },
+          {
+            clipPath: 'inset(0% 0% 0% 0%)',
+            duration: 1.15,
+            ease: 'power3.out',
+            clearProps: 'clipPath,willChange',
+          }
+        );
+      }
+      if (img) {
+        gsap.fromTo(
+          img,
+          { scale: 1.08, yPercent: -3, willChange: 'transform' },
+          {
+            scale: 1,
+            yPercent: 0,
+            duration: 1.25,
+            ease: 'power3.out',
+            clearProps: 'transform,willChange',
+          }
+        );
+      }
+      animateBannerParallax(container, bannerImgSelector, { yPercent: 6, scale: 1.05 });
+    } else {
+      animateImageMaskReveal(container, bannerImgSelector, {
+        direction: 'top',
+        scale: 1.1,
+        duration: 1.15,
+        immediate: true,
+      });
+      animateBannerParallax(container, bannerImgSelector, { yPercent: 7, scale: 1.07 });
+    }
   }
 
   if (breadcrumbSelector) {

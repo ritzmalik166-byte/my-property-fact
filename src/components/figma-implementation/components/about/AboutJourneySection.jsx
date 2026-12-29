@@ -6,7 +6,7 @@ import { ABOUT_JOURNEY_MILESTONES, aboutAsset } from '../../data/mpfAboutData';
 import { gsap, isCompactViewport, prefersReducedMotion } from '../../animations/mpfGsap';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 
-const AUTO_LOOP_MS = 4800;
+const AUTO_LOOP_MS = 3800;
 const DIAL_SIZE = 184;
 const DIAL_CENTER = DIAL_SIZE / 2;
 const DIAL_RADIUS = 88;
@@ -245,7 +245,7 @@ export default function AboutJourneySection() {
     });
     timelineRef.current = tl;
 
-    // 1. Whole card div vertical swipe + fade (820ms, no jiggle)
+    // 1. Whole card div vertical swipe + fade (540ms, crisp and smooth)
     if (outgoingSlide) {
       gsap.set(outgoingSlide, { yPercent: 0, opacity: 1, zIndex: 2 });
       tl.to(
@@ -253,7 +253,7 @@ export default function AboutJourneySection() {
         {
           yPercent: direction > 0 ? -112 : 112,
           opacity: 0,
-          duration: 0.82,
+          duration: 0.54,
           ease: 'power3.inOut',
         },
         0
@@ -271,14 +271,14 @@ export default function AboutJourneySection() {
         {
           yPercent: 0,
           opacity: 1,
-          duration: 0.82,
+          duration: 0.54,
           ease: 'power3.inOut',
         },
         0
       );
     }
 
-    // 3. Synchronized text exit (400ms) + staggered text entrance (580ms)
+    // 3. Synchronized text exit (260ms) + staggered text entrance (400ms)
     if (detailsExitRef.current) {
       const exitEls = detailsExitRef.current.querySelectorAll(
         '.mpf-about-journey__details-item'
@@ -289,8 +289,8 @@ export default function AboutJourneySection() {
         {
           y: direction > 0 ? -exitDistance : exitDistance,
           opacity: 0,
-          duration: 0.4,
-          stagger: 0.045,
+          duration: 0.26,
+          stagger: 0.03,
           ease: 'power2.in',
         },
         0
@@ -307,11 +307,11 @@ export default function AboutJourneySection() {
         {
           y: 0,
           opacity: 1,
-          duration: 0.58,
-          stagger: 0.065,
+          duration: 0.4,
+          stagger: 0.045,
           ease: 'power3.out',
         },
-        0.24
+        0.14
       );
     }
 
@@ -322,7 +322,7 @@ export default function AboutJourneySection() {
         {
           y: direction > 0 ? -dialShift : dialShift,
           opacity: 0,
-          duration: 0.38,
+          duration: 0.24,
           ease: 'power2.in',
         },
         0
@@ -336,14 +336,14 @@ export default function AboutJourneySection() {
         {
           y: 0,
           opacity: 1,
-          duration: 0.56,
+          duration: 0.38,
           ease: 'power3.out',
         },
-        0.22
+        0.14
       );
     }
 
-    // 4. SVG circular progress stroke animation (900ms, clockwise)
+    // 4. SVG circular progress stroke animation (620ms, clockwise)
     if (arcEl) {
       const isLoopForward = prevIndex === total - 1 && activeIndex === 0 && direction > 0;
       const isLoopBackward = prevIndex === 0 && activeIndex === total - 1 && direction < 0;
@@ -354,7 +354,7 @@ export default function AboutJourneySection() {
           arcEl,
           {
             strokeDashoffset: -DIAL_CIRCUMFERENCE,
-            duration: 0.34,
+            duration: 0.24,
             ease: 'power2.in',
           },
           0
@@ -362,7 +362,7 @@ export default function AboutJourneySection() {
           .set(arcEl, { strokeDashoffset: DIAL_CIRCUMFERENCE })
           .to(arcEl, {
             strokeDashoffset: targetOffset,
-            duration: 0.58,
+            duration: 0.38,
             ease: 'power3.out',
           });
       } else if (isLoopBackward) {
@@ -371,13 +371,13 @@ export default function AboutJourneySection() {
           arcEl,
           {
             strokeDashoffset: DIAL_CIRCUMFERENCE,
-            duration: 0.3,
+            duration: 0.22,
             ease: 'power2.in',
           },
           0
         ).to(arcEl, {
           strokeDashoffset: targetOffset,
-          duration: 0.6,
+          duration: 0.4,
           ease: 'power3.out',
         });
       } else {
@@ -385,7 +385,7 @@ export default function AboutJourneySection() {
           arcEl,
           {
             strokeDashoffset: targetOffset,
-            duration: 0.9,
+            duration: 0.56,
             ease: 'power3.inOut',
           },
           0

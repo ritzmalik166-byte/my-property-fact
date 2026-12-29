@@ -290,6 +290,7 @@ export default function MpfBlogClient({
   const handleToggleSavedFilter = async () => {
     const nextState = !showSavedOnly;
     setShowSavedOnly(nextState);
+    setPage(1);
     if (nextState) {
       setLoading(true);
       try {
@@ -324,7 +325,16 @@ export default function MpfBlogClient({
     ? getBadgeLabel(latestProject.projectStatusName)
     : 'RERA Verified';
 
-  const displayedGridBlogs = showSavedOnly ? savedArticles : blogs;
+  const SAVED_PAGE_SIZE = 9;
+  const savedTotalPages = Math.max(1, Math.ceil(savedArticles.length / SAVED_PAGE_SIZE));
+  const effectivePage = showSavedOnly ? Math.min(page, savedTotalPages) : page;
+  const activeTotalPages = showSavedOnly ? savedTotalPages : totalPages;
+  const displayedGridBlogs = showSavedOnly
+    ? savedArticles.slice(
+        (effectivePage - 1) * SAVED_PAGE_SIZE,
+        effectivePage * SAVED_PAGE_SIZE
+      )
+    : blogs;
 
   return (
     <MpfSubpageShell
@@ -420,19 +430,33 @@ export default function MpfBlogClient({
               })}
             </div>
 
-            <button
-              type="button"
-              className={`mpf-blog-saved-btn ${showSavedOnly ? 'is-active' : ''}`}
-              onClick={handleToggleSavedFilter}
-            >
-              <img
-                src="/figma-implementation/assets/pages/blog-saved-amber.svg"
-                alt=""
-                width={16}
-                height={16}
-              />
-              <span>Saved ({savedSlugs.length})</span>
-            </button>
+            <div className="mpf-blog-saved-group">
+              {showSavedOnly ? (
+                <button
+                  type="button"
+                  className="mpf-blog-all-btn"
+                  onClick={() => {
+                    setShowSavedOnly(false);
+                    setPage(1);
+                  }}
+                >
+                  All
+                </button>
+              ) : null}
+              <button
+                type="button"
+                className={`mpf-blog-saved-btn ${showSavedOnly ? 'is-active' : ''}`}
+                onClick={handleToggleSavedFilter}
+              >
+                <img
+                  src="/figma-implementation/assets/pages/blog-saved-amber.svg"
+                  alt=""
+                  width={16}
+                  height={16}
+                />
+                <span>Saved ({savedSlugs.length})</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -572,14 +596,12 @@ export default function MpfBlogClient({
             </div>
           )}
 
-          {!showSavedOnly ? (
-            <MpfDirectoryPagination
-              currentPage={page}
-              totalPages={totalPages}
-              onPageChange={handlePageChange}
-              variant="blog"
-            />
-          ) : null}
+          <MpfDirectoryPagination
+            currentPage={effectivePage}
+            totalPages={activeTotalPages}
+            onPageChange={handlePageChange}
+            variant="blog"
+          />
         </div>
       </section>
       </div>
@@ -654,14 +676,29 @@ export default function MpfBlogClient({
                     </div>
                   </div>
 
-                  <Link
-                    href={`/mpf/${latestProject.slugURL || latestProject.slugUrl}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <button
+                    type="button"
                     className="mpf-spotlight-cta"
+                    onClick={() =>
+                      setModalState({
+                        type: 'property',
+                        title: latestProject.projectName,
+                        property: {
+                          id: latestProject.id,
+                          slugURL: latestProject.slugURL || latestProject.slugUrl,
+                          title: latestProject.projectName,
+                          projectName: latestProject.projectName,
+                          builderName: latestProject.builderName,
+                          cityName: latestProject.cityName,
+                          location: spotlightLoc,
+                          projectBannerImage: latestProject.projectBannerImage,
+                          projectThumbnailImage: latestProject.projectThumbnailImage,
+                        },
+                      })
+                    }
                   >
-                    Get Details
-                  </Link>
+                    Enquiry
+                  </button>
                 </div>
               </div>
             </article>

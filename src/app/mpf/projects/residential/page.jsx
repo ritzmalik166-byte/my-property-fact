@@ -7,6 +7,10 @@ import { slimProjectListForListing } from '@/lib/slimProjectListing';
 import { slimCityForNav } from '@/lib/slimSiteCatalog';
 import { fetchListingPageContentBySlug } from '@/lib/fetchListingPageContent';
 import { mapDirectoryData } from '@/components/figma-implementation/data/mpfLiveAdapters';
+import {
+  enrichRichProjectsOnServer,
+  fetchNearbyBenefitCatalogServer,
+} from '@/components/figma-implementation/data/enrichRichProjectsServer';
 
 export const revalidate = 60;
 
@@ -20,16 +24,20 @@ export const metadata = {
 };
 
 export default async function MpfResidentialProjectsPage() {
-  const [allProjectsRaw, cityListRaw, listingContent] = await Promise.all([
+  const [allProjectsRaw, cityListRaw, listingContent, nearbyCatalog] = await Promise.all([
     fetchAllProjects(),
     fetchCityData(),
     fetchListingPageContentBySlug('projects/residential'),
+    fetchNearbyBenefitCatalogServer(),
   ]);
 
-  const residentialProjects = slimProjectListForListing(
-    (Array.isArray(allProjectsRaw) ? allProjectsRaw : []).filter((item) =>
-      String(item?.propertyTypeName || '').trim().toLowerCase() === 'residential'
-    )
+  const residentialProjects = await enrichRichProjectsOnServer(
+    slimProjectListForListing(
+      (Array.isArray(allProjectsRaw) ? allProjectsRaw : []).filter((item) =>
+        String(item?.propertyTypeName || '').trim().toLowerCase() === 'residential'
+      )
+    ),
+    12
   );
   const cityList = Array.isArray(cityListRaw) ? cityListRaw.map(slimCityForNav) : [];
   const directoryRows = mapDirectoryData(cityList, allProjectsRaw || []);
@@ -50,6 +58,7 @@ export default async function MpfResidentialProjectsPage() {
         { label: 'Residential' },
       ]}
       initialProjects={residentialProjects}
+      initialNearbyCatalog={nearbyCatalog}
       searchPlaceholder="Search residential project, BHK, city, or builder..."
       paginationLabel="Residential Projects"
       directoryRows={directoryRows}

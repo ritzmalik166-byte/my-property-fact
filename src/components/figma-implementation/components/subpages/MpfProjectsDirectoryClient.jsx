@@ -168,6 +168,7 @@ export default function MpfProjectsDirectoryClient({
   listingContent = null,
   builderDescription = '',
   builderName = '',
+  initialNearbyCatalog = [],
   directoryRows,
 }) {
   const normalizedProjects = useMemo(
@@ -185,6 +186,17 @@ export default function MpfProjectsDirectoryClient({
     propertyTypes: initialPropertyType ? [initialPropertyType] : [],
     cities: initialCity ? [initialCity] : [],
   }));
+
+  useEffect(() => {
+    setFilters((prev) => ({
+      ...prev,
+      search: initialSearch || '',
+      category: initialCategory || 'all',
+      propertyTypes: initialPropertyType ? [initialPropertyType] : [],
+      cities: initialCity ? [initialCity] : [],
+    }));
+    setCurrentPage(1);
+  }, [initialSearch, initialCategory, initialPropertyType, initialCity]);
   const [sortBy, setSortBy] = useState('relevance');
   const [viewMode, setViewMode] = useState('grid');
   const [currentPage, setCurrentPage] = useState(1);
@@ -850,6 +862,7 @@ export default function MpfProjectsDirectoryClient({
                       property={item}
                       variant={viewMode === 'list' ? 'horizontal' : 'vertical'}
                       richListingCard={mode === 'projects'}
+                      initialNearbyCatalog={initialNearbyCatalog}
                       isSaved={savedIds.includes(item.id)}
                       isCompared={comparedIds.includes(item.id)}
                       onToggleSave={toggleSave}

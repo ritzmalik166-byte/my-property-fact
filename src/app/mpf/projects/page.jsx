@@ -6,6 +6,10 @@ import {
 import { slimProjectListForListing } from '@/lib/slimProjectListing';
 import { slimCityForNav } from '@/lib/slimSiteCatalog';
 import { mapDirectoryData } from '@/components/figma-implementation/data/mpfLiveAdapters';
+import {
+  enrichRichProjectsOnServer,
+  fetchNearbyBenefitCatalogServer,
+} from '@/components/figma-implementation/data/enrichRichProjectsServer';
 
 export const revalidate = 60;
 
@@ -28,12 +32,14 @@ export default async function MpfAllProjectsPage({ searchParams }) {
   const validCategories = new Set(['all', 'commercial', 'residential', 'new-launch']);
   const initialCategory = validCategories.has(initialCategoryRaw) ? initialCategoryRaw : 'all';
 
-  const [projectsRaw, cityListRaw] = await Promise.all([
+  const [projectsRaw, cityListRaw, nearbyCatalog] = await Promise.all([
     fetchAllProjects(),
     fetchCityData(),
+    fetchNearbyBenefitCatalogServer(),
   ]);
 
-  const projects = slimProjectListForListing(Array.isArray(projectsRaw) ? projectsRaw : []);
+  const slimProjects = slimProjectListForListing(Array.isArray(projectsRaw) ? projectsRaw : []);
+  const projects = await enrichRichProjectsOnServer(slimProjects, 12);
   const cityList = Array.isArray(cityListRaw) ? cityListRaw.map(slimCityForNav) : [];
   const directoryRows = mapDirectoryData(cityList, projects);
 
@@ -49,6 +55,7 @@ export default async function MpfAllProjectsPage({ searchParams }) {
         { label: 'Projects' },
       ]}
       initialProjects={projects}
+      initialNearbyCatalog={nearbyCatalog}
       initialSearch={initialSearch}
       initialCategory={initialCategory}
       initialPropertyType={initialPropertyType}

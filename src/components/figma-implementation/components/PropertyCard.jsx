@@ -13,6 +13,48 @@ import { formatCompactConfigLabel } from '../data/mpfLiveAdapters';
 const API_BASE = String(process.env.NEXT_PUBLIC_API_URL || '').trim();
 const projectDetailCache = new Map();
 const projectDetailInflight = new Map();
+const MAX_CONCURRENT_DETAIL_FETCHES = 3;
+let activeDetailFetches = 0;
+const detailFetchQueue = [];
+
+function runQueuedDetailTask(task) {
+  return new Promise((resolve) => {
+    const start = () => {
+      activeDetailFetches += 1;
+      Promise.resolve()
+        .then(task)
+        .then(resolve, () => resolve(null))
+        .finally(() => {
+          activeDetailFetches = Math.max(0, activeDetailFetches - 1);
+          const next = detailFetchQueue.shift();
+          if (next) next();
+        });
+    };
+
+    if (activeDetailFetches < MAX_CONCURRENT_DETAIL_FETCHES) {
+      start();
+    } else {
+      detailFetchQueue.push(start);
+    }
+  });
+}
+
+async function fetchProjectDetailOnce(key) {
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), 8000) : null;
+  try {
+    const res = await fetch(`${API_BASE}projects/get/${encodeURIComponent(key)}`, {
+      ...(controller ? { signal: controller.signal } : {}),
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data && typeof data === 'object' ? data : null;
+  } catch {
+    return null;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
 
 function fetchProjectDetailCached(slug) {
   const key = String(slug || '').trim();
@@ -24,18 +66,19 @@ function fetchProjectDetailCached(slug) {
     return projectDetailInflight.get(key);
   }
 
-  const req = fetch(`${API_BASE}projects/get/${encodeURIComponent(key)}`)
-    .then((res) => (res.ok ? res.json() : null))
-    .then((data) => {
-      if (data && typeof data === 'object') {
-        projectDetailCache.set(key, data);
-      }
-      return data;
-    })
-    .catch(() => null)
-    .finally(() => {
-      projectDetailInflight.delete(key);
-    });
+  const req = runQueuedDetailTask(async () => {
+    let data = await fetchProjectDetailOnce(key);
+    if (!data) {
+      await new Promise((r) => setTimeout(r, 200));
+      data = await fetchProjectDetailOnce(key);
+    }
+    if (data) {
+      projectDetailCache.set(key, data);
+    }
+    return data;
+  }).finally(() => {
+    projectDetailInflight.delete(key);
+  });
 
   projectDetailInflight.set(key, req);
   return req;
@@ -143,10 +186,48 @@ function resolveBadgeTone(badge, explicitTone) {
   return 'default';
 }
 
+const NEARBY_ICON_SYNONYMS = [
+  [/metro|rapid\s*rail/i, 'metro station'],
+  [/hospital|clinic|medical|healthcare/i, 'hospital'],
+  [/school|public\s*school|convent|academy|vidya/i, 'school'],
+  [/university|college|institute|polytechnic/i, 'college'],
+  [/expressway|highway|bypass|\bnh[-\s]?\d|\broad\b|marg/i, 'highway'],
+  [/it\s*park|tech\s*park|corporate\s*park|business\s*park|cyber|sez/i, 'it park'],
+  [/stadium|sports|golf|boxing|complex|club/i, 'sports complex'],
+  [/mall|city\s*cent(?:er|re)|galleria|plaza|emporium/i, 'mall'],
+  [/market|bazaar|shopping|chowk/i, 'local market'],
+  [/railway|junction/i, 'railway station'],
+  [/airport|\bigi\b/i, 'airport'],
+  [/bus\s*(?:depot|stand|terminal|stop)/i, 'bus depot'],
+  [/temple|mandir|ashram/i, 'temple'],
+  [/mosque|masjid/i, 'mosque'],
+  [/church|cathedral/i, 'church'],
+  [/cinema|theater|theatre|multiplex|pvr|inox/i, 'theater'],
+  [/petrol|fuel|cng/i, 'petrol pump'],
+  [/post\s*office/i, 'post office'],
+  [/\bpark\b|garden|greens/i, 'park'],
+];
+
+function resolveNearbyBenefitMetaSmart(name, catalog = []) {
+  const direct = resolveNearbyBenefitMeta(name, catalog);
+  if (direct?.icon || !Array.isArray(catalog) || !catalog.length) return direct;
+  const text = String(name || '').trim();
+  for (const [pattern, categoryKey] of NEARBY_ICON_SYNONYMS) {
+    if (pattern.test(text)) {
+      const viaSynonym = resolveNearbyBenefitMeta(categoryKey, catalog);
+      if (viaSynonym?.icon) {
+        return { ...viaSynonym, alt: text || viaSynonym.alt, title: text || viaSynonym.title };
+      }
+    }
+  }
+  return direct;
+}
+
 export default function PropertyCard({
   property,
   variant = 'vertical',
   richListingCard = false,
+  initialNearbyCatalog = [],
   isSaved = false,
   isCompared = false,
   onToggleSave,
@@ -169,18 +250,35 @@ export default function PropertyCard({
       ? `${rawTitle}, ${rawAddr}`
       : rawTitle;
 
+  const hasPreEnrichedBenefits = Array.isArray(property.locationBenefits);
+  const preEnrichedGalleryUrls = useMemo(
+    () =>
+      slug && Array.isArray(property.galleryImageNames)
+        ? property.galleryImageNames
+            .map((name) => buildGalleryImageUrl(slug, name))
+            .filter(Boolean)
+        : [],
+    [slug, property.galleryImageNames]
+  );
+
   const baseSlides = useMemo(
-    () => dedupeSlides([property.image, property.bannerImage]),
-    [property.image, property.bannerImage]
+    () => dedupeSlides([property.image, property.bannerImage, ...preEnrichedGalleryUrls]),
+    [property.image, property.bannerImage, preEnrichedGalleryUrls]
   );
 
   const [slides, setSlides] = useState(baseSlides);
   const [activeSlide, setActiveSlide] = useState(0);
   const [failedSlides, setFailedSlides] = useState({});
+  const [failedNearbyIcons, setFailedNearbyIcons] = useState({});
   const [apiDetail, setApiDetail] = useState(() =>
     slug && projectDetailCache.has(slug) ? projectDetailCache.get(slug) : null
   );
-  const [nearbyCatalog, setNearbyCatalog] = useState([]);
+  const [detailLoaded, setDetailLoaded] = useState(() =>
+    Boolean(!richListingCard || !slug || hasPreEnrichedBenefits || (slug && projectDetailCache.has(slug)))
+  );
+  const [nearbyCatalog, setNearbyCatalog] = useState(() =>
+    Array.isArray(initialNearbyCatalog) ? initialNearbyCatalog : []
+  );
 
   useEffect(() => {
     setSlides(baseSlides);
@@ -192,41 +290,86 @@ export default function PropertyCard({
     if (!richListingCard) return undefined;
     let cancelled = false;
 
-    loadNearbyBenefitCatalog().then((catalog) => {
-      if (!cancelled && Array.isArray(catalog)) {
-        setNearbyCatalog(catalog);
-      }
-    });
-
-    if (slug) {
-      fetchProjectDetailCached(slug).then((data) => {
-        if (cancelled || !data) return;
-        setApiDetail(data);
-        const galleryUrls = (Array.isArray(data.galleryImages) ? data.galleryImages : [])
-          .map((img) =>
-            buildGalleryImageUrl(slug, img?.imageName || img?.image || img?.galleyImage)
-          )
-          .filter(Boolean);
-        setSlides(dedupeSlides([property.image, property.bannerImage, ...galleryUrls]));
+    if (!nearbyCatalog.length) {
+      loadNearbyBenefitCatalog().then((catalog) => {
+        if (!cancelled && Array.isArray(catalog) && catalog.length) {
+          setNearbyCatalog(catalog);
+        }
       });
     }
+
+    if (hasPreEnrichedBenefits) {
+      setDetailLoaded(true);
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    if (!slug) {
+      setDetailLoaded(true);
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    if (projectDetailCache.has(slug)) {
+      const cached = projectDetailCache.get(slug);
+      setApiDetail(cached);
+      const galleryUrls = (Array.isArray(cached?.galleryImages) ? cached.galleryImages : [])
+        .map((img) =>
+          buildGalleryImageUrl(slug, img?.imageName || img?.image || img?.galleyImage)
+        )
+        .filter(Boolean);
+      if (galleryUrls.length) {
+        setSlides(dedupeSlides([property.image, property.bannerImage, ...galleryUrls]));
+      }
+      setDetailLoaded(true);
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    setDetailLoaded(false);
+    fetchProjectDetailCached(slug)
+      .then((data) => {
+        if (cancelled) return;
+        if (data) {
+          setApiDetail(data);
+          const galleryUrls = (Array.isArray(data.galleryImages) ? data.galleryImages : [])
+            .map((img) =>
+              buildGalleryImageUrl(slug, img?.imageName || img?.image || img?.galleyImage)
+            )
+            .filter(Boolean);
+          if (galleryUrls.length) {
+            setSlides(dedupeSlides([property.image, property.bannerImage, ...galleryUrls]));
+          }
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setDetailLoaded(true);
+        }
+      });
 
     return () => {
       cancelled = true;
     };
-  }, [richListingCard, slug, property.image, property.bannerImage]);
+  }, [richListingCard, slug, property.image, property.bannerImage, hasPreEnrichedBenefits, nearbyCatalog.length]);
 
   const nearbyItems = useMemo(() => {
-    if (!richListingCard || !apiDetail) return [];
-    const rawList = Array.isArray(apiDetail.locationBenefits)
+    if (!richListingCard) return [];
+    const rawList = Array.isArray(apiDetail?.locationBenefits)
       ? apiDetail.locationBenefits
-      : Array.isArray(apiDetail.projectLocationBenefitList)
+      : Array.isArray(apiDetail?.projectLocationBenefitList)
         ? apiDetail.projectLocationBenefitList
-        : [];
+        : Array.isArray(property.locationBenefits)
+          ? property.locationBenefits
+          : [];
+    if (!rawList.length) return [];
     return parseApiBenefits(rawList)
       .slice(0, isHorizontal ? 6 : 5)
       .map((item) => {
-        const meta = resolveNearbyBenefitMeta(item.name, nearbyCatalog);
+        const meta = resolveNearbyBenefitMetaSmart(item.name, nearbyCatalog);
         return {
           name: item.name,
           distance: item.distance,
@@ -234,7 +377,7 @@ export default function PropertyCard({
           alt: meta.alt,
         };
       });
-  }, [richListingCard, apiDetail, nearbyCatalog, isHorizontal]);
+  }, [richListingCard, apiDetail, property.locationBenefits, nearbyCatalog, isHorizontal]);
 
   const activeImageSrc = failedSlides[activeSlide]
     ? DEFAULT_PROJECT_CARD_IMAGE
@@ -343,25 +486,20 @@ export default function PropertyCard({
           ) : null}
 
           <div className="mpf-prop-floating-btns">
-            <button
-              type="button"
-              className={`mpf-card-icon-btn ${isCompared ? 'mpf-card-icon-btn--active' : ''}`}
-              aria-label={isCompared ? `Remove ${property.title} from comparison` : `Compare ${property.title}`}
-              title={isCompared ? 'Remove from comparison' : 'Add to compare'}
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                onToggleCompare?.(enrichedProperty);
-              }}
+            <Link
+              href={href}
+              className="mpf-card-icon-btn"
+              aria-label={`View ${property.title}`}
+              title={`View ${property.title}`}
+              {...linkTabProps}
             >
               <img
                 src={asset('2614e438e57fb42b.svg')}
                 alt=""
                 width={15}
                 height={15}
-                style={{ filter: isCompared ? 'brightness(0) invert(1)' : 'none' }}
               />
-            </button>
+            </Link>
             <button
               type="button"
               className={`mpf-card-icon-btn ${isSaved ? 'mpf-card-icon-btn--active' : ''}`}
@@ -391,9 +529,9 @@ export default function PropertyCard({
                 {displayTitle}
               </Link>
             </h3>
-            {locationSubtitle ? (
-              <p className="mpf-rich-card__sub">{locationSubtitle}</p>
-            ) : null}
+            <p className={`mpf-rich-card__sub ${!locationSubtitle ? 'mpf-rich-card__sub--muted' : ''}`}>
+              {locationSubtitle || 'Location information being updated'}
+            </p>
 
             <div className="mpf-prop-specs mpf-rich-card__specs">
               <span className="mpf-prop-spec">
@@ -418,7 +556,7 @@ export default function PropertyCard({
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span>{formatCompactConfigLabel(property.spec1, property.type)}</span>
+                <span>{formatCompactConfigLabel(property.spec1, property.type) || 'Information being updated'}</span>
               </span>
               <span className="mpf-prop-spec">
                 <svg
@@ -443,19 +581,19 @@ export default function PropertyCard({
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span>{reraValue ? 'RERA Approved' : property.spec2}</span>
+                <span>{reraValue ? 'RERA Approved' : property.spec2 || 'Information being updated'}</span>
               </span>
             </div>
           </div>
 
-          {nearbyItems.length > 0 ? (
-            <div className="mpf-rich-card__nearby">
-              <span className="mpf-rich-card__nearby-label">Near by:</span>
+          <div className="mpf-rich-card__nearby">
+            <span className="mpf-rich-card__nearby-label">Near by:</span>
+            {nearbyItems.length > 0 ? (
               <ul className="mpf-rich-card__nearby-list">
                 {nearbyItems.map((item, idx) => (
                   <li key={`${item.name}-${idx}`} className="mpf-rich-card__nearby-row">
                     <span className="mpf-rich-card__nearby-left">
-                      {item.icon ? (
+                      {item.icon && !failedNearbyIcons[item.icon] ? (
                         <img
                           src={item.icon}
                           alt={item.alt}
@@ -463,6 +601,11 @@ export default function PropertyCard({
                           height={16}
                           loading="lazy"
                           className="mpf-rich-card__nearby-icon"
+                          onError={() => {
+                            setFailedNearbyIcons((prev) =>
+                              prev[item.icon] ? prev : { ...prev, [item.icon]: true }
+                            );
+                          }}
                         />
                       ) : (
                         <svg
@@ -483,14 +626,22 @@ export default function PropertyCard({
                       )}
                       <span className="mpf-rich-card__nearby-name">{item.name}</span>
                     </span>
-                    {item.distance ? (
-                      <span className="mpf-rich-card__nearby-dist">{item.distance}</span>
-                    ) : null}
+                    <span className="mpf-rich-card__nearby-dist">
+                      {item.distance || 'Nearby'}
+                    </span>
                   </li>
                 ))}
               </ul>
-            </div>
-          ) : null}
+            ) : !detailLoaded ? (
+              <div className="mpf-rich-card__nearby-skeleton" aria-hidden="true">
+                <span className="mpf-rich-card__skeleton-line" />
+                <span className="mpf-rich-card__skeleton-line mpf-rich-card__skeleton-line--short" />
+                <span className="mpf-rich-card__skeleton-line" />
+              </div>
+            ) : (
+              <p className="mpf-rich-card__nearby-empty">Information being updated</p>
+            )}
+          </div>
 
           <div className="mpf-rich-card__footer">
             <div className="mpf-prop-price mpf-rich-card__price">
@@ -508,7 +659,7 @@ export default function PropertyCard({
                 className="mpf-rich-card__btn mpf-rich-card__btn--primary"
                 onClick={() => onViewDetails?.(enrichedProperty)}
               >
-                Get Details
+                Enquiry
               </button>
               <Link
                 href={href}
@@ -636,15 +787,19 @@ export default function PropertyCard({
                 strokeLinejoin="round"
               />
             </svg>
-            <span>{formatCompactConfigLabel(property.spec1, property.type)}</span>
+            <span>{formatCompactConfigLabel(property.spec1, property.type) || 'Information being updated'}</span>
           </span>
           <span className="mpf-prop-spec">
             <img src={asset('1d4ce4064024fe47.svg')} alt="" width={15} height={15} />
-            <span>{property.spec2}</span>
+            <span>{property.spec2 || 'Information being updated'}</span>
           </span>
         </div>
 
-        <div className="mpf-prop-price-row">
+        <div
+          className={`mpf-prop-price-row ${
+            /\/projects(\/|$)/i.test(href) ? 'mpf-prop-price-row--bordered' : ''
+          }`}
+        >
           <div className="mpf-prop-price">
             <MpfPriceText
               pricePrefix={property.pricePrefix}

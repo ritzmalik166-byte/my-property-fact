@@ -358,24 +358,23 @@
 .mpf-about-guesswork__visual {
   position: relative;
   width: 100%;
-  max-width: 541px;
+  max-width: 511px;
   justify-self: end;
-  padding-top: 24px;
-  padding-right: 24px;
+  padding: 0;
   cursor: pointer;
 }
 
 .mpf-about-guesswork__gold-frame {
   position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 1;
-  width: calc(100% - 24px);
-  height: calc(100% - 24px);
-  background-color: #ffffff;
-  border: 1.5px solid rgba(202, 147, 11, 0.7);
-  border-radius: 8px;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  border: 2px solid rgba(202, 147, 11, 0.72);
+  border-radius: 10px;
   pointer-events: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .mpf-about-guesswork__photo-wrap {
@@ -383,7 +382,7 @@
   z-index: 2;
   width: 100%;
   height: 350px;
-  border-radius: 8px;
+  border-radius: 10px;
   overflow: hidden;
   box-shadow: 0 18px 40px -16px rgba(18, 60, 47, 0.22);
   transform-origin: center center;
@@ -392,7 +391,7 @@
 
 @media (hover: hover) and (pointer: fine) and (min-width: 992px) {
   .mpf-about-guesswork__photo-wrap {
-    transform: translate3d(24px, -24px, 0) scale(0.94);
+    transform: none;
   }
 }
 
@@ -402,7 +401,7 @@
   }
 
   .mpf-about-guesswork__gold-frame {
-    background-color: #ca930b;
+    background-color: transparent;
     border-color: #ca930b;
   }
 }
@@ -1174,8 +1173,10 @@
   height: 184px;
   border-radius: 9999px;
   background-color: #12382c;
-  border: 1px solid rgba(18, 60, 47, 0.15);
-  box-shadow: 0 16px 40px -14px rgba(18, 60, 47, 0.22);
+  border: 1px solid rgba(18, 60, 47, 0.18);
+  box-shadow:
+    0 22px 46px -12px rgba(18, 60, 47, 0.34),
+    0 8px 20px -6px rgba(18, 56, 44, 0.18);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1334,7 +1335,10 @@
   border-radius: 16px;
   background-color: #faf8f5;
   border: 2px solid #f7f4ee;
-  box-shadow: 0 18px 34px -14px rgba(18, 60, 47, 0.24);
+  box-shadow:
+    0 24px 48px -12px rgba(18, 60, 47, 0.3),
+    0 10px 24px -8px rgba(15, 23, 42, 0.16),
+    0 2px 6px rgba(15, 23, 42, 0.08);
   overflow: hidden;
   will-change: transform, opacity;
   pointer-events: none;
@@ -1730,13 +1734,12 @@
   }
 
   .mpf-about-guesswork__visual {
-    padding-top: 16px;
-    padding-right: 16px;
+    padding: 0;
   }
 
   .mpf-about-guesswork__gold-frame {
-    width: calc(100% - 16px);
-    height: calc(100% - 16px);
+    width: 100%;
+    height: 100%;
   }
 
   .mpf-about-kpi-grid,

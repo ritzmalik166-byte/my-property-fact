@@ -1,14 +1,43 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import axios from 'axios';
+import { toast } from 'react-toastify';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { MpfModalWrapper } from './MpfMotion';
 import { MpfPriceText } from './PropertyCard';
 import MpfRangeSlider from './MpfRangeSlider';
+import LeadFormSplitLayout from '@/components/LeadFormSplitLayout';
+import LeadFormOtpStep from '@/components/LeadFormOtpStep';
+import { useLeadOtp } from '@/hooks/useLeadOtp';
+import { gateLeadFormOtp } from '@/lib/leadFormOtpGate';
+import {
+  leadFormOtpActiveClass,
+  leadFormSplitOtpActiveClass,
+} from '@/lib/leadFormOtpUi';
+import { buildEnquirySubmitData, warmUpLiveLocation } from '@/lib/leadTracker';
+import {
+  validateLeadEmail,
+  validateLeadName,
+  validateLeadPhone,
+} from '@/lib/leadValidation';
+import { getLeadFormHeroAlt, getLeadFormHeroImage } from '@/lib/leadFormImages';
 import { CITIES, asset } from '../data/mpfData';
 import { normalizeMediaUrl } from '../data/mpfLiveAdapters';
+import '@/components/leadFormSplitLayout.css';
+
+function buildEnquiryProjectLink(project, pathname) {
+  const base = String(process.env.NEXT_PUBLIC_UI_URL || '').replace(/\/$/, '');
+  const slug = String(project?.slugURL || project?.slugUrl || project?.slug || '')
+    .trim()
+    .replace(/^\/+/, '');
+  if (slug) {
+    return `${base}/${slug}`;
+  }
+  return `${base}${pathname || ''}`;
+}
 
 export default function InteractiveModals({
   modalState,
@@ -18,6 +47,7 @@ export default function InteractiveModals({
   onToggleCompare,
   savedIds,
 }) {
+  const pathname = usePathname();
   const [loanAmount, setLoanAmount] = useState(12000000);
   const [rate, setRate] = useState(8.5);
   const [tenureYears, setTenureYears] = useState(20);
@@ -25,6 +55,21 @@ export default function InteractiveModals({
   const [submitError, setSubmitError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [leadForm, setLeadForm] = useState({ name: '', email: '', phone: '', message: '' });
+
+  // Official property enquiry split-modal state (matching CommonPopUpform)
+  const [enquiryForm, setEnquiryForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    message: '',
+    userLocation: '',
+  });
+  const [enquiryErrors, setEnquiryErrors] = useState({ name: '', email: '', phone: '' });
+  const [enquiryValidated, setEnquiryValidated] = useState(false);
+  const [enquiryLoading, setEnquiryLoading] = useState(false);
+  const enquiryFormRef = useRef(null);
+  const leadOtp = useLeadOtp(enquiryForm.phone);
+
   const [chatInput, setChatInput] = useState('');
   const [chatLog, setChatLog] = useState([
     {
@@ -34,10 +79,25 @@ export default function InteractiveModals({
   ]);
   const [videoIdx, setVideoIdx] = useState(0);
 
+  const isEnquiryModal = Boolean(
+    modalState &&
+      (modalState.type === 'property' || modalState.type === 'enquiry') &&
+      modalState.property
+  );
+
   useEffect(() => {
     if (modalState?.type === 'video') {
       setVideoIdx(Number.isInteger(modalState.video?.playlistIndex) ? modalState.video.playlistIndex : 0);
     }
+    if (isEnquiryModal) {
+      warmUpLiveLocation();
+      setEnquiryForm({ name: '', email: '', phone: '', message: '', userLocation: '' });
+      setEnquiryErrors({ name: '', email: '', phone: '' });
+      setEnquiryValidated(false);
+      setEnquiryLoading(false);
+      leadOtp.reset();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [modalState]);
 
   if (!modalState) return null;
@@ -49,6 +109,10 @@ export default function InteractiveModals({
       ? [modalState.video]
       : [];
   const activeVideo = isVideoModal ? videoPlaylist[videoIdx] || modalState.video : null;
+  const isLandscapeVideo =
+    Boolean(activeVideo?.isLandscape) ||
+    (Boolean(activeVideo?.embedUrl) &&
+      !/shorts|instagram\.com\/reel/i.test(activeVideo.embedUrl));
 
   // EMI calculation helper
   const monthlyRate = rate / 12 / 100;
@@ -63,7 +127,130 @@ export default function InteractiveModals({
     setSubmittedNotice('');
     setSubmitError('');
     setIsSubmitting(false);
+    setEnquiryForm({ name: '', email: '', phone: '', message: '', userLocation: '' });
+    setEnquiryErrors({ name: '', email: '', phone: '' });
+    setEnquiryValidated(false);
+    setEnquiryLoading(false);
+    leadOtp.reset();
     onClose();
+  };
+
+  const handleEnquiryFieldChange = (e) => {
+    const { name, value } = e.target;
+    setEnquiryForm((prev) => ({ ...prev, [name]: value }));
+    if (enquiryErrors[name]) {
+      setEnquiryErrors((prev) => ({ ...prev, [name]: '' }));
+    }
+  };
+
+  const handleEnquiryFieldBlur = (e) => {
+    const { name, value } = e.target;
+    if (name === 'name' || name === 'email' || name === 'phone') {
+      const err =
+        name === 'name'
+          ? validateLeadName(value)
+          : name === 'email'
+            ? validateLeadEmail(value)
+            : validateLeadPhone(value);
+      setEnquiryErrors((prev) => ({ ...prev, [name]: err }));
+    }
+  };
+
+  const enquiryProp = isEnquiryModal ? modalState.property : null;
+  const enquiryProjectName = String(
+    enquiryProp?.projectName || enquiryProp?.title || modalState?.title || ''
+  ).trim();
+  const enquiryBuilderName = String(
+    enquiryProp?.builderName || enquiryProp?.developer || ''
+  )
+    .replace(/^by\s+/i, '')
+    .trim();
+  const enquirySlug = String(
+    enquiryProp?.slugURL || enquiryProp?.slugUrl || enquiryProp?.slug || ''
+  ).trim();
+  const enquiryNormalizedDetail = enquiryProp
+    ? {
+        ...enquiryProp,
+        slugURL: enquirySlug,
+        projectName: enquiryProjectName,
+      }
+    : null;
+  const enquiryNumericId = Number(enquiryProp?.id);
+  const enquiryPropertyId =
+    Number.isFinite(enquiryNumericId) && enquiryNumericId > 0 ? enquiryNumericId : undefined;
+
+  const handleOfficialEnquirySubmit = async (e) => {
+    e.preventDefault();
+    const nameError = validateLeadName(enquiryForm.name);
+    const emailError = validateLeadEmail(enquiryForm.email);
+    const phoneError = validateLeadPhone(enquiryForm.phone);
+    setEnquiryErrors({ name: nameError, email: emailError, phone: phoneError });
+    setEnquiryValidated(true);
+
+    if (nameError || emailError || phoneError) {
+      toast.error('Please fill all fields correctly!');
+      return;
+    }
+
+    try {
+      setEnquiryLoading(true);
+      const otpGate = await gateLeadFormOtp(leadOtp, enquiryForm.phone);
+      if (!otpGate.ok) {
+        if (otpGate.tone === 'info') {
+          toast.info(otpGate.message);
+        } else {
+          toast.error(otpGate.message);
+        }
+        return;
+      }
+
+      const submitData = await buildEnquirySubmitData(
+        {
+          ...enquiryForm,
+          enquiryFrom: enquiryProjectName || 'Project Detail',
+          projectLink: buildEnquiryProjectLink(enquiryNormalizedDetail, pathname),
+          pageName: 'Project Detail',
+          ...(enquiryPropertyId ? { propertyId: enquiryPropertyId } : {}),
+        },
+        {
+          property: {
+            property_name: enquiryProjectName || null,
+            project: enquiryProjectName || null,
+            builder: enquiryBuilderName || null,
+            city: enquiryProp?.cityName || null,
+            locality: enquiryProp?.projectLocality || enquiryProp?.location || null,
+            source_listing_page: pathname || null,
+          },
+          userLocation: enquiryForm.userLocation?.trim() || null,
+        }
+      );
+
+      const response = await axios.post(
+        `${process.env.NEXT_PUBLIC_API_URL}enquiry/post`,
+        submitData
+      );
+      if (response?.data?.isSuccess === 1) {
+        if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+          window.gtag('event', 'generate_lead', {
+            page_location: window.location.href,
+          });
+        }
+        toast.success('Enquiry sent successfully');
+        handleClose();
+      } else {
+        toast.error(
+          response?.data?.message || 'Failed to send enquiry. Please try again.'
+        );
+      }
+    } catch (err) {
+      const msg =
+        err?.response?.data?.message ??
+        err?.message ??
+        'An error occurred. Please try again.';
+      toast.error(msg);
+    } finally {
+      setEnquiryLoading(false);
+    }
   };
 
   const handleLeadSubmit = async (e) => {
@@ -123,11 +310,17 @@ export default function InteractiveModals({
     <MpfModalWrapper
       isOpen={Boolean(modalState)}
       onClose={handleClose}
-      maxWidth={isVideoModal ? 820 : 540}
-      cardClassName={isVideoModal ? 'mpf-modal-card--video' : ''}
+      maxWidth={isVideoModal ? (isLandscapeVideo ? 1040 : 820) : isEnquiryModal ? 920 : 540}
+      cardClassName={
+        isVideoModal
+          ? `mpf-modal-card--video ${isLandscapeVideo ? 'mpf-modal-card--video-landscape' : ''}`.trim()
+          : isEnquiryModal
+            ? 'mpf-modal-card--enquiry'
+            : ''
+      }
       label={modalState.title || 'My Property Fact Dialog'}
     >
-      {!isVideoModal && (
+      {!isVideoModal && !isEnquiryModal && (
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
           <h3 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: '#12382c' }}>
             {modalState.title}
@@ -152,71 +345,133 @@ export default function InteractiveModals({
         </div>
       )}
 
-      {modalState.type === 'property' && modalState.property && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <img
-            src={modalState.property.image}
-            alt={modalState.property.title}
-            style={{ width: '100%', height: 220, objectFit: 'cover', borderRadius: 12 }}
-          />
-          <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
-            <span style={{ fontSize: 13, color: '#475569' }}>
-              {modalState.property.developer} • {modalState.property.location}
-            </span>
-            <strong style={{ color: '#2d791c', fontSize: 18 }}>
-              <MpfPriceText
-                pricePrefix={modalState.property.pricePrefix}
-                priceSuffix={modalState.property.priceSuffix}
-                price={modalState.property.price}
-              />
-            </strong>
-          </div>
-          <div
-            style={{
-              background: '#e8f0ed',
-              padding: '10px 14px',
-              borderRadius: 10,
-              fontSize: 13,
-              color: '#12382c',
-            }}
+      {isEnquiryModal && enquiryProp && (
+        <LeadFormSplitLayout
+          variant="modal"
+          imageSrc={
+            enquirySlug
+              ? getLeadFormHeroImage({ projectDetail: enquiryNormalizedDetail })
+              : enquiryProp.image || '/static/no_image.png'
+          }
+          imageAlt={getLeadFormHeroAlt({ projectDetail: enquiryNormalizedDetail })}
+          badge={enquiryProjectName || null}
+          eyebrow={enquirySlug ? 'Project enquiry' : 'My Property Fact'}
+          title={enquirySlug ? 'Enquire About This Property' : 'Start Your Property Journey'}
+          subtitle={
+            enquirySlug
+              ? 'Share your details and our expert will call you with pricing, floor plans, and site visit slots.'
+              : 'Tell us what you need , residential, commercial, or investment , and we will call you back shortly.'
+          }
+          onClose={handleClose}
+          className={leadFormSplitOtpActiveClass(leadOtp)}
+        >
+          <form
+            ref={enquiryFormRef}
+            noValidate
+            onSubmit={handleOfficialEnquirySubmit}
+            className={`lead-form-fields ${leadFormOtpActiveClass(leadOtp)}`.trim()}
           >
-            <strong>RERA Verified:</strong> {modalState.property.rera || 'UPRERAPRJ708214'}
-          </div>
-          {modalState.property.description && (
-            <p style={{ margin: 0, fontSize: 14, color: '#334155', lineHeight: 1.6 }}>
-              {modalState.property.description}
-            </p>
-          )}
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            {modalState.property.slugURL && (
-              <Link
-                href={`/mpf/${modalState.property.slugURL}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mpf-btn-primary"
-                style={{ flex: 1, textAlign: 'center', textDecoration: 'none' }}
-                onClick={handleClose}
-              >
-                View Full Project Page
-              </Link>
-            )}
+            <div className="lead-form-field--full">
+              <input
+                className={`lead-form-input${enquiryErrors.phone || (enquiryValidated && !enquiryForm.phone.trim()) ? ' is-invalid' : ''}`}
+                type="tel"
+                name="phone"
+                placeholder="Phone Number"
+                value={enquiryForm.phone}
+                onChange={handleEnquiryFieldChange}
+                onBlur={handleEnquiryFieldBlur}
+                disabled={leadOtp.isVerified}
+                required
+              />
+              {enquiryErrors.phone || (enquiryValidated && !enquiryForm.phone.trim()) ? (
+                <div className="mpf-lead-field-error">
+                  {enquiryErrors.phone || 'Please provide a valid phone number.'}
+                </div>
+              ) : null}
+            </div>
+
+            <div>
+              <input
+                className={`lead-form-input${enquiryErrors.name || (enquiryValidated && !enquiryForm.name.trim()) ? ' is-invalid' : ''}`}
+                type="text"
+                name="name"
+                placeholder="Full Name"
+                value={enquiryForm.name}
+                onChange={handleEnquiryFieldChange}
+                onBlur={handleEnquiryFieldBlur}
+                required
+              />
+              {enquiryErrors.name || (enquiryValidated && !enquiryForm.name.trim()) ? (
+                <div className="mpf-lead-field-error">
+                  {enquiryErrors.name || 'Please provide a valid name.'}
+                </div>
+              ) : null}
+            </div>
+
+            <div>
+              <input
+                className={`lead-form-input${enquiryErrors.email || (enquiryValidated && !enquiryForm.email.trim()) ? ' is-invalid' : ''}`}
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                value={enquiryForm.email}
+                onChange={handleEnquiryFieldChange}
+                onBlur={handleEnquiryFieldBlur}
+                required
+              />
+              {enquiryErrors.email || (enquiryValidated && !enquiryForm.email.trim()) ? (
+                <div className="mpf-lead-field-error">
+                  {enquiryErrors.email || 'Please provide a valid email.'}
+                </div>
+              ) : null}
+            </div>
+
+            <div className="lead-form-field--full">
+              <textarea
+                className="lead-form-input lead-form-textarea"
+                rows={2}
+                name="message"
+                placeholder="Message (optional)"
+                value={enquiryForm.message}
+                onChange={handleEnquiryFieldChange}
+              />
+            </div>
+
+            <div className="lead-form-field--full">
+              <input
+                className="lead-form-input"
+                type="text"
+                name="userLocation"
+                placeholder="Your location (optional)"
+                value={enquiryForm.userLocation}
+                onChange={handleEnquiryFieldChange}
+                autoComplete="street-address"
+              />
+            </div>
+
+            <LeadFormOtpStep
+              phone={enquiryForm.phone}
+              leadOtp={leadOtp}
+              variant="plain"
+              inputClassName="lead-form-input"
+              className="lead-form-field--full"
+              autoSubmitFormRef={enquiryFormRef}
+            />
+
             <button
-              type="button"
-              className={modalState.property.slugURL ? 'mpf-btn-outline' : 'mpf-btn-primary'}
-              style={{ flex: 1 }}
-              onClick={() =>
-                setSubmittedNotice(`Site visit callback requested for ${modalState.property.title}.`)
-              }
+              type="submit"
+              className="lead-form-submit lead-form-field--full"
+              disabled={enquiryLoading || leadOtp.verifying}
             >
-              Book Priority Site Visit
+              {enquiryLoading ? 'Submitting...' : 'Request a Callback'}
             </button>
-          </div>
-          {submittedNotice && (
-            <p style={{ margin: 0, fontSize: 13, color: '#2d791c', fontWeight: 600 }}>
-              {submittedNotice}
+          </form>
+          {!leadOtp.otpSent ? (
+            <p className="lead-form-footer">
+              Ready to help — we usually respond within one business day.
             </p>
-          )}
-        </div>
+          ) : null}
+        </LeadFormSplitLayout>
       )}
 
       {modalState.type === 'tool' && (
@@ -380,10 +635,14 @@ export default function InteractiveModals({
               </button>
             )}
 
-            <div className="mpf-video-popup-frame">
+            <div
+              className={`mpf-video-popup-frame ${
+                isLandscapeVideo ? 'mpf-video-popup-frame--landscape' : ''
+              }`.trim()}
+            >
               <div className="mpf-video-popup-topbar">
                 <img src="/logo.webp" alt="My Property Fact" width={26} height={26} />
-                <span>my.property.fact</span>
+                <span>{activeVideo.handle || 'my.property.fact'}</span>
               </div>
 
               {activeVideo.videoUrl ? (
@@ -406,7 +665,7 @@ export default function InteractiveModals({
                   src={activeVideo.embedUrl}
                   title={activeVideo.title}
                   className="mpf-video-popup-iframe"
-                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                   allowFullScreen
                   scrolling="no"
                 />

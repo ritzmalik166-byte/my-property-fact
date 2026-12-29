@@ -18,6 +18,7 @@ import {
   POPULAR_PROJECTS,
   EXPLORE_PROJECTS,
 } from './data/mpfData';
+import { resolveMpfDirectoryHref } from './data/mpfLiveAdapters';
 
 export default function MpfContactPage() {
   const router = useRouter();
@@ -57,11 +58,7 @@ export default function MpfContactPage() {
 
           <ExploreByCitiesSection
             onSelectDirectoryLink={(label, href) => {
-              if (href) {
-                router.push(href);
-                return;
-              }
-              router.push('/mpf/projects');
+              router.push(resolveMpfDirectoryHref(label, href));
             }}
           />
         </main>

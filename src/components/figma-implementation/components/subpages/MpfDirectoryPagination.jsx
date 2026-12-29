@@ -1,19 +1,44 @@
 'use client';
 
 function buildPageList(currentPage, totalPages) {
-  if (totalPages <= 6) {
+  if (totalPages <= 11) {
     return Array.from({ length: totalPages }, (_, idx) => idx + 1);
   }
-  const pages = [1];
-  const start = Math.max(2, currentPage - 1);
-  const end = Math.min(totalPages - 1, currentPage + 1);
-  if (start > 2) pages.push('ellipsis-left');
-  for (let p = start; p <= end; p += 1) {
-    pages.push(p);
+
+  const pageSet = new Set();
+
+  // First 5 pages
+  for (let p = 1; p <= Math.min(5, totalPages); p += 1) {
+    pageSet.add(p);
   }
-  if (end < totalPages - 1) pages.push('ellipsis-right');
-  pages.push(totalPages);
-  return pages;
+
+  // Neighbors around current page so mid-range navigation remains smooth
+  for (let p = Math.max(1, currentPage - 1); p <= Math.min(totalPages, currentPage + 1); p += 1) {
+    pageSet.add(p);
+  }
+
+  // Last 5 pages
+  for (let p = Math.max(1, totalPages - 4); p <= totalPages; p += 1) {
+    pageSet.add(p);
+  }
+
+  const sorted = Array.from(pageSet).sort((a, b) => a - b);
+  const tokens = [];
+
+  for (let i = 0; i < sorted.length; i += 1) {
+    const pageNum = sorted[i];
+    if (i > 0) {
+      const prev = sorted[i - 1];
+      if (pageNum - prev === 2) {
+        tokens.push(prev + 1);
+      } else if (pageNum - prev > 2) {
+        tokens.push(`ellipsis-${prev}-${pageNum}`);
+      }
+    }
+    tokens.push(pageNum);
+  }
+
+  return tokens;
 }
 
 export default function MpfDirectoryPagination({

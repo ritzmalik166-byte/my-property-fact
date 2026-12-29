@@ -27,7 +27,7 @@ import {
   POPULAR_PROJECTS,
   EXPLORE_PROJECTS,
 } from './data/mpfData';
-import { mapProjectList } from './data/mpfLiveAdapters';
+import { mapProjectList, resolveMpfDirectoryHref } from './data/mpfLiveAdapters';
 import {
   isSpecificHeaderCity,
   readChosenHeaderCity,
@@ -298,15 +298,7 @@ export default function MpfPage({ liveData = null }) {
           <ExploreByCitiesSection
             rows={liveData?.directoryRows}
             onSelectDirectoryLink={(label, href) => {
-              if (href) {
-                router.push(href);
-                return;
-              }
-              const slug = String(label || '')
-                .trim()
-                .toLowerCase()
-                .replace(/\s+/g, '-');
-              router.push(slug ? `/mpf/${slug}` : '/mpf/projects');
+              router.push(resolveMpfDirectoryHref(label, href));
             }}
           />
         </main>

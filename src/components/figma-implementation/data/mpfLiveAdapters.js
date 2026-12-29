@@ -517,20 +517,70 @@ export function mapTopPickToCard(topPicksRaw = []) {
   };
 }
 
+const DEVELOPER_HEX_NAME_ALIASES = {
+  'rainbow housing': ['rainbow infra', 'rainbow'],
+  'samindia': ['sam india', 'samindia'],
+  'eldeco 7 peaks': ['eldeco'],
+  'h&s': ['h & s', 'hs'],
+};
+
+function compactBuilderKey(val) {
+  return String(val || '')
+    .toLowerCase()
+    .replace(/&/g, 'and')
+    .replace(/[^a-z0-9]/g, '');
+}
+
 export function mapBuildersToHexes(buildersRes) {
-  // Keep previous pixel-fitted hexagon PNG icons so logos never overflow the hexes,
-  // while attaching real /builder/[slug] links from the live builders API when matched by name.
-  const items = buildTopDevelopersMarqueeItems(buildersRes, []);
+  // Attach real /mpf/developers/[slug] links from the live builders API
+  const rawBuilders = Array.isArray(buildersRes)
+    ? buildersRes
+    : Array.isArray(buildersRes?.builders)
+      ? buildersRes.builders
+      : Array.isArray(buildersRes?.data)
+        ? buildersRes.data
+        : [];
+  const itemsFromMarquee = buildTopDevelopersMarqueeItems(buildersRes, []);
+
+  const pool = rawBuilders.length > 0
+    ? rawBuilders
+        .map((b) => ({
+          name: String(b?.builderName || b?.name || '').trim(),
+          slug: String(b?.slugUrl || b?.slugURL || b?.slug || '').trim(),
+        }))
+        .filter((b) => b.name && b.slug)
+    : itemsFromMarquee
+        .map((b) => ({
+          name: String(b?.name || '').trim(),
+          slug: String(b?.href || '').replace(/^\/(?:mpf\/)?(?:builder|developers)\//, '').trim(),
+        }))
+        .filter((b) => b.name && b.slug);
 
   const attachHref = (hex) => {
     const norm = String(hex.name || '').toLowerCase().trim();
-    const match = items.find((b) => {
-      const bName = String(b.name || '').toLowerCase().trim();
-      return bName === norm || bName.includes(norm) || norm.includes(bName);
-    });
+    const compact = compactBuilderKey(hex.name);
+    const aliases = DEVELOPER_HEX_NAME_ALIASES[norm] || [];
+
+    const match =
+      pool.find((b) => b.name.toLowerCase() === norm || compactBuilderKey(b.name) === compact) ||
+      pool.find((b) =>
+        aliases.some(
+          (alias) =>
+            b.name.toLowerCase() === alias ||
+            compactBuilderKey(b.name) === compactBuilderKey(alias)
+        )
+      ) ||
+      pool.find((b) => {
+        const bName = b.name.toLowerCase();
+        return bName.includes(norm) || norm.includes(bName);
+      }) ||
+      pool.find((b) =>
+        aliases.some((alias) => b.name.toLowerCase().includes(alias))
+      );
+
     return {
       ...hex,
-      href: match?.href || '/mpf/projects',
+      href: match?.slug ? `/mpf/developers/${match.slug}` : '/mpf/projects',
     };
   };
 
@@ -638,6 +688,26 @@ function directoryCityFilterKey(cityName) {
   return formatNoidaExtensionText(cityName);
 }
 
+export function resolveMpfDirectoryHref(label, href) {
+  const rawHref = String(href || '').trim();
+  if (rawHref.startsWith('/mpf/')) return rawHref;
+
+  const text = String(label || '').trim();
+  const match = text.match(/^(Apartments|New Projects|Commercial Property|Flats)\s+in\s+(.+)$/i);
+  if (match) {
+    const kind = match[1].toLowerCase();
+    const city = formatNoidaExtensionText(match[2].trim());
+    const category = kind.includes('commercial')
+      ? 'commercial'
+      : kind.includes('new')
+        ? 'new-launch'
+        : 'residential';
+    return `/mpf/projects?category=${category}&city=${encodeURIComponent(city)}`;
+  }
+
+  return '/mpf/projects';
+}
+
 export function mapDirectoryData(cityList = [], projects = []) {
   const safeCities = Array.isArray(cityList) ? cityList : [];
   const safeProjects = Array.isArray(projects) ? projects : [];
@@ -657,7 +727,7 @@ export function mapDirectoryData(cityList = [], projects = []) {
     });
   };
 
-  const buildRow = (id, title, prefix, hubPrefix, fallbackHidden) => {
+  const buildRow = (id, title, prefix, hubPrefix, fallbackHidden, mpfCategory) => {
     const cities = sortByNcr(
       safeCities.filter((c) => {
         if (!c?.cityName || !c?.slugURL || !isIndiaCityRow(c)) return false;
@@ -674,7 +744,7 @@ export function mapDirectoryData(cityList = [], projects = []) {
       const formattedName = formatNoidaExtensionText(c.cityName);
       return {
         label: `${prefix}${formattedName}`,
-        href: `/${hubPrefix}${c.slugURL}`,
+        href: `/mpf/projects?category=${mpfCategory}&city=${encodeURIComponent(formattedName)}`,
         city: directoryCityFilterKey(formattedName),
       };
     });
@@ -687,10 +757,10 @@ export function mapDirectoryData(cityList = [], projects = []) {
   };
 
   return [
-    buildRow('apartments', 'Apartments in India', 'Apartments in ', 'apartments-in-', APARTMENTS_HIDDEN_CITIES),
-    buildRow('new-projects', 'New Projects in India', 'New Projects in ', 'new-projects-in-', ['Agra']),
-    buildRow('commercial-property', 'Commercial Property in India', 'Commercial Property in ', 'commercial-property-in-', COMMERCIAL_HIDDEN_CITIES),
-    buildRow('flats', 'Flats in India', 'Flats in ', 'flats-in-', []),
+    buildRow('apartments', 'Apartments in India', 'Apartments in ', 'apartments-in-', APARTMENTS_HIDDEN_CITIES, 'residential'),
+    buildRow('new-projects', 'New Projects in India', 'New Projects in ', 'new-projects-in-', ['Agra'], 'new-launch'),
+    buildRow('commercial-property', 'Commercial Property in India', 'Commercial Property in ', 'commercial-property-in-', COMMERCIAL_HIDDEN_CITIES, 'commercial'),
+    buildRow('flats', 'Flats in India', 'Flats in ', 'flats-in-', [], 'residential'),
   ].filter((row) => row.links.length > 0);
 }
 
@@ -796,7 +866,7 @@ export function mapProjectList(rawList = [], fallbackList = []) {
 export function mapProjectToListingItem(project, index = 0) {
   const card = mapProjectToCard(project, null, index);
   if (!card) return null;
-  return {
+  const item = {
     ...card,
     rawConfig: String(project?.projectConfiguration || project?.bhk || '').trim(),
     rawStatus: String(project?.projectStatusName || project?.projectStatus || '').trim(),
@@ -811,6 +881,17 @@ export function mapProjectToListingItem(project, index = 0) {
     projectPrice: project?.projectPrice ?? project?.price ?? null,
     createdAt: project?.createdAt || project?.updatedAt || '',
   };
+  if (Array.isArray(project?.locationBenefits)) {
+    item.locationBenefits = project.locationBenefits;
+  }
+  if (Array.isArray(project?.galleryImageNames)) {
+    item.galleryImageNames = project.galleryImageNames;
+  }
+  const rera = String(project?.reraNo || project?.reraNumber || card.rera || '').trim();
+  if (rera) {
+    item.rera = rera;
+  }
+  return item;
 }
 
 export function buildMpfLiveData({

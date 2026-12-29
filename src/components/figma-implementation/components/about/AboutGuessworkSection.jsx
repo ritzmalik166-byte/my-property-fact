@@ -82,31 +82,32 @@ export default function AboutGuessworkSection() {
       canHoverRef.current = desktopHover;
 
       if (!desktopHover) {
-        gsap.set(photoEl, { x: 0, y: 0, scale: 1, clearProps: 'transform' });
-        gsap.set(frameEl, { clearProps: 'backgroundColor,borderColor' });
+        gsap.set(photoEl, { scale: 1, clearProps: 'transform' });
+        gsap.set(frameEl, { clearProps: 'borderColor,boxShadow' });
         hoverTlRef.current = null;
         return;
       }
 
       gsap.set(photoEl, {
-        x: 24,
-        y: -24,
-        scale: 0.94,
+        scale: 1,
         transformOrigin: 'center center',
       });
       gsap.set(frameEl, {
-        backgroundColor: '#ffffff',
-        borderColor: 'rgba(202, 147, 11, 0.7)',
+        backgroundColor: 'transparent',
+        borderColor: 'rgba(202, 147, 11, 0.72)',
       });
 
       const tl = gsap.timeline({
         paused: true,
-        defaults: { duration: 0.56, ease: 'power3.inOut' },
+        defaults: { duration: 0.42, ease: 'power3.out' },
       });
 
-      tl.to(photoEl, { x: 0, y: 0, scale: 1 }, 0).to(
+      tl.to(photoEl, { scale: 1.035 }, 0).to(
         frameEl,
-        { backgroundColor: '#ca930b', borderColor: '#ca930b' },
+        {
+          borderColor: '#ca930b',
+          boxShadow: '0 22px 44px -16px rgba(18, 56, 44, 0.24)',
+        },
         0
       );
 
