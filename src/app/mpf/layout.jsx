@@ -2,6 +2,7 @@ import { Outfit, Poppins, Open_Sans, Inter, Plus_Jakarta_Sans } from 'next/font/
 import '@/components/figma-implementation/styles/figma-page.css';
 import '@/components/figma-implementation/styles/mpf-subpages.css';
 import '@/components/figma-implementation/styles/mpf-calculators-property.css';
+import '@/components/figma-implementation/styles/mpf-compare.css';
 
 const outfit = Outfit({
   subsets: ['latin'],

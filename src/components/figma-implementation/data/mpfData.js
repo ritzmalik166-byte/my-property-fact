@@ -254,6 +254,7 @@ export const PLATFORM_TOOLS = [
     id: 'compare-properties',
     title: 'Compare Properties',
     pinLabel: 'Compare Properties',
+    href: '/mpf/compare-properties',
     description:
       'Compare verified RERA specs, price per sq. ft., possession timelines, and builder delivery history cleanly side-by-side before shortlisting.',
     variant: 'mint',

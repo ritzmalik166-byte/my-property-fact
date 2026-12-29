@@ -747,19 +747,19 @@ export default function MpfLocateScoreClient({
               </div>
             </div>
 
-            {/* Band 2: LOCATE Factors Breakdown */}
-            <div className="mpf-locate-breakdown">
-              <div className="mpf-locate-breakdown__head">
-                <div className="mpf-locate-section-heading-row">
-                  <span className="mpf-locate-gold-bar" aria-hidden="true" />
-                  <h2 className="mpf-locate-section-title">LOCATE Factors Breakdown</h2>
+            {/* Band 2: LOCATE Factors Breakdown (shown only after a score is fetched) */}
+            {scoreResult && categories.length > 0 ? (
+              <div className="mpf-locate-breakdown">
+                <div className="mpf-locate-breakdown__head">
+                  <div className="mpf-locate-section-heading-row">
+                    <span className="mpf-locate-gold-bar" aria-hidden="true" />
+                    <h2 className="mpf-locate-section-title">LOCATE Factors Breakdown</h2>
+                  </div>
+                  <p className="mpf-locate-section-sub">
+                    Detailed sub-factor analysis across all six pillars of the 1,000-point framework.
+                  </p>
                 </div>
-                <p className="mpf-locate-section-sub">
-                  Detailed sub-factor analysis across all six pillars of the 1,000-point framework.
-                </p>
-              </div>
 
-              {categories.length > 0 ? (
                 <div ref={resultsRef} className="mpf-locate-pillars-list">
                   {categories.map((cat, idx) => {
                     const score = Number(cat.score ?? 0);
@@ -814,40 +814,8 @@ export default function MpfLocateScoreClient({
                     );
                   })}
                 </div>
-              ) : (
-                <div className="mpf-locate-pillars-list mpf-locate-pillars-list--preview">
-                  {FRAMEWORK_PILLARS.map((pillar, idx) => {
-                    const pillarNum = String(idx + 1).padStart(2, '0');
-                    return (
-                      <div key={pillar.code} className="mpf-locate-pillar-row">
-                        <div className="mpf-locate-pillar-summary">
-                          <span className="mpf-locate-pillar-kicker">
-                            PILLAR {pillarNum} · {pillar.weightPct}% WEIGHT
-                          </span>
-                          <h3 className="mpf-locate-pillar-name">{pillar.title}</h3>
-                          <div className="mpf-locate-pillar-score-row">
-                            <div className="mpf-locate-pillar-pts">
-                              <strong>—</strong>
-                              <span>/ {pillar.maxScore}</span>
-                            </div>
-                            <span className="mpf-locate-pillar-tier is-muted">Pending Selection</span>
-                          </div>
-                        </div>
-                        <div className="mpf-locate-pillar-details">
-                          <div className="mpf-locate-subfactor-row">
-                            <h4 className="mpf-locate-subfactor-title">Awaiting Location Query</h4>
-                            <p className="mpf-locate-subfactor-body">
-                              Select a city and locality above to populate real sub-factor analysis for{' '}
-                              {pillar.title}.
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
+              </div>
+            ) : null}
           </div>
         </section>
 
