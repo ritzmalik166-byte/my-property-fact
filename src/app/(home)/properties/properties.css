@@ -1084,7 +1084,10 @@ html {
 .property-card-actions {
   padding-top: 10px;
   display: flex;
+  align-items: center;
   justify-content: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .property-card-price {
@@ -1115,26 +1118,54 @@ html {
 }
 
 .enquire-btn {
-  display: flex;
-  padding: 8px 23px;
+  display: inline-flex;
+  padding: 8px 20px;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   border-radius: 30px;
-  border: 0.8px solid rgba(0, 0, 0, 0.6);
-  background: #FFF;
-  color: rgba(0, 0, 0, 0.6);
+  border: 1px solid #0d5834;
+  background: #0d5834;
+  color: #ffffff;
   font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 14px;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 20px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
   white-space: nowrap;
 }
 
 .enquire-btn:hover {
-  background: #F9FAFB;
+  background: #094126;
+  border-color: #094126;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(13, 88, 52, 0.22);
+}
+
+.view-details-btn {
+  display: inline-flex;
+  padding: 8px 20px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: 30px;
+  border: 0.8px solid rgba(0, 0, 0, 0.6);
+  background: #ffffff;
+  color: #111827;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+
+.view-details-btn:hover {
+  background: #f9fafb;
   border-color: #0d5834;
   color: #0d5834;
   transform: translateY(-1px);
@@ -1595,8 +1626,11 @@ body.properties-filter-modal-open [class*="launcher"] {
     font-size: 18px;
   }
 
-  .enquire-btn {
-    width: 100%;
+  .enquire-btn,
+  .view-details-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 14px;
   }
 
   .properties-mobile-filter-modal {
@@ -1672,8 +1706,10 @@ body.properties-filter-modal-open [class*="launcher"] {
     align-items: flex-start;
   }
 
-  .enquire-btn {
-    width: 100%;
+  .enquire-btn,
+  .view-details-btn {
+    flex: 1;
+    min-width: 0;
   }
 }
 
