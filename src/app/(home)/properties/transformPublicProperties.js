@@ -1,3 +1,5 @@
+import { buildPropertySlug } from "@/lib/propertySlug";
+
 /**
  * Shared transform for `public/properties` API rows (server or build-time safe).
  */
@@ -41,25 +43,13 @@ export function transformPublicPropertyList(apiProperties) {
       return "New Launch";
     };
 
-    const generateSlug = (title, id) => {
-      if (!title) return id.toString();
-      return (
-        title
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/(^-|-$)/g, "") +
-        "-" +
-        id
-      );
-    };
-
     const propertyTitle =
       property.title ||
       `${getBedroomLabel(property.bedrooms) || ""} ${property.subType || "Property"}`.trim();
 
     return {
       id: property.id,
-      slug: generateSlug(propertyTitle, property.id),
+      slug: buildPropertySlug(property),
       title: propertyTitle,
       location:
         locationParts.filter(Boolean).join(", ") || "Location not specified",

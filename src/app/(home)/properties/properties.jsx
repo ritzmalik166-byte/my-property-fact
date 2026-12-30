@@ -1,6 +1,7 @@
 "use client";
 import { useState, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faChevronUp,
@@ -10,6 +11,11 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { Spinner } from "react-bootstrap";
 import "./properties.css";
+
+const CommonPopUpform = dynamic(
+  () => import("../components/common/popupform"),
+  { ssr: false }
+);
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -64,6 +70,25 @@ export default function Properties({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(initialLoadError);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+  const [showEnquiryModal, setShowEnquiryModal] = useState(false);
+  const [selectedEnquiryProperty, setSelectedEnquiryProperty] = useState(null);
+
+  const handleOpenEnquiry = (e, property) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const coverImg = property?.allImageUrls?.[0] || property?.image || null;
+    const slugPath = `properties/${property.slug || property.id}`;
+    setSelectedEnquiryProperty({
+      id: property.id,
+      slugURL: slugPath,
+      projectName: property.title || "Property Enquiry",
+      builderName: property.raw?.builderName || property.listingType || "",
+      cityName: property.raw?.city || "",
+      location: property.raw?.locality || property.location || "",
+      desktopImages: coverImg ? [{ desktopImage: coverImg }] : [],
+    });
+    setShowEnquiryModal(true);
+  };
 
   // Toggle mobile filter modal
   const toggleMobileFilter = () => {
@@ -2253,17 +2278,23 @@ export default function Properties({
                           </div>
                         </div>
 
-                        {/* Enquire Button */}
+                        {/* Actions: Enquiry & View Details */}
                         <div className="property-card-actions">
                           <button
+                            type="button"
                             className="enquire-btn"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                            }}
+                            onClick={(e) => handleOpenEnquiry(e, property)}
                           >
-                            Enquire Now
+                            Enquiry
                           </button>
+                          <Link
+                            href={`/properties/${property.slug || property.id}`}
+                            className="view-details-btn"
+                            title={`View details for ${property.title}`}
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            View Details
+                          </Link>
                         </div>
                       </div>
                     </div>
@@ -2274,6 +2305,13 @@ export default function Properties({
           </div>
         </div>
       </div>
+
+      <CommonPopUpform
+        show={showEnquiryModal}
+        handleClose={() => setShowEnquiryModal(false)}
+        from="Project Detail"
+        data={selectedEnquiryProperty}
+      />
     </div>
   );
 }
