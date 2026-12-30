@@ -3639,6 +3639,30 @@ div:where(.mpf-page) a:not([class]):focus-visible {
   overflow: visible;
 }
 
+.mpf-official-shell-nav {
+  min-height: 0 !important;
+  background: #12382c !important;
+  overflow: visible !important;
+}
+
+.mpf-official-shell-footer {
+  min-height: 0 !important;
+}
+
+.mpf-official-shell-nav ul,
+.mpf-official-shell-nav ol,
+.mpf-official-shell-footer ul,
+.mpf-official-shell-footer ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mpf-official-shell-nav a,
+.mpf-official-shell-footer a {
+  text-decoration: none;
+}
+
 .mpf-lead-field-error {
   margin-top: 4px;
   font-size: 11px;

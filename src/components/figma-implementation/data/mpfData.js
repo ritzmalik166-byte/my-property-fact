@@ -658,7 +658,7 @@ export const FOOTER_COMPANY_LINKS = [
   { label: 'About MPF', href: '/mpf/about' },
   { label: 'Commercial', href: '/mpf/projects/commercial' },
   { label: 'New Launches', href: '/mpf/projects/new-launch' },
-  { label: 'For Rent', href: '/rent/properties' },
+  { label: 'For Rent', href: '/mpf/rent/properties' },
   { label: 'Residential', href: '/mpf/projects/residential' },
   { label: 'Privacy Policy', href: '/privacy-policy' },
 ];

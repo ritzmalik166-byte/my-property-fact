@@ -238,11 +238,9 @@
 .mpf-about-hero__card-gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(14, 36, 30, 0.75) 0%,
-    rgba(14, 36, 30, 0) 52%
-  );
+  background: linear-gradient(to top,
+      rgba(14, 36, 30, 0.75) 0%,
+      rgba(14, 36, 30, 0) 52%);
   pointer-events: none;
 }
 
@@ -366,13 +364,11 @@
 
 .mpf-about-guesswork__gold-frame {
   position: absolute;
-  inset: 0;
-  z-index: 3;
-  width: 100%;
-  height: 100%;
+  inset: -2px;
+  z-index: 1;
   background-color: transparent;
-  border: 2px solid rgba(202, 147, 11, 0.72);
-  border-radius: 10px;
+  border: 2px solid rgba(202, 147, 11, 0.78);
+  border-radius: 12px;
   pointer-events: none;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
@@ -391,11 +387,23 @@
 
 @media (hover: hover) and (pointer: fine) and (min-width: 992px) {
   .mpf-about-guesswork__photo-wrap {
-    transform: none;
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .mpf-about-guesswork__visual:hover .mpf-about-guesswork__photo-wrap {
+    transform: translate3d(-16px, 16px, 0);
+    box-shadow: 0 24px 48px -12px rgba(18, 56, 44, 0.34);
+  }
+
+  .mpf-about-guesswork__visual:hover .mpf-about-guesswork__gold-frame {
+    border-color: #ca930b;
   }
 }
 
-@media (max-width: 991px), (hover: none) {
+@media (max-width: 991px),
+(hover: none) {
   .mpf-about-guesswork__visual {
     cursor: default;
   }
@@ -733,12 +741,10 @@
 .mpf-about-yt-player__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.42) 0%,
-    rgba(0, 0, 0, 0.08) 45%,
-    rgba(0, 0, 0, 0.52) 100%
-  );
+  background: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.42) 0%,
+      rgba(0, 0, 0, 0.08) 45%,
+      rgba(0, 0, 0, 0.52) 100%);
   pointer-events: none;
 }
 
@@ -1335,10 +1341,7 @@
   border-radius: 16px;
   background-color: #faf8f5;
   border: 2px solid #f7f4ee;
-  box-shadow:
-    0 24px 48px -12px rgba(18, 60, 47, 0.3),
-    0 10px 24px -8px rgba(15, 23, 42, 0.16),
-    0 2px 6px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.12);
   overflow: hidden;
   will-change: transform, opacity;
   pointer-events: none;
@@ -1472,12 +1475,10 @@
   gap: 32px;
   padding: 40px;
   border-radius: 22px;
-  background-image: linear-gradient(
-    153.58deg,
-    rgb(27, 81, 63) 0%,
-    rgb(18, 56, 44) 50%,
-    rgb(11, 40, 31) 100%
-  );
+  background-image: linear-gradient(153.58deg,
+      rgb(27, 81, 63) 0%,
+      rgb(18, 56, 44) 50%,
+      rgb(11, 40, 31) 100%);
   align-items: stretch;
 }
 
@@ -1738,8 +1739,7 @@
   }
 
   .mpf-about-guesswork__gold-frame {
-    width: 100%;
-    height: 100%;
+    inset: -2px;
   }
 
   .mpf-about-kpi-grid,

@@ -1,37 +1,37 @@
 'use client';
 
 function buildPageList(currentPage, totalPages) {
-  if (totalPages <= 11) {
+  if (totalPages <= 7) {
     return Array.from({ length: totalPages }, (_, idx) => idx + 1);
   }
 
-  const pageSet = new Set();
+  const mid = Math.ceil(totalPages / 2);
+  let leftPages;
+  let rightPages;
 
-  // First 5 pages
-  for (let p = 1; p <= Math.min(5, totalPages); p += 1) {
-    pageSet.add(p);
+  if (currentPage <= mid) {
+    // 3-tab centered sliding window on left: [1,2,3] at start, then [p-1, p, p+1]
+    const leftStart = Math.max(1, Math.min(currentPage - 1, totalPages - 5));
+    leftPages = [leftStart, leftStart + 1, leftStart + 2];
+    rightPages = [totalPages - 2, totalPages - 1, totalPages];
+  } else {
+    // 3-tab centered sliding window on right: [totalPages-2..totalPages] at end, else [p-1, p, p+1]
+    leftPages = [1, 2, 3];
+    const rightStart = Math.max(4, Math.min(currentPage - 1, totalPages - 2));
+    rightPages = [rightStart, rightStart + 1, rightStart + 2];
   }
 
-  // Neighbors around current page so mid-range navigation remains smooth
-  for (let p = Math.max(1, currentPage - 1); p <= Math.min(totalPages, currentPage + 1); p += 1) {
-    pageSet.add(p);
-  }
+  const pageSet = new Set([...leftPages, ...rightPages]);
+  const sorted = Array.from(pageSet)
+    .filter((p) => p >= 1 && p <= totalPages)
+    .sort((a, b) => a - b);
 
-  // Last 5 pages
-  for (let p = Math.max(1, totalPages - 4); p <= totalPages; p += 1) {
-    pageSet.add(p);
-  }
-
-  const sorted = Array.from(pageSet).sort((a, b) => a - b);
   const tokens = [];
-
   for (let i = 0; i < sorted.length; i += 1) {
     const pageNum = sorted[i];
     if (i > 0) {
       const prev = sorted[i - 1];
-      if (pageNum - prev === 2) {
-        tokens.push(prev + 1);
-      } else if (pageNum - prev > 2) {
+      if (pageNum - prev > 1) {
         tokens.push(`ellipsis-${prev}-${pageNum}`);
       }
     }

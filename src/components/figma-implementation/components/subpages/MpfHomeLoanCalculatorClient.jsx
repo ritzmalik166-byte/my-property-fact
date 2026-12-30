@@ -45,28 +45,34 @@ const HERO_BADGES = {
   bottomRight: '/figma-implementation/assets/calculators/hero-wallet.svg',
 };
 
+const DEFAULT_HOME_LOAN_FORM = {
+  monthlyIncome: '120000',
+  existingEmi: '10000',
+  tenureYears: '20',
+  interestRate: '8.5',
+  employmentType: 'salaried',
+  age: '32',
+};
+
 export default function MpfHomeLoanCalculatorClient({ directoryRows }) {
-  const [form, setForm] = useState({
-    monthlyIncome: '120000',
-    existingEmi: '10000',
-    tenureYears: '20',
-    interestRate: '8.5',
-    employmentType: 'salaried',
-    age: '32',
-  });
+  const [form, setForm] = useState(DEFAULT_HOME_LOAN_FORM);
   const [error, setError] = useState('');
   const [modalState, setModalState] = useState(null);
   const readoutRef = useRef(null);
 
   const calcMainRef = useScrollAnimation((el) => {
-    animateSectionCards(el, '.mpf-calc-workbench', 0.05, { y: 24, duration: 0.85, immediate: true });
-    animateStaggerElements(el, '.mpf-hl-kv-row', { y: 12, stagger: 0.05, immediate: true, delay: 0.16 });
+    animateSectionCards(el, '.mpf-calc-workbench', 0, { y: 36, duration: 0.78, immediate: true });
     animateMaskedHeadline(el, '.mpf-hl-how__heading, .mpf-hl-cta-banner__title');
     animateParagraphStagger(el, '.mpf-hl-how__sub, .mpf-hl-cta-banner__sub');
     animateStaggerElements(el, '.mpf-hl-step', { y: 22, stagger: 0.08, duration: 0.78 });
     animateSectionCards(el, '.mpf-calc-note, .mpf-hl-cta-banner', 0.06);
     animateImageMaskReveal(el, '.mpf-hl-cta-banner__bg', { direction: 'left', scale: 1.08, duration: 1.0 });
   }, []);
+
+  const handleReset = () => {
+    setForm(DEFAULT_HOME_LOAN_FORM);
+    setError('');
+  };
 
   const liveValidationError = useMemo(() => validateInputs(form), [form]);
 
@@ -280,6 +286,20 @@ export default function MpfHomeLoanCalculatorClient({ directoryRows }) {
                       width={16}
                       height={16}
                     />
+                  </button>
+                  <button
+                    type="button"
+                    className="mpf-calc-reset-btn"
+                    onClick={handleReset}
+                  >
+                    <img
+                      src="/figma-implementation/assets/pages/locate-reset.svg"
+                      alt=""
+                      width={16}
+                      height={16}
+                      aria-hidden="true"
+                    />
+                    <span>Reset</span>
                   </button>
                   <span className="mpf-hl-live-hint">Updates automatically as you type.</span>
                 </div>

@@ -9,6 +9,15 @@ import { getDisplayCityList } from '@/app/_global_components/cityAliasUtils';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { gsap } from '../../animations/mpfGsap';
 
+const LOCATE_FACTOR_PILLS = [
+  'Local Economy',
+  'Ongoing Projects',
+  'Connectivity',
+  'Amenities',
+  'Trends',
+  'Existing Supply-Demand',
+];
+
 const FRAMEWORK_PILLARS = [
   { code: 'L', title: 'Local Economy & Indicators', maxScore: 200, weightPct: 20 },
   { code: 'O', title: 'Ongoing / Future Projects', maxScore: 150, weightPct: 15 },
@@ -179,14 +188,14 @@ export default function MpfLocateScoreClient({
     if (toolCard) {
       gsap.fromTo(
         toolCard,
-        { y: 24, opacity: 0 },
+        { y: 36, opacity: 0, willChange: 'transform, opacity' },
         {
           y: 0,
           opacity: 1,
-          duration: 0.72,
-          delay: 0.14,
+          duration: 0.78,
           ease: 'power3.out',
-          clearProps: 'transform,opacity',
+          force3D: true,
+          clearProps: 'transform,opacity,willChange',
         }
       );
     }
@@ -474,10 +483,19 @@ export default function MpfLocateScoreClient({
             </h1>
             <p className="mpf-locate-hero__subtitle mpf-locate-hero__anim">
               The LOCATE Score is My Property Fact&apos;s proprietary 1000-point framework that
-              evaluates any location using six critical factors. It helps buyers and investors
-              compare cities and micro-markets objectively, understand long-term growth potential,
-              and make smarter, data-driven real-estate decisions with clarity and confidence.
+              evaluates any location using six critical factors: Local Economy, Ongoing Projects,
+              Connectivity, Amenities, Trends, and Existing Supply-Demand. It helps buyers and
+              investors compare cities and micro-markets objectively, understand long-term growth
+              potential, and make smarter, data-driven real-estate decisions with clarity and
+              confidence.
             </p>
+            <div className="mpf-locate-factors mpf-locate-hero__anim" aria-label="LOCATE framework factors">
+              {LOCATE_FACTOR_PILLS.map((factor) => (
+                <span key={factor} className="mpf-locate-factor-pill">
+                  {factor}
+                </span>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -616,6 +634,7 @@ export default function MpfLocateScoreClient({
                     <div className="mpf-locate-score-box__badges">
                       <span className="mpf-locate-loc-pill">
                         {scoreResult.cityName} · {scoreResult.localityName || scoreResult.altName}
+                        {scoreResult.state ? `, ${scoreResult.state}` : ''}
                       </span>
                       {scoreResult.summary?.grade ? (
                         <span className="mpf-locate-grade-pill">

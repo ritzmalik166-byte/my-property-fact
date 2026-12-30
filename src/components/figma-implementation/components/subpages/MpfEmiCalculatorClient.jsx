@@ -216,16 +216,22 @@ function formatINRWhole(num) {
   return `₹${Math.round(num).toLocaleString('en-IN')}`;
 }
 
+const DEFAULT_EMI_INPUTS = {
+  loanAmount: '4000000',
+  interestRate: '8.5',
+  loanTenure: '240',
+};
+
 export default function MpfEmiCalculatorClient({ directoryRows }) {
-  const [loanAmount, setLoanAmount] = useState('4000000');
-  const [interestRate, setInterestRate] = useState('8.5');
-  const [loanTenure, setLoanTenure] = useState('240');
+  const [loanAmount, setLoanAmount] = useState(DEFAULT_EMI_INPUTS.loanAmount);
+  const [interestRate, setInterestRate] = useState(DEFAULT_EMI_INPUTS.interestRate);
+  const [loanTenure, setLoanTenure] = useState(DEFAULT_EMI_INPUTS.loanTenure);
   const [validationMsg, setValidationMsg] = useState('');
   const [selectedCard, setSelectedCard] = useState(null);
   const [modalState, setModalState] = useState(null);
 
   const emiPageRef = useScrollAnimation((el) => {
-    animateSectionCards(el, '.mpf-calc-workbench', 0.05, { y: 24, duration: 0.85, immediate: true });
+    animateSectionCards(el, '.mpf-calc-workbench', 0, { y: 36, duration: 0.78, immediate: true });
     animateStaggerElements(el, '.mpf-emi-card', { y: 22, stagger: 0.07, duration: 0.78 });
     animateMaskedHeadline(el, '.mpf-emi-section-title, .mpf-faq-grid-section__title');
     animateParagraphStagger(el, '.mpf-emi-section-sub, .mpf-faq-grid-section__sub');
@@ -235,6 +241,13 @@ export default function MpfEmiCalculatorClient({ directoryRows }) {
       duration: 0.78,
     });
   }, []);
+
+  const handleReset = () => {
+    setLoanAmount(DEFAULT_EMI_INPUTS.loanAmount);
+    setInterestRate(DEFAULT_EMI_INPUTS.interestRate);
+    setLoanTenure(DEFAULT_EMI_INPUTS.loanTenure);
+    setValidationMsg('');
+  };
 
   const breakdown = useMemo(
     () => computeEmiBreakdown(loanAmount, interestRate, loanTenure),
@@ -278,7 +291,7 @@ export default function MpfEmiCalculatorClient({ directoryRows }) {
 
         <main className="mpf-calc-main">
           {/* 1. Interactive EMI Workbench */}
-          <section className="mpf-calc-workbench" aria-label="EMI calculator workbench">
+          <section className="mpf-calc-workbench mpf-calc-workbench--emi" aria-label="EMI calculator workbench">
             <form className="mpf-calc-workbench__left" onSubmit={handleCalculateClick}>
               <header className="mpf-calc-workbench__head">
                 <h2 className="mpf-calc-workbench__title">Calculate here</h2>
@@ -420,9 +433,25 @@ export default function MpfEmiCalculatorClient({ directoryRows }) {
                 </p>
               ) : null}
 
-              <button type="submit" className="mpf-emi-calc-btn">
-                Calculate EMI
-              </button>
+              <div className="mpf-emi-actions-row">
+                <button type="submit" className="mpf-emi-calc-btn">
+                  Calculate EMI
+                </button>
+                <button
+                  type="button"
+                  className="mpf-calc-reset-btn"
+                  onClick={handleReset}
+                >
+                  <img
+                    src="/figma-implementation/assets/pages/locate-reset.svg"
+                    alt=""
+                    width={16}
+                    height={16}
+                    aria-hidden="true"
+                  />
+                  <span>Reset</span>
+                </button>
+              </div>
             </form>
 
             <aside

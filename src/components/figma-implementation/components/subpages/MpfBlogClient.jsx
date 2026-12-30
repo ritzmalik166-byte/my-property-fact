@@ -324,6 +324,10 @@ export default function MpfBlogClient({
   const spotlightStatus = latestProject
     ? getBadgeLabel(latestProject.projectStatusName)
     : 'RERA Verified';
+  const spotlightSlug = String(
+    latestProject?.slugURL || latestProject?.slugUrl || latestProject?.slug || ''
+  ).trim();
+  const spotlightHref = spotlightSlug ? `/mpf/${spotlightSlug}` : '/mpf/projects';
 
   const SAVED_PAGE_SIZE = 9;
   const savedTotalPages = Math.max(1, Math.ceil(savedArticles.length / SAVED_PAGE_SIZE));
@@ -676,29 +680,13 @@ export default function MpfBlogClient({
                     </div>
                   </div>
 
-                  <button
-                    type="button"
+                  <Link
+                    href={spotlightHref}
                     className="mpf-spotlight-cta"
-                    onClick={() =>
-                      setModalState({
-                        type: 'property',
-                        title: latestProject.projectName,
-                        property: {
-                          id: latestProject.id,
-                          slugURL: latestProject.slugURL || latestProject.slugUrl,
-                          title: latestProject.projectName,
-                          projectName: latestProject.projectName,
-                          builderName: latestProject.builderName,
-                          cityName: latestProject.cityName,
-                          location: spotlightLoc,
-                          projectBannerImage: latestProject.projectBannerImage,
-                          projectThumbnailImage: latestProject.projectThumbnailImage,
-                        },
-                      })
-                    }
+                    {...(spotlightSlug ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   >
-                    Enquiry
-                  </button>
+                    View Details
+                  </Link>
                 </div>
               </div>
             </article>

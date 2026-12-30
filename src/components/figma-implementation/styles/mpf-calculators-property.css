@@ -276,14 +276,14 @@
 }
 
 .mpf-calc-workbench__left {
-  padding: 32px 40px;
+  padding: 28px 34px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .mpf-calc-workbench__head {
-  padding-bottom: 20px;
+  padding-bottom: 14px;
   border-bottom: 1px solid #e7e2da;
 }
 
@@ -306,16 +306,17 @@
 .mpf-calc-workbench__right {
   background: #f3f9f6;
   border-left: 1px solid #dcebe4;
-  padding: 32px;
+  padding: 28px 32px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .mpf-calc-workbench__right--sand {
   background: #f6f3ec;
   border-left: 1px solid #e7e2da;
-  justify-content: space-between;
+  justify-content: flex-start;
+  gap: 18px;
 }
 
 /* Home Loan Form Grid */
@@ -449,6 +450,27 @@
 
 .mpf-hl-submit-btn:hover {
   background: #0d2b22;
+}
+
+.mpf-calc-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: 12px;
+  background: #f6f3ec;
+  border: 1px solid #e7e2da;
+  color: #12382c;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.mpf-calc-reset-btn:hover {
+  background: #ede8dc;
+  border-color: #d6cebe;
 }
 
 .mpf-hl-live-hint {
@@ -828,6 +850,92 @@
 /* --------------------------------------------------------------------------
    3. EMI CALCULATOR WORKBENCH & EDITORIAL SECTIONS
    -------------------------------------------------------------------------- */
+.mpf-calc-workbench--emi {
+  max-width: 1060px;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 20px;
+}
+
+.mpf-calc-workbench--emi .mpf-calc-workbench__left {
+  padding: 22px 26px;
+  gap: 10px;
+}
+
+.mpf-calc-workbench--emi .mpf-calc-workbench__head {
+  padding-bottom: 10px;
+}
+
+.mpf-calc-workbench--emi .mpf-calc-workbench__title {
+  font-size: 28px;
+  line-height: 1.18;
+  margin-bottom: 2px;
+}
+
+.mpf-calc-workbench--emi .mpf-calc-workbench__subtitle {
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.mpf-calc-workbench--emi .mpf-calc-workbench__right {
+  padding: 22px 26px;
+  gap: 12px;
+}
+
+.mpf-calc-workbench--emi .mpf-emi-slider-group {
+  gap: 6px;
+}
+
+.mpf-calc-workbench--emi .mpf-emi-number-box {
+  padding: 6px 12px;
+  border-radius: 10px;
+}
+
+.mpf-calc-workbench--emi .mpf-emi-number-box input {
+  font-size: 14.5px;
+}
+
+.mpf-calc-workbench--emi .mpf-emi-calc-btn,
+.mpf-calc-workbench--emi .mpf-calc-reset-btn {
+  padding: 10px 20px;
+  font-size: 13.5px;
+  border-radius: 10px;
+}
+
+.mpf-calc-workbench--emi .mpf-emi-readout-top__amount {
+  font-size: clamp(30px, 3.2vw, 40px);
+  margin-top: 4px;
+}
+
+.mpf-calc-workbench--emi .mpf-emi-readout-top__hint {
+  margin-top: 4px;
+  font-size: 12.5px;
+}
+
+.mpf-calc-workbench--emi .mpf-emi-readout-breakdown {
+  padding-top: 12px;
+  gap: 10px;
+}
+
+.mpf-calc-workbench--emi .mpf-emi-stat-value {
+  font-size: 17px;
+  margin-top: 2px;
+}
+
+.mpf-calc-workbench--emi .mpf-emi-payout-row {
+  padding-top: 10px;
+}
+
+.mpf-calc-workbench--emi .mpf-emi-payout-val {
+  font-size: 19px;
+}
+
+.mpf-calc-workbench--emi .mpf-emi-readout-note {
+  padding-top: 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
 .mpf-emi-slider-group {
   display: flex;
   flex-direction: column;
@@ -914,6 +1022,14 @@
   color: rgba(0, 0, 0, 0.7);
 }
 
+.mpf-emi-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
 .mpf-emi-calc-btn {
   align-self: flex-start;
   border: 0;
@@ -924,7 +1040,6 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  margin-top: 8px;
   transition: background-color 0.18s ease;
 }
 
@@ -956,10 +1071,10 @@
 
 .mpf-emi-readout-breakdown {
   border-top: 1px solid rgba(0, 0, 0, 0.15);
-  padding-top: 24px;
+  padding-top: 18px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
 }
 
 .mpf-emi-stat-label {
@@ -978,7 +1093,7 @@
 
 .mpf-emi-payout-row {
   border-top: 1px solid rgba(0, 0, 0, 0.15);
-  padding-top: 20px;
+  padding-top: 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -993,10 +1108,10 @@
 
 .mpf-emi-readout-note {
   border-top: 1px solid rgba(0, 0, 0, 0.1);
-  padding-top: 20px;
+  padding-top: 14px;
   margin: 0;
   font-size: 12px;
-  line-height: 1.65;
+  line-height: 1.6;
   color: rgba(0, 0, 0, 0.65);
 }
 

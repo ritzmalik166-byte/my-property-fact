@@ -1,19 +1,12 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { aboutAsset } from '../../data/mpfAboutData';
-import { gsap, prefersReducedMotion } from '../../animations/mpfGsap';
+import { gsap } from '../../animations/mpfGsap';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 
 export default function AboutGuessworkSection() {
-  const visualRef = useRef(null);
-  const goldFrameRef = useRef(null);
-  const photoWrapRef = useRef(null);
-  const hoverTlRef = useRef(null);
-  const canHoverRef = useRef(false);
-
   const sectionRef = useScrollAnimation((el) => {
     const title = el.querySelector('.mpf-about-guesswork__title');
     const paragraphs = el.querySelectorAll('.mpf-about-guesswork__paragraphs p');
@@ -66,79 +59,6 @@ export default function AboutGuessworkSection() {
     }
   }, []);
 
-  useEffect(() => {
-    const visualEl = visualRef.current;
-    const frameEl = goldFrameRef.current;
-    const photoEl = photoWrapRef.current;
-    if (!visualEl || !frameEl || !photoEl) return undefined;
-
-    const applyMode = () => {
-      hoverTlRef.current?.kill();
-      const desktopHover =
-        window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-        window.innerWidth > 991 &&
-        !prefersReducedMotion();
-
-      canHoverRef.current = desktopHover;
-
-      if (!desktopHover) {
-        gsap.set(photoEl, { scale: 1, clearProps: 'transform' });
-        gsap.set(frameEl, { clearProps: 'borderColor,boxShadow' });
-        hoverTlRef.current = null;
-        return;
-      }
-
-      gsap.set(photoEl, {
-        scale: 1,
-        transformOrigin: 'center center',
-      });
-      gsap.set(frameEl, {
-        backgroundColor: 'transparent',
-        borderColor: 'rgba(202, 147, 11, 0.72)',
-      });
-
-      const tl = gsap.timeline({
-        paused: true,
-        defaults: { duration: 0.42, ease: 'power3.out' },
-      });
-
-      tl.to(photoEl, { scale: 1.035 }, 0).to(
-        frameEl,
-        {
-          borderColor: '#ca930b',
-          boxShadow: '0 22px 44px -16px rgba(18, 56, 44, 0.24)',
-        },
-        0
-      );
-
-      hoverTlRef.current = tl;
-    };
-
-    const ctx = gsap.context(applyMode, visualRef);
-    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const onResize = () => applyMode();
-
-    window.addEventListener('resize', onResize);
-    mq.addEventListener?.('change', onResize);
-
-    return () => {
-      window.removeEventListener('resize', onResize);
-      mq.removeEventListener?.('change', onResize);
-      hoverTlRef.current?.kill();
-      ctx.revert();
-    };
-  }, []);
-
-  const handleFrameEnter = () => {
-    if (!canHoverRef.current) return;
-    hoverTlRef.current?.play();
-  };
-
-  const handleFrameLeave = () => {
-    if (!canHoverRef.current) return;
-    hoverTlRef.current?.reverse();
-  };
-
   return (
     <section ref={sectionRef} className="mpf-about-guesswork">
       <div className="mpf-about-inner">
@@ -168,18 +88,9 @@ export default function AboutGuessworkSection() {
             </Link>
           </div>
 
-          <div
-            ref={visualRef}
-            className="mpf-about-guesswork__visual"
-            onMouseEnter={handleFrameEnter}
-            onMouseLeave={handleFrameLeave}
-          >
-            <div
-              ref={goldFrameRef}
-              className="mpf-about-guesswork__gold-frame"
-              aria-hidden="true"
-            />
-            <div ref={photoWrapRef} className="mpf-about-guesswork__photo-wrap">
+          <div className="mpf-about-guesswork__visual">
+            <div className="mpf-about-guesswork__gold-frame" aria-hidden="true" />
+            <div className="mpf-about-guesswork__photo-wrap">
               <Image
                 src={aboutAsset('guesswork-street.png')}
                 alt="Modern residential and commercial urban street corridor"

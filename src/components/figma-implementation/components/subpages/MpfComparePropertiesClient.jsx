@@ -184,14 +184,14 @@ export default function MpfComparePropertiesClient({
     if (workbench) {
       gsap.fromTo(
         workbench,
-        { y: 24, opacity: 0 },
+        { y: 36, opacity: 0, willChange: 'transform, opacity' },
         {
           y: 0,
           opacity: 1,
-          duration: 0.7,
-          delay: 0.12,
+          duration: 0.78,
           ease: 'power3.out',
-          clearProps: 'transform,opacity',
+          force3D: true,
+          clearProps: 'transform,opacity,willChange',
         }
       );
     }

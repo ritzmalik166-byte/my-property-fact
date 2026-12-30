@@ -116,6 +116,7 @@ export default function Navbar({
   onOpenContact,
   onOpenProfile,
   savedCount = 0,
+  disableStickyOnScroll = false,
 }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -146,6 +147,13 @@ export default function Navbar({
   const mobileBuilderSearchInputRef = useRef(null);
 
   useEffect(() => {
+    if (disableStickyOnScroll) {
+      isScrolledRef.current = false;
+      setIsScrolled(false);
+      setNavVisible(true);
+      return undefined;
+    }
+
     lastScrollYRef.current = typeof window !== 'undefined' ? window.scrollY : 0;
 
     const onScroll = () => {
@@ -201,7 +209,7 @@ export default function Navbar({
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onResize);
     };
-  }, []);
+  }, [disableStickyOnScroll]);
 
   useEffect(() => {
     setActiveLabel(resolveActiveLabel(pathname));
@@ -288,7 +296,7 @@ export default function Navbar({
   const closeMegaImmediate = useCallback(() => {
     setActiveMega(null);
     setBuilderSearchQuery('');
-  }, []);
+  }, [disableStickyOnScroll]);
 
   const normalizedBuilderSearch = builderSearchQuery.trim().toLowerCase();
   const filteredBuilderList = useMemo(() => {
@@ -473,7 +481,7 @@ export default function Navbar({
                         <MegaNewBadge />
                       </Link>
                       <Link
-                        href="/rent/properties"
+                        href="/mpf/rent/properties"
                         className="mpf-mega-cat-link"
                         onClick={closeMegaImmediate}
                       >
@@ -699,7 +707,7 @@ export default function Navbar({
                               <Link href="/mpf/projects/commercial" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Commercial</Link>
                               <Link href="/mpf/projects/residential" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Residential</Link>
                               <Link href="/mpf/projects/new-launch" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>New Launches</Link>
-                              <Link href="/rent/properties" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>For Rent</Link>
+                              <Link href="/mpf/rent/properties" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>For Rent</Link>
                               <Link href="/mpf/blog" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Articles &amp; News</Link>
                               <Link href="/mpf/projects" className="mpf-mobile-all-projects-btn" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>All Projects</Link>
                             </div>
@@ -795,7 +803,7 @@ export default function Navbar({
                               <Link href="/mpf/projects/commercial" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Commercial</Link>
                               <Link href="/mpf/projects/residential" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Residential</Link>
                               <Link href="/mpf/projects/new-launch" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>New Launches</Link>
-                              <Link href="/rent/properties" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>For Rent</Link>
+                              <Link href="/mpf/rent/properties" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>For Rent</Link>
                               <Link href="/mpf/blog" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>Articles &amp; News</Link>
                               <Link href="/mpf/projects" className="mpf-mobile-all-projects-btn" onClick={() => { setMobileOpen(false); setMobileAccordion(null); }}>All Projects</Link>
                             </div>
