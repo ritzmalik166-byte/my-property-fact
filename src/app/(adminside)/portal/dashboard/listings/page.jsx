@@ -1300,7 +1300,7 @@ export default function ListingPage() {
                 {filteredListings.map(listing => {
                   const statusClass = (listing.approvalStatus || 'pending').toLowerCase();
                   const publicUrl = listing.isApproved
-                    ? getPublicPropertyUrl(listing.title, listing.id)
+                    ? getPublicPropertyUrl(listing.raw || listing)
                     : null;
                   return (
                     <div key={listing.id} className="broker-listing-card">
