@@ -811,19 +811,22 @@
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: 32px;
-  align-items: start;
+  align-items: stretch;
 }
 
-/* Scrollable Left Role List */
+/* Scrollable Left Role List — matches right detail card height on desktop */
 .mpf-join-role-list-wrap {
   position: relative;
+  min-height: 0;
+  height: 100%;
 }
 
 .mpf-join-role-list {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  max-height: 620px;
   overflow-y: auto;
   padding: 4px 6px 6px 2px;
   scrollbar-width: thin;
@@ -1525,7 +1528,12 @@
     gap: 20px;
   }
 
+  .mpf-join-role-list-wrap {
+    height: auto;
+  }
+
   .mpf-join-role-list {
+    position: static;
     max-height: 360px;
   }
 }
