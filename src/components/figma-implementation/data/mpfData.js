@@ -660,11 +660,11 @@ export const FOOTER_COMPANY_LINKS = [
   { label: 'New Launches', href: '/mpf/projects/new-launch' },
   { label: 'For Rent', href: '/mpf/rent/properties' },
   { label: 'Residential', href: '/mpf/projects/residential' },
-  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Privacy Policy', href: '/mpf/privacy-policy' },
 ];
 
 export const FOOTER_RESOURCE_LINKS = [
-  { label: 'Join Our Team', href: '/join-our-team' },
+  { label: 'Join Our Team', href: '/mpf/join-us' },
   { label: 'Blog', href: '/mpf/blog' },
   { label: 'Contact Us', href: '/mpf/contact' },
   { label: 'Sales Enquiry', href: 'tel:+918920024793' },

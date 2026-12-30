@@ -11,7 +11,6 @@ import MpfFaqAccordionColumns from './MpfFaqAccordionColumns';
 import { MpfModalWrapper } from '../MpfMotion';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import {
-  animateBannerParallax,
   animateFilterEntrance,
   animateImageMaskReveal,
   animateSectionCards,
@@ -397,41 +396,64 @@ export default function MpfPropertyDetailClient({
   const sectionRefs = useRef({});
   const floorGridRef = useRef(null);
   const firstFloorTabRef = useRef(true);
+  const galleryTrackRef = useRef(null);
   const similarScrollRef = useRef(null);
 
   const pdpRootRef = useScrollAnimation((el) => {
-    animateMaskedHeadline(el, '.mpf-pdp-summary__title', { immediate: true, delay: 0.06 });
+    animateMaskedHeadline(el, '.mpf-pdp-summary__title', { immediate: true, delay: 0.04 });
     animateParagraphStagger(el, '.mpf-pdp-breadcrumb, .mpf-pdp-summary__location, .mpf-pdp-price-strip', {
       y: 12,
       immediate: true,
-      delay: 0.1,
+      delay: 0.08,
     });
     animateImageMaskReveal(el, '.mpf-pdp-hero-primary img, .mpf-pdp-hero-thumb img', {
       direction: 'bottom',
-      scale: 1.07,
-      duration: 0.96,
-      stagger: 0.07,
-      immediate: true,
-    });
-    animateBannerParallax(el, '.mpf-pdp-hero-primary img', { yPercent: 5, scale: 1.05 });
-    animateStaggerElements(el, '.mpf-pdp-spec-box', {
-      y: 16,
-      stagger: 0.055,
-      immediate: true,
-      delay: 0.16,
-    });
-    animateMaskedHeadline(el, '.mpf-pdp-heading');
-    animateStaggerElements(el, '.mpf-pdp-why-list li', { y: 14, stagger: 0.05 });
-    animateStaggerElements(el, '.mpf-pdp-amenity-row', { y: 16, stagger: 0.04 });
-    animateStaggerElements(el, '.mpf-pdp-builder-stat', { y: 16, stagger: 0.06 });
-    animateSectionCards(el, '.mpf-pdp-touch-card, .mpf-pdp-map-card', 0.05, { y: 24, duration: 0.85 });
-    animateStaggerElements(el, '.mpf-pdp-touch-points li', { y: 12, stagger: 0.04 });
-    animateSectionCards(el, '.mpf-pdp-sim-grid .mpf-anim-card', 0.06);
-    animateImageMaskReveal(el, '.mpf-pdp-gallery-slide img', {
-      direction: 'bottom',
-      scale: 1.07,
+      scale: 1.06,
       duration: 0.9,
       stagger: 0.06,
+      immediate: true,
+    });
+    animateSectionCards(el, '.mpf-pdp-summary', 0, {
+      y: 22,
+      duration: 0.78,
+      immediate: true,
+    });
+    animateStaggerElements(el, '.mpf-pdp-spec-box', {
+      y: 14,
+      stagger: 0.05,
+      immediate: true,
+      delay: 0.14,
+    });
+
+    const sections = el.querySelectorAll('.mpf-pdp-section');
+    sections.forEach((sec) => {
+      animateParagraphStagger(
+        sec,
+        '.mpf-pdp-eyebrow, .mpf-pdp-section-desc, .mpf-pdp-prose p',
+        { y: 14, duration: 0.65, stagger: 0.04 }
+      );
+      animateMaskedHeadline(sec, '.mpf-pdp-heading');
+      animateSectionCards(
+        sec,
+        '.mpf-pdp-why-card, .mpf-pdp-fp-card, .mpf-pdp-map-card, .mpf-pdp-touch-card, .mpf-pdp-gallery-slide, .mpf-faq-card, .mpf-pdp-sim-carousel .mpf-anim-card',
+        0.05,
+        { y: 24, duration: 0.78 }
+      );
+      animateStaggerElements(
+        sec,
+        '.mpf-pdp-why-list li, .mpf-pdp-amenity-row, .mpf-pdp-landmark-item, .mpf-pdp-addr-tile, .mpf-pdp-builder-stat, .mpf-pdp-touch-points li',
+        { y: 14, stagger: 0.04, duration: 0.68 }
+      );
+      animateImageMaskReveal(
+        sec,
+        '.mpf-pdp-fp-card__preview img, .mpf-pdp-gallery-slide img',
+        {
+          direction: 'bottom',
+          scale: 1.06,
+          duration: 0.84,
+          stagger: 0.05,
+        }
+      );
     });
   }, [slugURL]);
 
@@ -458,9 +480,9 @@ export default function MpfPropertyDetailClient({
       Array.isArray(heroSlidesProp) && heroSlidesProp.length
         ? heroSlidesProp
         : [
-            ...desktopImages.map((b) => b?.desktopImage).filter(Boolean).map(projectImageSrc),
-            ...galleryImages.map((b) => b?.imageName).filter(Boolean).map(projectImageSrc),
-          ];
+          ...desktopImages.map((b) => b?.desktopImage).filter(Boolean).map(projectImageSrc),
+          ...galleryImages.map((b) => b?.imageName).filter(Boolean).map(projectImageSrc),
+        ];
     const clean = raw.filter((src) => src && !src.includes('no_image'));
     return clean.length ? clean : [DEFAULT_PROJECT_CARD_IMAGE];
   }, [heroSlidesProp, desktopImages, galleryImages, projectImageSrc]);
@@ -549,25 +571,25 @@ export default function MpfPropertyDetailClient({
 
   const mapLat = Number(
     projectDetail?.latitude ??
-      projectDetail?.projectLatitude ??
-      projectDetail?.lat ??
-      projectDetail?.geoLat ??
-      NaN
+    projectDetail?.projectLatitude ??
+    projectDetail?.lat ??
+    projectDetail?.geoLat ??
+    NaN
   );
   const mapLng = Number(
     projectDetail?.longitude ??
-      projectDetail?.projectLongitude ??
-      projectDetail?.lng ??
-      projectDetail?.geoLng ??
-      NaN
+    projectDetail?.projectLongitude ??
+    projectDetail?.lng ??
+    projectDetail?.geoLng ??
+    NaN
   );
   const hasMapCoords =
     Number.isFinite(mapLat) && Number.isFinite(mapLng) && (mapLat !== 0 || mapLng !== 0);
   const mapQuery = hasMapCoords
     ? `${mapLat},${mapLng}`
     : [projectDetail?.projectName, projectDetail?.projectLocality, projectDetail?.city]
-        .filter(Boolean)
-        .join(', ');
+      .filter(Boolean)
+      .join(', ');
   const mapHref = mapQuery
     ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`
     : null;
@@ -579,10 +601,10 @@ export default function MpfPropertyDetailClient({
   const builderName = projectDetail?.builder?.builderName || '';
   const builderSlug = String(
     projectDetail?.builder?.slugURL ||
-      projectDetail?.builder?.slugUrl ||
-      projectDetail?.builder?.slug ||
-      projectDetail?.builder?.builderSlug ||
-      ''
+    projectDetail?.builder?.slugUrl ||
+    projectDetail?.builder?.slug ||
+    projectDetail?.builder?.builderSlug ||
+    ''
   ).trim();
   const builderHref = builderSlug ? `/mpf/builder/${builderSlug}` : '/mpf/projects';
   const builderDescriptionHtml = projectDetail?.builder?.builderDescription || '';
@@ -783,15 +805,40 @@ export default function MpfPropertyDetailClient({
     }
   };
 
-  // Gallery 3-up window
+  // Gallery slider (3-up desktop, native swipe + arrows/dots)
   const galleryWindowSize = 3;
   const maxGalleryStart = Math.max(0, allImagesForHero.length - galleryWindowSize);
   const safeGalleryStart = Math.min(galleryPageStart, maxGalleryStart);
-  const galleryWindowItems = allImagesForHero.slice(
-    safeGalleryStart,
-    safeGalleryStart + galleryWindowSize
-  );
   const totalGallerySteps = Math.max(1, maxGalleryStart + 1);
+
+  const scrollGalleryToIndex = useCallback(
+    (targetIndex) => {
+      const clamped = Math.max(0, Math.min(targetIndex, maxGalleryStart));
+      setGalleryPageStart(clamped);
+      const track = galleryTrackRef.current;
+      if (!track) return;
+      const firstCard = track.firstElementChild;
+      if (!firstCard) return;
+      const styles = window.getComputedStyle(track);
+      const gap = parseFloat(styles.columnGap || styles.gap || '16') || 16;
+      const step = firstCard.getBoundingClientRect().width + gap;
+      track.scrollTo({ left: clamped * step, behavior: 'smooth' });
+    },
+    [maxGalleryStart]
+  );
+
+  const handleGalleryScroll = useCallback(() => {
+    const track = galleryTrackRef.current;
+    if (!track) return;
+    const firstCard = track.firstElementChild;
+    if (!firstCard) return;
+    const styles = window.getComputedStyle(track);
+    const gap = parseFloat(styles.columnGap || styles.gap || '16') || 16;
+    const step = firstCard.getBoundingClientRect().width + gap;
+    if (step <= 0) return;
+    const idx = Math.max(0, Math.min(maxGalleryStart, Math.round(track.scrollLeft / step)));
+    setGalleryPageStart((prev) => (prev === idx ? prev : idx));
+  }, [maxGalleryStart]);
 
   const heroPrice = formatHeroPriceParts(projectDetail?.projectPrice);
   const compactConfigDisplay = formatCompactConfigLabel(
@@ -1207,17 +1254,16 @@ export default function MpfPropertyDetailClient({
                     {(whyBullets.length
                       ? whyBullets
                       : [
-                          `Well-planned ${projectDetail?.propertyTypeName || 'development'} at ${
-                            projectDetail?.projectLocality || locationCity || 'a prime address'
-                          }.`,
-                          builderName
-                            ? `Developed by trusted builder ${builderName}.`
-                            : 'Developed by an established real estate developer.',
-                          projectDetail?.reraNo
-                            ? `RERA-registered project (${projectDetail.reraNo}).`
-                            : 'Verified project specifications and transparent pricing.',
-                          'Modern amenities with strong highway & metro connectivity.',
-                        ]
+                        `Well-planned ${projectDetail?.propertyTypeName || 'development'} at ${projectDetail?.projectLocality || locationCity || 'a prime address'
+                        }.`,
+                        builderName
+                          ? `Developed by trusted builder ${builderName}.`
+                          : 'Developed by an established real estate developer.',
+                        projectDetail?.reraNo
+                          ? `RERA-registered project (${projectDetail.reraNo}).`
+                          : 'Verified project specifications and transparent pricing.',
+                        'Modern amenities with strong highway & metro connectivity.',
+                      ]
                     ).map((bullet, idx) => (
                       <li key={idx}>
                         <span className="mpf-pdp-why-dot" aria-hidden="true" />
@@ -1351,9 +1397,8 @@ export default function MpfPropertyDetailClient({
                         type="button"
                         role="tab"
                         aria-selected={resolvedActiveBhk === bhk}
-                        className={`mpf-pdp-bhk-tab ${
-                          resolvedActiveBhk === bhk ? 'is-active' : ''
-                        }`}
+                        className={`mpf-pdp-bhk-tab ${resolvedActiveBhk === bhk ? 'is-active' : ''
+                          }`}
                         onClick={() => setActiveBhk(bhk)}
                       >
                         {resolvedActiveBhk === bhk ? (
@@ -1404,9 +1449,8 @@ export default function MpfPropertyDetailClient({
                         className="mpf-pdp-fp-card"
                       >
                         <div
-                          className={`mpf-pdp-fp-card__preview ${
-                            isCommercialType || isFallbackImg ? 'is-blurred' : ''
-                          }`}
+                          className={`mpf-pdp-fp-card__preview ${isCommercialType || isFallbackImg ? 'is-blurred' : ''
+                            }`}
                           role="button"
                           tabIndex={0}
                           onClick={() => openLightbox([fpImg], 0)}
@@ -1491,57 +1535,15 @@ export default function MpfPropertyDetailClient({
                   <p className="mpf-pdp-eyebrow">VISUAL TOUR</p>
                   <h2 className="mpf-pdp-heading">Gallery</h2>
                 </div>
-
-                <div className="mpf-pdp-gallery-controls">
-                  <span className="mpf-pdp-gallery-counter">
-                    {String(safeGalleryStart + 1).padStart(2, '0')}–
-                    {String(
-                      Math.min(safeGalleryStart + galleryWindowItems.length, allImagesForHero.length)
-                    ).padStart(2, '0')}{' '}
-                    / {String(allImagesForHero.length).padStart(2, '0')}
-                  </span>
-
-                  {allImagesForHero.length > galleryWindowSize ? (
-                    <div style={{ display: 'flex', gap: 6 }}>
-                      <button
-                        type="button"
-                        className="mpf-pdp-gallery-btn"
-                        aria-label="Previous gallery photos"
-                        onClick={() =>
-                          setGalleryPageStart((s) => (s <= 0 ? maxGalleryStart : s - 1))
-                        }
-                      >
-                        <img
-                          src="/figma-implementation/assets/property-detail/arrow-prev.svg"
-                          alt=""
-                          width={16}
-                          height={16}
-                        />
-                      </button>
-                      <button
-                        type="button"
-                        className="mpf-pdp-gallery-btn mpf-pdp-gallery-btn--next"
-                        aria-label="Next gallery photos"
-                        onClick={() =>
-                          setGalleryPageStart((s) => (s >= maxGalleryStart ? 0 : s + 1))
-                        }
-                      >
-                        <img
-                          src="/figma-implementation/assets/property-detail/arrow-next-white.svg"
-                          alt=""
-                          width={16}
-                          height={16}
-                        />
-                      </button>
-                    </div>
-                  ) : null}
-                </div>
               </div>
 
               <div className="mpf-pdp-gallery-stage">
-                <div className="mpf-pdp-gallery-grid">
-                  {galleryWindowItems.map((src, idx) => {
-                    const globalIdx = safeGalleryStart + idx;
+                <div
+                  ref={galleryTrackRef}
+                  className="mpf-pdp-gallery-track"
+                  onScroll={handleGalleryScroll}
+                >
+                  {allImagesForHero.map((src, globalIdx) => {
                     const alt =
                       galleryAltBySrc.get(src) ||
                       `${projectDetail?.projectName || 'Project'} gallery photo ${globalIdx + 1}`;
@@ -1556,6 +1558,7 @@ export default function MpfPropertyDetailClient({
                         <img
                           src={src}
                           alt={alt}
+                          draggable={false}
                           onError={(e) => {
                             e.currentTarget.onerror = null;
                             e.currentTarget.src = DEFAULT_PROJECT_CARD_IMAGE;
@@ -1566,17 +1569,24 @@ export default function MpfPropertyDetailClient({
                   })}
                 </div>
 
+                <MpfScrollNav
+                  contained
+                  scrollRef={galleryTrackRef}
+                  step={380}
+                  label="Gallery"
+                  watchKey={allImagesForHero.length}
+                />
+
                 {totalGallerySteps > 1 ? (
                   <div className="mpf-pdp-gallery-dots">
                     {Array.from({ length: totalGallerySteps }, (_, i) => (
                       <button
                         key={i}
                         type="button"
-                        className={`mpf-pdp-gallery-dot ${
-                          safeGalleryStart === i ? 'is-active' : ''
-                        }`}
+                        className={`mpf-pdp-gallery-dot ${safeGalleryStart === i ? 'is-active' : ''
+                          }`}
                         aria-label={`View gallery slide ${i + 1}`}
-                        onClick={() => setGalleryPageStart(i)}
+                        onClick={() => scrollGalleryToIndex(i)}
                       />
                     ))}
                   </div>

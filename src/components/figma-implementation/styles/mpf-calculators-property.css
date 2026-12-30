@@ -1859,11 +1859,11 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mpf-pdp-hero-primary:hover img {
-  transform: scale(1.02);
+  transform: scale(1.045);
 }
 
 .mpf-pdp-hero-thumbs {
@@ -1881,6 +1881,12 @@
   padding: 0;
   background: #f6f3ec;
   cursor: pointer;
+  transition: border-color 0.22s ease, box-shadow 0.24s ease;
+}
+
+.mpf-pdp-hero-thumb:hover {
+  border-color: #ca930b;
+  box-shadow: 0 10px 22px -12px rgba(18, 56, 44, 0.24);
 }
 
 .mpf-pdp-hero-thumb img {
@@ -1888,11 +1894,11 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.35s ease;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mpf-pdp-hero-thumb:hover img {
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 
 .mpf-pdp-hero-thumb.is-selected {
@@ -2019,6 +2025,14 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.mpf-pdp-view-plans-btn:hover {
+  background: #2d791c;
+  border-color: #2d791c;
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .mpf-pdp-specs-grid {
@@ -2036,6 +2050,15 @@
   align-items: center;
   gap: 12px;
   min-width: 0;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.24s ease;
+}
+
+.mpf-pdp-spec-box:hover {
+  transform: translateY(-2px);
+  border-color: rgba(202, 147, 11, 0.45);
+  box-shadow: 0 10px 22px -12px rgba(18, 56, 44, 0.16);
 }
 
 .mpf-pdp-spec-box__icon {
@@ -2347,8 +2370,15 @@
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  padding: 16px 0;
+  padding: 16px 8px;
+  border-radius: 10px;
   border-bottom: 1px solid rgba(18, 56, 44, 0.15);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.mpf-pdp-amenity-row:hover {
+  background-color: rgba(255, 255, 255, 0.72);
+  transform: translateX(3px);
 }
 
 .mpf-pdp-amenity-row__num {
@@ -2430,6 +2460,13 @@
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.mpf-pdp-bhk-tab:hover {
+  border-color: #12382c;
+  color: #12382c;
+  transform: translateY(-1px);
 }
 
 .mpf-pdp-bhk-tab.is-active {
@@ -2457,6 +2494,13 @@
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mpf-pdp-brochure-btn:hover {
+  background: #0d2b22;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -10px rgba(18, 56, 44, 0.45);
 }
 
 .mpf-pdp-fp-grid {
@@ -2474,6 +2518,15 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    box-shadow 0.28s ease;
+}
+
+.mpf-pdp-fp-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(202, 147, 11, 0.55);
+  box-shadow: 0 18px 34px -16px rgba(18, 56, 44, 0.18);
 }
 
 .mpf-pdp-fp-card__preview {
@@ -2491,6 +2544,11 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mpf-pdp-fp-card:hover .mpf-pdp-fp-card__preview img {
+  transform: scale(1.05);
 }
 
 .mpf-pdp-fp-card__preview.is-blurred img {
@@ -2577,6 +2635,13 @@
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mpf-pdp-fp-card__cta:hover {
+  background: #dfa614;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px -10px rgba(202, 147, 11, 0.55);
 }
 
 /* Section 6: 3-Up Gallery Carousel */
@@ -2615,6 +2680,12 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.mpf-pdp-gallery-btn:hover {
+  transform: scale(1.06);
+  border-color: #12382c;
 }
 
 .mpf-pdp-gallery-btn--next {
@@ -2622,18 +2693,37 @@
   border-color: #12382c;
 }
 
+.mpf-pdp-gallery-btn--next:hover {
+  background: #0d2b21;
+}
+
 .mpf-pdp-gallery-stage {
   position: relative;
   margin-top: 24px;
 }
 
+.mpf-pdp-gallery-track,
 .mpf-pdp-gallery-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 32px) / 3);
   gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 4px 2px 10px;
+}
+
+.mpf-pdp-gallery-track::-webkit-scrollbar,
+.mpf-pdp-gallery-grid::-webkit-scrollbar {
+  display: none;
 }
 
 .mpf-pdp-gallery-slide {
+  scroll-snap-align: start;
   height: 300px;
   border-radius: 16px;
   border: 1px solid #e5e7eb;
@@ -2641,6 +2731,13 @@
   overflow: hidden;
   padding: 0;
   cursor: pointer;
+  min-width: 0;
+  transition: border-color 0.24s ease, box-shadow 0.28s ease;
+}
+
+.mpf-pdp-gallery-slide:hover {
+  border-color: #ca930b;
+  box-shadow: 0 16px 32px -14px rgba(18, 56, 44, 0.24);
 }
 
 .mpf-pdp-gallery-slide img {
@@ -2648,11 +2745,11 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.35s ease;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mpf-pdp-gallery-slide:hover img {
-  transform: scale(1.04);
+  transform: scale(1.055);
 }
 
 .mpf-pdp-gallery-dots {
@@ -2710,8 +2807,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 14px 0;
+  padding: 14px 8px;
+  border-radius: 8px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.mpf-pdp-landmark-item:hover {
+  background-color: #faf8f5;
+  transform: translateX(3px);
 }
 
 .mpf-pdp-landmark-left {
@@ -2770,6 +2874,12 @@
   flex-direction: column;
   gap: 4px;
   min-width: 0;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.mpf-pdp-addr-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -14px rgba(18, 56, 44, 0.25);
 }
 
 .mpf-pdp-addr-tile--green { background: #ddf7e8; border: 1px solid #9fe2bf; }
@@ -2837,6 +2947,13 @@
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.mpf-pdp-map-card__btn:hover {
+  background: #0d2b22;
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .mpf-pdp-map-frame {
@@ -2874,6 +2991,12 @@
 .mpf-pdp-builder-stat {
   border-radius: 12px;
   padding: 16px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.mpf-pdp-builder-stat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -14px rgba(18, 56, 44, 0.25);
 }
 
 .mpf-pdp-builder-stat__val {
@@ -2989,6 +3112,12 @@
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.mpf-pdp-touch-submit:hover:not(:disabled) {
+  background: #dfa614;
+  transform: translateY(-1px);
 }
 
 /* Section 10: Similar Projects */
@@ -3097,8 +3226,9 @@
     padding-top: 0;
   }
 
+  .mpf-pdp-gallery-track,
   .mpf-pdp-gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-columns: calc((100% - 16px) / 2);
   }
 }
 
@@ -3131,12 +3261,16 @@
   .mpf-faq-two-col,
   .mpf-pdp-amenities-dir,
   .mpf-pdp-fp-grid,
-  .mpf-pdp-gallery-grid,
   .mpf-pdp-address-tabs,
   .mpf-pdp-touch-points,
   .mpf-pdp-touch-form__row,
   .mpf-pdp-builder-stats {
     grid-template-columns: 1fr;
+  }
+
+  .mpf-pdp-gallery-track,
+  .mpf-pdp-gallery-grid {
+    grid-auto-columns: calc((100% - 12px) / 1.12);
   }
 
   .mpf-faq-col {
