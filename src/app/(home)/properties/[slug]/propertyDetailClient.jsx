@@ -272,7 +272,7 @@ export default function PropertyDetailClient({
     } catch (err) {
       setSubmitError(
         err.response?.data?.message ||
-          "Failed to submit inquiry. Please try again.",
+        "Failed to submit inquiry. Please try again.",
       );
     } finally {
       setSubmitting(false);
@@ -364,14 +364,14 @@ export default function PropertyDetailClient({
   const configLabel = (
     isCommercial
       ? [
-          property.subType || "Commercial",
-          property.furnished || property.fitOutStatus || null,
-        ]
+        property.subType || "Commercial",
+        property.furnished || property.fitOutStatus || null,
+      ]
       : [
-          property.bedrooms != null ? `${property.bedrooms} Beds` : null,
-          property.bathrooms != null ? bathroomCountLabel(property) : null,
-          property.balconies ? `${property.balconies} Balcony` : null,
-        ]
+        property.bedrooms != null ? `${property.bedrooms} Beds` : null,
+        property.bathrooms != null ? bathroomCountLabel(property) : null,
+        property.balconies ? `${property.balconies} Balcony` : null,
+      ]
   )
     .filter(Boolean)
     .join(" · ");
@@ -579,7 +579,7 @@ export default function PropertyDetailClient({
                 className="pdpv2-btn pdpv2-btn--outline-light"
                 onClick={() => openEnquiry("phone")}
               >
-                View Number
+                Check Availability
               </button>
             </div>
           </div>
@@ -845,10 +845,10 @@ export default function PropertyDetailClient({
                   const title = feature?.title || String(feature || "");
                   const iconUrl = feature?.iconImageUrl
                     ? getCatalogIconUrl(
-                        feature.iconImageUrl,
-                        "feature",
-                        "fetch-image/feature",
-                      )
+                      feature.iconImageUrl,
+                      "feature",
+                      "fetch-image/feature",
+                    )
                     : null;
                   return (
                     <div key={feature?.id ?? index} className="pdpv2-furnishing-pill">
@@ -895,26 +895,26 @@ export default function PropertyDetailClient({
               {(projectDetails?.projectDescription ||
                 projectDetails?.projectType ||
                 projectDetails?.totalUnits) && (
-                <div className="pdpv2-society__extra">
-                  {projectDetails.projectDescription && (
-                    <p>{projectDetails.projectDescription}</p>
-                  )}
-                  {(projectDetails.projectType || projectDetails.totalUnits) && (
-                    <p>
-                      {[
-                        projectDetails.projectType
-                          ? `Project Type: ${projectDetails.projectType}`
-                          : null,
-                        projectDetails.totalUnits
-                          ? `Total Units: ${projectDetails.totalUnits}`
-                          : null,
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </p>
-                  )}
-                </div>
-              )}
+                  <div className="pdpv2-society__extra">
+                    {projectDetails.projectDescription && (
+                      <p>{projectDetails.projectDescription}</p>
+                    )}
+                    {(projectDetails.projectType || projectDetails.totalUnits) && (
+                      <p>
+                        {[
+                          projectDetails.projectType
+                            ? `Project Type: ${projectDetails.projectType}`
+                            : null,
+                          projectDetails.totalUnits
+                            ? `Total Units: ${projectDetails.totalUnits}`
+                            : null,
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </p>
+                    )}
+                  </div>
+                )}
             </section>
           )}
         </div>
@@ -974,7 +974,7 @@ export default function PropertyDetailClient({
               className="pdpv2-btn pdpv2-btn--outline-dark pdpv2-btn--full"
               onClick={() => openEnquiry("phone")}
             >
-              View Number
+              Check Availability
             </button>
           </div>
         </aside>
