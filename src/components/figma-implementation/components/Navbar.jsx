@@ -360,9 +360,9 @@ export default function Navbar({
               <Image
                 src={asset('d3e523ead9464449.png')}
                 alt="My Property Fact Logo"
-                width={88}
-                height={55}
-                sizes="88px"
+                width={120}
+                height={75}
+                sizes="(max-width: 767px) 84px, (max-width: 1200px) 100px, 116px"
                 priority
                 quality={88}
               />

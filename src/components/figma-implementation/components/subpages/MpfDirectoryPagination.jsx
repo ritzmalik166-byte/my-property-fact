@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect, useId, useState } from 'react';
+
 function buildPageList(currentPage, totalPages) {
   if (totalPages <= 7) {
     return Array.from({ length: totalPages }, (_, idx) => idx + 1);
@@ -49,9 +51,31 @@ export default function MpfDirectoryPagination({
   onPageChange,
   variant = 'directory',
 }) {
+  const jumpInputId = useId();
+  const [jumpInput, setJumpInput] = useState(String(currentPage));
+
+  useEffect(() => {
+    setJumpInput(String(currentPage));
+  }, [currentPage]);
+
   if (totalPages <= 1 && totalItems <= 0) return null;
 
   const pageTokens = buildPageList(currentPage, Math.max(1, totalPages));
+
+  const handleJumpSubmit = (e) => {
+    e.preventDefault();
+    if (totalPages <= 1) return;
+    const parsed = parseInt(String(jumpInput).trim(), 10);
+    if (!Number.isFinite(parsed)) {
+      setJumpInput(String(currentPage));
+      return;
+    }
+    const target = Math.min(totalPages, Math.max(1, parsed));
+    setJumpInput(String(target));
+    if (target !== currentPage) {
+      onPageChange?.(target);
+    }
+  };
 
   return (
     <nav className="mpf-dir-pagination" aria-label="Pagination">
@@ -102,6 +126,28 @@ export default function MpfDirectoryPagination({
           >
             Next &raquo;
           </button>
+
+          <form className="mpf-page-jump" onSubmit={handleJumpSubmit}>
+            <label htmlFor={jumpInputId} className="mpf-page-jump__label">
+              Go to
+            </label>
+            <div className="mpf-page-jump__field">
+              <input
+                id={jumpInputId}
+                type="number"
+                inputMode="numeric"
+                min={1}
+                max={totalPages}
+                value={jumpInput}
+                onChange={(e) => setJumpInput(e.target.value)}
+                className="mpf-page-jump__input"
+                aria-label={`Jump to page between 1 and ${totalPages}`}
+              />
+              <button type="submit" className="mpf-page-jump__btn">
+                Go
+              </button>
+            </div>
+          </form>
         </div>
       ) : null}
     </nav>

@@ -73,7 +73,7 @@ export function animateSectionCards(
 /**
  * Smooth slide-up for section eyebrow + subtitle + action button cleanly.
  */
-export function animateSectionHeader(container) {
+export function animateSectionHeader(container, { immediate = false } = {}) {
   if (!container || prefersReducedMotion()) return;
   const items = container.querySelectorAll('.mpf-eyebrow, .mpf-section-subtitle, .mpf-view-all-link');
   if (!items.length) return;
@@ -83,6 +83,7 @@ export function animateSectionHeader(container) {
     duration: 0.82,
     stagger: items.length > 1 ? 0.05 : 0,
     start: 'top 93%',
+    immediate,
   });
 }
 

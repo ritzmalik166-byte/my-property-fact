@@ -1,11 +1,11 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { FaInstagram } from 'react-icons/fa';
 import { FOOTER_COMPANY_LINKS, FOOTER_RESOURCE_LINKS, asset } from '../data/mpfData';
-import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateSectionCards } from '../animations/scrollAnimations';
+import { gsap, prefersReducedMotion } from '../animations/mpfGsap';
 
 const FOOTER_GMB_EMBED_SRC =
   'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.22059770138!2d77.411435!3d28.50301!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce9cc1ae0ebad%3A0xc60e4de11898150c!2sMy%20Property%20Fact!5e0!3m2!1sen!2sin!4v1796587314656!5m2!1sen!2sin';
@@ -21,8 +21,58 @@ function FooterLink({ item }) {
 }
 
 export default function FooterSection() {
-  const sectionRef = useScrollAnimation((el) => {
-    animateSectionCards(el, '.mpf-footer-anim', 0.08);
+  const sectionRef = useRef(null);
+  const animatedRef = useRef(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || prefersReducedMotion()) return undefined;
+
+    const nodes = el.querySelectorAll('.mpf-footer-anim');
+    if (!nodes.length) return undefined;
+
+    const reveal = () => {
+      if (animatedRef.current) return;
+      animatedRef.current = true;
+      gsap.killTweensOf(nodes);
+      gsap.fromTo(
+        nodes,
+        { y: 18, opacity: 0.25 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.65,
+          stagger: { amount: 0.16, from: 'start' },
+          ease: 'power3.out',
+          clearProps: 'transform,opacity,willChange',
+        }
+      );
+    };
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= window.innerHeight + 100) {
+      reveal();
+      return undefined;
+    }
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            reveal();
+            observer.disconnect();
+          }
+        },
+        { rootMargin: '120px 0px', threshold: 0.01 }
+      );
+      observer.observe(el);
+      return () => {
+        observer.disconnect();
+      };
+    }
+
+    reveal();
+    return undefined;
   }, []);
 
   return (

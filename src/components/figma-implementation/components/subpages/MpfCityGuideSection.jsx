@@ -11,6 +11,7 @@ import { formatNoidaExtensionText } from '@/lib/slimSiteCatalog';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { animateMaskedHeadline } from '../../animations/textAnimations';
 import { animateRowsStagger, animateSectionCards, animateStaggerElements } from '../../animations/scrollAnimations';
+import { ScrollTrigger } from '../../animations/mpfGsap';
 
 const CITY_COLLAPSED_HEIGHT = 176; // ~6 lines before Read More
 
@@ -21,6 +22,8 @@ function MpfCityExpandableHtml({
   fadeSurface = 'sand',
 }) {
   const innerRef = useRef(null);
+  const toggleRef = useRef(null);
+  const rafRef = useRef(0);
   const [expanded, setExpanded] = useState(false);
   const [canExpand, setCanExpand] = useState(false);
   const [fullHeight, setFullHeight] = useState(0);
@@ -28,6 +31,12 @@ function MpfCityExpandableHtml({
   useEffect(() => {
     setExpanded(false);
   }, [html]);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const el = innerRef.current;
@@ -44,6 +53,67 @@ function MpfCityExpandableHtml({
     ro.observe(el);
     return () => ro.disconnect();
   }, [html]);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (typeof window !== 'undefined' && ScrollTrigger?.refresh) {
+        ScrollTrigger.refresh();
+      }
+    }, 520);
+    return () => clearTimeout(timer);
+  }, [expanded]);
+
+  const handleToggle = () => {
+    if (!expanded) {
+      setExpanded(true);
+      return;
+    }
+
+    const btn = toggleRef.current;
+    if (!btn || typeof window === 'undefined') {
+      setExpanded(false);
+      return;
+    }
+
+    // Keep the Read More / Read Less button anchored in view while content above shrinks
+    const beforeTop = btn.getBoundingClientRect().top;
+    const desiredTop = Math.min(Math.max(beforeTop, 110), Math.max(140, window.innerHeight - 96));
+
+    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+
+    let cancelled = false;
+    const stopAnchoring = () => {
+      cancelled = true;
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      window.removeEventListener('wheel', stopAnchoring);
+      window.removeEventListener('touchmove', stopAnchoring);
+    };
+
+    window.addEventListener('wheel', stopAnchoring, { passive: true, once: true });
+    window.addEventListener('touchmove', stopAnchoring, { passive: true, once: true });
+
+    setExpanded(false);
+
+    const startTime = performance.now();
+    const stepAnchor = () => {
+      if (cancelled || !toggleRef.current) {
+        stopAnchoring();
+        return;
+      }
+      const curTop = toggleRef.current.getBoundingClientRect().top;
+      const delta = curTop - desiredTop;
+      if (Math.abs(delta) > 0.75) {
+        window.scrollBy(0, delta);
+      }
+      if (performance.now() - startTime < 560) {
+        rafRef.current = requestAnimationFrame(stepAnchor);
+      } else {
+        stopAnchoring();
+      }
+    };
+
+    rafRef.current = requestAnimationFrame(stepAnchor);
+  };
 
   if (!html) return null;
 
@@ -71,10 +141,11 @@ function MpfCityExpandableHtml({
 
       {canExpand ? (
         <button
+          ref={toggleRef}
           type="button"
           className={`mpf-city-expand__toggle${expanded ? ' is-expanded' : ''}`}
           aria-expanded={expanded}
-          onClick={() => setExpanded((prev) => !prev)}
+          onClick={handleToggle}
         >
           <span>{expanded ? 'Read Less' : 'Read More'}</span>
           <ChevronDown size={15} className="mpf-city-expand__icon" aria-hidden="true" />

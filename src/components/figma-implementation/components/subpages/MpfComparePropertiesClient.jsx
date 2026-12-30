@@ -837,9 +837,11 @@ export default function MpfComparePropertiesClient({
                 </div>
               </div>
             </section>
+          </>
+        ) : null}
 
-            {/* BAND 3 & 4: POPULAR COMPARISONS + PERSONALIZED ADVISORY */}
-            <section className="mpf-compare-lower-sec" aria-label="Popular Comparisons and Advisory">
+        {/* BAND 3 & 4: POPULAR COMPARISONS + PERSONALIZED ADVISORY (Always Visible) */}
+        <section className="mpf-compare-lower-sec" aria-label="Popular Comparisons and Advisory">
               <div className="mpf-compare-container">
                 {popularMatchups.length > 0 ? (
                   <>
@@ -923,8 +925,6 @@ export default function MpfComparePropertiesClient({
                 </div>
               </div>
             </section>
-          </>
-        ) : null}
       </div>
 
       {/* Property Selection Modal */}

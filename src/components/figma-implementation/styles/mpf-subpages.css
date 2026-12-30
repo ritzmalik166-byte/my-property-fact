@@ -1382,6 +1382,73 @@
   color: rgba(0, 0, 0, 0.55);
 }
 
+.mpf-page-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 6px;
+}
+
+.mpf-page-jump__label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.62);
+  white-space: nowrap;
+}
+
+.mpf-page-jump__field {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 2px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  background: #ffffff;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mpf-page-jump__field:focus-within {
+  border-color: #123c2f;
+  box-shadow: 0 0 0 2px rgba(18, 60, 47, 0.12);
+}
+
+.mpf-page-jump__input {
+  width: 52px;
+  height: 100%;
+  padding: 0 6px 0 8px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: #000000;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+
+.mpf-page-jump__input::-webkit-outer-spin-button,
+.mpf-page-jump__input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.mpf-page-jump__btn {
+  height: 30px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 9px;
+  background: #123c2f;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.mpf-page-jump__btn:hover {
+  background: #0d2b22;
+}
+
 /* Mobile Filter Drawer */
 .mpf-drawer-backdrop {
   position: fixed;
@@ -1426,7 +1493,7 @@
 .mpf-city-guide {
   background: #faf8f5;
   border-top: 1px solid #e7e2da;
-  padding: 30px 0 0;
+  padding: 32px 0 36px;
 }
 
 .mpf-city-guide__header {
@@ -1444,7 +1511,11 @@
 }
 
 .mpf-city-guide__block {
-  margin-bottom: 22px;
+  margin-bottom: 24px;
+}
+
+.mpf-city-guide__block:last-child {
+  margin-bottom: 0;
 }
 
 .mpf-city-guide__block--faq {
@@ -1811,8 +1882,14 @@
 /* ==========================================================================
    Blog Page (Figma 1851:9732)
    ========================================================================== */
+.mpf-blog-hero {
+  min-height: 380px;
+}
+
 .mpf-blog-hero .mpf-sub-hero__inner {
-  padding: 42px 24px 68px;
+  min-height: clamp(300px, 34vw, 370px);
+  padding: 38px 24px 46px;
+  justify-content: center;
 }
 
 .mpf-blog-search-overlap {
@@ -2402,7 +2479,7 @@
 
   .mpf-blog-hero .mpf-sub-hero__inner {
     min-height: 250px;
-    padding: 28px 16px 56px;
+    padding: 30px 16px 38px;
   }
 
   .mpf-dir-search-bar {
@@ -2485,6 +2562,19 @@
   transition: max-height 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.mpf-city-expand__clip .mpf-city-guide__html {
+  display: flow-root;
+  padding-bottom: 6px;
+}
+
+.mpf-city-expand__clip .mpf-city-guide__html > *:last-child {
+  margin-bottom: 0;
+}
+
+.mpf-city-expand__clip .mpf-city-guide__html > .mpf-snapshot-card:last-child {
+  margin-bottom: 8px;
+}
+
 .mpf-city-expand__clip.is-collapsed::after {
   content: '';
   position: absolute;
@@ -2539,7 +2629,7 @@
 }
 
 .mpf-city-guide .listing-seo-content__box {
-  padding: 20px 24px;
+  padding: 22px 24px 24px;
   background: #ffffff;
   border: 1px solid #e7e2da;
   border-radius: 16px;

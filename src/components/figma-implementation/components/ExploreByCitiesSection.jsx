@@ -1,12 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import Split from './MpfSplit';
 import { MpfModalWrapper } from './MpfMotion';
 import { DIRECTORY_CITY_TABS, DIRECTORY_ROWS } from '../data/mpfData';
-import { useScrollAnimation } from '../hooks/useScrollAnimation';
-import { animateRowsStagger, animateSectionHeader } from '../animations/scrollAnimations';
+import { gsap, prefersReducedMotion } from '../animations/mpfGsap';
+import { animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
 
 export default function ExploreByCitiesSection({
@@ -16,11 +16,60 @@ export default function ExploreByCitiesSection({
   const [selectedCity, setSelectedCity] = useState('All Cities');
   const [modalRow, setModalRow] = useState(null);
   const directoryRows = rows?.length ? rows : DIRECTORY_ROWS;
+  const sectionRef = useRef(null);
+  const animatedRef = useRef(false);
 
-  const sectionRef = useScrollAnimation((el) => {
-    animateSplitHeading(el);
-    animateSectionHeader(el);
-    animateRowsStagger(el, '.mpf-directory-row');
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || prefersReducedMotion()) return undefined;
+
+    const reveal = () => {
+      if (animatedRef.current) return;
+      animatedRef.current = true;
+      animateSplitHeading(el, '.split-word', { immediate: true, duration: 0.72 });
+      animateSectionHeader(el, { immediate: true });
+      const rowNodes = el.querySelectorAll('.mpf-directory-row');
+      if (rowNodes.length) {
+        gsap.killTweensOf(rowNodes);
+        gsap.fromTo(
+          rowNodes,
+          { y: 18, opacity: 0.25 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.68,
+            stagger: { amount: 0.16, from: 'start' },
+            ease: 'power3.out',
+            clearProps: 'transform,opacity,willChange',
+          }
+        );
+      }
+    };
+
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= window.innerHeight + 100) {
+      reveal();
+      return undefined;
+    }
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            reveal();
+            observer.disconnect();
+          }
+        },
+        { rootMargin: '120px 0px', threshold: 0.01 }
+      );
+      observer.observe(el);
+      return () => {
+        observer.disconnect();
+      };
+    }
+
+    reveal();
+    return undefined;
   }, []);
 
   useEffect(() => {

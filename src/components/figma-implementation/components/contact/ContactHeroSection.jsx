@@ -1,34 +1,54 @@
 'use client';
 
 import Link from 'next/link';
-import { Phone } from 'lucide-react';
 import Navbar from '../Navbar';
+import Split from '../MpfSplit';
 import { CONTACT_TRUST_ITEMS } from '../../data/mpfContactData';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
-import { animateSectionCards, animateSectionHeader } from '../../animations/scrollAnimations';
+import { animateSectionCards, animateStaggerElements } from '../../animations/scrollAnimations';
+import { animateHeadingChars, animateParagraphStagger } from '../../animations/textAnimations';
 
 function ChevronStrip({ className }) {
   return (
     <div className={`mpf-contact-hero__chevrons ${className}`} aria-hidden="true">
-      {[0, 1, 2, 3, 4].map((idx) => (
-        <svg
-          key={idx}
-          width="16"
-          height="24"
-          viewBox="0 0 16 24"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M3 3L12 12L3 21"
-            stroke="#e8a90f"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      ))}
+      <svg
+        width="136"
+        height="42"
+        viewBox="0 0 136 42"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="mpf-contact-chevrons-svg"
+      >
+        {[0, 1, 2, 3, 4].map((idx) => {
+          const x = 3 + idx * 28.6;
+          return (
+            <path
+              key={idx}
+              d={`M${x} 3L${x + 15.4} 20.6L${x} 38.2`}
+              stroke="#CA930B"
+              strokeWidth="6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="mpf-contact-chevron-step"
+              style={{ '--chevron-idx': idx }}
+            />
+          );
+        })}
+      </svg>
     </div>
+  );
+}
+
+function HeroWave() {
+  return (
+    <img
+      src="/figma-implementation/assets/contact/hero-wave.svg"
+      alt=""
+      width={138}
+      height={14}
+      aria-hidden="true"
+      className="mpf-contact-hero__squiggle mpf-contact-hero-reveal"
+    />
   );
 }
 
@@ -39,8 +59,27 @@ export default function ContactHeroSection({
   savedCount = 0,
 }) {
   const heroRef = useScrollAnimation((el) => {
-    animateSectionHeader(el, '.mpf-contact-hero-anim');
-    animateSectionCards(el, '.mpf-contact-trust__item', 0.06);
+    animateStaggerElements(el, '.mpf-contact-hero-reveal', {
+      y: 22,
+      duration: 0.72,
+      stagger: 0.08,
+      immediate: true,
+    });
+    animateHeadingChars(el, '.mpf-contact-hero__title-text .split-char', {
+      immediate: true,
+      delay: 0.08,
+      duration: 0.68,
+    });
+    animateParagraphStagger(el, '.mpf-contact-hero__copy', {
+      immediate: true,
+      delay: 0.16,
+      stagger: 0.09,
+    });
+    animateSectionCards(el, '.mpf-contact-trust__item', 0.06, {
+      y: 16,
+      duration: 0.66,
+      immediate: true,
+    });
   }, []);
 
   return (
@@ -58,40 +97,38 @@ export default function ContactHeroSection({
           <ChevronStrip className="mpf-contact-hero__chevrons--right" />
 
           <div className="mpf-contact-hero__content">
-            <nav className="mpf-contact-hero__breadcrumb mpf-contact-hero-anim" aria-label="Breadcrumb">
+            <nav
+              className="mpf-contact-hero__breadcrumb mpf-contact-hero-reveal"
+              aria-label="Breadcrumb"
+            >
               <Link href="/mpf">Home</Link>
               <span aria-hidden="true">&gt;</span>
               <span className="mpf-contact-hero__breadcrumb-current">Contact</span>
             </nav>
 
-            <h1 className="mpf-contact-hero__title mpf-contact-hero-anim">
-              <span className="mpf-contact-hero__phone-icon" aria-hidden="true">
-                <Phone size={28} strokeWidth={2.4} fill="#e8a90f" color="#e8a90f" />
+            <h1 className="mpf-contact-hero__title" aria-label="Contact us">
+              <span className="mpf-contact-hero__c-glyph mpf-contact-hero-reveal" aria-hidden="true">
+                <img
+                  src="/figma-implementation/assets/contact/contact-c-phone.svg"
+                  alt=""
+                  width={26}
+                  height={37}
+                />
               </span>
-              <span>Contact us</span>
+              <Split
+                as="span"
+                text="ontact us"
+                by="chars"
+                className="mpf-contact-hero__title-text"
+              />
             </h1>
 
-            <svg
-              className="mpf-contact-hero__squiggle mpf-contact-hero-anim"
-              width="148"
-              height="14"
-              viewBox="0 0 148 14"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <path
-                d="M2 8.5C12 1.5 22 1.5 32 8.5C42 15.5 52 1.5 62 8.5C72 15.5 82 1.5 92 8.5C102 15.5 112 1.5 122 8.5C132 15.5 140 1.5 146 6.5"
-                stroke="#e8a90f"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-              />
-            </svg>
+            <HeroWave />
 
-            <p className="mpf-contact-hero__lead mpf-contact-hero-anim">
+            <p className="mpf-contact-hero__lead mpf-contact-hero__copy">
               Talk to a property expert
             </p>
-            <p className="mpf-contact-hero__subtitle mpf-contact-hero-anim">
+            <p className="mpf-contact-hero__subtitle mpf-contact-hero__copy">
               Tell us what you&apos;re looking for, and we&apos;ll help you find the right property faster.
             </p>
           </div>

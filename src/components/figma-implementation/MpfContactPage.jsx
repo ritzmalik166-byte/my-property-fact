@@ -1,12 +1,17 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/navigation';
+import 'react-toastify/dist/ReactToastify.css';
 import './styles/contact-page.css';
 import { MpfMotionRoot } from './components/MpfMotion';
 import ContactHeroSection from './components/contact/ContactHeroSection';
 import ContactFormSection from './components/contact/ContactFormSection';
-import ContactInfoMapSection from './components/contact/ContactInfoMapSection';
+import {
+  ContactInfoCardsSection,
+  ContactMapSection,
+} from './components/contact/ContactInfoMapSection';
 import SocialFeedSection from './components/SocialFeedSection';
 import VerifiedPropertySection from './components/VerifiedPropertySection';
 import ExploreByCitiesSection from './components/ExploreByCitiesSection';
@@ -19,6 +24,11 @@ import {
   EXPLORE_PROJECTS,
 } from './data/mpfData';
 import { resolveMpfDirectoryHref } from './data/mpfLiveAdapters';
+
+const ToastContainer = dynamic(
+  () => import('react-toastify').then((mod) => mod.ToastContainer),
+  { ssr: false }
+);
 
 export default function MpfContactPage() {
   const router = useRouter();
@@ -42,15 +52,17 @@ export default function MpfContactPage() {
         <main>
           <ContactFormSection />
 
-          <ContactInfoMapSection
-            onScheduleVisit={() =>
-              setModalState({ type: 'lead', title: 'Schedule an Office Visit' })
-            }
-          />
+          <ContactInfoCardsSection />
 
           <SocialFeedSection
             onOpenVideo={(video) =>
               setModalState({ type: 'video', title: video.title, video })
+            }
+          />
+
+          <ContactMapSection
+            onScheduleVisit={() =>
+              setModalState({ type: 'lead', title: 'Schedule an Office Visit' })
             }
           />
 
@@ -70,9 +82,10 @@ export default function MpfContactPage() {
           onClose={() => setModalState(null)}
           allProperties={allProperties}
           comparedIds={[]}
-          onToggleCompare={() => {}}
+          onToggleCompare={() => { }}
           savedIds={[]}
         />
+        <ToastContainer />
       </div>
     </MpfMotionRoot>
   );
