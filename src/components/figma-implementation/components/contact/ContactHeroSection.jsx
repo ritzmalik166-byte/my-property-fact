@@ -25,7 +25,7 @@ function ChevronStrip({ className }) {
             <path
               key={idx}
               d={`M${x} 3L${x + 15.4} 20.6L${x} 38.2`}
-              stroke="#CA930B"
+              stroke="var(--mpf-gold)"
               strokeWidth="6"
               strokeLinecap="round"
               strokeLinejoin="round"

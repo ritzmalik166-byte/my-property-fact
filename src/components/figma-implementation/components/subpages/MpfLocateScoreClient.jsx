@@ -106,7 +106,7 @@ function CircularScoreRing({ percentage = 0, grade = '—' }) {
           cy="40"
           r={radius}
           fill="none"
-          stroke="#e7e2da"
+          stroke="var(--mpf-border-warm)"
           strokeWidth="6"
         />
         <circle
@@ -114,7 +114,7 @@ function CircularScoreRing({ percentage = 0, grade = '—' }) {
           cy="40"
           r={radius}
           fill="none"
-          stroke={safePct >= 75 ? '#12382c' : '#ca930b'}
+          stroke={safePct >= 75 ? 'var(--mpf-green)' : 'var(--mpf-gold)'}
           strokeWidth="6"
           strokeLinecap="round"
           strokeDasharray={circumference}

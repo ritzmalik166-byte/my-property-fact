@@ -341,7 +341,7 @@ export default function MpfHomeLoanCalculatorClient({ directoryRows }) {
                       cy="48"
                       r={r}
                       fill="none"
-                      stroke="#ca930b"
+                      stroke="var(--mpf-gold)"
                       strokeWidth="12"
                     />
                     <circle
@@ -349,7 +349,7 @@ export default function MpfHomeLoanCalculatorClient({ directoryRows }) {
                       cy="48"
                       r={r}
                       fill="none"
-                      stroke="#12382c"
+                      stroke="var(--mpf-green)"
                       strokeWidth="12"
                       strokeDasharray={`${principalDash} ${circumference}`}
                       transform="rotate(-90 48 48)"
@@ -373,14 +373,14 @@ export default function MpfHomeLoanCalculatorClient({ directoryRows }) {
                         <span className="mpf-hl-legend__dot mpf-hl-legend__dot--principal" />
                         Principal Amount
                       </span>
-                      <strong style={{ color: '#12382c' }}>{principalPct}%</strong>
+                      <strong style={{ color: 'var(--mpf-green)' }}>{principalPct}%</strong>
                     </div>
                     <div className="mpf-hl-legend__row">
                       <span className="mpf-hl-legend__label">
                         <span className="mpf-hl-legend__dot mpf-hl-legend__dot--interest" />
                         Interest Amount
                       </span>
-                      <strong style={{ color: '#926804' }}>{interestPct}%</strong>
+                      <strong style={{ color: 'var(--mpf-gold-deep)' }}>{interestPct}%</strong>
                     </div>
                   </div>
                 </div>
@@ -408,7 +408,7 @@ export default function MpfHomeLoanCalculatorClient({ directoryRows }) {
                   </span>
                 </div>
                 <div className="mpf-hl-kv-row">
-                  <span className="mpf-hl-kv-label" style={{ fontWeight: 600, color: '#12382c' }}>
+                  <span className="mpf-hl-kv-label" style={{ fontWeight: 600, color: 'var(--mpf-green)' }}>
                     Total Amount Payable
                   </span>
                   <span className="mpf-hl-kv-val mpf-hl-kv-val--lg">

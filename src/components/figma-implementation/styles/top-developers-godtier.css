@@ -8,18 +8,18 @@
   padding: 78px 0 92px;
   overflow: hidden;
   background: radial-gradient(ellipse 68% 58% at 50% 52%,
-      rgba(250, 241, 224, 0.85) 0%,
-      rgba(255, 255, 255, 1) 74%);
+      rgba(var(--mpf-gold-cream-rgb), 0.85) 0%,
+      rgba(var(--mpf-white-rgb), 1) 74%);
 }
 
 .mpf-gt-ambient-grid {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(rgba(18, 56, 44, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(var(--mpf-green-rgb), 0.08) 1px, transparent 1px);
   background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse 65% 58% at 50% 52%, #000 0%, transparent 78%);
-  -webkit-mask-image: radial-gradient(ellipse 65% 58% at 50% 52%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 65% 58% at 50% 52%, var(--mpf-black) 0%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 65% 58% at 50% 52%, var(--mpf-black) 0%, transparent 78%);
   opacity: 0.55;
 }
 
@@ -42,8 +42,8 @@
   pointer-events: none;
   z-index: 0;
   background: radial-gradient(340px circle at var(--mpf-gt-mx) var(--mpf-gt-my),
-      rgba(232, 169, 15, 0.12),
-      rgba(18, 56, 44, 0.03) 45%,
+      rgba(var(--mpf-gold-bright-rgb), 0.12),
+      rgba(var(--mpf-green-rgb), 0.03) 45%,
       transparent 72%);
   transition: opacity 0.3s ease;
 }
@@ -60,14 +60,14 @@
 }
 
 .mpf-gt-line-base {
-  stroke: rgba(18, 56, 44, 0.14);
+  stroke: rgba(var(--mpf-green-rgb), 0.14);
   stroke-width: 1.25;
   stroke-dasharray: 4 6;
   transition: stroke 0.28s ease, stroke-width 0.28s ease, opacity 0.28s ease;
 }
 
 .mpf-gt-line-base.is-active {
-  stroke: #e8a90f;
+  stroke: var(--mpf-gold-bright);
   stroke-width: 2.6;
   stroke-dasharray: none;
   opacity: 0.95;
@@ -78,7 +78,7 @@
 }
 
 .mpf-gt-line-pulse {
-  stroke: #e8a90f;
+  stroke: var(--mpf-gold-bright);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-dasharray: 18 190;
@@ -88,7 +88,7 @@
 }
 
 .mpf-gt-line-pulse.is-active {
-  stroke: #f6c438;
+  stroke: var(--mpf-gold-sun);
   stroke-width: 3.4;
   stroke-dasharray: 38 140;
   opacity: 1;
@@ -174,7 +174,7 @@
   position: relative;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 8px 16px rgba(18, 56, 44, 0.09));
+  filter: drop-shadow(0 8px 16px rgba(var(--mpf-green-rgb), 0.09));
   transition:
     transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
     filter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -205,7 +205,7 @@
   opacity: 0;
   clip-path: polygon(50% 2%, 98% 26%, 98% 74%, 50% 98%, 2% 74%, 2% 26%);
   background: radial-gradient(80px circle at var(--mpf-gt-px, 50%) var(--mpf-gt-py, 50%),
-      rgba(255, 240, 180, 0.42),
+      rgba(var(--mpf-gold-haze-rgb), 0.42),
       transparent 65%);
   transition: opacity 0.22s ease;
 }
@@ -251,7 +251,7 @@
   .mpf-gt-hex.is-active .mpf-gt-hex__card {
     transform: translate3d(0, -8px, 18px) scale(1.09);
     filter:
-      drop-shadow(0 18px 28px rgba(18, 56, 44, 0.2)) drop-shadow(0 0 18px rgba(232, 169, 15, 0.36));
+      drop-shadow(0 18px 28px rgba(var(--mpf-green-rgb), 0.2)) drop-shadow(0 0 18px rgba(var(--mpf-gold-bright-rgb), 0.36));
   }
 
   .mpf-gt-hex.is-active .mpf-gt-hex__border {
@@ -285,14 +285,14 @@
 .mpf-gt-orbit--outer {
   width: 288px;
   height: 288px;
-  border: 1.5px dashed rgba(232, 169, 15, 0.36);
+  border: 1.5px dashed rgba(var(--mpf-gold-bright-rgb), 0.36);
   animation: mpfGtSpinSlow 24s linear infinite;
 }
 
 .mpf-gt-orbit--inner {
   width: 244px;
   height: 244px;
-  border: 1px solid rgba(18, 56, 44, 0.16);
+  border: 1px solid rgba(var(--mpf-green-rgb), 0.16);
   animation: mpfGtSpinReverse 16s linear infinite;
 }
 
@@ -304,8 +304,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #e8a90f;
-  box-shadow: 0 0 12px rgba(232, 169, 15, 0.9);
+  background: var(--mpf-gold-bright);
+  box-shadow: 0 0 12px rgba(var(--mpf-gold-bright-rgb), 0.9);
   transform: translateX(-50%);
 }
 
@@ -334,8 +334,8 @@
   width: 196px;
   height: 196px;
   border-radius: 50%;
-  border: 2.5px solid rgba(232, 169, 15, 0.72);
-  box-shadow: 0 0 28px rgba(232, 169, 15, 0.35);
+  border: 2.5px solid rgba(var(--mpf-gold-bright-rgb), 0.72);
+  box-shadow: 0 0 28px rgba(var(--mpf-gold-bright-rgb), 0.35);
   pointer-events: none;
   opacity: 0;
   z-index: 0;
@@ -346,9 +346,9 @@
   inset: -34px;
   border-radius: 50%;
   background: radial-gradient(circle,
-      rgba(232, 189, 88, 0.5) 0%,
-      rgba(216, 175, 83, 0.18) 44%,
-      rgba(216, 175, 83, 0) 72%);
+      rgba(var(--mpf-gold-glow-rgb), 0.5) 0%,
+      rgba(var(--mpf-gold-soft-rgb), 0.18) 44%,
+      rgba(var(--mpf-gold-soft-rgb), 0) 72%);
   animation: mpfGtAura 3.8s ease-in-out infinite;
   pointer-events: none;
   z-index: 0;
@@ -380,7 +380,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 18px 34px rgba(18, 56, 44, 0.28));
+  filter: drop-shadow(0 18px 34px rgba(var(--mpf-green-rgb), 0.28));
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -400,7 +400,7 @@
   clip-path: polygon(50% 2%, 98% 26%, 98% 74%, 50% 98%, 2% 74%, 2% 26%);
   background: linear-gradient(120deg,
       transparent 20%,
-      rgba(255, 244, 198, 0.28) 48%,
+      rgba(var(--mpf-gold-shimmer-rgb), 0.28) 48%,
       transparent 70%);
   background-size: 220% 220%;
   animation: mpfGtCrestSheen 4.6s ease-in-out infinite;
@@ -446,12 +446,12 @@
   gap: 8px;
   padding: 7px 16px;
   border-radius: 999px;
-  background: #12382c;
-  color: #ffffff;
+  background: var(--mpf-green);
+  color: var(--mpf-white);
   font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
-  box-shadow: 0 10px 24px rgba(18, 56, 44, 0.2);
+  box-shadow: 0 10px 24px rgba(var(--mpf-green-rgb), 0.2);
   pointer-events: none;
   z-index: 6;
 }
@@ -460,8 +460,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #f5c542;
-  box-shadow: 0 0 8px rgba(245, 197, 66, 0.9);
+  background: var(--mpf-gold-warm);
+  box-shadow: 0 0 8px rgba(var(--mpf-gold-warm-rgb), 0.9);
 }
 
 /* Autonomous ambient pulse animation for mobile / touch devices (no hover needed) */
@@ -471,13 +471,13 @@
   72%,
   100% {
     transform: translate3d(0, 0, 0) scale(1);
-    filter: drop-shadow(0 6px 12px rgba(18, 56, 44, 0.09));
+    filter: drop-shadow(0 6px 12px rgba(var(--mpf-green-rgb), 0.09));
   }
 
   84% {
     transform: translate3d(0, -4px, 0) scale(1.06);
     filter:
-      drop-shadow(0 12px 18px rgba(18, 56, 44, 0.16)) drop-shadow(0 0 12px rgba(232, 169, 15, 0.28));
+      drop-shadow(0 12px 18px rgba(var(--mpf-green-rgb), 0.16)) drop-shadow(0 0 12px rgba(var(--mpf-gold-bright-rgb), 0.28));
   }
 }
 

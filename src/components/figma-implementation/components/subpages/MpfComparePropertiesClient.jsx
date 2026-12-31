@@ -22,7 +22,7 @@ function SlotLocateScoreDisplay({ locateEntry }) {
   }
   if (locateEntry.status === 'loading') {
     return (
-      <span className="mpf-compare-slot__locate-val" style={{ fontSize: '13px', color: 'rgba(0,0,0,0.6)' }}>
+      <span className="mpf-compare-slot__locate-val" style={{ fontSize: '13px', color: 'rgba(var(--mpf-black-rgb), 0.6)' }}>
         Evaluating...
       </span>
     );
@@ -38,7 +38,7 @@ function SlotLocateScoreDisplay({ locateEntry }) {
     );
   }
   return (
-    <span className="mpf-compare-slot__locate-val" style={{ fontSize: '13px', color: 'rgba(0,0,0,0.5)' }}>
+    <span className="mpf-compare-slot__locate-val" style={{ fontSize: '13px', color: 'rgba(var(--mpf-black-rgb), 0.5)' }}>
       N/A
     </span>
   );
@@ -52,7 +52,7 @@ function renderMatrixCellValue(row, val) {
   if (row.type === 'locate') {
     if (val.status === 'loading') {
       return (
-        <span className="mpf-compare-cell" style={{ color: 'rgba(0,0,0,0.55)' }}>
+        <span className="mpf-compare-cell" style={{ color: 'rgba(var(--mpf-black-rgb), 0.55)' }}>
           Fetching LOCATE Score...
         </span>
       );
@@ -61,7 +61,7 @@ function renderMatrixCellValue(row, val) {
       return (
         <span className="mpf-compare-cell">
           <strong>{val.totalScore}</strong>{' '}
-          <span style={{ color: 'rgba(0,0,0,0.6)', fontSize: '12px' }}>
+          <span style={{ color: 'rgba(var(--mpf-black-rgb), 0.6)', fontSize: '12px' }}>
             / {val.maxTotalScore || 1000}
             {val.grade ? ` · Grade ${val.grade}` : ''}
           </span>
@@ -76,7 +76,7 @@ function renderMatrixCellValue(row, val) {
     return (
       <span className="mpf-compare-cell">
         <strong>{count}</strong>{' '}
-        <span style={{ color: 'rgba(0,0,0,0.6)', fontSize: '12px' }}>
+        <span style={{ color: 'rgba(var(--mpf-black-rgb), 0.6)', fontSize: '12px' }}>
           {count === 1 ? 'amenity listed' : 'amenities listed'}
         </span>
       </span>
@@ -599,11 +599,11 @@ export default function MpfComparePropertiesClient({
                                   style={{
                                     position: 'absolute',
                                     inset: 0,
-                                    background: 'rgba(16, 53, 42, 0.45)',
+                                    background: 'rgba(var(--mpf-green-deep-rgb), 0.45)',
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
-                                    color: '#ffffff',
+                                    color: 'var(--mpf-white)',
                                   }}
                                 >
                                   <Loader2 size={22} className="animate-spin" />
@@ -618,7 +618,7 @@ export default function MpfComparePropertiesClient({
                               <h3 className="mpf-compare-slot__name">{item.name}</h3>
                               <p className="mpf-compare-slot__loc">{item.location}</p>
                               {err ? (
-                                <p style={{ margin: '4px 0 0', fontSize: '12px', color: '#b91c1c' }}>
+                                <p style={{ margin: '4px 0 0', fontSize: '12px', color: 'var(--mpf-red-dark)' }}>
                                   {err}
                                 </p>
                               ) : null}

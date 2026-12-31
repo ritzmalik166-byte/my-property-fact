@@ -141,7 +141,7 @@ export function animateDeveloperHoneycomb(container) {
       line.setAttribute('y1', String(cy));
       line.setAttribute('x2', String(item.hx));
       line.setAttribute('y2', String(item.hy));
-      line.setAttribute('stroke', '#d8af53');
+      line.setAttribute('stroke', 'var(--mpf-gold-soft)');
       line.setAttribute('stroke-width', '1.35');
       line.setAttribute('stroke-linecap', 'round');
 

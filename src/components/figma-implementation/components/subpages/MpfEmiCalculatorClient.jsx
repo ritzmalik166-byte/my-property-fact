@@ -27,7 +27,7 @@ const BREAKDOWN_CARDS = [
     description: 'the bite out of your salary each month',
     heading: 'Monthly EMI – What You Should Know',
     icon: '/figma-implementation/assets/calculators/breakdown-emi.svg',
-    iconBg: 'rgba(18, 56, 44, 0.1)',
+    iconBg: 'rgba(var(--mpf-green-rgb), 0.1)',
     bullets: [
       'Keep your EMI within <strong>35% of your net monthly income</strong> to stay financially comfortable.',
       'A <strong>lower EMI isn’t always better</strong>. Longer tenures mean much higher total interest.',
@@ -42,7 +42,7 @@ const BREAKDOWN_CARDS = [
     description: 'what the bank earns from you',
     heading: 'Total Interest Payable – What You Should Know',
     icon: '/figma-implementation/assets/calculators/breakdown-interest.svg',
-    iconBg: 'rgba(202, 147, 11, 0.14)',
+    iconBg: 'rgba(var(--mpf-gold-rgb), 0.14)',
     bullets: [
       'The longer your loan tenure, the more interest you pay. <strong>Even small tenure cuts can save lakhs.</strong>',
       '<strong>Prepaying early</strong> in the loan cycle reduces interest drastically due to the front-loaded structure.',
@@ -57,7 +57,7 @@ const BREAKDOWN_CARDS = [
     description: "principal + interest over the loan's life",
     heading: 'Total Payout – What You Should Know',
     icon: '/figma-implementation/assets/calculators/breakdown-payout.svg',
-    iconBg: 'rgba(45, 121, 28, 0.12)',
+    iconBg: 'rgba(var(--mpf-price-green-rgb), 0.12)',
     bullets: [
       '<strong>Total payout = principal + interest.</strong> It shows the real cost of your loan, not just EMI.',
       'A ₹50L loan over 20 years could mean a <strong>total payout of ₹90L+</strong>. Double-check before committing.',
@@ -72,7 +72,7 @@ const BREAKDOWN_CARDS = [
     description: "how long you'll be in repayment mode",
     heading: 'Loan Term Visual – What You Should Know',
     icon: '/figma-implementation/assets/calculators/breakdown-term.svg',
-    iconBg: 'rgba(18, 56, 44, 0.1)',
+    iconBg: 'rgba(var(--mpf-green-rgb), 0.1)',
     bullets: [
       'The visual shows how <strong>EMI components shift over time</strong>. Interest dominates early, principal later.',
       'Helps you identify <strong>ideal prepayment windows</strong>. Earlier = greater savings.',
@@ -307,7 +307,7 @@ export default function MpfEmiCalculatorClient({ directoryRows }) {
                     Loan Amount (₹)
                   </label>
                   <div className="mpf-emi-number-box">
-                    <span className="mpf-hl-input-prefix" style={{ color: '#000000' }}>
+                    <span className="mpf-hl-input-prefix" style={{ color: 'var(--mpf-black)' }}>
                       ₹
                     </span>
                     <input
@@ -364,7 +364,7 @@ export default function MpfEmiCalculatorClient({ directoryRows }) {
                         if (validationMsg) setValidationMsg('');
                       }}
                     />
-                    <span className="mpf-hl-input-prefix" style={{ color: '#000000' }}>
+                    <span className="mpf-hl-input-prefix" style={{ color: 'var(--mpf-black)' }}>
                       %
                     </span>
                   </div>
@@ -405,7 +405,7 @@ export default function MpfEmiCalculatorClient({ directoryRows }) {
                         if (validationMsg) setValidationMsg('');
                       }}
                     />
-                    <span className="mpf-hl-input-suffix" style={{ color: '#000000', fontWeight: 600 }}>
+                    <span className="mpf-hl-input-suffix" style={{ color: 'var(--mpf-black)', fontWeight: 600 }}>
                       mo ({tenureYearsLabel} yrs)
                     </span>
                   </div>
@@ -489,7 +489,7 @@ export default function MpfEmiCalculatorClient({ directoryRows }) {
                     <div className="mpf-emi-stat-label" style={{ fontWeight: 600 }}>
                       TOTAL PAYOUT
                     </div>
-                    <div style={{ fontSize: 11.5, color: '#000000' }}>
+                    <div style={{ fontSize: 11.5, color: 'var(--mpf-black)' }}>
                       Principal + interest over the loan&apos;s life
                     </div>
                   </div>
@@ -606,7 +606,7 @@ export default function MpfEmiCalculatorClient({ directoryRows }) {
                       />
                     </span>
                     <div className="mpf-emi-calibration-item__body">
-                      <strong style={{ color: '#000000' }}>{item.lead}</strong> {item.body}
+                      <strong style={{ color: 'var(--mpf-black)' }}>{item.lead}</strong> {item.body}
                     </div>
                   </li>
                 ))}
@@ -699,7 +699,7 @@ export default function MpfEmiCalculatorClient({ directoryRows }) {
               marginBottom: 16,
             }}
           >
-            <h3 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: '#12382c' }}>
+            <h3 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: 'var(--mpf-green)' }}>
               {selectedCard.heading}
             </h3>
             <button
@@ -710,8 +710,8 @@ export default function MpfEmiCalculatorClient({ directoryRows }) {
                 width: 34,
                 height: 34,
                 borderRadius: 999,
-                border: '1px solid #e2e8f0',
-                background: '#f8fafc',
+                border: '1px solid var(--mpf-border)',
+                background: 'var(--mpf-slate-surface)',
                 display: 'grid',
                 placeItems: 'center',
                 cursor: 'pointer',
@@ -720,7 +720,7 @@ export default function MpfEmiCalculatorClient({ directoryRows }) {
               <X size={16} />
             </button>
           </div>
-          <ul style={{ margin: 0, paddingLeft: 20, display: 'grid', gap: 10, fontSize: 14, color: '#334155' }}>
+          <ul style={{ margin: 0, paddingLeft: 20, display: 'grid', gap: 10, fontSize: 14, color: 'var(--mpf-ink-slate)' }}>
             {selectedCard.bullets.map((html, idx) => (
               <li key={idx} dangerouslySetInnerHTML={{ __html: sanitizeHtml(html) }} />
             ))}

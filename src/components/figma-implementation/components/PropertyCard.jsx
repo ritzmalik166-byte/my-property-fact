@@ -448,7 +448,7 @@ export default function PropertyCard({
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
                 d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M9 7h2M9 11h2M9 15h2M15 9h3a2 2 0 0 1 2 2v10M3 21h18"
-                stroke="#eab308"
+                stroke="var(--mpf-star-yellow)"
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"

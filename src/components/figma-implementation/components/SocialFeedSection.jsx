@@ -163,7 +163,7 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
                       position: 'absolute',
                       inset: 0,
                       borderRadius: 999,
-                      background: '#12382c',
+                      background: 'var(--mpf-green)',
                       zIndex: 0,
                     }}
                     transition={{ type: 'spring', stiffness: 400, damping: 30 }}

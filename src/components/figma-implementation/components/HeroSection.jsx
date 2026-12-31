@@ -437,7 +437,7 @@ export default function HeroSection({
                             position: 'absolute',
                             inset: 0,
                             borderRadius: 999,
-                            background: '#12382c',
+                            background: 'var(--mpf-green)',
                             zIndex: 0,
                           }}
                           transition={{ type: 'spring', stiffness: 420, damping: 32 }}

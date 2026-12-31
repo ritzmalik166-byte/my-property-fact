@@ -86,7 +86,7 @@ function SearchableChecklist({
 
       <div className="mpf-filter-checklist">
         {filtered.length === 0 ? (
-          <div style={{ padding: '10px 6px', fontSize: 12, color: '#64748b' }}>
+          <div style={{ padding: '10px 6px', fontSize: 12, color: 'var(--mpf-slate-500)' }}>
             No matches found
           </div>
         ) : (

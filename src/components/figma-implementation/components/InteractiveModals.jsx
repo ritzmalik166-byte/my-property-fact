@@ -322,7 +322,7 @@ export default function InteractiveModals({
     >
       {!isVideoModal && !isEnquiryModal && (
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-          <h3 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: '#12382c' }}>
+          <h3 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: 'var(--mpf-green)' }}>
             {modalState.title}
           </h3>
           <button
@@ -333,8 +333,8 @@ export default function InteractiveModals({
               width: 34,
               height: 34,
               borderRadius: 999,
-              border: '1px solid #e2e8f0',
-              background: '#f8fafc',
+              border: '1px solid var(--mpf-border)',
+              background: 'var(--mpf-slate-surface)',
               display: 'grid',
               placeItems: 'center',
               cursor: 'pointer',
@@ -478,7 +478,7 @@ export default function InteractiveModals({
         <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
           {modalState.toolId === 'compare-properties' ? (
             <>
-              <p style={{ margin: 0, fontSize: 14, color: '#475569' }}>
+              <p style={{ margin: 0, fontSize: 14, color: 'var(--mpf-muted)' }}>
                 {comparedIds.length === 0
                   ? 'Select up to 3 properties using the compare button on any property card. Here are our top benchmark listings:'
                   : `Comparing ${comparedIds.length} shortlisted properties side by side:`}
@@ -497,17 +497,17 @@ export default function InteractiveModals({
                       gap: 12,
                       padding: 12,
                       borderRadius: 10,
-                      border: '1px solid #e2e8f0',
-                      background: '#f9f9f8',
+                      border: '1px solid var(--mpf-border)',
+                      background: 'var(--mpf-cream-light)',
                     }}
                   >
                     <div>
                       <div style={{ fontWeight: 600, fontSize: 14 }}>{item.title}</div>
-                      <div style={{ fontSize: 12, color: '#64748b' }}>
+                      <div style={{ fontSize: 12, color: 'var(--mpf-slate-500)' }}>
                         {item.developer} • RERA {item.rera || 'Verified'}
                       </div>
                     </div>
-                    <strong style={{ color: '#2d791c', whiteSpace: 'nowrap' }}>
+                    <strong style={{ color: 'var(--mpf-price-green)', whiteSpace: 'nowrap' }}>
                       <MpfPriceText
                         pricePrefix={item.pricePrefix}
                         priceSuffix={item.priceSuffix}
@@ -521,7 +521,7 @@ export default function InteractiveModals({
                         style={{
                           border: 'none',
                           background: 'transparent',
-                          color: '#dc2626',
+                          color: 'var(--mpf-red)',
                           cursor: 'pointer',
                           fontSize: 12,
                         }}
@@ -591,7 +591,7 @@ export default function InteractiveModals({
               </div>
               <div
                 style={{
-                  background: '#e8f0ed',
+                  background: 'var(--mpf-mint)',
                   padding: 16,
                   borderRadius: 12,
                   display: 'flex',
@@ -599,10 +599,10 @@ export default function InteractiveModals({
                   alignItems: 'center',
                 }}
               >
-                <span style={{ fontSize: 14, color: '#12382c', fontWeight: 500 }}>
+                <span style={{ fontSize: 14, color: 'var(--mpf-green)', fontWeight: 500 }}>
                   Estimated Monthly EMI
                 </span>
-                <strong style={{ fontSize: 22, color: '#12382c' }}>
+                <strong style={{ fontSize: 22, color: 'var(--mpf-green)' }}>
                   ₹{Math.round(emi).toLocaleString('en-IN')} / mo
                 </strong>
               </div>
@@ -707,7 +707,7 @@ export default function InteractiveModals({
 
       {modalState.type === 'city' && modalState.cityName && (
         <div style={{ display: 'grid', gap: 12 }}>
-          <p style={{ margin: 0, fontSize: 14, color: '#475569' }}>
+          <p style={{ margin: 0, fontSize: 14, color: 'var(--mpf-muted)' }}>
             Verified projects and locality insights available in <strong>{modalState.cityName}</strong>:
           </p>
           <div style={{ display: 'grid', gap: 8 }}>
@@ -720,7 +720,7 @@ export default function InteractiveModals({
                   gap: 12,
                   padding: 12,
                   borderRadius: 12,
-                  background: '#e8f0ed',
+                  background: 'var(--mpf-mint)',
                 }}
               >
                 <img
@@ -730,7 +730,7 @@ export default function InteractiveModals({
                 />
                 <div>
                   <div style={{ fontWeight: 700 }}>{city.name}</div>
-                  <div style={{ fontSize: 13, color: '#12382c' }}>{city.count}</div>
+                  <div style={{ fontSize: 13, color: 'var(--mpf-green)' }}>{city.count}</div>
                 </div>
               </div>
             ))}
@@ -748,12 +748,12 @@ export default function InteractiveModals({
 
       {modalState.type === 'profile' && (
         <div style={{ display: 'grid', gap: 12 }}>
-          <p style={{ margin: 0, fontSize: 14, color: '#475569' }}>
+          <p style={{ margin: 0, fontSize: 14, color: 'var(--mpf-muted)' }}>
             Shortlisted properties: <strong>{savedIds.length}</strong> • Comparing:{' '}
             <strong>{comparedIds.length}</strong>
           </p>
           {savedIds.length === 0 ? (
-            <div style={{ padding: 16, borderRadius: 12, background: '#f6f3ec', fontSize: 13 }}>
+            <div style={{ padding: 16, borderRadius: 12, background: 'var(--mpf-cream)', fontSize: 13 }}>
               Tap the heart icon on any property card to save it to your shortlist.
             </div>
           ) : (
@@ -767,11 +767,11 @@ export default function InteractiveModals({
                     justifyContent: 'space-between',
                     padding: 12,
                     borderRadius: 10,
-                    border: '1px solid #e2e8f0',
+                    border: '1px solid var(--mpf-border)',
                   }}
                 >
                   <span style={{ fontWeight: 600, fontSize: 14 }}>{p.title}</span>
-                  <strong style={{ color: '#2d791c' }}>
+                  <strong style={{ color: 'var(--mpf-price-green)' }}>
                     <MpfPriceText
                       pricePrefix={p.pricePrefix}
                       priceSuffix={p.priceSuffix}
@@ -796,13 +796,13 @@ export default function InteractiveModals({
               loading="lazy"
               quality={75}
             />
-            <span style={{ fontSize: 13, color: '#475569' }}>
+            <span style={{ fontSize: 13, color: 'var(--mpf-muted)' }}>
               Instant RERA & Locality Guidance
             </span>
           </div>
           <div
             style={{
-              background: '#f8fafc',
+              background: 'var(--mpf-slate-surface)',
               borderRadius: 12,
               padding: 12,
               display: 'flex',
@@ -817,8 +817,8 @@ export default function InteractiveModals({
                 key={idx}
                 style={{
                   alignSelf: entry.sender === 'user' ? 'flex-end' : 'flex-start',
-                  background: entry.sender === 'user' ? '#12382c' : '#e8f0ed',
-                  color: entry.sender === 'user' ? '#ffffff' : '#0f172a',
+                  background: entry.sender === 'user' ? 'var(--mpf-green)' : 'var(--mpf-mint)',
+                  color: entry.sender === 'user' ? 'var(--mpf-white)' : 'var(--mpf-ink)',
                   padding: '8px 12px',
                   borderRadius: 10,
                   fontSize: 13,
@@ -837,7 +837,7 @@ export default function InteractiveModals({
               placeholder="Ask about price, RERA, or site visits..."
               style={{
                 flex: 1,
-                border: '1px solid #cbd5e1',
+                border: '1px solid var(--mpf-border-strong)',
                 borderRadius: 10,
                 padding: '10px 12px',
                 fontSize: 14,
@@ -852,7 +852,7 @@ export default function InteractiveModals({
 
       {(modalState.type === 'lead' || modalState.type === 'post') && (
         <form onSubmit={handleLeadSubmit} style={{ display: 'grid', gap: 12 }}>
-          <p style={{ margin: 0, fontSize: 13, color: '#475569' }}>
+          <p style={{ margin: 0, fontSize: 13, color: 'var(--mpf-muted)' }}>
             {modalState.type === 'post'
               ? 'List your verified residential or commercial property with My Property Fact.'
               : 'Share your contact details for an unbiased advisor callback.'}
@@ -863,7 +863,7 @@ export default function InteractiveModals({
             value={leadForm.name}
             onChange={(e) => setLeadForm((prev) => ({ ...prev, name: e.target.value }))}
             placeholder="Full Name"
-            style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid #cbd5e1' }}
+            style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid var(--mpf-border-strong)' }}
           />
           <input
             type="email"
@@ -871,7 +871,7 @@ export default function InteractiveModals({
             value={leadForm.email}
             onChange={(e) => setLeadForm((prev) => ({ ...prev, email: e.target.value }))}
             placeholder="Email Address"
-            style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid #cbd5e1' }}
+            style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid var(--mpf-border-strong)' }}
           />
           <input
             type="tel"
@@ -879,7 +879,7 @@ export default function InteractiveModals({
             value={leadForm.phone}
             onChange={(e) => setLeadForm((prev) => ({ ...prev, phone: e.target.value }))}
             placeholder="Phone Number (+91)"
-            style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid #cbd5e1' }}
+            style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid var(--mpf-border-strong)' }}
           />
           <input
             type="text"
@@ -890,7 +890,7 @@ export default function InteractiveModals({
                 ? 'Project Name & City'
                 : 'Preferred Location or Project'
             }
-            style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid #cbd5e1' }}
+            style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid var(--mpf-border-strong)' }}
           />
           <button type="submit" className="mpf-btn-primary" disabled={isSubmitting}>
             {isSubmitting
@@ -900,12 +900,12 @@ export default function InteractiveModals({
                 : 'Request Advisor Callback'}
           </button>
           {submitError && (
-            <p style={{ margin: 0, fontSize: 13, color: '#dc2626', fontWeight: 600 }}>
+            <p style={{ margin: 0, fontSize: 13, color: 'var(--mpf-red)', fontWeight: 600 }}>
               {submitError}
             </p>
           )}
           {submittedNotice && (
-            <p style={{ margin: 0, fontSize: 13, color: '#2d791c', fontWeight: 600 }}>
+            <p style={{ margin: 0, fontSize: 13, color: 'var(--mpf-price-green)', fontWeight: 600 }}>
               {submittedNotice}
             </p>
           )}

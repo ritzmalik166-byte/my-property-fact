@@ -103,7 +103,7 @@ export default function ExploreProjectsSection({
                             position: 'absolute',
                             inset: 0,
                             borderRadius: 999,
-                            background: '#12382c',
+                            background: 'var(--mpf-green)',
                             zIndex: 0,
                           }}
                           transition={{ type: 'spring', stiffness: 400, damping: 30 }}
@@ -120,9 +120,9 @@ export default function ExploreProjectsSection({
                   type="button"
                   onClick={onClearSearch}
                   style={{
-                    border: '1px solid #12382c',
-                    background: '#e8f0ed',
-                    color: '#12382c',
+                    border: '1px solid var(--mpf-green)',
+                    background: 'var(--mpf-mint)',
+                    color: 'var(--mpf-green)',
                     borderRadius: 999,
                     padding: '6px 14px',
                     fontSize: 12,

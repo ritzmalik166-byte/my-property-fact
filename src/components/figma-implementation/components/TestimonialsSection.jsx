@@ -71,7 +71,7 @@ export default function TestimonialsSection({ testimonials = TESTIMONIALS }) {
                   <div className="mpf-testimonial-author">
                     <span
                       className="mpf-testimonial-avatar"
-                      style={{ backgroundColor: item.avatarColor || '#12382c' }}
+                      style={{ backgroundColor: item.avatarColor || 'var(--mpf-green)' }}
                       title={item.email || item.name}
                       aria-hidden="true"
                     >

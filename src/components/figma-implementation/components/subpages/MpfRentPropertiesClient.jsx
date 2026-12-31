@@ -891,7 +891,7 @@ export default function MpfRentPropertiesClient({
                               >
                                 <path
                                   d="M20 6L9 17L4 12"
-                                  stroke="#0d5834"
+                                  stroke="var(--mpf-green-forest)"
                                   strokeWidth="2"
                                   strokeLinecap="round"
                                   strokeLinejoin="round"
@@ -1962,7 +1962,7 @@ export default function MpfRentPropertiesClient({
                               >
                                 <path
                                   d="M20 6L9 17L4 12"
-                                  stroke="#0d5834"
+                                  stroke="var(--mpf-green-forest)"
                                   strokeWidth="2"
                                   strokeLinecap="round"
                                   strokeLinejoin="round"
@@ -2083,7 +2083,7 @@ export default function MpfRentPropertiesClient({
                                   width="20"
                                   height="20"
                                   viewBox="0 0 24 24"
-                                  fill="#E5484D"
+                                  fill="var(--mpf-red-coral)"
                                   className="like-icon"
                                 >
                                   <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
@@ -2094,7 +2094,7 @@ export default function MpfRentPropertiesClient({
                                   height="20"
                                   viewBox="0 0 24 24"
                                   fill="none"
-                                  stroke="#6B7280"
+                                  stroke="var(--mpf-gray-500)"
                                   strokeWidth="2"
                                   className="like-icon"
                                 >

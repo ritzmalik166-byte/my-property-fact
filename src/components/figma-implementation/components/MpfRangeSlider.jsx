@@ -73,10 +73,10 @@ export default function MpfRangeSlider({
   const maxPct = isDual ? getPercent(safeMaxVal, min, max) : singlePct;
 
   const trackIdleColor =
-    variant === 'budget' ? 'rgba(18, 56, 44, 0.2)' : '#e2e8f0';
+    variant === 'budget' ? 'rgba(var(--mpf-green-rgb), 0.2)' : 'var(--mpf-border)';
   const trackGradient = isDual
-    ? `linear-gradient(to right, ${trackIdleColor} 0%, ${trackIdleColor} ${minPct}%, #12382c ${minPct}%, #ca930b ${maxPct}%, ${trackIdleColor} ${maxPct}%, ${trackIdleColor} 100%)`
-    : `linear-gradient(to right, #12382c 0%, #ca930b ${singlePct}%, ${trackIdleColor} ${singlePct}%, ${trackIdleColor} 100%)`;
+    ? `linear-gradient(to right, ${trackIdleColor} 0%, ${trackIdleColor} ${minPct}%, var(--mpf-green) ${minPct}%, var(--mpf-gold) ${maxPct}%, ${trackIdleColor} ${maxPct}%, ${trackIdleColor} 100%)`
+    : `linear-gradient(to right, var(--mpf-green) 0%, var(--mpf-gold) ${singlePct}%, ${trackIdleColor} ${singlePct}%, ${trackIdleColor} 100%)`;
 
   const halfThumb = thumbSize / 2;
 

@@ -39,7 +39,7 @@ export const REAL_STATIC_TESTIMONIALS = [
     project: '3C Lotus 300 • Noida',
     quote:
       'Provided step-by-step guidance from builder verification to RERA checks. Best real estate advisory for first-time buyers.',
-    avatarColor: '#12382c',
+    avatarColor: 'var(--mpf-green)',
   },
   {
     id: 'vikram-malhotra',
@@ -47,7 +47,7 @@ export const REAL_STATIC_TESTIMONIALS = [
     project: 'DLF One Midtown • Gurgaon',
     quote:
       'Their insights and price trend analysis helped me identify high-appreciation properties in Noida and Gurgaon.',
-    avatarColor: '#1e4d3b',
+    avatarColor: 'var(--mpf-green-mid)',
   },
   {
     id: 'priya-ankit-verma',
@@ -55,7 +55,7 @@ export const REAL_STATIC_TESTIMONIALS = [
     project: 'Emaar Gurgaon Greens • Gurgaon',
     quote:
       'They helped us find our dream 3BHK home in Gurgaon through project filtering and builder checks.',
-    avatarColor: '#b47d04',
+    avatarColor: 'var(--mpf-gold-dark)',
   },
   {
     id: 'rajesh-nair',
@@ -63,7 +63,7 @@ export const REAL_STATIC_TESTIMONIALS = [
     project: 'Ace Acreville • Dubai',
     quote:
       'As an NRI, MyPropertyFact made remote property investment easy with RERA verification, project research, and legal documentation.',
-    avatarColor: '#12382c',
+    avatarColor: 'var(--mpf-green)',
   },
   {
     id: 'sanjay-mehta',
@@ -71,7 +71,7 @@ export const REAL_STATIC_TESTIMONIALS = [
     project: 'AJOD One • Mumbai',
     quote:
       'Detailed analysis of commercial projects, rental yields, and builder credibility. Best for out-of-city investors.',
-    avatarColor: '#2d791c',
+    avatarColor: 'var(--mpf-price-green)',
   },
   {
     id: 'sunita-devi',
@@ -79,7 +79,7 @@ export const REAL_STATIC_TESTIMONIALS = [
     project: 'ACE Hanei • Faridabad',
     quote:
       'MyPropertyFact showed us RERA-verified affordable housing projects, helping us save with PMAY subsidy. Best for affordable homes.',
-    avatarColor: '#9c6e06',
+    avatarColor: 'var(--mpf-gold-bronze)',
   },
   {
     id: 'neha-gupta',
@@ -87,7 +87,7 @@ export const REAL_STATIC_TESTIMONIALS = [
     project: 'Aastha Greens • Noida',
     quote:
       'Their consultation helped me make informed real estate investments in Noida with strong rental yield potential.',
-    avatarColor: '#12382c',
+    avatarColor: 'var(--mpf-green)',
   },
   {
     id: 'iyer-couple',
@@ -95,7 +95,7 @@ export const REAL_STATIC_TESTIMONIALS = [
     project: 'Hiranandani Anchorage • Chennai',
     quote:
       'Guided us to ready-to-move and legally clear properties. Stress-free process for senior buyers seeking safety and peace.',
-    avatarColor: '#1e4d3b',
+    avatarColor: 'var(--mpf-green-mid)',
   },
   {
     id: 'deepak-singhania',
@@ -103,7 +103,7 @@ export const REAL_STATIC_TESTIMONIALS = [
     project: 'Ace Aquacasa • Delhi',
     quote:
       'With perfect market analysis and builder verification, they helped me grow my real estate portfolio with high-value investments.',
-    avatarColor: '#b47d04',
+    avatarColor: 'var(--mpf-gold-dark)',
   },
 ];
 

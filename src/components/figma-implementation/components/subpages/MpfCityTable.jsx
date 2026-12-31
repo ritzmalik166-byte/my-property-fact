@@ -30,7 +30,7 @@ export default function MpfCityTable({
           <tbody>
             {rows.length === 0 ? (
               <tr>
-                <td colSpan={columns.length} style={{ color: '#64748b' }}>
+                <td colSpan={columns.length} style={{ color: 'var(--mpf-slate-500)' }}>
                   {emptyText}
                 </td>
               </tr>

@@ -4,8 +4,8 @@
    ========================================================================== */
 
 .mpf-contact-page {
-  background-color: #ffffff;
-  color: #111827;
+  background-color: var(--mpf-white);
+  color: var(--mpf-ink-dark);
 }
 
 .mpf-contact-page .mpf-navbar-wrap {
@@ -14,7 +14,7 @@
 }
 
 .mpf-contact-accent {
-  color: #fbbf24;
+  color: var(--mpf-gold-vivid);
   font-style: italic;
 }
 
@@ -23,13 +23,13 @@
    -------------------------------------------------------------------------- */
 .mpf-contact-hero {
   position: relative;
-  background-color: #ffffff;
+  background-color: var(--mpf-white);
   z-index: 95;
 }
 
 .mpf-contact-hero__emerald-band {
   position: relative;
-  background-color: #12382c;
+  background-color: var(--mpf-green);
   padding-bottom: 108px;
   overflow-x: clip;
   overflow-y: visible;
@@ -109,24 +109,24 @@
   margin-bottom: 18px;
   font-size: 13px;
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(var(--mpf-white-rgb), 0.72);
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
 .mpf-contact-hero__breadcrumb a {
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(var(--mpf-white-rgb), 0.72);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .mpf-contact-hero__breadcrumb a:hover {
-  color: #ffffff;
+  color: var(--mpf-white);
 }
 
 .mpf-contact-hero__breadcrumb-current {
-  color: #ca930b;
+  color: var(--mpf-gold);
   font-weight: 500;
 }
 
@@ -140,7 +140,7 @@
   font-weight: 700;
   line-height: 1.137;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--mpf-white);
 }
 
 .mpf-contact-hero__c-glyph {
@@ -179,14 +179,14 @@
   margin: 0;
   font-size: clamp(1.125rem, 1.8vw, 1.5rem);
   font-weight: 500;
-  color: #f3f4f6;
+  color: var(--mpf-gray-surface);
 }
 
 .mpf-contact-hero__subtitle {
   margin: 8px 0 0;
   font-size: clamp(0.94rem, 1.25vw, 1.1rem);
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(var(--mpf-white-rgb), 0.85);
   max-width: 660px;
 }
 
@@ -200,7 +200,7 @@
 }
 
 .mpf-contact-trust {
-  background-color: #ffffff;
+  background-color: var(--mpf-white);
   border-top-right-radius: 48px;
   padding: 15px 56px 14px max(24px, calc((100vw - 1280px) / 2 + 24px));
   max-width: 72%;
@@ -224,13 +224,13 @@
   border-radius: 999px;
   font-size: 14px;
   font-weight: 600;
-  color: #123c2f;
+  color: var(--mpf-green-alt);
   white-space: nowrap;
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease;
 }
 
 .mpf-contact-trust__item:hover {
-  background-color: rgba(18, 60, 47, 0.06);
+  background-color: rgba(var(--mpf-green-alt-rgb), 0.06);
   transform: translateY(-2px);
 }
 
@@ -251,7 +251,7 @@
    -------------------------------------------------------------------------- */
 .mpf-contact-form-section {
   padding: 36px 0 36px;
-  background-color: #ffffff;
+  background-color: var(--mpf-white);
 }
 
 .mpf-contact-banner {
@@ -259,13 +259,13 @@
   border-radius: 24px;
   overflow: hidden;
   padding: 52px 24px 42px;
-  background-color: #183a31;
-  box-shadow: 0 24px 56px -20px rgba(18, 60, 47, 0.3);
+  background-color: var(--mpf-green-hunter);
+  box-shadow: 0 24px 56px -20px rgba(var(--mpf-green-alt-rgb), 0.3);
   transition: box-shadow 0.35s ease;
 }
 
 .mpf-contact-banner:hover {
-  box-shadow: 0 28px 64px -18px rgba(18, 60, 47, 0.4);
+  box-shadow: 0 28px 64px -18px rgba(var(--mpf-green-alt-rgb), 0.4);
 }
 
 .mpf-contact-banner__bg {
@@ -288,9 +288,9 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(18, 60, 47, 0.52) 0%,
-    rgba(18, 60, 47, 0.35) 55%,
-    rgba(14, 36, 30, 0.82) 100%
+    rgba(var(--mpf-green-alt-rgb), 0.52) 0%,
+    rgba(var(--mpf-green-alt-rgb), 0.35) 55%,
+    rgba(var(--mpf-green-dark-rgb), 0.82) 100%
   );
   z-index: 1;
 }
@@ -300,19 +300,19 @@
   z-index: 2;
   max-width: 880px;
   margin: 0 auto;
-  background-color: #ffffff;
+  background-color: var(--mpf-white);
   border-radius: 26px;
   padding: 14px;
   display: grid;
   grid-template-columns: minmax(270px, 0.94fr) minmax(0, 1.06fr);
   gap: 28px;
-  box-shadow: 0 28px 60px -18px rgba(11, 40, 31, 0.5);
+  box-shadow: 0 28px 60px -18px rgba(var(--mpf-green-shadow-rgb), 0.5);
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
 
 .mpf-contact-form-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 34px 72px -18px rgba(11, 40, 31, 0.58);
+  box-shadow: 0 34px 72px -18px rgba(var(--mpf-green-shadow-rgb), 0.58);
 }
 
 .mpf-contact-form-card__visual {
@@ -320,7 +320,7 @@
   border-radius: 18px;
   overflow: hidden;
   min-height: 515px;
-  background-color: #12382c;
+  background-color: var(--mpf-green);
 }
 
 .mpf-contact-form-card__photo {
@@ -342,9 +342,9 @@
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(18, 60, 47, 0.76) 0%,
-    rgba(18, 60, 47, 0.24) 55%,
-    rgba(18, 60, 47, 0.08) 100%
+    rgba(var(--mpf-green-alt-rgb), 0.76) 0%,
+    rgba(var(--mpf-green-alt-rgb), 0.24) 55%,
+    rgba(var(--mpf-green-alt-rgb), 0.08) 100%
   );
   pointer-events: none;
 }
@@ -358,7 +358,7 @@
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: var(--mpf-white);
 }
 
 .mpf-contact-caption-line {
@@ -377,7 +377,7 @@
   font-size: 14px;
   line-height: 1.42;
   font-weight: 500;
-  color: #334155;
+  color: var(--mpf-ink-slate);
 }
 
 .mpf-contact-form {
@@ -396,47 +396,47 @@
 .mpf-contact-field__label {
   font-size: 12px;
   font-weight: 600;
-  color: #123c2f;
+  color: var(--mpf-green-alt);
   transition: color 0.2s ease;
 }
 
 .mpf-contact-field:focus-within .mpf-contact-field__label {
-  color: #ca930b;
+  color: var(--mpf-gold);
 }
 
 .mpf-contact-field__input {
   width: 100%;
   border: 0;
-  border-bottom: 1.5px solid #cbd5e1;
+  border-bottom: 1.5px solid var(--mpf-border-strong);
   background: transparent;
   padding: 6px 0 7px;
   font-size: 14px;
-  color: #0f172a;
+  color: var(--mpf-ink);
   outline: none;
   transition: border-color 0.22s ease, background-color 0.22s ease;
   font-family: inherit;
 }
 
 .mpf-contact-field__input:hover:not(:disabled) {
-  border-bottom-color: #94a3b8;
+  border-bottom-color: var(--mpf-slate-400);
 }
 
 .mpf-contact-field__input::placeholder {
-  color: #94a3b8;
+  color: var(--mpf-slate-400);
 }
 
 .mpf-contact-field__input:focus {
-  border-bottom-color: #123c2f;
+  border-bottom-color: var(--mpf-green-alt);
 }
 
 .mpf-contact-field__input.is-invalid {
-  border-bottom-color: #dc2626;
+  border-bottom-color: var(--mpf-red);
 }
 
 .mpf-contact-field__error {
   font-size: 11.5px;
   font-weight: 500;
-  color: #dc2626;
+  color: var(--mpf-red);
 }
 
 .mpf-contact-select-wrap {
@@ -469,8 +469,8 @@
 
 .mpf-contact-otp-step .lead-otp-panel {
   border-radius: 14px;
-  background-color: #f6f3ec;
-  border: 1px solid rgba(202, 147, 11, 0.35);
+  background-color: var(--mpf-cream);
+  border: 1px solid rgba(var(--mpf-gold-rgb), 0.35);
   padding: 12px 14px;
 }
 
@@ -485,18 +485,18 @@
 }
 
 .mpf-contact-form__feedback.is-success {
-  background-color: #ecfdf5;
-  color: #065f46;
+  background-color: var(--mpf-mint-emerald-bg);
+  color: var(--mpf-mint-emerald-ink);
 }
 
 .mpf-contact-form__feedback.is-error {
-  background-color: #fef2f2;
-  color: #b91c1c;
+  background-color: var(--mpf-red-soft);
+  color: var(--mpf-red-dark);
 }
 
 .mpf-contact-form__feedback.is-info {
-  background-color: #fffbeb;
-  color: #92400e;
+  background-color: var(--mpf-amber-soft);
+  color: var(--mpf-amber-ink);
 }
 
 .mpf-contact-form__submit {
@@ -504,8 +504,8 @@
   width: 100%;
   border: 0;
   border-radius: 999px;
-  background-color: #12382c;
-  color: #ffffff;
+  background-color: var(--mpf-green);
+  color: var(--mpf-white);
   font-size: 15px;
   font-weight: 600;
   padding: 13px 24px;
@@ -514,9 +514,9 @@
 }
 
 .mpf-contact-form__submit:hover:not(:disabled) {
-  background-color: #0d2b21;
+  background-color: var(--mpf-green-hover);
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px -10px rgba(18, 56, 44, 0.45);
+  box-shadow: 0 12px 24px -10px rgba(var(--mpf-green-rgb), 0.45);
 }
 
 .mpf-contact-form__submit:active:not(:disabled) {
@@ -536,14 +536,14 @@
   font-size: clamp(1.75rem, 3vw, 2.25rem);
   font-weight: 700;
   line-height: 1.2;
-  color: #ffffff;
+  color: var(--mpf-white);
 }
 
 /* --------------------------------------------------------------------------
    3. Contact Info Cards & Map Band
    -------------------------------------------------------------------------- */
 .mpf-contact-info-section {
-  background-color: #ffffff;
+  background-color: var(--mpf-white);
   padding: 16px 0 50px;
 }
 
@@ -556,9 +556,9 @@
 .mpf-contact-info-card {
   border-radius: 24px;
   padding: 26px 24px 28px;
-  background-color: #f6f3ec;
-  border: 1px solid rgba(202, 147, 11, 0.3);
-  color: #12382c;
+  background-color: var(--mpf-cream);
+  border: 1px solid rgba(var(--mpf-gold-rgb), 0.3);
+  color: var(--mpf-green);
   text-decoration: none;
   display: flex;
   flex-direction: column;
@@ -573,10 +573,10 @@
 
 .mpf-contact-info-card:hover {
   transform: translateY(-5px);
-  background-color: #123c2f;
-  border-color: #123c2f;
-  color: #ffffff;
-  box-shadow: 0 22px 42px -16px rgba(18, 60, 47, 0.35);
+  background-color: var(--mpf-green-alt);
+  border-color: var(--mpf-green-alt);
+  color: var(--mpf-white);
+  box-shadow: 0 22px 42px -16px rgba(var(--mpf-green-alt-rgb), 0.35);
 }
 
 .mpf-contact-info-card__top {
@@ -589,8 +589,8 @@
   width: 44px;
   height: 44px;
   border-radius: 16px;
-  background-color: #12382c;
-  color: #ca930b;
+  background-color: var(--mpf-green);
+  color: var(--mpf-gold);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -602,8 +602,8 @@
 }
 
 .mpf-contact-info-card:hover .mpf-contact-info-card__icon {
-  background-color: #ca930b;
-  color: #12382c;
+  background-color: var(--mpf-gold);
+  color: var(--mpf-green);
   transform: scale(1.08) rotate(-5deg);
 }
 
@@ -612,29 +612,29 @@
   font-size: clamp(16px, 1.3vw, 18px);
   font-weight: 700;
   line-height: 1.3;
-  color: #12382c;
+  color: var(--mpf-green);
   overflow-wrap: anywhere;
   transition: color 0.28s ease;
 }
 
 .mpf-contact-info-card:hover .mpf-contact-info-card__title {
-  color: #ffffff;
+  color: var(--mpf-white);
 }
 
 .mpf-contact-info-card__subtitle {
   margin: 0;
   font-size: 15.5px;
   line-height: 1.55;
-  color: #000000;
+  color: var(--mpf-black);
   transition: color 0.28s ease;
 }
 
 .mpf-contact-info-card:hover .mpf-contact-info-card__subtitle {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(var(--mpf-white-rgb), 0.9);
 }
 
 .mpf-contact-map-band {
-  background-color: #f6f3ec;
+  background-color: var(--mpf-cream);
   padding: 50px 0;
 }
 
@@ -642,15 +642,15 @@
   position: relative;
   border-radius: 24px;
   overflow: hidden;
-  border: 1px solid #ece3d2;
-  background-color: #f3f6f4;
+  border: 1px solid var(--mpf-sand-hover);
+  background-color: var(--mpf-mint-frost);
   height: 427px;
-  box-shadow: 0 18px 40px -20px rgba(18, 60, 47, 0.22);
+  box-shadow: 0 18px 40px -20px rgba(var(--mpf-green-alt-rgb), 0.22);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .mpf-contact-map-shell:hover {
-  box-shadow: 0 24px 48px -18px rgba(18, 60, 47, 0.3);
+  box-shadow: 0 24px 48px -18px rgba(var(--mpf-green-alt-rgb), 0.3);
 }
 
 .mpf-contact-map-frame-wrap {
@@ -674,17 +674,17 @@
   left: 21px;
   z-index: 4;
   width: min(300px, calc(100% - 42px));
-  background-color: #ffffff;
-  border: 1px solid #e7e2da;
+  background-color: var(--mpf-white);
+  border: 1px solid var(--mpf-border-warm);
   border-radius: 16px;
   padding: 17px 22px 19px 17px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 10px 24px rgba(var(--mpf-black-rgb), 0.12);
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
 }
 
 .mpf-contact-map-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 16px 32px rgba(18, 56, 44, 0.16);
+  box-shadow: 0 16px 32px rgba(var(--mpf-green-rgb), 0.16);
 }
 
 .mpf-contact-map-card__title {
@@ -692,14 +692,14 @@
   font-size: 14px;
   font-weight: 700;
   line-height: 21px;
-  color: #12382c;
+  color: var(--mpf-green);
 }
 
 .mpf-contact-map-card__address {
   margin: 0 0 10px;
   font-size: 12px;
   line-height: 18px;
-  color: #000000;
+  color: var(--mpf-black);
 }
 
 .mpf-contact-map-card__cta {
@@ -711,13 +711,13 @@
   gap: 6px;
   font-size: 12px;
   font-weight: 600;
-  color: #ca930b;
+  color: var(--mpf-gold);
   cursor: pointer;
   transition: color 0.2s ease;
 }
 
 .mpf-contact-map-card__cta:hover {
-  color: #9f7205;
+  color: var(--mpf-gold-ochre);
 }
 
 .mpf-contact-map-card__arrow {
@@ -735,19 +735,19 @@
   z-index: 4;
   display: flex;
   flex-direction: column;
-  background-color: #ffffff;
-  border: 1px solid #e7e2da;
+  background-color: var(--mpf-white);
+  border: 1px solid var(--mpf-border-warm);
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 10px rgba(var(--mpf-black-rgb), 0.1);
 }
 
 .mpf-contact-map-zoom__btn {
   width: 36px;
   height: 36px;
   border: 0;
-  background: #ffffff;
-  color: #123c2f;
+  background: var(--mpf-white);
+  color: var(--mpf-green-alt);
   font-size: 17px;
   font-weight: 700;
   cursor: pointer;
@@ -758,12 +758,12 @@
 }
 
 .mpf-contact-map-zoom__btn + .mpf-contact-map-zoom__btn {
-  border-top: 1px solid #e7e2da;
+  border-top: 1px solid var(--mpf-border-warm);
 }
 
 .mpf-contact-map-zoom__btn:hover {
-  background-color: #f6f3ec;
-  color: #ca930b;
+  background-color: var(--mpf-cream);
+  color: var(--mpf-gold);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -779,7 +779,11 @@
 @media (max-width: 1024px) {
   .mpf-contact-trust {
     max-width: 92%;
-    padding-right: 32px;
+    padding: 14px 28px 14px 24px;
+  }
+
+  .mpf-contact-trust__items {
+    gap: 12px 18px;
   }
 
   .mpf-contact-hero__chevrons--left {
@@ -791,22 +795,31 @@
   }
 
   .mpf-contact-info-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .mpf-contact-info-card:nth-child(3) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
   }
 }
 
 @media (max-width: 820px) {
   .mpf-contact-form-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(230px, 0.9fr) minmax(0, 1.1fr);
     gap: 20px;
   }
 
   .mpf-contact-form-card__visual {
-    min-height: 270px;
+    min-height: 430px;
   }
 
   .mpf-contact-form-card__body {
-    padding: 4px 8px 12px;
+    padding: 14px 12px 14px 0;
   }
 
   .mpf-contact-hero__chevrons {
@@ -829,14 +842,62 @@
   }
 
   .mpf-contact-trust {
-    max-width: 100%;
-    border-top-right-radius: 24px;
-    padding: 16px 24px;
+    max-width: 94%;
+    border-top-right-radius: 32px;
+    padding: 14px 22px;
   }
 
   .mpf-contact-trust__items {
+    justify-content: space-between;
+    gap: 10px 14px;
+  }
+
+  .mpf-contact-trust__item {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 680px) {
+  .mpf-contact-form-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .mpf-contact-form-card__visual {
+    min-height: 220px;
+  }
+
+  .mpf-contact-form-card__caption {
+    padding: 20px;
+    font-size: 28px;
+  }
+
+  .mpf-contact-form-card__body {
+    padding: 4px 8px 14px;
+  }
+
+  .mpf-contact-trust {
+    max-width: 100%;
+    border-top-right-radius: 24px;
+    padding: 16px 20px;
+  }
+
+  .mpf-contact-trust__items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+  }
+
+  .mpf-contact-info-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .mpf-contact-info-card:nth-child(3) {
+    flex-direction: column;
+    align-items: flex-start;
     justify-content: flex-start;
-    gap: 14px 24px;
+    gap: 12px;
   }
 }
 
@@ -856,6 +917,24 @@
   }
 
   .mpf-contact-map-shell {
+    height: 340px;
+  }
+
+  .mpf-contact-map-card {
+    width: min(230px, calc(100% - 28px));
+    top: 14px;
+    left: 14px;
+    padding: 12px 14px;
+  }
+
+  .mpf-contact-map-zoom {
+    bottom: 12px;
+    right: 12px;
+  }
+}
+
+@media (max-width: 380px) {
+  .mpf-contact-map-shell {
     height: auto;
     min-height: 360px;
   }
@@ -869,11 +948,6 @@
   }
 
   .mpf-contact-map-frame-wrap {
-    height: 280px;
-  }
-
-  .mpf-contact-map-zoom {
-    bottom: 12px;
-    right: 12px;
+    height: 260px;
   }
 }

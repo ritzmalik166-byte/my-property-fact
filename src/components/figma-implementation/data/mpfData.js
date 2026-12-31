@@ -585,7 +585,7 @@ export const TESTIMONIALS = [
     name: 'Rahul Sharma',
     email: 'rahul.sharma@gmail.com',
     project: '3C Lotus 300',
-    avatarColor: '#A10202',
+    avatarColor: 'var(--mpf-red-crimson)',
     avatarDot: asset('ecd1bc074324bd06.svg'),
   },
   {
@@ -594,7 +594,7 @@ export const TESTIMONIALS = [
     name: 'Vikram Malhotra',
     email: 'vikram.malhotra@gmail.com',
     project: 'DLF One Midtown',
-    avatarColor: '#2B6904',
+    avatarColor: 'var(--mpf-price-green-olive)',
     avatarDot: asset('3ba203a423e80991.svg'),
   },
   {
@@ -603,7 +603,7 @@ export const TESTIMONIALS = [
     name: 'Priya & Ankit Verma',
     email: 'priya.verma@gmail.com',
     project: 'Emaar Gurgaon Greens',
-    avatarColor: '#070C6E',
+    avatarColor: 'var(--mpf-navy)',
     avatarDot: asset('3fb51eec030971c4.svg'),
   },
 ];

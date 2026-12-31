@@ -1161,11 +1161,11 @@ export default function MpfPropertyDetailClient({
                 <div className="mpf-pdp-trust-actions">
                   <div className="mpf-pdp-trust-row">
                     <span className="mpf-pdp-trust-item">
-                      <span className="mpf-pdp-trust-dot" style={{ background: '#12382c' }} />
+                      <span className="mpf-pdp-trust-dot" style={{ background: 'var(--mpf-green)' }} />
                       Official Brochure &amp; Price List
                     </span>
                     <span className="mpf-pdp-trust-item">
-                      <span className="mpf-pdp-trust-dot" style={{ background: '#ca930b' }} />
+                      <span className="mpf-pdp-trust-dot" style={{ background: 'var(--mpf-gold)' }} />
                       Zero Brokerage
                     </span>
                   </div>
@@ -1768,13 +1768,13 @@ export default function MpfPropertyDetailClient({
                         <div className="mpf-pdp-builder-stat__val">
                           {builderStats.citiesCount || 1}
                         </div>
-                        <div className="mpf-pdp-builder-stat__label" style={{ color: '#5b21b6' }}>
+                        <div className="mpf-pdp-builder-stat__label" style={{ color: 'var(--mpf-purple-ink)' }}>
                           Cities Presence
                         </div>
                       </div>
                       <div className="mpf-pdp-builder-stat mpf-pdp-addr-tile--orange">
                         <div className="mpf-pdp-builder-stat__val">RERA</div>
-                        <div className="mpf-pdp-builder-stat__label" style={{ color: '#b43d14' }}>
+                        <div className="mpf-pdp-builder-stat__label" style={{ color: 'var(--mpf-amber-rust)' }}>
                           Verified Portfolio
                         </div>
                       </div>
@@ -1925,7 +1925,7 @@ export default function MpfPropertyDetailClient({
                 </div>
                 <Link
                   href={cityHref}
-                  style={{ fontSize: 13.5, fontWeight: 600, color: '#12382c' }}
+                  style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--mpf-green)' }}
                 >
                   View all
                 </Link>
@@ -2043,7 +2043,7 @@ export default function MpfPropertyDetailClient({
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: '#12382c' }}>
+              <h3 style={{ margin: 0, fontSize: 20, fontWeight: 600, color: 'var(--mpf-green)' }}>
                 All Amenities ({amenities.length})
               </h3>
               <button
@@ -2096,7 +2096,7 @@ export default function MpfPropertyDetailClient({
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ margin: 0, fontSize: 19, fontWeight: 600, color: '#12382c' }}>
+              <h3 style={{ margin: 0, fontSize: 19, fontWeight: 600, color: 'var(--mpf-green)' }}>
                 {enquiryModal.title}
               </h3>
               <button
@@ -2109,7 +2109,7 @@ export default function MpfPropertyDetailClient({
               </button>
             </div>
 
-            <p style={{ margin: 0, fontSize: 13.5, color: '#475569' }}>
+            <p style={{ margin: 0, fontSize: 13.5, color: 'var(--mpf-muted)' }}>
               {enquiryModal.mode === 'expert'
                 ? `Speak directly with our advisor about ${projectDetail?.projectName} floor plans, RERA verification & pricing.`
                 : `Share your contact details to receive brochure, price sheet & callback for ${projectDetail?.projectName}.`}
@@ -2172,9 +2172,9 @@ export default function MpfPropertyDetailClient({
                     margin: 0,
                     padding: '10px 14px',
                     borderRadius: 10,
-                    background: '#ecfdf5',
-                    border: '1px solid #a7f3d0',
-                    color: '#065f46',
+                    background: 'var(--mpf-mint-emerald-bg)',
+                    border: '1px solid var(--mpf-mint-emerald-border)',
+                    color: 'var(--mpf-mint-emerald-ink)',
                     fontSize: 13,
                     fontWeight: 600,
                   }}

@@ -120,7 +120,7 @@ export default function FooterSection() {
                     width: 30,
                     height: 30,
                     borderRadius: 999,
-                    background: '#ffffff',
+                    background: 'var(--mpf-white)',
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -230,7 +230,7 @@ export default function FooterSection() {
                   width: 38,
                   height: 38,
                   borderRadius: 10,
-                  background: '#12382c',
+                  background: 'var(--mpf-green)',
                   display: 'grid',
                   placeItems: 'center',
                   flexShrink: 0,
@@ -239,7 +239,7 @@ export default function FooterSection() {
                 <img src={asset('0181ba42253b471c.svg')} alt="" width={18} height={18} />
               </div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: 14, color: '#000000' }}>Address</div>
+                <div style={{ fontWeight: 700, fontSize: 14, color: 'var(--mpf-black)' }}>Address</div>
                 <p className="mpf-address-text">
                   7th Floor, Tower A2, Corporate Park, Sector 142, Noida 201305, Uttar Pradesh, India
                 </p>
@@ -270,7 +270,7 @@ export default function FooterSection() {
 
         <div className="mpf-footer-bottom">
           <span>© 2026 - mypropertyfact. All rights reserved.</span>
-          <Link href="/" style={{ color: '#000000', fontWeight: 600 }}>
+          <Link href="/" style={{ color: 'var(--mpf-black)', fontWeight: 600 }}>
             Back to Main Website
           </Link>
         </div>

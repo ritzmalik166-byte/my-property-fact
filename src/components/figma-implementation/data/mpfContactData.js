@@ -1,10 +1,10 @@
 export const contactAsset = (filename) => `/figma-implementation/assets/contact/${filename}`;
 
 export const CONTACT_TRUST_ITEMS = [
-  { id: 'rera', label: 'RERA Verified', dotColor: '#fbbf24' },
-  { id: 'cities', label: '25+ Cities', dotColor: '#123c2f' },
-  { id: 'projects', label: '500+ Projects', dotColor: '#fbbf24' },
-  { id: 'transparent', label: '100% Transparent', dotColor: '#123c2f' },
+  { id: 'rera', label: 'RERA Verified', dotColor: 'var(--mpf-gold-vivid)' },
+  { id: 'cities', label: '25+ Cities', dotColor: 'var(--mpf-green-alt)' },
+  { id: 'projects', label: '500+ Projects', dotColor: 'var(--mpf-gold-vivid)' },
+  { id: 'transparent', label: '100% Transparent', dotColor: 'var(--mpf-green-alt)' },
 ];
 
 // Matches official contact-us/NewContactUs.jsx options
