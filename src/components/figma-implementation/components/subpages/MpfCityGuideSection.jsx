@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
 import { sanitizeHtml } from '@/app/_global_components/sanitize';
@@ -14,6 +14,7 @@ import { animateRowsStagger, animateSectionCards, animateStaggerElements } from 
 import { ScrollTrigger } from '../../animations/mpfGsap';
 
 const CITY_COLLAPSED_HEIGHT = 176; // ~6 lines before Read More
+const EXPAND_DURATION_MS = 440;
 
 function MpfCityExpandableHtml({
   html,
@@ -21,116 +22,298 @@ function MpfCityExpandableHtml({
   boxClassName = '',
   fadeSurface = 'sand',
 }) {
+  const clipRef = useRef(null);
   const innerRef = useRef(null);
   const toggleRef = useRef(null);
-  const rafRef = useRef(0);
+  const transitionStateRef = useRef('idle'); // 'idle' | 'expanding' | 'collapsing'
+  const canExpandRef = useRef(false);
+  const expandedRef = useRef(false);
+  const rafAnchorRef = useRef(0);
+  const rafStepRef = useRef(0);
+  const endTimerRef = useRef(0);
+  const stRefreshTimerRef = useRef(0);
+  const stopListenersRef = useRef(null);
   const [expanded, setExpanded] = useState(false);
   const [canExpand, setCanExpand] = useState(false);
-  const [fullHeight, setFullHeight] = useState(0);
 
-  useEffect(() => {
-    setExpanded(false);
-  }, [html]);
+  expandedRef.current = expanded;
 
-  useEffect(() => {
-    return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-    };
+  const stopCollapseAnchor = useCallback(() => {
+    if (rafAnchorRef.current) {
+      cancelAnimationFrame(rafAnchorRef.current);
+      rafAnchorRef.current = 0;
+    }
+    if (stopListenersRef.current) {
+      stopListenersRef.current();
+      stopListenersRef.current = null;
+    }
   }, []);
 
-  useEffect(() => {
-    const el = innerRef.current;
-    if (!el) return undefined;
+  const clearPendingFramesAndTimers = useCallback(() => {
+    if (rafStepRef.current) {
+      cancelAnimationFrame(rafStepRef.current);
+      rafStepRef.current = 0;
+    }
+    if (endTimerRef.current) {
+      clearTimeout(endTimerRef.current);
+      endTimerRef.current = 0;
+    }
+    if (stRefreshTimerRef.current) {
+      clearTimeout(stRefreshTimerRef.current);
+      stRefreshTimerRef.current = 0;
+    }
+  }, []);
 
-    const measure = () => {
-      const h = el.scrollHeight;
-      setFullHeight(h);
-      setCanExpand(h > CITY_COLLAPSED_HEIGHT + 12);
-    };
-
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [html]);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
+  const scheduleScrollTriggerRefresh = useCallback((delay = 20) => {
+    if (stRefreshTimerRef.current) clearTimeout(stRefreshTimerRef.current);
+    stRefreshTimerRef.current = setTimeout(() => {
+      stRefreshTimerRef.current = 0;
       if (typeof window !== 'undefined' && ScrollTrigger?.refresh) {
         ScrollTrigger.refresh();
       }
-    }, 520);
-    return () => clearTimeout(timer);
-  }, [expanded]);
+    }, delay);
+  }, []);
 
-  const handleToggle = () => {
-    if (!expanded) {
-      setExpanded(true);
-      return;
-    }
+  const startCollapseAnchor = useCallback(
+    (anchorTop) => {
+      stopCollapseAnchor();
+      if (typeof window === 'undefined' || !toggleRef.current) return;
 
-    const btn = toggleRef.current;
-    if (!btn || typeof window === 'undefined') {
-      setExpanded(false);
-      return;
-    }
+      let active = true;
+      const cancelAnchor = () => {
+        active = false;
+        stopCollapseAnchor();
+      };
 
-    // Keep the Read More / Read Less button anchored in view while content above shrinks
-    const beforeTop = btn.getBoundingClientRect().top;
-    const desiredTop = Math.min(Math.max(beforeTop, 110), Math.max(140, window.innerHeight - 96));
+      const onUserKey = (e) => {
+        if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(e.key)) {
+          cancelAnchor();
+        }
+      };
 
-    if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      window.addEventListener('wheel', cancelAnchor, { passive: true, once: true });
+      window.addEventListener('touchstart', cancelAnchor, { passive: true, once: true });
+      window.addEventListener('keydown', onUserKey, { passive: true });
+      stopListenersRef.current = () => {
+        active = false;
+        window.removeEventListener('wheel', cancelAnchor);
+        window.removeEventListener('touchstart', cancelAnchor);
+        window.removeEventListener('keydown', onUserKey);
+      };
 
-    let cancelled = false;
-    const stopAnchoring = () => {
-      cancelled = true;
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
-      window.removeEventListener('wheel', stopAnchoring);
-      window.removeEventListener('touchmove', stopAnchoring);
-    };
+      const startTime = performance.now();
+      const tick = () => {
+        if (!active || !toggleRef.current) return;
+        const curTop = toggleRef.current.getBoundingClientRect().top;
+        const delta = curTop - anchorTop;
+        if (Math.abs(delta) > 0.25) {
+          window.scrollBy({ top: delta, behavior: 'instant' });
+        }
+        if (performance.now() - startTime < EXPAND_DURATION_MS + 100 && transitionStateRef.current === 'collapsing') {
+          rafAnchorRef.current = requestAnimationFrame(tick);
+        } else {
+          stopCollapseAnchor();
+        }
+      };
 
-    window.addEventListener('wheel', stopAnchoring, { passive: true, once: true });
-    window.addEventListener('touchmove', stopAnchoring, { passive: true, once: true });
+      rafAnchorRef.current = requestAnimationFrame(tick);
+    },
+    [stopCollapseAnchor]
+  );
 
+  useEffect(() => {
+    stopCollapseAnchor();
+    clearPendingFramesAndTimers();
+    transitionStateRef.current = 'idle';
+    expandedRef.current = false;
     setExpanded(false);
+    if (clipRef.current) {
+      clipRef.current.style.transition = '';
+      clipRef.current.style.height = '';
+    }
+  }, [html, stopCollapseAnchor, clearPendingFramesAndTimers]);
 
-    const startTime = performance.now();
-    const stepAnchor = () => {
-      if (cancelled || !toggleRef.current) {
-        stopAnchoring();
+  useEffect(() => {
+    return () => {
+      stopCollapseAnchor();
+      clearPendingFramesAndTimers();
+    };
+  }, [stopCollapseAnchor, clearPendingFramesAndTimers]);
+
+  useEffect(() => {
+    const innerEl = innerRef.current;
+    const clipEl = clipRef.current;
+    if (!innerEl || !clipEl) return undefined;
+
+    const syncHeights = () => {
+      const h = innerEl.scrollHeight;
+      const nextCanExpand = h > CITY_COLLAPSED_HEIGHT + 12;
+      const prevCanExpand = canExpandRef.current;
+      canExpandRef.current = nextCanExpand;
+      if (prevCanExpand !== nextCanExpand) {
+        setCanExpand(nextCanExpand);
+      }
+
+      if (!nextCanExpand) {
+        transitionStateRef.current = 'idle';
+        clipEl.style.height = '';
         return;
       }
-      const curTop = toggleRef.current.getBoundingClientRect().top;
-      const delta = curTop - desiredTop;
-      if (Math.abs(delta) > 0.75) {
-        window.scrollBy(0, delta);
-      }
-      if (performance.now() - startTime < 560) {
-        rafRef.current = requestAnimationFrame(stepAnchor);
-      } else {
-        stopAnchoring();
+
+      if (!expandedRef.current && transitionStateRef.current === 'idle') {
+        clipEl.style.transition = 'none';
+        clipEl.style.height = `${CITY_COLLAPSED_HEIGHT}px`;
+        void clipEl.offsetHeight;
+        clipEl.style.transition = '';
+      } else if (expandedRef.current && transitionStateRef.current === 'expanding') {
+        clipEl.style.height = `${Math.max(h, CITY_COLLAPSED_HEIGHT)}px`;
       }
     };
 
-    rafRef.current = requestAnimationFrame(stepAnchor);
+    syncHeights();
+    const ro = new ResizeObserver(syncHeights);
+    ro.observe(innerEl);
+    return () => ro.disconnect();
+  }, [html]);
+
+  const finishTransition = useCallback(() => {
+    const clipEl = clipRef.current;
+    if (transitionStateRef.current === 'expanding' && clipEl) {
+      transitionStateRef.current = 'idle';
+      clipEl.style.height = 'auto';
+      scheduleScrollTriggerRefresh(20);
+    } else if (transitionStateRef.current === 'collapsing') {
+      transitionStateRef.current = 'idle';
+      stopCollapseAnchor();
+      scheduleScrollTriggerRefresh(20);
+    }
+  }, [scheduleScrollTriggerRefresh, stopCollapseAnchor]);
+
+  const handleTransitionEnd = (e) => {
+    if (e.target !== clipRef.current || e.propertyName !== 'height') return;
+    if (endTimerRef.current) {
+      clearTimeout(endTimerRef.current);
+      endTimerRef.current = 0;
+    }
+    finishTransition();
+  };
+
+  const handleToggle = () => {
+    const clipEl = clipRef.current;
+    const innerEl = innerRef.current;
+    const btnEl = toggleRef.current;
+
+    stopCollapseAnchor();
+    clearPendingFramesAndTimers();
+
+    if (!clipEl || !innerEl) {
+      setExpanded((prev) => !prev);
+      return;
+    }
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const nextExpanded = !expandedRef.current;
+    const currentHeight = clipEl.getBoundingClientRect().height;
+
+    if (nextExpanded) {
+      expandedRef.current = true;
+      setExpanded(true);
+
+      if (prefersReduced) {
+        transitionStateRef.current = 'idle';
+        clipEl.style.transition = 'none';
+        clipEl.style.height = 'auto';
+        void clipEl.offsetHeight;
+        clipEl.style.transition = '';
+        scheduleScrollTriggerRefresh(20);
+        return;
+      }
+
+      transitionStateRef.current = 'expanding';
+      clipEl.style.transition = 'none';
+      clipEl.style.height = `${currentHeight}px`;
+      void clipEl.offsetHeight;
+      clipEl.style.transition = '';
+
+      rafStepRef.current = requestAnimationFrame(() => {
+        rafStepRef.current = 0;
+        if (!clipRef.current || !innerRef.current) return;
+        const targetHeight = Math.max(innerRef.current.scrollHeight, CITY_COLLAPSED_HEIGHT);
+        clipRef.current.style.height = `${targetHeight}px`;
+      });
+
+      endTimerRef.current = setTimeout(() => {
+        endTimerRef.current = 0;
+        finishTransition();
+      }, EXPAND_DURATION_MS + 80);
+      return;
+    }
+
+    // Record exact button viewport Y before collapse so user's view stays stationary
+    const anchorTop = btnEl ? btnEl.getBoundingClientRect().top : null;
+
+    expandedRef.current = false;
+    setExpanded(false);
+
+    if (prefersReduced) {
+      transitionStateRef.current = 'idle';
+      clipEl.style.transition = 'none';
+      clipEl.style.height = `${CITY_COLLAPSED_HEIGHT}px`;
+      void clipEl.offsetHeight;
+      clipEl.style.transition = '';
+      if (anchorTop !== null && typeof window !== 'undefined') {
+        rafStepRef.current = requestAnimationFrame(() => {
+          rafStepRef.current = 0;
+          if (toggleRef.current) {
+            const delta = toggleRef.current.getBoundingClientRect().top - anchorTop;
+            if (Math.abs(delta) > 0.5) {
+              window.scrollBy({ top: delta, behavior: 'instant' });
+            }
+          }
+          scheduleScrollTriggerRefresh(20);
+        });
+      }
+      return;
+    }
+
+    transitionStateRef.current = 'collapsing';
+    clipEl.style.transition = 'none';
+    clipEl.style.height = `${currentHeight}px`;
+    void clipEl.offsetHeight;
+    clipEl.style.transition = '';
+
+    rafStepRef.current = requestAnimationFrame(() => {
+      rafStepRef.current = 0;
+      if (!clipRef.current) return;
+      clipRef.current.style.height = `${CITY_COLLAPSED_HEIGHT}px`;
+    });
+
+    if (anchorTop !== null && typeof window !== 'undefined') {
+      startCollapseAnchor(anchorTop);
+    }
+
+    endTimerRef.current = setTimeout(() => {
+      endTimerRef.current = 0;
+      finishTransition();
+    }, EXPAND_DURATION_MS + 80);
   };
 
   if (!html) return null;
 
   const isCollapsed = canExpand && !expanded;
-  const maxHeight = canExpand
-    ? isCollapsed
-      ? `${CITY_COLLAPSED_HEIGHT}px`
-      : `${Math.max(fullHeight, CITY_COLLAPSED_HEIGHT)}px`
-    : undefined;
+  const isExpanded = canExpand && expanded;
 
   return (
     <div className={`mpf-city-expand ${boxClassName}`.trim()}>
       <div
+        ref={clipRef}
         className={`mpf-city-expand__clip mpf-city-expand__clip--${fadeSurface}${
-          isCollapsed ? ' is-collapsed' : ''
-        }`}
-        style={maxHeight ? { maxHeight } : undefined}
+          canExpand ? ' is-collapsible' : ''
+        }${isCollapsed ? ' is-collapsed' : ''}${isExpanded ? ' is-expanded' : ''}`}
+        onTransitionEnd={handleTransitionEnd}
       >
         <div
           ref={innerRef}

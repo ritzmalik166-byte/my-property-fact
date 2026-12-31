@@ -1494,6 +1494,7 @@
   background: #faf8f5;
   border-top: 1px solid #e7e2da;
   padding: 32px 0 36px;
+  overflow-anchor: none;
 }
 
 .mpf-city-guide__header {
@@ -2551,20 +2552,36 @@
   color: #0e241e;
 }
 
-/* Listing SEO Content & City Guide Expand/Collapse (~2 lines initial) */
+/* Listing SEO Content & City Guide Expand/Collapse */
 .mpf-city-expand {
   width: 100%;
+  overflow-anchor: none;
 }
 
 .mpf-city-expand__clip {
   position: relative;
   overflow: hidden;
-  transition: max-height 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-anchor: none;
+  will-change: height;
+  transition: height 0.44s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mpf-city-expand__clip .mpf-city-guide__html {
   display: flow-root;
   padding-bottom: 6px;
+}
+
+.mpf-city-expand__clip.is-expanded .mpf-city-guide__html {
+  animation: mpfCityExpandOpacityReveal 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mpfCityExpandOpacityReveal {
+  from {
+    opacity: 0.72;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .mpf-city-expand__clip .mpf-city-guide__html > *:last-child {
@@ -2575,7 +2592,7 @@
   margin-bottom: 8px;
 }
 
-.mpf-city-expand__clip.is-collapsed::after {
+.mpf-city-expand__clip.is-collapsible::after {
   content: '';
   position: absolute;
   left: 0;
@@ -2583,14 +2600,32 @@
   bottom: 0;
   height: 46px;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
 }
 
-.mpf-city-expand__clip--sand.is-collapsed::after {
+.mpf-city-expand__clip.is-collapsible.is-collapsed::after {
+  opacity: 1;
+}
+
+.mpf-city-expand__clip--sand::after {
   background: linear-gradient(180deg, rgba(250, 248, 245, 0) 0%, #faf8f5 94%);
 }
 
-.mpf-city-expand__clip--white.is-collapsed::after {
+.mpf-city-expand__clip--white::after {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #ffffff 94%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mpf-city-expand__clip,
+  .mpf-city-expand__clip.is-collapsible::after,
+  .mpf-city-expand__icon {
+    transition: none !important;
+  }
+
+  .mpf-city-expand__clip.is-expanded .mpf-city-guide__html {
+    animation: none !important;
+  }
 }
 
 .mpf-city-expand__toggle {
