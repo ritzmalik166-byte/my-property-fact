@@ -3636,6 +3636,29 @@
   .mpf-pdp-fp-grid {
     gap: 16px;
   }
+
+  .mpf-calc-workbench--emi .mpf-calc-workbench__left,
+  .mpf-calc-workbench--emi .mpf-calc-workbench__right {
+    padding: 20px 16px;
+  }
+
+  .mpf-emi-number-box {
+    padding: 8px 12px;
+  }
+
+  .mpf-emi-number-box input {
+    width: 78px;
+  }
+
+  .mpf-pdp-sim-carousel .mpf-prop-card--horizontal {
+    flex-direction: column;
+  }
+
+  .mpf-pdp-sim-carousel .mpf-prop-media {
+    width: 100%;
+    min-width: 0;
+    min-height: 170px;
+  }
 }
 
 @media (max-width: 520px) {

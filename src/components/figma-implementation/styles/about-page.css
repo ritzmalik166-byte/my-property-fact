@@ -1627,7 +1627,7 @@
 @media (max-width: 960px) {
   .mpf-about-hero__emerald-band {
     min-height: 410px;
-    padding-bottom: 132px;
+    padding-bottom: 148px;
   }
 
   .mpf-about-hero__cards-grid {
@@ -1731,6 +1731,10 @@
 }
 
 @media (max-width: 767px) {
+  .mpf-about-inner {
+    padding: 0 16px;
+  }
+
   .mpf-about-hero__cards-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
@@ -1751,6 +1755,26 @@
   .mpf-about-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+  }
+
+  .mpf-about-kpi-card {
+    padding: 16px 12px;
+    min-width: 0;
+  }
+
+  .mpf-about-kpi-card__badge {
+    font-size: 10px;
+  }
+
+  .mpf-about-kpi-card__value {
+    font-size: 26px;
+    line-height: 1.15;
+    padding-top: 12px;
+  }
+
+  .mpf-about-kpi-card__title {
+    font-size: 16px;
+    line-height: 22px;
   }
 
   .mpf-about-why-mpf__grid,
@@ -1920,7 +1944,7 @@
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 440px) {
   .mpf-about-journey__stage {
     grid-template-columns: 1fr;
     gap: 20px;

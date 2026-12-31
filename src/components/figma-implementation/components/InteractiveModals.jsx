@@ -9,21 +9,22 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { MpfModalWrapper } from './MpfMotion';
 import { MpfPriceText } from './PropertyCard';
 import MpfRangeSlider from './MpfRangeSlider';
-import LeadFormSplitLayout from '@/components/LeadFormSplitLayout';
+import MpfPostPropertyModal from './MpfPostPropertyModal';
+import {
+  MpfExpertAdviceCard,
+  MpfPropertyEnquiryCard,
+} from './MpfLeadFormCards';
 import LeadFormOtpStep from '@/components/LeadFormOtpStep';
 import { useLeadOtp } from '@/hooks/useLeadOtp';
 import { gateLeadFormOtp } from '@/lib/leadFormOtpGate';
-import {
-  leadFormOtpActiveClass,
-  leadFormSplitOtpActiveClass,
-} from '@/lib/leadFormOtpUi';
+import { leadFormOtpActiveClass } from '@/lib/leadFormOtpUi';
 import { buildEnquirySubmitData, warmUpLiveLocation } from '@/lib/leadTracker';
 import {
   validateLeadEmail,
+  validateLeadFields,
   validateLeadName,
   validateLeadPhone,
 } from '@/lib/leadValidation';
-import { getLeadFormHeroAlt, getLeadFormHeroImage } from '@/lib/leadFormImages';
 import { CITIES, asset } from '../data/mpfData';
 import { normalizeMediaUrl } from '../data/mpfLiveAdapters';
 import '@/components/leadFormSplitLayout.css';
@@ -55,6 +56,8 @@ export default function InteractiveModals({
   const [submitError, setSubmitError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [leadForm, setLeadForm] = useState({ name: '', email: '', phone: '', message: '' });
+  const [leadErrors, setLeadErrors] = useState({ name: '', email: '', phone: '' });
+  const [leadValidated, setLeadValidated] = useState(false);
 
   // Official property enquiry split-modal state (matching CommonPopUpform)
   const [enquiryForm, setEnquiryForm] = useState({
@@ -84,6 +87,8 @@ export default function InteractiveModals({
       (modalState.type === 'property' || modalState.type === 'enquiry') &&
       modalState.property
   );
+  const isPostModal = modalState?.type === 'post';
+  const isLeadModal = modalState?.type === 'lead';
 
   useEffect(() => {
     if (modalState?.type === 'video') {
@@ -96,6 +101,14 @@ export default function InteractiveModals({
       setEnquiryValidated(false);
       setEnquiryLoading(false);
       leadOtp.reset();
+    }
+    if (isLeadModal) {
+      setLeadForm({ name: '', email: '', phone: '', message: '' });
+      setLeadErrors({ name: '', email: '', phone: '' });
+      setLeadValidated(false);
+      setSubmitError('');
+      setSubmittedNotice('');
+      setIsSubmitting(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [modalState]);
@@ -127,12 +140,37 @@ export default function InteractiveModals({
     setSubmittedNotice('');
     setSubmitError('');
     setIsSubmitting(false);
+    setLeadForm({ name: '', email: '', phone: '', message: '' });
+    setLeadErrors({ name: '', email: '', phone: '' });
+    setLeadValidated(false);
     setEnquiryForm({ name: '', email: '', phone: '', message: '', userLocation: '' });
     setEnquiryErrors({ name: '', email: '', phone: '' });
     setEnquiryValidated(false);
     setEnquiryLoading(false);
     leadOtp.reset();
     onClose();
+  };
+
+  const handleLeadFieldChange = (e) => {
+    const { name, value } = e.target;
+    setLeadForm((prev) => ({ ...prev, [name]: value }));
+    if (leadErrors[name]) {
+      setLeadErrors((prev) => ({ ...prev, [name]: '' }));
+    }
+    if (submitError) setSubmitError('');
+  };
+
+  const handleLeadFieldBlur = (e) => {
+    const { name, value } = e.target;
+    if (name === 'name' || name === 'email' || name === 'phone') {
+      const err =
+        name === 'name'
+          ? validateLeadName(value)
+          : name === 'email'
+            ? validateLeadEmail(value)
+            : validateLeadPhone(value);
+      setLeadErrors((prev) => ({ ...prev, [name]: err }));
+    }
   };
 
   const handleEnquiryFieldChange = (e) => {
@@ -255,6 +293,22 @@ export default function InteractiveModals({
 
   const handleLeadSubmit = async (e) => {
     e.preventDefault();
+    const validation = validateLeadFields({
+      name: leadForm.name,
+      email: leadForm.email,
+      phone: leadForm.phone,
+    });
+    setLeadErrors({
+      name: validation.name || '',
+      email: validation.email || '',
+      phone: validation.phone || '',
+    });
+    setLeadValidated(true);
+    if (!validation.isValid) {
+      setSubmitError(validation.name || validation.email || validation.phone);
+      return;
+    }
+
     setSubmitError('');
     setSubmittedNotice('');
     setIsSubmitting(true);
@@ -281,6 +335,8 @@ export default function InteractiveModals({
         }
       }
       setLeadForm({ name: '', email: '', phone: '', message: '' });
+      setLeadErrors({ name: '', email: '', phone: '' });
+      setLeadValidated(false);
       setSubmittedNotice(
         'Enquiry sent successfully! A My Property Fact advisor will reach out shortly.'
       );
@@ -310,17 +366,33 @@ export default function InteractiveModals({
     <MpfModalWrapper
       isOpen={Boolean(modalState)}
       onClose={handleClose}
-      maxWidth={isVideoModal ? (isLandscapeVideo ? 1040 : 820) : isEnquiryModal ? 920 : 540}
+      maxWidth={
+        isVideoModal
+          ? isLandscapeVideo
+            ? 1040
+            : 820
+          : isPostModal
+            ? 900
+            : isEnquiryModal
+              ? 760
+              : isLeadModal
+                ? 760
+                : 540
+      }
       cardClassName={
         isVideoModal
           ? `mpf-modal-card--video ${isLandscapeVideo ? 'mpf-modal-card--video-landscape' : ''}`.trim()
-          : isEnquiryModal
-            ? 'mpf-modal-card--enquiry'
-            : ''
+          : isPostModal
+            ? 'mpf-modal-card--bento'
+            : isEnquiryModal
+              ? 'mpf-modal-card--enquiry'
+              : isLeadModal
+                ? 'mpf-modal-card--expert'
+                : ''
       }
       label={modalState.title || 'My Property Fact Dialog'}
     >
-      {!isVideoModal && !isEnquiryModal && (
+      {!isVideoModal && !isEnquiryModal && !isPostModal && !isLeadModal && (
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
           <h3 style={{ margin: 0, fontSize: 20, fontWeight: 700, color: 'var(--mpf-green)' }}>
             {modalState.title}
@@ -346,132 +418,35 @@ export default function InteractiveModals({
       )}
 
       {isEnquiryModal && enquiryProp && (
-        <LeadFormSplitLayout
-          variant="modal"
-          imageSrc={
-            enquirySlug
-              ? getLeadFormHeroImage({ projectDetail: enquiryNormalizedDetail })
-              : enquiryProp.image || '/static/no_image.png'
-          }
-          imageAlt={getLeadFormHeroAlt({ projectDetail: enquiryNormalizedDetail })}
-          badge={enquiryProjectName || null}
-          eyebrow={enquirySlug ? 'Project enquiry' : 'My Property Fact'}
+        <MpfPropertyEnquiryCard
+          projectName={enquiryProjectName}
+          eyebrow={enquirySlug ? 'PROJECT ENQUIRY' : 'MY PROPERTY FACT'}
           title={enquirySlug ? 'Enquire About This Property' : 'Start Your Property Journey'}
-          subtitle={
-            enquirySlug
-              ? 'Share your details and our expert will call you with pricing, floor plans, and site visit slots.'
-              : 'Tell us what you need , residential, commercial, or investment , and we will call you back shortly.'
-          }
+          form={enquiryForm}
+          errors={enquiryErrors}
+          validated={enquiryValidated}
+          onFieldChange={handleEnquiryFieldChange}
+          onFieldBlur={handleEnquiryFieldBlur}
+          onSubmit={handleOfficialEnquirySubmit}
           onClose={handleClose}
-          className={leadFormSplitOtpActiveClass(leadOtp)}
-        >
-          <form
-            ref={enquiryFormRef}
-            noValidate
-            onSubmit={handleOfficialEnquirySubmit}
-            className={`lead-form-fields ${leadFormOtpActiveClass(leadOtp)}`.trim()}
-          >
-            <div className="lead-form-field--full">
-              <input
-                className={`lead-form-input${enquiryErrors.phone || (enquiryValidated && !enquiryForm.phone.trim()) ? ' is-invalid' : ''}`}
-                type="tel"
-                name="phone"
-                placeholder="Phone Number"
-                value={enquiryForm.phone}
-                onChange={handleEnquiryFieldChange}
-                onBlur={handleEnquiryFieldBlur}
-                disabled={leadOtp.isVerified}
-                required
-              />
-              {enquiryErrors.phone || (enquiryValidated && !enquiryForm.phone.trim()) ? (
-                <div className="mpf-lead-field-error">
-                  {enquiryErrors.phone || 'Please provide a valid phone number.'}
-                </div>
-              ) : null}
-            </div>
-
-            <div>
-              <input
-                className={`lead-form-input${enquiryErrors.name || (enquiryValidated && !enquiryForm.name.trim()) ? ' is-invalid' : ''}`}
-                type="text"
-                name="name"
-                placeholder="Full Name"
-                value={enquiryForm.name}
-                onChange={handleEnquiryFieldChange}
-                onBlur={handleEnquiryFieldBlur}
-                required
-              />
-              {enquiryErrors.name || (enquiryValidated && !enquiryForm.name.trim()) ? (
-                <div className="mpf-lead-field-error">
-                  {enquiryErrors.name || 'Please provide a valid name.'}
-                </div>
-              ) : null}
-            </div>
-
-            <div>
-              <input
-                className={`lead-form-input${enquiryErrors.email || (enquiryValidated && !enquiryForm.email.trim()) ? ' is-invalid' : ''}`}
-                type="email"
-                name="email"
-                placeholder="Email Address"
-                value={enquiryForm.email}
-                onChange={handleEnquiryFieldChange}
-                onBlur={handleEnquiryFieldBlur}
-                required
-              />
-              {enquiryErrors.email || (enquiryValidated && !enquiryForm.email.trim()) ? (
-                <div className="mpf-lead-field-error">
-                  {enquiryErrors.email || 'Please provide a valid email.'}
-                </div>
-              ) : null}
-            </div>
-
-            <div className="lead-form-field--full">
-              <textarea
-                className="lead-form-input lead-form-textarea"
-                rows={2}
-                name="message"
-                placeholder="Message (optional)"
-                value={enquiryForm.message}
-                onChange={handleEnquiryFieldChange}
+          isSubmitting={enquiryLoading || leadOtp.verifying}
+          submitLabel="Request a Callback"
+          submittingLabel="Submitting..."
+          formRef={enquiryFormRef}
+          lockPhone={leadOtp.isVerified}
+          hideFooterHelper={leadOtp.otpSent}
+          otpSlot={
+            <div className={`mpf-enq-otp-slot ${leadFormOtpActiveClass(leadOtp)}`.trim()}>
+              <LeadFormOtpStep
+                phone={enquiryForm.phone}
+                leadOtp={leadOtp}
+                variant="plain"
+                inputClassName="mpf-enq-otp-input"
+                autoSubmitFormRef={enquiryFormRef}
               />
             </div>
-
-            <div className="lead-form-field--full">
-              <input
-                className="lead-form-input"
-                type="text"
-                name="userLocation"
-                placeholder="Your location (optional)"
-                value={enquiryForm.userLocation}
-                onChange={handleEnquiryFieldChange}
-                autoComplete="street-address"
-              />
-            </div>
-
-            <LeadFormOtpStep
-              phone={enquiryForm.phone}
-              leadOtp={leadOtp}
-              variant="plain"
-              inputClassName="lead-form-input"
-              className="lead-form-field--full"
-              autoSubmitFormRef={enquiryFormRef}
-            />
-
-            <button
-              type="submit"
-              className="lead-form-submit lead-form-field--full"
-              disabled={enquiryLoading || leadOtp.verifying}
-            >
-              {enquiryLoading ? 'Submitting...' : 'Request a Callback'}
-            </button>
-          </form>
-          {!leadOtp.otpSent ? (
-            <p className="lead-form-footer">
-              Ready to help — we usually respond within one business day.
-            </p>
-          ) : null}
-        </LeadFormSplitLayout>
+          }
+        />
       )}
 
       {modalState.type === 'tool' && (
@@ -850,66 +825,42 @@ export default function InteractiveModals({
         </div>
       )}
 
-      {(modalState.type === 'lead' || modalState.type === 'post') && (
-        <form onSubmit={handleLeadSubmit} style={{ display: 'grid', gap: 12 }}>
-          <p style={{ margin: 0, fontSize: 13, color: 'var(--mpf-muted)' }}>
-            {modalState.type === 'post'
-              ? 'List your verified residential or commercial property with My Property Fact.'
-              : 'Share your contact details for an unbiased advisor callback.'}
-          </p>
-          <input
-            type="text"
-            required
-            value={leadForm.name}
-            onChange={(e) => setLeadForm((prev) => ({ ...prev, name: e.target.value }))}
-            placeholder="Full Name"
-            style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid var(--mpf-border-strong)' }}
-          />
-          <input
-            type="email"
-            required
-            value={leadForm.email}
-            onChange={(e) => setLeadForm((prev) => ({ ...prev, email: e.target.value }))}
-            placeholder="Email Address"
-            style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid var(--mpf-border-strong)' }}
-          />
-          <input
-            type="tel"
-            required
-            value={leadForm.phone}
-            onChange={(e) => setLeadForm((prev) => ({ ...prev, phone: e.target.value }))}
-            placeholder="Phone Number (+91)"
-            style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid var(--mpf-border-strong)' }}
-          />
-          <input
-            type="text"
-            value={leadForm.message}
-            onChange={(e) => setLeadForm((prev) => ({ ...prev, message: e.target.value }))}
-            placeholder={
-              modalState.type === 'post'
-                ? 'Project Name & City'
-                : 'Preferred Location or Project'
-            }
-            style={{ padding: '10px 14px', borderRadius: 8, border: '1px solid var(--mpf-border-strong)' }}
-          />
-          <button type="submit" className="mpf-btn-primary" disabled={isSubmitting}>
-            {isSubmitting
-              ? 'Sending...'
-              : modalState.type === 'post'
-                ? 'Submit Property Listing'
-                : 'Request Advisor Callback'}
-          </button>
-          {submitError && (
-            <p style={{ margin: 0, fontSize: 13, color: 'var(--mpf-red)', fontWeight: 600 }}>
-              {submitError}
-            </p>
-          )}
-          {submittedNotice && (
-            <p style={{ margin: 0, fontSize: 13, color: 'var(--mpf-price-green)', fontWeight: 600 }}>
-              {submittedNotice}
-            </p>
-          )}
-        </form>
+      {isPostModal && <MpfPostPropertyModal onClose={handleClose} />}
+
+      {isLeadModal && (
+        <MpfExpertAdviceCard
+          title={
+            /visit/i.test(modalState.title || '')
+              ? 'Schedule a\nSite Visit'
+              : 'Get Expert\nProperty Advice'
+          }
+          subtitle={
+            /visit/i.test(modalState.title || '')
+              ? 'Share your contact details and our advisor will coordinate a guided RERA-verified site tour.'
+              : 'Share your contact details for an unbiased advisor callback on pricing, floor plans, and availability.'
+          }
+          form={leadForm}
+          errors={leadErrors}
+          validated={leadValidated}
+          onFieldChange={handleLeadFieldChange}
+          onFieldBlur={handleLeadFieldBlur}
+          onSubmit={handleLeadSubmit}
+          onClose={handleClose}
+          isSubmitting={isSubmitting}
+          submitLabel={
+            /visit/i.test(modalState.title || '')
+              ? 'Schedule Site Visit'
+              : 'Request Advisor Callback'
+          }
+          messageLabel="Preferred Location or Project"
+          messagePlaceholder="Preferred Location or Project (optional)"
+          statusBanner={
+            <>
+              {submitError ? <p className="mpf-form-banner mpf-form-banner--error">{submitError}</p> : null}
+              {submittedNotice ? <p className="mpf-form-banner mpf-form-banner--ok">{submittedNotice}</p> : null}
+            </>
+          }
+        />
       )}
     </MpfModalWrapper>
   );

@@ -9,6 +9,10 @@ import MpfScrollNav from '../MpfScrollNav';
 import MpfSubpageShell from './MpfSubpageShell';
 import MpfFaqAccordionColumns from './MpfFaqAccordionColumns';
 import { MpfModalWrapper } from '../MpfMotion';
+import {
+  MpfExpertAdviceCard,
+  MpfPropertyEnquiryCard,
+} from '../MpfLeadFormCards';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import {
   animateFilterEntrance,
@@ -390,8 +394,16 @@ export default function MpfPropertyDetailClient({
   const [touchStatus, setTouchStatus] = useState({ loading: false, error: '', ok: '' });
 
   // Popup Enquiry Modal form state
-  const [popupForm, setPopupForm] = useState({ name: '', phone: '', email: '', message: '' });
+  const [popupForm, setPopupForm] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    userLocation: '',
+    message: '',
+  });
   const [popupStatus, setPopupStatus] = useState({ loading: false, error: '', ok: '' });
+  const [popupErrors, setPopupErrors] = useState({ name: '', email: '', phone: '' });
+  const [popupValidated, setPopupValidated] = useState(false);
 
   const sectionRefs = useRef({});
   const floorGridRef = useRef(null);
@@ -768,6 +780,7 @@ export default function MpfPropertyDetailClient({
             locality: projectDetail?.projectLocality ?? null,
             source_listing_page: pathname || null,
           },
+          userLocation: formFields.userLocation?.trim() || null,
         }
       );
 
@@ -2090,113 +2103,140 @@ export default function MpfPropertyDetailClient({
       {enquiryModal ? (
         <MpfModalWrapper
           isOpen={Boolean(enquiryModal)}
-          onClose={() => setEnquiryModal(null)}
-          maxWidth={520}
+          onClose={() => {
+            setEnquiryModal(null);
+            setPopupErrors({ name: '', email: '', phone: '' });
+            setPopupValidated(false);
+            setPopupStatus({ loading: false, error: '', ok: '' });
+          }}
+          maxWidth={760}
+          cardClassName={
+            enquiryModal.mode === 'expert'
+              ? 'mpf-modal-card--expert'
+              : 'mpf-modal-card--enquiry'
+          }
           label={enquiryModal.title}
         >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <h3 style={{ margin: 0, fontSize: 19, fontWeight: 600, color: 'var(--mpf-green)' }}>
-                {enquiryModal.title}
-              </h3>
-              <button
-                type="button"
-                className="mpf-pdp-lightbox-close"
-                aria-label="Close enquiry dialog"
-                onClick={() => setEnquiryModal(null)}
-              >
-                <X size={16} />
-              </button>
-            </div>
-
-            <p style={{ margin: 0, fontSize: 13.5, color: 'var(--mpf-muted)' }}>
-              {enquiryModal.mode === 'expert'
-                ? `Speak directly with our advisor about ${projectDetail?.projectName} floor plans, RERA verification & pricing.`
-                : `Share your contact details to receive brochure, price sheet & callback for ${projectDetail?.projectName}.`}
-            </p>
-
-            <form
-              style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
+          {enquiryModal.mode === 'expert' ? (
+            <MpfExpertAdviceCard
+              title="Get Expert\nProperty Advice"
+              subtitle={`Enter your details to connect on WhatsApp about ${projectDetail?.projectName || 'this project'}.`}
+              form={popupForm}
+              errors={popupErrors}
+              validated={popupValidated}
+              onFieldChange={(e) => {
+                const { name, value } = e.target;
+                setPopupForm((p) => ({ ...p, [name]: value }));
+                if (popupErrors[name]) setPopupErrors((prev) => ({ ...prev, [name]: '' }));
+                if (popupStatus.error) setPopupStatus((prev) => ({ ...prev, error: '' }));
+              }}
+              onFieldBlur={(e) => {
+                const { name, value } = e.target;
+                if (name === 'name' || name === 'email' || name === 'phone') {
+                  const err =
+                    name === 'name'
+                      ? validateLeadName(value)
+                      : name === 'email'
+                        ? validateLeadEmail(value)
+                        : validateLeadPhone(value);
+                  setPopupErrors((prev) => ({ ...prev, [name]: err }));
+                }
+              }}
               onSubmit={(e) => {
                 e.preventDefault();
+                const nameErr = validateLeadName(popupForm.name);
+                const phoneErr = validateLeadPhone(popupForm.phone);
+                const emailErr = validateLeadEmail(popupForm.email);
+                setPopupErrors({ name: nameErr, email: emailErr, phone: phoneErr });
+                setPopupValidated(true);
                 submitPropertyLead(
                   popupForm,
                   setPopupStatus,
-                  () => setPopupForm({ name: '', phone: '', email: '', message: '' }),
-                  enquiryModal.mode === 'expert'
+                  () => {
+                    setPopupForm({ name: '', phone: '', email: '', userLocation: '', message: '' });
+                    setPopupErrors({ name: '', email: '', phone: '' });
+                    setPopupValidated(false);
+                  },
+                  true
                 );
               }}
-            >
-              <input
-                type="text"
-                placeholder="Your Full Name"
-                className="mpf-hl-input-box"
-                style={{ width: '100%', fontSize: 14 }}
-                value={popupForm.name}
-                onChange={(e) => setPopupForm((p) => ({ ...p, name: e.target.value }))}
-                required
-              />
-              <input
-                type="tel"
-                placeholder="Phone Number (+91)"
-                className="mpf-hl-input-box"
-                style={{ width: '100%', fontSize: 14 }}
-                value={popupForm.phone}
-                onChange={(e) => setPopupForm((p) => ({ ...p, phone: e.target.value }))}
-                required
-              />
-              <input
-                type="email"
-                placeholder="Email Address"
-                className="mpf-hl-input-box"
-                style={{ width: '100%', fontSize: 14 }}
-                value={popupForm.email}
-                onChange={(e) => setPopupForm((p) => ({ ...p, email: e.target.value }))}
-                required
-              />
-              <textarea
-                rows={3}
-                placeholder="Any specific requirement (e.g., configuration, site visit slot)"
-                className="mpf-hl-input-box"
-                style={{ width: '100%', fontSize: 14 }}
-                value={popupForm.message}
-                onChange={(e) => setPopupForm((p) => ({ ...p, message: e.target.value }))}
-              />
-
-              {popupStatus.error ? (
-                <p className="mpf-calc-error">{popupStatus.error}</p>
-              ) : null}
-              {popupStatus.ok ? (
-                <p
-                  style={{
-                    margin: 0,
-                    padding: '10px 14px',
-                    borderRadius: 10,
-                    background: 'var(--mpf-mint-emerald-bg)',
-                    border: '1px solid var(--mpf-mint-emerald-border)',
-                    color: 'var(--mpf-mint-emerald-ink)',
-                    fontSize: 13,
-                    fontWeight: 600,
-                  }}
-                >
-                  {popupStatus.ok}
-                </p>
-              ) : null}
-
-              <button
-                type="submit"
-                className="mpf-hl-submit-btn"
-                style={{ width: '100%' }}
-                disabled={popupStatus.loading}
-              >
-                {popupStatus.loading
-                  ? 'Sending...'
-                  : enquiryModal.mode === 'expert'
-                    ? 'Connect with Property Advisor'
-                    : 'Submit Request'}
-              </button>
-            </form>
-          </div>
+              onClose={() => setEnquiryModal(null)}
+              isSubmitting={popupStatus.loading}
+              submitLabel="Connect with Property Advisor"
+              messageLabel="Specific Requirement"
+              messagePlaceholder="Configuration, budget or site visit slot (optional)"
+              statusBanner={
+                <>
+                  {popupStatus.error ? (
+                    <p className="mpf-form-banner mpf-form-banner--error">{popupStatus.error}</p>
+                  ) : null}
+                  {popupStatus.ok ? (
+                    <p className="mpf-form-banner mpf-form-banner--ok">{popupStatus.ok}</p>
+                  ) : null}
+                </>
+              }
+            />
+          ) : (
+            <MpfPropertyEnquiryCard
+              projectName={projectDetail?.projectName || ''}
+              eyebrow="PROJECT ENQUIRY"
+              title="Enquire About This Property"
+              form={popupForm}
+              errors={popupErrors}
+              validated={popupValidated}
+              onFieldChange={(e) => {
+                const { name, value } = e.target;
+                setPopupForm((p) => ({ ...p, [name]: value }));
+                if (popupErrors[name]) setPopupErrors((prev) => ({ ...prev, [name]: '' }));
+                if (popupStatus.error) setPopupStatus((prev) => ({ ...prev, error: '' }));
+              }}
+              onFieldBlur={(e) => {
+                const { name, value } = e.target;
+                if (name === 'name' || name === 'email' || name === 'phone') {
+                  const err =
+                    name === 'name'
+                      ? validateLeadName(value)
+                      : name === 'email'
+                        ? validateLeadEmail(value)
+                        : validateLeadPhone(value);
+                  setPopupErrors((prev) => ({ ...prev, [name]: err }));
+                }
+              }}
+              onSubmit={(e) => {
+                e.preventDefault();
+                const nameErr = validateLeadName(popupForm.name);
+                const phoneErr = validateLeadPhone(popupForm.phone);
+                const emailErr = validateLeadEmail(popupForm.email);
+                setPopupErrors({ name: nameErr, email: emailErr, phone: phoneErr });
+                setPopupValidated(true);
+                submitPropertyLead(
+                  popupForm,
+                  setPopupStatus,
+                  () => {
+                    setPopupForm({ name: '', phone: '', email: '', userLocation: '', message: '' });
+                    setPopupErrors({ name: '', email: '', phone: '' });
+                    setPopupValidated(false);
+                  },
+                  false
+                );
+              }}
+              onClose={() => setEnquiryModal(null)}
+              isSubmitting={popupStatus.loading}
+              submitLabel="Request a Callback"
+              submittingLabel="Sending..."
+              showLocationField
+              statusBanner={
+                <>
+                  {popupStatus.error ? (
+                    <p className="mpf-form-banner mpf-form-banner--error">{popupStatus.error}</p>
+                  ) : null}
+                  {popupStatus.ok ? (
+                    <p className="mpf-form-banner mpf-form-banner--ok">{popupStatus.ok}</p>
+                  ) : null}
+                </>
+              }
+            />
+          )}
         </MpfModalWrapper>
       ) : null}
     </MpfSubpageShell>

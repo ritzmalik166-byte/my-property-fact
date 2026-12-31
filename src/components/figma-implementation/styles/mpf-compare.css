@@ -1240,6 +1240,34 @@
   }
 }
 
+@media (max-width: 767px) {
+  .mpf-compare-main {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .mpf-compare-action-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .mpf-compare-action-bar__btns {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .mpf-compare-sec-sub {
+    margin-left: 0;
+  }
+
+  .mpf-picker-modal {
+    width: min(720px, calc(100vw - 24px));
+    max-width: calc(100vw - 24px);
+    height: min(560px, 88vh);
+  }
+}
+
 @media (max-width: 640px) {
   .mpf-compare-hero {
     min-height: 310px;
@@ -1264,26 +1292,13 @@
     padding: 14px 18px;
   }
 
-  .mpf-compare-action-bar__btns {
-    width: 100%;
-    margin-left: 0;
-  }
-
   .mpf-compare-btn-primary {
     flex: 1;
     min-width: 0;
   }
 
-  .mpf-compare-sec-sub {
-    margin-left: 0;
-  }
-
   .mpf-compare-advisory {
     padding: 24px 20px;
-  }
-
-  .mpf-picker-modal {
-    height: min(560px, 88vh);
   }
 
   .mpf-picker-modal__head,
