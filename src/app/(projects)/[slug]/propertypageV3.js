@@ -6,6 +6,7 @@
  */
 
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { notFound, useRouter } from "next/navigation";
 import { formatDistanceKm } from "@/lib/utils";
@@ -34,7 +35,6 @@ import {
   faStop,
 } from "@fortawesome/free-solid-svg-icons";
 import { Modal } from "react-bootstrap";
-import CommonPopUpform from "../../(home)/components/common/popupform";
 import { sanitizeHtml } from "../../_global_components/sanitize";
 import {
   findBestProjectBySearch,
@@ -47,7 +47,15 @@ import "./propertyV3.css";
 /** Amenity grid + “View more” side panel + gallery lightbox (shared with V2). */
 import "./propertyV2.css";
 import PriceRangeProjectsSection from "./PriceRangeProjectsSection";
-import ProjectExpertAdviceModal from "./ProjectExpertAdviceModal";
+
+const CommonPopUpform = dynamic(
+  () => import("../../(home)/components/common/popupform"),
+  { ssr: false, loading: () => null },
+);
+const ProjectExpertAdviceModal = dynamic(
+  () => import("./ProjectExpertAdviceModal"),
+  { ssr: false, loading: () => null },
+);
 
 /* ---------------------------- Utilities ---------------------------- */
 
@@ -2004,18 +2012,22 @@ export default function PropertyV3({
       </div>
 
       {/* Standard enquiry popup (no animated headline) */}
-      <CommonPopUpform
-        show={popUp}
-        handleClose={setPopUp}
-        from="Project Detail"
-        data={projectDetail}
-      />
+      {popUp ? (
+        <CommonPopUpform
+          show={popUp}
+          handleClose={setPopUp}
+          from="Project Detail"
+          data={projectDetail}
+        />
+      ) : null}
 
-      <ProjectExpertAdviceModal
-        show={expertAdviceOpen}
-        onClose={setExpertAdviceOpen}
-        projectDetail={projectDetail}
-      />
+      {expertAdviceOpen ? (
+        <ProjectExpertAdviceModal
+          show={expertAdviceOpen}
+          onClose={setExpertAdviceOpen}
+          projectDetail={projectDetail}
+        />
+      ) : null}
 
       {showAllAmenitiesPanel ? (
         <>

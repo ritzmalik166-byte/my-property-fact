@@ -1,5 +1,6 @@
 import axios from "axios";
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import {
   getDisplayCityList,
   resolveCitySlug,
@@ -135,6 +136,88 @@ export const fetchProjectTypes = cache(async () => {
       message: "Error fetching project types",
       data: [],
     };
+  }
+});
+
+// Slim cached builder directory (`builder/get-all`, ~75 KB) for counts & slug checks
+export const fetchBuilderListSlim = cache(async () => {
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+  if (!apiUrl) return { builders: [] };
+  try {
+    const res = await fetch(`${apiUrl}builder/get-all`, {
+      next: { revalidate: 120 },
+    });
+    if (!res.ok) return { builders: [] };
+    const data = await res.json();
+    if (data?.builders) {
+      return { ...data, builders: filterHiddenBuilders(data.builders) };
+    }
+    return { builders: filterHiddenBuilders(Array.isArray(data) ? data : []) };
+  } catch (error) {
+    console.error("Error fetching slim builders:", error);
+    return { builders: [] };
+  }
+});
+
+let builderMarqueeInflight = null;
+
+function slimBuilderForMarquee(b) {
+  if (!b || typeof b !== "object") return null;
+  const slim = {
+    id: b.id ?? b.builderId,
+    builderName: b.builderName || b.name || "",
+    slugUrl: b.slugUrl || b.slugURL || b.slug || "",
+  };
+  if (b.builderLogo) slim.builderLogo = b.builderLogo;
+  if (b.builderImage) slim.builderImage = b.builderImage;
+  if (b.logo) slim.logo = b.logo;
+  if (b.image) slim.image = b.image;
+  if (b.imageUrl) slim.imageUrl = b.imageUrl;
+  return slim;
+}
+
+const getCachedBuildersForHome = unstable_cache(
+  async () => {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+    if (!apiUrl) return { builders: [] };
+    if (!builderMarqueeInflight) {
+      builderMarqueeInflight = (async () => {
+        try {
+          // Raw `builder/get-all-builders` is ~19 MB (>2 MB Next fetch cache limit).
+          // Fetch without storing raw 19 MB in fetch cache, then cache the ~110 KB slimmed list.
+          const res = await fetch(`${apiUrl}builder/get-all-builders`, {
+            cache: "no-store",
+          });
+          if (!res.ok) throw new Error("Failed to fetch builders");
+          const data = await res.json();
+          const rawList = Array.isArray(data?.builders)
+            ? data.builders
+            : Array.isArray(data)
+              ? data
+              : [];
+          return {
+            builders: filterHiddenBuilders(rawList)
+              .map(slimBuilderForMarquee)
+              .filter(Boolean),
+          };
+        } finally {
+          builderMarqueeInflight = null;
+        }
+      })();
+    }
+    return builderMarqueeInflight;
+  },
+  ["builders-home-marquee-v1"],
+  { revalidate: 120 },
+);
+
+// Cached ~110 KB builder logo/slug list for Home & MPF (preserves marquee logos without 19 MB cache misses)
+export const fetchBuildersForHome = cache(async () => {
+  try {
+    return await getCachedBuildersForHome();
+  } catch (error) {
+    console.error("Error fetching home builders:", error);
+    return { builders: [] };
   }
 });
 

@@ -2,16 +2,18 @@
 
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import dynamic from 'next/dynamic';
 import './styles/contact-page.css';
 import { MpfMotionRoot } from './components/MpfMotion';
 import ContactHeroSection from './components/contact/ContactHeroSection';
 import ContactFormSection from './components/contact/ContactFormSection';
 import ContactInfoMapSection from './components/contact/ContactInfoMapSection';
-import SocialFeedSection from './components/SocialFeedSection';
-import VerifiedPropertySection from './components/VerifiedPropertySection';
-import ExploreByCitiesSection from './components/ExploreByCitiesSection';
-import FooterSection from './components/FooterSection';
-import InteractiveModals from './components/InteractiveModals';
+
+const SocialFeedSection = dynamic(() => import('./components/SocialFeedSection'));
+const VerifiedPropertySection = dynamic(() => import('./components/VerifiedPropertySection'));
+const ExploreByCitiesSection = dynamic(() => import('./components/ExploreByCitiesSection'));
+const FooterSection = dynamic(() => import('./components/FooterSection'));
+const InteractiveModals = dynamic(() => import('./components/InteractiveModals'), { ssr: false });
 import {
   TOP_PICK,
   NEW_LAUNCHES,
@@ -68,14 +70,16 @@ export default function MpfContactPage() {
 
         <FooterSection />
 
-        <InteractiveModals
-          modalState={modalState}
-          onClose={() => setModalState(null)}
-          allProperties={allProperties}
-          comparedIds={[]}
-          onToggleCompare={() => {}}
-          savedIds={[]}
-        />
+        {modalState ? (
+          <InteractiveModals
+            modalState={modalState}
+            onClose={() => setModalState(null)}
+            allProperties={allProperties}
+            comparedIds={[]}
+            onToggleCompare={() => {}}
+            savedIds={[]}
+          />
+        ) : null}
       </div>
     </MpfMotionRoot>
   );

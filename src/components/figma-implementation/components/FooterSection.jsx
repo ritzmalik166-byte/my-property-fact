@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { getSafeOptimizedImageProps } from '@/lib/optimizedImage';
 import { FOOTER_COMPANY_LINKS, FOOTER_RESOURCE_LINKS, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateSectionCards } from '../animations/scrollAnimations';
@@ -18,13 +19,40 @@ export default function FooterSection() {
     animateSectionCards(el, '.mpf-footer-anim', 0.08);
   }, []);
 
+  const footerBgProps = getSafeOptimizedImageProps({
+    src: asset('870cd592cceca6e0.png'),
+    alt: '',
+    width: 1438,
+    height: 546,
+    sizes: '100vw',
+    quality: 70,
+  });
+  const brandLogoProps = getSafeOptimizedImageProps({
+    src: asset('d5856b2503334d00.png'),
+    alt: 'My Property Fact',
+    width: 218,
+    height: 172,
+    sizes: '109px',
+    quality: 75,
+  });
+  const mapPreviewProps = getSafeOptimizedImageProps({
+    src: asset('0bdb6995b4e28457.png'),
+    alt: 'Office location map at Sector 142, Noida',
+    width: 360,
+    height: 180,
+    sizes: '(max-width: 767px) 100vw, 340px',
+    quality: 70,
+  });
+
   return (
     <footer ref={sectionRef} className="mpf-footer" id="mpf-footer">
       <img
-        src={asset('870cd592cceca6e0.png')}
+        {...footerBgProps}
         alt=""
         aria-hidden="true"
         className="mpf-footer-bg"
+        loading="lazy"
+        decoding="async"
       />
       <div className="mpf-footer-overlay" aria-hidden="true" />
 
@@ -33,11 +61,12 @@ export default function FooterSection() {
           <div className="mpf-footer-col-left">
             <div className="mpf-footer-area-brand mpf-footer-anim">
               <img
-                src={asset('d5856b2503334d00.png')}
-                alt="My Property Fact"
+                {...brandLogoProps}
                 width={109}
                 height={86}
                 style={{ objectFit: 'contain' }}
+                loading="lazy"
+                decoding="async"
               />
               <p className="mpf-footer-desc">
                 My Property Fact is your trusted platform for discovering the perfect real estate opportunities across India. We bring together verified properties, transparent data, smart tools to help you make informed decisions whether you&apos;re buying or investing.
@@ -174,8 +203,9 @@ export default function FooterSection() {
 
             <div className="mpf-map-preview">
               <img
-                src={asset('0bdb6995b4e28457.png')}
-                alt="Office location map at Sector 142, Noida"
+                {...mapPreviewProps}
+                loading="lazy"
+                decoding="async"
               />
               <a
                 href="https://maps.google.com/?q=Tower+A1+Corporate+Park+Sector+142+Noida"

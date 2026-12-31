@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { getSafeOptimizedImageProps } from '@/lib/optimizedImage';
 import { aboutAsset } from '../../data/mpfAboutData';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader } from '../../animations/scrollAnimations';
@@ -44,10 +45,18 @@ export default function AboutGuessworkSection() {
             <div className="mpf-about-guesswork__gold-frame" aria-hidden="true" />
             <div className="mpf-about-guesswork__photo-wrap">
               <img
-                src={aboutAsset('guesswork-street.png')}
-                alt="Modern residential and commercial urban street corridor"
+                {...getSafeOptimizedImageProps({
+                  src: aboutAsset('guesswork-street.png'),
+                  alt: 'Modern residential and commercial urban street corridor',
+                  width: 640,
+                  height: 440,
+                  sizes: '(max-width: 960px) 100vw, 511px',
+                  quality: 75,
+                })}
                 width={511}
                 height={350}
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>

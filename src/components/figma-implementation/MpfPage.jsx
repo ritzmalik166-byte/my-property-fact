@@ -2,25 +2,27 @@
 
 import { useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
+import dynamic from 'next/dynamic';
 import { MpfMotionRoot } from './components/MpfMotion';
 import HeroSection from './components/HeroSection';
 import TopPicksSection from './components/TopPicksSection';
 import TopDevelopersSection from './components/TopDevelopersSection';
 import NewLaunchesSection from './components/NewLaunchesSection';
-import CategoriesSection from './components/CategoriesSection';
-import PopularProjectsSection from './components/PopularProjectsSection';
-import ToolsSection from './components/ToolsSection';
-import ExploreProjectsSection from './components/ExploreProjectsSection';
-import CitiesSection from './components/CitiesSection';
-import FaqsSection from './components/FaqsSection';
-import CheckEstimateSection from './components/CheckEstimateSection';
-import VaastuSection from './components/VaastuSection';
-import SocialFeedSection from './components/SocialFeedSection';
-import VerifiedPropertySection from './components/VerifiedPropertySection';
-import TestimonialsSection from './components/TestimonialsSection';
-import ExploreByCitiesSection from './components/ExploreByCitiesSection';
-import FooterSection from './components/FooterSection';
-import InteractiveModals from './components/InteractiveModals';
+
+const CategoriesSection = dynamic(() => import('./components/CategoriesSection'));
+const PopularProjectsSection = dynamic(() => import('./components/PopularProjectsSection'));
+const ToolsSection = dynamic(() => import('./components/ToolsSection'));
+const ExploreProjectsSection = dynamic(() => import('./components/ExploreProjectsSection'));
+const CitiesSection = dynamic(() => import('./components/CitiesSection'));
+const FaqsSection = dynamic(() => import('./components/FaqsSection'));
+const CheckEstimateSection = dynamic(() => import('./components/CheckEstimateSection'));
+const VaastuSection = dynamic(() => import('./components/VaastuSection'));
+const SocialFeedSection = dynamic(() => import('./components/SocialFeedSection'));
+const VerifiedPropertySection = dynamic(() => import('./components/VerifiedPropertySection'));
+const TestimonialsSection = dynamic(() => import('./components/TestimonialsSection'));
+const ExploreByCitiesSection = dynamic(() => import('./components/ExploreByCitiesSection'));
+const FooterSection = dynamic(() => import('./components/FooterSection'));
+const InteractiveModals = dynamic(() => import('./components/InteractiveModals'), { ssr: false });
 import {
   TOP_PICK,
   NEW_LAUNCHES,
@@ -209,14 +211,16 @@ export default function MpfPage({ liveData = null }) {
 
         <FooterSection />
 
-        <InteractiveModals
-          modalState={modalState}
-          onClose={() => setModalState(null)}
-          allProperties={allProperties}
-          comparedIds={comparedIds}
-          onToggleCompare={toggleCompare}
-          savedIds={savedIds}
-        />
+        {modalState ? (
+          <InteractiveModals
+            modalState={modalState}
+            onClose={() => setModalState(null)}
+            allProperties={allProperties}
+            comparedIds={comparedIds}
+            onToggleCompare={toggleCompare}
+            savedIds={savedIds}
+          />
+        ) : null}
       </div>
     </MpfMotionRoot>
   );

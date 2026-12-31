@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { getSafeOptimizedImageProps } from '@/lib/optimizedImage';
 import {
   ABOUT_FEATURED_VIDEO,
   ABOUT_UP_NEXT_VIDEOS,
@@ -66,11 +67,19 @@ export default function AboutOpportunitySection({ onOpenVideo }) {
               }}
             >
               <img
-                src={activeVideo.thumbnail}
-                alt={activeVideo.title}
+                {...getSafeOptimizedImageProps({
+                  src: activeVideo.thumbnail,
+                  alt: activeVideo.title,
+                  width: 800,
+                  height: 474,
+                  sizes: '(max-width: 960px) 100vw, 727px',
+                  quality: 75,
+                })}
                 width={727}
                 height={430}
                 className="mpf-about-yt-player__img"
+                loading="lazy"
+                decoding="async"
               />
               <div className="mpf-about-yt-player__scrim" aria-hidden="true" />
 
@@ -82,6 +91,8 @@ export default function AboutOpportunitySection({ onOpenVideo }) {
                       alt="My Property Fact channel"
                       width={48}
                       height={48}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </div>
                   <p className="mpf-about-yt-player__video-title">{activeVideo.title}</p>
@@ -138,10 +149,18 @@ export default function AboutOpportunitySection({ onOpenVideo }) {
                 >
                   <div className="mpf-about-yt-item__thumb">
                     <img
-                      src={video.thumbnail}
-                      alt={video.title}
+                      {...getSafeOptimizedImageProps({
+                        src: video.thumbnail,
+                        alt: video.title,
+                        width: 296,
+                        height: 168,
+                        sizes: '148px',
+                        quality: 70,
+                      })}
                       width={148}
                       height={84}
+                      loading="lazy"
+                      decoding="async"
                     />
                     <span className="mpf-about-yt-item__duration">{video.duration}</span>
                   </div>

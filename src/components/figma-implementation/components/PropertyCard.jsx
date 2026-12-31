@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { asset } from '../data/mpfData';
+import { getSafeOptimizedImageProps } from '@/lib/optimizedImage';
 
 function resolveBadgeTone(badge, explicitTone) {
   if (explicitTone) return explicitTone;
@@ -43,7 +44,19 @@ export default function PropertyCard({
           className="mpf-prop-media-link"
           aria-label={`View ${property.title}`}
         >
-          <img src={property.image} alt={property.title} />
+          <img
+            {...getSafeOptimizedImageProps({
+              src: property.image,
+              width: 560,
+              height: 360,
+              alt: property.title,
+              sizes: '(max-width: 767px) 300px, 380px',
+              quality: 65,
+            })}
+            alt={property.title}
+            loading="lazy"
+            decoding="async"
+          />
         </Link>
 
         {property.badge && (

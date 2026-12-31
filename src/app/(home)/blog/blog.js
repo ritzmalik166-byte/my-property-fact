@@ -1,17 +1,30 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import styles from "./page.module.css";
 import CommonHeaderBanner from "../components/common/commonheaderbanner";
 import { useLayoutEffect, useEffect, useState } from "react";
 import { Pagination, Stack } from "@mui/material";
 import BlogListItem from "../components/common/BlogListItem";
 import BlogSidebar from "../components/common/BlogSidebar";
-import BlogFaqSection from "../components/common/BlogFaqSection";
 import { BLOG_LISTING_FAQ_ITEMS } from "./blogFaqItems";
-import SocialFeedsOfMPF from "../components/_homecomponents/SocialFeedsOfMPF";
-import PopularCitiesSection from "../components/home/popular-cities/PopularCitiesSection";
-import LeadFormPopupTrigger from "../components/_homecomponents/LeadFormPopupTrigger";
 import { useRouter } from "next/navigation";
+
+const BlogFaqSection = dynamic(() => import("../components/common/BlogFaqSection"), {
+  ssr: true,
+});
+const SocialFeedsOfMPF = dynamic(
+  () => import("../components/_homecomponents/SocialFeedsOfMPF"),
+  { ssr: false, loading: () => <section style={{ minHeight: 320 }} aria-busy="true" /> },
+);
+const PopularCitiesSection = dynamic(
+  () => import("../components/home/popular-cities/PopularCitiesSection"),
+  { ssr: true },
+);
+const LeadFormPopupTrigger = dynamic(
+  () => import("../components/_homecomponents/LeadFormPopupTrigger"),
+  { ssr: false, loading: () => null },
+);
 
 export default function Blog({
   initialBlogs = [],

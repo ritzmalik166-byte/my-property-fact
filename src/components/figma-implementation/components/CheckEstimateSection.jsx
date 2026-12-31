@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { getSafeOptimizedImageProps } from '@/lib/optimizedImage';
 import Split from './MpfSplit';
 import MpfSelect from './MpfSelect';
 import { ESTIMATE_POPULAR_CHIPS, asset } from '../data/mpfData';
@@ -50,9 +51,18 @@ export default function CheckEstimateSection({ onBookAdvisory }) {
     <section ref={sectionRef} className="mpf-estimate" id="check-estimate">
       <div className="mpf-estimate-bg-wrap" aria-hidden="true">
         <img
-          src={asset('83c6d719d645da71.png')}
+          {...getSafeOptimizedImageProps({
+            src: asset('83c6d719d645da71.png'),
+            alt: '',
+            width: 1440,
+            height: 600,
+            sizes: '100vw',
+            quality: 70,
+          })}
           alt=""
           className="mpf-estimate-bg"
+          loading="lazy"
+          decoding="async"
         />
         <div className="mpf-estimate-scrim" />
       </div>

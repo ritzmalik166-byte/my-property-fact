@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import Split from './MpfSplit';
 import { TOP_PICK, asset } from '../data/mpfData';
+import { getSafeOptimizedImageProps } from '@/lib/optimizedImage';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
@@ -33,7 +34,19 @@ export default function TopPicksSection({ topPick = TOP_PICK, onScheduleVisit })
         <article className="mpf-top-pick-card">
           <div className="mpf-top-pick-media">
             <Link href={href} className="mpf-prop-media-link" aria-label={`View ${item.title}`}>
-              <img src={item.image} alt={item.title} />
+              <img
+                {...getSafeOptimizedImageProps({
+                  src: item.image,
+                  width: 720,
+                  height: 460,
+                  alt: item.title,
+                  sizes: '(max-width: 960px) 100vw, 560px',
+                  quality: 75,
+                })}
+                alt={item.title}
+                loading="lazy"
+                decoding="async"
+              />
             </Link>
             <motion.div
               className="mpf-prestige-badge"

@@ -1,7 +1,9 @@
 import CommonHeaderBanner from "../components/common/commonheaderbanner";
-import locateScoreData from "./LocateScore.json";
 import NewLocateScore from "./NewLocateScore";
+import { getDisplayCityList } from "@/app/_global_components/cityAliasUtils";
 import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
+
+export const revalidate = 120;
 
 const locateScoreTitle =
   "LOCATE Score Tool: Analyze Real Estate Locations, Trends & Demand";
@@ -21,25 +23,39 @@ export const metadata = {
   }),
 };
 
-// Extract cities from JSON data
-const getCitiesFromJSON = () => {
-  return locateScoreData.map((item, index) => ({
-    id: item.id,
-    cityId: item.cityId,
-    cityName: item.cityName,
-    altName: item.altName,
-    state: item.state,
-    index: index + 1,
-  }));
-};
+async function fetchSlimLocateCities() {
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+  if (!apiUrl) return [];
+  try {
+    const res = await fetch(`${apiUrl}city/all`, {
+      next: { revalidate: 120 },
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    const list = getDisplayCityList(data);
+    if (!Array.isArray(list)) return [];
+    return list
+      .filter((c) => Array.isArray(c?.localities) && c.localities.length > 0)
+      .map((c) => ({
+        id: c.id,
+        cityName: c.cityName || c.name || "",
+        slugURL: c.slugURL || c.slugUrl || "",
+        localities: c.localities.map((l) => ({
+          id: l?.id,
+          localityName: l?.localityName || "",
+        })),
+      }));
+  } catch {
+    return [];
+  }
+}
 
-export default function LocateScorePage() {
-  const cities = getCitiesFromJSON();
+export default async function LocateScorePage() {
+  const initialCities = await fetchSlimLocateCities();
   return (
     <div>
       <CommonHeaderBanner headerText={"LOCATE Score"} />
-      {/* <LocateScore cities={cities} locateScoreData={locateScoreData} /> */}
-      <NewLocateScore />
+      <NewLocateScore initialCities={initialCities} />
     </div>
   );
 }

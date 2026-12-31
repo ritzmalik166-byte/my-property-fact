@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import Split from './MpfSplit';
 import MpfScrollNav from './MpfScrollNav';
 import { CITIES, asset } from '../data/mpfData';
+import { getSafeOptimizedImageProps } from '@/lib/optimizedImage';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
@@ -53,7 +54,19 @@ export default function CitiesSection({ cities = CITIES, onSelectCity }) {
               className="mpf-city-card"
               onClick={() => onSelectCity?.(city.name, city)}
             >
-              <img src={city.image} alt={`${city.name} real estate`} />
+              <img
+                {...getSafeOptimizedImageProps({
+                  src: city.image,
+                  width: 520,
+                  height: 600,
+                  alt: `${city.name} real estate`,
+                  sizes: '(max-width: 767px) 260px, 240px',
+                  quality: 70,
+                })}
+                alt={`${city.name} real estate`}
+                loading="lazy"
+                decoding="async"
+              />
               <div className="mpf-city-scrim" aria-hidden="true" />
               <div className="mpf-city-content">
                 <div>

@@ -3,7 +3,7 @@ import NewAboutUs from "./NewAboutUs";
 import AboutPageV2 from "./AboutPageV2";
 import {
   getAllProjects,
-  fetchBuilderData,
+  fetchBuilderListSlim,
   fetchCityData,
 } from "@/app/_global_components/masterFunction";
 import { normalizeBuildersResponse } from "../components/_homecomponents/topDevelopersMarqueeData";
@@ -35,7 +35,7 @@ export const metadata = {
 export default async function AboutUsPage() {
   const [projects, buildersRes, cities] = await Promise.all([
     getAllProjects(),
-    fetchBuilderData(),
+    fetchBuilderListSlim(),
     fetchCityData(),
   ]);
   const buildersList = normalizeBuildersResponse(buildersRes);

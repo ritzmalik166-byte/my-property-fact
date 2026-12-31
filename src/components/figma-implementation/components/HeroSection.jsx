@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Navbar from './Navbar';
 import MpfSelect from './MpfSelect';
+import { getSafeOptimizedImageProps } from '@/lib/optimizedImage';
 import {
   HERO_TABS,
   HERO_LOCATIONS,
@@ -55,8 +56,18 @@ export default function HeroSection({
     <section ref={heroRef} className="mpf-hero" id="mpf-hero">
       <div className="mpf-hero-bg" aria-hidden="true">
         <img
-          src={asset('bbe9dd4f8aa094ad.png')}
+          {...getSafeOptimizedImageProps({
+            src: asset('bbe9dd4f8aa094ad.png'),
+            width: 1440,
+            height: 820,
+            alt: '',
+            sizes: '100vw',
+            quality: 75,
+          })}
           alt=""
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
           className="mpf-hero-bg-img"
         />
         <div className="mpf-hero-scrim" />

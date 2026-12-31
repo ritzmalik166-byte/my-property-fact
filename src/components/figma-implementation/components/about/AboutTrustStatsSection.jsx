@@ -1,5 +1,6 @@
 'use client';
 
+import { getSafeOptimizedImageProps } from '@/lib/optimizedImage';
 import { ABOUT_KPI_STATS, aboutAsset } from '../../data/mpfAboutData';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader } from '../../animations/scrollAnimations';
@@ -98,10 +99,18 @@ export default function AboutTrustStatsSection() {
           <div className="mpf-about-trust__media mpf-about-trust-anim">
             <div className="mpf-about-trust__portrait-box">
               <img
-                src={aboutAsset('why-trust-portrait.png')}
-                alt="Buyer reviewing verified real estate research on My Property Fact"
+                {...getSafeOptimizedImageProps({
+                  src: aboutAsset('why-trust-portrait.png'),
+                  alt: 'Buyer reviewing verified real estate research on My Property Fact',
+                  width: 640,
+                  height: 450,
+                  sizes: '(max-width: 960px) 100vw, 511px',
+                  quality: 75,
+                })}
                 width={511}
                 height={360}
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className="mpf-about-trust__quote-badge">

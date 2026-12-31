@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
+import { getSafeOptimizedImageProps } from '@/lib/optimizedImage';
 import Split from './MpfSplit';
 import MpfScrollNav from './MpfScrollNav';
 import { VAASTU_VIDEOS } from '../data/mpfData';
@@ -38,9 +39,17 @@ export default function VaastuSection({ videos = VAASTU_VIDEOS, onOpenVideo }) {
               onClick={() => onOpenVideo?.({ ...item, kind: 'Vaastu Insights' })}
             >
               <img
-                src={item.image}
-                alt={item.alt || item.title}
+                {...getSafeOptimizedImageProps({
+                  src: item.image,
+                  alt: item.alt || item.title,
+                  width: 320,
+                  height: 520,
+                  sizes: '(max-width: 767px) 220px, 260px',
+                  quality: 70,
+                })}
                 className="mpf-vaastu-thumb"
+                loading="lazy"
+                decoding="async"
                 onError={(e) => {
                   if (item.reelId && !e.currentTarget.dataset.igFallback) {
                     e.currentTarget.dataset.igFallback = '1';

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faFilter,
@@ -57,10 +58,16 @@ import {
 } from "@/lib/listingScrollRestore";
 import ProjectCard from "./components/ProjectCard";
 import ListingCardSkeleton from "./components/ListingCardSkeleton";
-import MobileFilterDrawer from "./components/MobileFilterDrawer";
-import CommonPopUpform from "@/app/(home)/components/common/popupform";
-import "@/app/(home)/components/common/popupform.css";
 import "./projects-redesign.css";
+
+const MobileFilterDrawer = dynamic(() => import("./components/MobileFilterDrawer"), {
+  ssr: false,
+  loading: () => null,
+});
+const CommonPopUpform = dynamic(() => import("@/app/(home)/components/common/popupform"), {
+  ssr: false,
+  loading: () => null,
+});
 
 const EMPTY_FILTERS = {
   propertyType: "",
@@ -1930,29 +1937,33 @@ export default function ProjectsRedesigned({
       </div>
 
       {/* Mobile Filter Drawer */}
-      <MobileFilterDrawer
-        isOpen={isMobileFilterOpen}
-        onClose={() => setIsMobileFilterOpen(false)}
-        filters={filters}
-        onFilterChange={handleFilterChange}
-        onClearFilters={handleClearFilters}
-        onApplyFilters={() => setIsMobileFilterOpen(false)}
-        cities={cityLocked ? [] : cities || []}
-        hideCityFilter={cityLocked}
-        propertyTypes={propertyTypes || []}
-        projectStatuses={projectStatuses || []}
-        budgetOptions={budgetOptions}
-        configurationOptions={configurationFilterOptions}
-        activeFiltersCount={activeFiltersCount}
-        activePropertyTab={activeTab}
-      />
+      {isMobileFilterOpen ? (
+        <MobileFilterDrawer
+          isOpen={isMobileFilterOpen}
+          onClose={() => setIsMobileFilterOpen(false)}
+          filters={filters}
+          onFilterChange={handleFilterChange}
+          onClearFilters={handleClearFilters}
+          onApplyFilters={() => setIsMobileFilterOpen(false)}
+          cities={cityLocked ? [] : cities || []}
+          hideCityFilter={cityLocked}
+          propertyTypes={propertyTypes || []}
+          projectStatuses={projectStatuses || []}
+          budgetOptions={budgetOptions}
+          configurationOptions={configurationFilterOptions}
+          activeFiltersCount={activeFiltersCount}
+          activePropertyTab={activeTab}
+        />
+      ) : null}
 
-      <CommonPopUpform
-        show={showLeadPopup}
-        handleClose={handleLeadPopupClose}
-        from="Project Detail"
-        data={leadPopupProject}
-      />
+      {showLeadPopup ? (
+        <CommonPopUpform
+          show={showLeadPopup}
+          handleClose={handleLeadPopupClose}
+          from="Project Detail"
+          data={leadPopupProject}
+        />
+      ) : null}
     </div>
   );
 }

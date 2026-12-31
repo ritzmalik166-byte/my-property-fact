@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { getSafeOptimizedImageProps } from '@/lib/optimizedImage';
 import { NAV_LINKS, asset } from '../data/mpfData';
 
 function resolveActiveLabel(pathname) {
@@ -31,7 +32,20 @@ export default function Navbar({ onPostProperty, onOpenContact, onOpenProfile, s
       <div className="mpf-container">
         <div className="mpf-navbar">
           <Link href="/mpf" className="mpf-brand-logo" aria-label="My Property Fact Home">
-            <img src={asset('d3e523ead9464449.png')} alt="My Property Fact Logo" width={88} height={55} />
+            <img
+              {...getSafeOptimizedImageProps({
+                src: asset('d3e523ead9464449.png'),
+                alt: 'My Property Fact Logo',
+                width: 176,
+                height: 110,
+                sizes: '88px',
+                quality: 75,
+              })}
+              width={88}
+              height={55}
+              loading="eager"
+              fetchPriority="high"
+            />
           </Link>
 
           <nav className="mpf-nav-pill" aria-label="Primary Navigation">

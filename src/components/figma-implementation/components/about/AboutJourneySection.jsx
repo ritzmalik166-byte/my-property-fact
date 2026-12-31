@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { getSafeOptimizedImageProps } from '@/lib/optimizedImage';
 import { ABOUT_JOURNEY_MILESTONES, aboutAsset } from '../../data/mpfAboutData';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader } from '../../animations/scrollAnimations';
@@ -147,10 +148,18 @@ export default function AboutJourneySection() {
                   transition={{ duration: 0.52, ease: [0.22, 1, 0.36, 1] }}
                 >
                   <img
-                    src={active.image}
-                    alt={`${active.year} — ${active.title}`}
+                    {...getSafeOptimizedImageProps({
+                      src: active.image,
+                      alt: `${active.year} — ${active.title}`,
+                      width: 640,
+                      height: 434,
+                      sizes: '(max-width: 960px) 100vw, 502px',
+                      quality: 75,
+                    })}
                     width={502}
                     height={340}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </motion.div>
               </AnimatePresence>

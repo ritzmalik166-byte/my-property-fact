@@ -32,6 +32,8 @@ import { buildProjectDisplayName } from "@/lib/projectDisplayName";
 import ProjectShortlistButton from "@/app/(home)/components/common/ProjectShortlistButton";
 
 const API_BASE = String(process.env.NEXT_PUBLIC_API_URL || "").trim();
+const projectCardDetailCache = new Map();
+const projectCardDetailInflight = new Map();
 
 function mergeSlideUrls(primaryUrl, galleryUrls = []) {
   const merged = [];
@@ -280,6 +282,7 @@ export default function ProjectCard({
   showUnderConstructionOverlay = true,
   listingPage = 1,
 }) {
+  const cardRootRef = useRef(null);
   const [slides, setSlides] = useState([]);
   const [activeSlide, setActiveSlide] = useState(0);
   const [imageErrors, setImageErrors] = useState({});
@@ -343,36 +346,81 @@ export default function ProjectCard({
   useEffect(() => {
     if (hasListingPayload || !slug || !API_BASE) return undefined;
 
-    const controller = new AbortController();
-    const url = `${API_BASE}projects/get/${encodeURIComponent(slug)}`;
+    const applyDetail = (data) => {
+      if (!data) return;
+      const primary = buildProjectImageUrl(project, { preferThumbnail: true });
+      const gallery = (Array.isArray(data.galleryImages) ? data.galleryImages : [])
+        .map((img) =>
+          buildGalleryImageUrl(slug, img?.imageName || img?.image || img?.galleyImage),
+        )
+        .filter(Boolean);
 
-    fetch(url, { signal: controller.signal })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!data) return;
-        const primary = buildProjectImageUrl(project, { preferThumbnail: true });
-        const gallery = (Array.isArray(data.galleryImages) ? data.galleryImages : [])
-          .map((img) =>
-            buildGalleryImageUrl(slug, img?.imageName || img?.image || img?.galleyImage),
-          )
-          .filter(Boolean);
+      setSlides(mergeSlideUrls(primary, gallery));
+      setActiveSlide(0);
 
-        setSlides(mergeSlideUrls(primary, gallery));
-        setActiveSlide(0);
+      if (!isPoster) {
+        const benefits = Array.isArray(data.locationBenefits)
+          ? data.locationBenefits
+          : Array.isArray(data.projectLocationBenefitList)
+            ? data.projectLocationBenefitList
+            : [];
+        setLocationBenefits(benefits.filter((item) => item?.benefitName));
+      }
+    };
 
-        if (!isPoster) {
-          const benefits = Array.isArray(data.locationBenefits)
-            ? data.locationBenefits
-            : Array.isArray(data.projectLocationBenefitList)
-              ? data.projectLocationBenefitList
-              : [];
-          setLocationBenefits(benefits.filter((item) => item?.benefitName));
+    if (projectCardDetailCache.has(slug)) {
+      applyDetail(projectCardDetailCache.get(slug));
+      return undefined;
+    }
+
+    let cancelled = false;
+    const loadDetail = () => {
+      let req = projectCardDetailInflight.get(slug);
+      if (!req) {
+        const url = `${API_BASE}projects/get/${encodeURIComponent(slug)}`;
+        req = fetch(url)
+          .then((res) => (res.ok ? res.json() : null))
+          .then((data) => {
+            if (data) projectCardDetailCache.set(slug, data);
+            return data;
+          })
+          .finally(() => {
+            projectCardDetailInflight.delete(slug);
+          });
+        projectCardDetailInflight.set(slug, req);
+      }
+
+      req
+        .then((data) => {
+          if (!cancelled && data) applyDetail(data);
+        })
+        .catch(() => {});
+    };
+
+    const node = cardRootRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      loadDetail();
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          loadDetail();
         }
-      })
-      .catch(() => {});
+      },
+      { rootMargin: "350px 0px", threshold: 0.01 },
+    );
+    observer.observe(node);
 
-    return () => controller.abort();
-  }, [slug, project, isPoster]);
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
+  }, [hasListingPayload, slug, project, isPoster]);
 
   const swipeLockRef = useRef(false);
 
@@ -467,6 +515,7 @@ export default function ProjectCard({
   if (isPoster) {
     return (
       <Link
+        ref={cardRootRef}
         href={`/${project.slugURL}`}
         className="home-project-card home-project-card--poster mpf-lux-card mpf-lux-card--poster mpf-listing-poster-card text-decoration-none overflow-hidden"
         onClick={(event) => {
@@ -521,6 +570,7 @@ export default function ProjectCard({
 
   return (
     <Link
+      ref={cardRootRef}
       href={slug ? `/${slug}` : "#"}
       className="mpf-listing-card mpf-lux-card text-decoration-none"
       data-project-slug={slug || undefined}

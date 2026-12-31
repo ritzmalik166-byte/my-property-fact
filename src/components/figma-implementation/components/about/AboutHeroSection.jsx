@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { getSafeOptimizedImageProps } from '@/lib/optimizedImage';
 import Navbar from '../Navbar';
 import { ABOUT_HERO_CARDS, aboutAsset } from '../../data/mpfAboutData';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
@@ -103,16 +104,33 @@ export default function AboutHeroSection({
 
       <div className="mpf-about-hero__cards-wrap">
         <div className="mpf-about-hero__cards-grid">
-          {ABOUT_HERO_CARDS.map((card) => (
-            <div
-              key={card.id}
-              className={`mpf-about-hero__card mpf-about-hero__card--${card.variant}`}
-            >
-              <img src={card.image} alt={card.label} width={300} height={card.variant === 'tall' ? 240 : 196} />
-              <div className="mpf-about-hero__card-gradient" aria-hidden="true" />
-              <span className="mpf-about-hero__card-label">{card.label}</span>
-            </div>
-          ))}
+          {ABOUT_HERO_CARDS.map((card) => {
+            const cardImgProps = getSafeOptimizedImageProps({
+              src: card.image,
+              alt: card.label,
+              width: 400,
+              height: card.variant === 'tall' ? 320 : 260,
+              sizes: '(max-width: 767px) 180px, 280px',
+              quality: 75,
+            });
+            return (
+              <div
+                key={card.id}
+                className={`mpf-about-hero__card mpf-about-hero__card--${card.variant}`}
+              >
+                <img
+                  {...cardImgProps}
+                  width={300}
+                  height={card.variant === 'tall' ? 240 : 196}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+                <div className="mpf-about-hero__card-gradient" aria-hidden="true" />
+                <span className="mpf-about-hero__card-label">{card.label}</span>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

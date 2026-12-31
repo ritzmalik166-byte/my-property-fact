@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import Split from './MpfSplit';
 import MpfScrollNav from './MpfScrollNav';
 import { CATEGORIES, asset } from '../data/mpfData';
+import { getSafeOptimizedImageProps } from '@/lib/optimizedImage';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
 import { animateSectionCards, animateSectionHeader } from '../animations/scrollAnimations';
 import { animateSplitHeading } from '../animations/textAnimations';
@@ -48,7 +49,20 @@ export default function CategoriesSection({ onSelectCategory }) {
               className="mpf-category-card"
               onClick={() => handleCategoryClick(cat.filterValue)}
             >
-              <img src={cat.image} alt={cat.title} className="mpf-category-bg" />
+              <img
+                {...getSafeOptimizedImageProps({
+                  src: cat.image,
+                  width: 600,
+                  height: 440,
+                  alt: cat.title,
+                  sizes: '(max-width: 767px) 280px, (max-width: 1199px) 46vw, 25vw',
+                  quality: 70,
+                })}
+                alt={cat.title}
+                loading="lazy"
+                decoding="async"
+                className="mpf-category-bg"
+              />
               <div className="mpf-category-scrim" aria-hidden="true" />
               <span className="mpf-category-pill">{cat.count}</span>
 

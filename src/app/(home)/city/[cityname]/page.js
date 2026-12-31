@@ -31,7 +31,7 @@ import { getSeoTitleOverride } from "@/lib/seoTitleOverrides";
 import { getSeoDescriptionOverride } from "@/lib/seoDescriptionOverrides";
 import { formatNoidaExtensionText } from "@/lib/slimSiteCatalog";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 120;
 
 function resolvePageCitySlug(cityname) {
   return resolveCitySlug(cityname) || String(cityname || "").toLowerCase().trim();

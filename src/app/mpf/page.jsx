@@ -2,7 +2,7 @@ import MpfPage from '@/components/figma-implementation/MpfPage';
 import {
   fetchCityData,
   getAllProjects,
-  fetchBuilderData,
+  fetchBuildersForHome,
   fetchTopPicksProjects,
   fetchLatestBlogs,
 } from '@/app/_global_components/masterFunction';
@@ -50,7 +50,7 @@ export default async function MyPropertyFactRoutePage() {
     homeBlogsRaw,
   ] = await Promise.all([
     getAllProjects(),
-    fetchBuilderData(),
+    fetchBuildersForHome(),
     fetchHomeTestimonials(),
     fetchCityData(),
     fetchTopPicksProjects(),

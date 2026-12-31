@@ -7,7 +7,7 @@ import {
 } from "@/app/_global_components/cityAliasUtils";
 import { isKnownCitySlug } from "@/app/_global_components/masterFunction";
 import { buildSocialMetadata } from "@/lib/seoSocialMetadata";
-export const dynamic = 'force-dynamic';
+export const revalidate = 120;
 // fetching all cities
 const fetchAllCities = async () => {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}city/all`, {

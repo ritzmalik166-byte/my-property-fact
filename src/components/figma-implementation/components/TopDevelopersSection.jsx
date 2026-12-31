@@ -45,6 +45,8 @@ function HexWing({ items, side, onHoverStart, onHoverEnd }) {
                     src={item.image}
                     alt={item.name}
                     className={isPlainLogo ? 'mpf-hex-logo-img' : undefined}
+                    loading="lazy"
+                    decoding="async"
                   />
                 </span>
               </span>
@@ -293,9 +295,11 @@ export default function TopDevelopersSection({ developerHexes = DEVELOPER_HEXES 
                 alt=""
                 aria-hidden="true"
                 className="mpf-hex-center-bg"
+                loading="lazy"
+                decoding="async"
               />
               <div className="mpf-hex-center-crest">
-                <img src={data.center.logo} alt={data.center.name} />
+                <img src={data.center.logo} alt={data.center.name} loading="lazy" decoding="async" />
               </div>
             </div>
           </div>

@@ -5,7 +5,7 @@ import {
   fetchCityData,
   fetchProjectTypes,
   getAllProjects,
-  fetchBuilderData,
+  fetchBuildersForHome,
   fetchTopPicksProjects,
   fetchLatestBlogs,
 } from "@/app/_global_components/masterFunction";
@@ -105,7 +105,7 @@ export default async function HomePage() {
     featuredProperties,
   ] = await Promise.all([
     getAllProjects(),
-    fetchBuilderData(),
+    fetchBuildersForHome(),
     fetchHomeTestimonials(),
     fetchCityData(),
     fetchProjectTypes(),

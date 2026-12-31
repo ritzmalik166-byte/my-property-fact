@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import Split from './MpfSplit';
 import MpfScrollNav from './MpfScrollNav';
@@ -17,6 +17,7 @@ const SOCIAL_TABS = [
 
 export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo }) {
   const [platformFilter, setPlatformFilter] = useState('all');
+  const [loadVideos, setLoadVideos] = useState(false);
   const scrollRef = useRef(null);
   const sourceList = feeds?.length ? feeds : SOCIAL_FEEDS;
 
@@ -26,12 +27,33 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
     animateSectionCards(el, '.mpf-social-card', 0.06);
   }, [platformFilter]);
 
+  useEffect(() => {
+    if (loadVideos) return undefined;
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setLoadVideos(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setLoadVideos(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '350px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [loadVideos, sectionRef]);
+
   const items =
     platformFilter === 'all'
       ? sourceList
       : sourceList.filter((item) => item.platform === platformFilter);
 
   const handleVideoHoverStart = (e) => {
+    if (!loadVideos) setLoadVideos(true);
     const vid = e.currentTarget.querySelector('video.mpf-social-thumb');
     if (vid && vid.play) {
       vid.play().catch(() => {});
@@ -138,16 +160,22 @@ export default function SocialFeedSection({ feeds = SOCIAL_FEEDS, onOpenVideo })
             >
               {item.videoUrl ? (
                 <video
-                  src={`${item.videoUrl}#t=0.1`}
+                  src={loadVideos ? `${item.videoUrl}#t=0.1` : undefined}
                   className="mpf-social-thumb"
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload={loadVideos ? 'metadata' : 'none'}
                   aria-label={item.title}
                 />
               ) : (
-                <img src={item.image} alt={item.title} className="mpf-social-thumb" />
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  className="mpf-social-thumb"
+                  loading="lazy"
+                  decoding="async"
+                />
               )}
               <div className="mpf-social-scrim" aria-hidden="true" />
 

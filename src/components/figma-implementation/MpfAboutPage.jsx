@@ -2,20 +2,22 @@
 
 import { useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import dynamic from 'next/dynamic';
 import './styles/about-page.css';
 import { MpfMotionRoot } from './components/MpfMotion';
 import AboutHeroSection from './components/about/AboutHeroSection';
 import AboutGuessworkSection from './components/about/AboutGuessworkSection';
 import AboutTrustStatsSection from './components/about/AboutTrustStatsSection';
-import AboutOpportunitySection from './components/about/AboutOpportunitySection';
-import AboutWhyMpfSection from './components/about/AboutWhyMpfSection';
-import AboutJourneySection from './components/about/AboutJourneySection';
-import AboutCommitmentSection from './components/about/AboutCommitmentSection';
-import VaastuSection from './components/VaastuSection';
-import SocialFeedSection from './components/SocialFeedSection';
-import ExploreByCitiesSection from './components/ExploreByCitiesSection';
-import FooterSection from './components/FooterSection';
-import InteractiveModals from './components/InteractiveModals';
+
+const AboutOpportunitySection = dynamic(() => import('./components/about/AboutOpportunitySection'));
+const AboutWhyMpfSection = dynamic(() => import('./components/about/AboutWhyMpfSection'));
+const AboutJourneySection = dynamic(() => import('./components/about/AboutJourneySection'));
+const AboutCommitmentSection = dynamic(() => import('./components/about/AboutCommitmentSection'));
+const VaastuSection = dynamic(() => import('./components/VaastuSection'));
+const SocialFeedSection = dynamic(() => import('./components/SocialFeedSection'));
+const ExploreByCitiesSection = dynamic(() => import('./components/ExploreByCitiesSection'));
+const FooterSection = dynamic(() => import('./components/FooterSection'));
+const InteractiveModals = dynamic(() => import('./components/InteractiveModals'), { ssr: false });
 import {
   TOP_PICK,
   NEW_LAUNCHES,
@@ -82,14 +84,16 @@ export default function MpfAboutPage() {
 
         <FooterSection />
 
-        <InteractiveModals
-          modalState={modalState}
-          onClose={() => setModalState(null)}
-          allProperties={allProperties}
-          comparedIds={[]}
-          onToggleCompare={() => {}}
-          savedIds={[]}
-        />
+        {modalState ? (
+          <InteractiveModals
+            modalState={modalState}
+            onClose={() => setModalState(null)}
+            allProperties={allProperties}
+            comparedIds={[]}
+            onToggleCompare={() => {}}
+            savedIds={[]}
+          />
+        ) : null}
       </div>
     </MpfMotionRoot>
   );

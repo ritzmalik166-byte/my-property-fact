@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { getSafeOptimizedImageProps } from '@/lib/optimizedImage';
 import Split from './MpfSplit';
 import { PLATFORM_TOOLS, asset } from '../data/mpfData';
 import { useScrollAnimation } from '../hooks/useScrollAnimation';
@@ -98,8 +99,16 @@ export default function ToolsSection({ onOpenTool }) {
 
           <div className="mpf-tools-visual">
             <img
-              src={asset('c9f8252670e4d006.png')}
-              alt="Smart Property Tools Interactive Preview"
+              {...getSafeOptimizedImageProps({
+                src: asset('c9f8252670e4d006.png'),
+                alt: 'Smart Property Tools Interactive Preview',
+                width: 640,
+                height: 480,
+                sizes: '(max-width: 960px) 100vw, 560px',
+                quality: 75,
+              })}
+              loading="lazy"
+              decoding="async"
             />
 
             {PLATFORM_TOOLS.map((tool) => {

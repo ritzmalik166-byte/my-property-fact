@@ -2,12 +2,20 @@
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import styles from "./NewLocateScore.module.css";
 import axios from "axios";
 import { getDisplayCityList } from "@/app/_global_components/cityAliasUtils";
-import { BarChart } from "@mui/x-charts/BarChart";
-import { PieChart } from "@mui/x-charts/PieChart";
-import { Gauge, gaugeClasses } from "@mui/x-charts/Gauge";
+
+const LocateScoreGauge = dynamic(
+  () => import("./LocateScoreCharts").then((m) => m.LocateScoreGauge),
+  { ssr: false, loading: () => <div className={styles.skeletonGauge} /> },
+);
+
+const LocateScoreChartsGrid = dynamic(
+  () => import("./LocateScoreCharts").then((m) => m.LocateScoreChartsGrid),
+  { ssr: false, loading: () => null },
+);
 
 const LOCATE_FACTORS = [
   "Local Economy",
@@ -27,14 +35,16 @@ const CHART_COLORS = [
   "#86efac",
 ];
 
-export default function NewLocateScore() {
+export default function NewLocateScore({ initialCities = [] } = {}) {
   const [city, setCity] = useState("");
   const [locality, setLocality] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [scoreResult, setScoreResult] = useState(null);
   const [scoreError, setScoreError] = useState(null);
   const [isMounted, setIsMounted] = useState(false);
-  const [allCities, setAllCities] = useState([]);
+  const [allCities, setAllCities] = useState(() =>
+    Array.isArray(initialCities) ? initialCities : [],
+  );
   const [allLocalities, setAllLocalities] = useState([]);
   useEffect(() => {
     setIsMounted(true);
@@ -96,16 +106,21 @@ export default function NewLocateScore() {
   };
 
   useEffect(() => {
+    if (Array.isArray(initialCities) && initialCities.length > 0) return;
     const loadCities = async () => {
-      const cities = getDisplayCityList(await fetchAllCities());
-      const filtered =
-        Array.isArray(cities) && cities.length > 0
-          ? cities.filter((c) => c.localities?.length > 0)
-          : [];
-      setAllCities(filtered);
+      try {
+        const cities = getDisplayCityList(await fetchAllCities());
+        const filtered =
+          Array.isArray(cities) && cities.length > 0
+            ? cities.filter((c) => c.localities?.length > 0)
+            : [];
+        setAllCities(filtered);
+      } catch {
+        setAllCities([]);
+      }
     };
     loadCities();
-  }, []);
+  }, [initialCities]);
 
   useEffect(() => {
     if (city && locality) {
@@ -269,10 +284,19 @@ export default function NewLocateScore() {
     setIsSubmitting(false);
   };
 
-  // Handling city change - receives slug and fetches localities
+  // Handling city change - receives slug and reuses slim localities or fetches city
   const handleCityChange = async (slug) => {
     setCity(slug);
     setLocality("");
+    if (!slug) {
+      setAllLocalities([]);
+      return;
+    }
+    const existing = allCities.find((c) => (c.slugURL || c.slugUrl) === slug);
+    if (Array.isArray(existing?.localities) && existing.localities.length > 0) {
+      setAllLocalities(existing.localities);
+      return;
+    }
     const response = await axios.get(
       `${process.env.NEXT_PUBLIC_API_URL}city/get/${slug}`,
     );
@@ -498,31 +522,7 @@ export default function NewLocateScore() {
                     const total = Number(summary?.totalScore) ?? 0;
                     const maxTotal = Number(summary?.maxTotalScore) ?? 1000;
                     const displayValue = maxTotal > 0 ? total : 0;
-                    return (
-                      <Gauge
-                        value={displayValue}
-                        valueMin={0}
-                        valueMax={100}
-                        startAngle={-110}
-                        endAngle={110}
-                        innerRadius="78%"
-                        outerRadius="100%"
-                        className={styles.gauge}
-                        sx={{
-                          [`& .${gaugeClasses.valueArc}`]: { fill: "#0d5834" },
-                          [`& .${gaugeClasses.referenceArc}`]: {
-                            fill: "rgba(13, 88, 52, 0.12)",
-                          },
-                          [`& .${gaugeClasses.valueText}`]: {
-                            fontSize: "clamp(1.75rem, 4vw, 2.5rem)",
-                            fontWeight: 700,
-                            fill: "#0c2e23",
-                          },
-                        }}
-                        text={({ value }) => (value != null ? `${value}` : "")}
-                        aria-labelledby="score-location"
-                      />
-                    );
+                    return <LocateScoreGauge value={displayValue} labelledBy="score-location" />;
                   })()}
                 </div>
                 <div className={styles.scoreGradeRow}>
@@ -547,69 +547,7 @@ export default function NewLocateScore() {
               )}
 
               {chartData && isMounted && (
-                <div className={styles.chartsRow}>
-                  <div className={styles.chartCard}>
-                    <h4 className={styles.chartTitle}>Category scores</h4>
-                    <div className={styles.chartInner}>
-                      <BarChart
-                        xAxis={chartData.bar.xAxis}
-                        series={chartData.bar.series}
-                        width={340}
-                        height={280}
-                        margin={{ top: 20, right: 20, bottom: 50, left: 40 }}
-                        colors={CHART_COLORS}
-                        borderRadius={6}
-                        barLabel="value"
-                        slotProps={{
-                          legend: { hidden: true },
-                        }}
-                        sx={{
-                          "& .MuiChartsAxis-tickLabel": { fontSize: "0.8rem" },
-                          "& .MuiChartsAxis-label": { fontSize: "0.85rem" },
-                        }}
-                      />
-                    </div>
-                  </div>
-                  <div className={styles.chartCard}>
-                    <h4 className={styles.chartTitle}>Score distribution</h4>
-                    <div className={styles.chartInner}>
-                      <PieChart
-                        series={[
-                          {
-                            data: chartData.pie,
-                            innerRadius: 50,
-                            outerRadius: 90,
-                            paddingAngle: 2,
-                            cornerRadius: 4,
-                            highlightScope: {
-                              fade: "global",
-                              highlight: "item",
-                            },
-                          },
-                        ]}
-                        width={260}
-                        height={220}
-                        slotProps={{
-                          legend: { hidden: true },
-                        }}
-                        sx={{
-                          "& .MuiChartsLegend-root": { display: "none" },
-                        }}
-                      />
-                      <div className={styles.pieLegend}>
-                        {chartData.pie.map((item) => (
-                          <span key={item.id} className={styles.pieLegendItem}>
-                            <span
-                              className={styles.pieLegendDot}
-                              style={{ background: item.color }}
-                            />
-                            {item.label} {item.value}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <LocateScoreChartsGrid chartData={chartData} />
               )}
 
               {scoreResult.summary?.headlineVerdict && (
