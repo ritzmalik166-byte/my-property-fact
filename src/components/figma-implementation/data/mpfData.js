@@ -16,11 +16,31 @@ export const NAV_LINKS = [
 ];
 
 export const HERO_TABS = [
-  { id: 'all', label: 'RESIDENTIAL', filter: 'Residential' },
-  { id: 'commercial', label: 'COMMERCIAL', filter: 'Commercial' },
-  { id: 'new-launch', label: 'NEW LAUNCH', filter: 'All' },
-  { id: 'plots', label: 'PLOTS/LAND', filter: 'All' },
-  { id: 'projects', label: 'PROJECTS', filter: 'All' },
+  { id: 'residential', label: 'RESIDENTIAL', filter: 'Residential', category: 'residential' },
+  { id: 'commercial', label: 'COMMERCIAL', filter: 'Commercial', category: 'commercial' },
+  { id: 'new-launch', label: 'NEW LAUNCH', filter: 'All', category: 'new-launch' },
+  { id: 'plots', label: 'PLOTS/LAND', filter: 'All', category: 'residential' },
+];
+
+export const HERO_RESIDENTIAL_SUBTYPES = [
+  { value: 'flat', label: 'Flat/Apartment', hint: 'BHK homes' },
+  { value: 'builder-floor', label: 'Builder Floor', hint: 'Low-rise floors' },
+  { value: 'villa', label: 'Independent House/Villa', hint: 'Private homes' },
+  { value: 'plots', label: 'Residential Land', hint: 'Plots & land' },
+  { value: 'serviced', label: 'Serviced Apartments', hint: 'Fully serviced' },
+  { value: '1 rk', label: '1 RK/Studio Apartment', hint: 'Compact living' },
+  { value: 'other', label: 'Other', hint: 'Other types' },
+  { value: 'farm-house', label: 'Farm House', hint: 'Farm living' },
+];
+
+export const HERO_COMMERCIAL_SUBTYPES = [
+  { value: 'office', label: 'Office', hint: 'Workspaces' },
+  { value: 'shops', label: 'Shops', hint: 'Retail units' },
+  { value: 'showroom', label: 'Showroom', hint: 'Display spaces' },
+  { value: 'food court', label: 'Food Court', hint: 'Food spaces' },
+  { value: 'kiosk', label: 'Kiosk', hint: 'Compact retail' },
+  { value: 'restaurant', label: 'Restaurant', hint: 'Dining spaces' },
+  { value: 'sco plots', label: 'SCO Plots', hint: 'Shop-cum-office' },
 ];
 
 export const HERO_LOCATIONS = ['All Locations', 'Noida', 'Greater Noida', 'Gurugram', 'Delhi', 'Faridabad', 'Ghaziabad'];

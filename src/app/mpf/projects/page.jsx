@@ -28,6 +28,13 @@ export default async function MpfAllProjectsPage({ searchParams }) {
   const initialCategoryRaw = typeof resolvedParams.category === 'string' ? resolvedParams.category.trim().toLowerCase() : '';
   const initialPropertyType = typeof resolvedParams.propertyType === 'string' ? resolvedParams.propertyType.trim() : '';
   const initialCity = typeof resolvedParams.city === 'string' ? resolvedParams.city.trim() : '';
+  const initialConfig =
+    typeof resolvedParams.config === 'string'
+      ? resolvedParams.config.trim()
+      : typeof resolvedParams.configuration === 'string'
+        ? resolvedParams.configuration.trim()
+        : '';
+  const initialBudget = typeof resolvedParams.budget === 'string' ? resolvedParams.budget.trim() : '';
 
   const validCategories = new Set(['all', 'commercial', 'residential', 'new-launch']);
   const initialCategory = validCategories.has(initialCategoryRaw) ? initialCategoryRaw : 'all';
@@ -60,6 +67,8 @@ export default async function MpfAllProjectsPage({ searchParams }) {
       initialCategory={initialCategory}
       initialPropertyType={initialPropertyType}
       initialCity={initialCity}
+      initialConfig={initialConfig}
+      initialBudget={initialBudget}
       paginationLabel="Projects"
       directoryRows={directoryRows}
     />

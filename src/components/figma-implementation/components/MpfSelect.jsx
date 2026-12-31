@@ -103,7 +103,10 @@ export default function MpfSelect({
                       setIsOpen(false);
                     }}
                   >
-                    <span>{opt.label}</span>
+                    <span className="mpf-custom-select-option__main">{opt.label}</span>
+                    {opt.hint ? (
+                      <span className="mpf-custom-select-option__hint">{opt.hint}</span>
+                    ) : null}
                   </button>
                 </li>
               );

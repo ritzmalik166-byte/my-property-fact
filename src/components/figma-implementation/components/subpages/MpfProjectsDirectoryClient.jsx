@@ -112,7 +112,28 @@ function matchesSingleBudgetValue(item, budgetVal) {
   if (budgetVal === 'under-25l') return cr <= 0.25;
   if (budgetVal === '25-50l') return cr > 0.25 && cr <= 0.5;
   if (budgetVal === '50l-1cr') return cr > 0.5 && cr <= 1;
+  if (budgetVal === 'Under ₹50 L') return cr <= 0.5;
+  if (budgetVal === '₹50L – ₹1 Cr') return cr > 0.5 && cr <= 1;
+  if (budgetVal === '₹1 Cr – ₹2.5 Cr') return cr >= 1 && cr <= 2.5;
+  if (budgetVal === '₹2.5 Cr – ₹5 Cr') return cr > 2.5 && cr <= 5;
+  if (budgetVal === '₹5 Cr+') return cr >= 5;
   return matchesBudgetRangeForProject({ projectPrice: item?.projectPrice }, budgetVal);
+}
+
+function matchesProjectConfigSelection(item, selectedConfig) {
+  const wanted = String(selectedConfig || '').toLowerCase().trim();
+  if (!wanted) return true;
+  const rawConfig = String(item?.rawConfig || item?.spec1 || '');
+  const isComm = String(item?.propertyTypeName || item?.category || '').toLowerCase().includes('commercial');
+  if (wanted === 'flat') return !isComm && (/\d+\s*bhk/i.test(rawConfig) || /flat|apartment/i.test(rawConfig));
+  if (wanted === 'builder-floor') return /\bbuilder\s*floor\b/i.test(rawConfig);
+  if (wanted === 'villa') return /\bvilla\b|\bindependent\s*house\b/i.test(rawConfig);
+  if (wanted === 'serviced') return /\bserviced\b/i.test(rawConfig);
+  if (wanted === 'farm-house') return /\bfarm\s*house\b/i.test(rawConfig);
+  if (wanted === 'plots') return /\bplot(s)?\b|\bland\b/i.test(rawConfig);
+  if (wanted === '1rk' || wanted === '1 rk') return /\b1\s*rk\b|\bstudio\b/i.test(rawConfig);
+  const tokens = projectConfigTokens(item);
+  return tokens.includes(canonicalConfigToken(wanted));
 }
 
 function matchesStatusTab(item, statusTab) {
@@ -160,6 +181,8 @@ export default function MpfProjectsDirectoryClient({
   initialCategory = 'all',
   initialPropertyType = '',
   initialCity = '',
+  initialConfig = '',
+  initialBudget = '',
   showCategoryTabs = false,
   searchPlaceholder = 'Search project, city, or builder (e.g. Gurugram, SCO, ACE)...',
   paginationLabel = 'Projects',
@@ -185,6 +208,8 @@ export default function MpfProjectsDirectoryClient({
     category: initialCategory || 'all',
     propertyTypes: initialPropertyType ? [initialPropertyType] : [],
     cities: initialCity ? [initialCity] : [],
+    configurations: initialConfig ? [canonicalConfigToken(initialConfig)] : [],
+    budgets: initialBudget ? [initialBudget] : [],
   }));
 
   useEffect(() => {
@@ -194,9 +219,11 @@ export default function MpfProjectsDirectoryClient({
       category: initialCategory || 'all',
       propertyTypes: initialPropertyType ? [initialPropertyType] : [],
       cities: initialCity ? [initialCity] : [],
+      configurations: initialConfig ? [canonicalConfigToken(initialConfig)] : [],
+      budgets: initialBudget ? [initialBudget] : [],
     }));
     setCurrentPage(1);
-  }, [initialSearch, initialCategory, initialPropertyType, initialCity]);
+  }, [initialSearch, initialCategory, initialPropertyType, initialCity, initialConfig, initialBudget]);
   const [sortBy, setSortBy] = useState('relevance');
   const [viewMode, setViewMode] = useState('grid');
   const [currentPage, setCurrentPage] = useState(1);
@@ -412,8 +439,7 @@ export default function MpfProjectsDirectoryClient({
       }
 
       if (filters.configurations.length > 0) {
-        const tokens = projectConfigTokens(p);
-        if (!filters.configurations.some((cfg) => tokens.includes(cfg))) return false;
+        if (!filters.configurations.some((cfg) => matchesProjectConfigSelection(p, cfg))) return false;
       }
 
       if (filters.cities.length > 0) {

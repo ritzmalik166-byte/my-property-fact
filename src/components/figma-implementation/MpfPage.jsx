@@ -174,7 +174,7 @@ export default function MpfPage({ liveData = null }) {
           searchQuery={searchQuery}
           onSearchSubmit={handleHeroSearch}
           locations={liveData?.heroLocations}
-          propertyTypes={liveData?.heroPropertyTypes}
+          availableSubtypes={liveData?.heroAvailableSubtypes}
           onOpenContact={(title) => setModalState({ type: 'lead', title })}
           onOpenPostProperty={() =>
             setModalState({ type: 'post', title: 'Post Your Property' })

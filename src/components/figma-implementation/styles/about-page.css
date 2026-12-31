@@ -367,7 +367,7 @@
   inset: -2px;
   z-index: 1;
   background-color: transparent;
-  border: 2px solid rgba(202, 147, 11, 0.78);
+  border: 2px solid rgba(230, 183, 66, 0.78);
   border-radius: 12px;
   pointer-events: none;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
@@ -394,11 +394,11 @@
 
   .mpf-about-guesswork__visual:hover .mpf-about-guesswork__photo-wrap {
     transform: translate3d(-16px, 16px, 0);
-    box-shadow: 0 24px 48px -12px rgba(18, 56, 44, 0.34);
+    /* box-shadow: 0 20px 20px -8px rgba(238, 205, 121, 0.78); */
   }
 
   .mpf-about-guesswork__visual:hover .mpf-about-guesswork__gold-frame {
-    border-color: #ca930b;
+    border-color: rgba(230, 183, 66, 0.78);
   }
 }
 
@@ -410,7 +410,7 @@
 
   .mpf-about-guesswork__gold-frame {
     background-color: transparent;
-    border-color: #ca930b;
+    border-color: rgba(230, 183, 66, 0.78);
   }
 }
 

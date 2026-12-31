@@ -822,6 +822,99 @@ export function mapEstimateChips(cityList = [], projects = []) {
     .filter(Boolean);
 }
 
+export function computeHeroAvailableSubtypes(allProjects = []) {
+  const residential = new Set();
+  const commercial = new Set();
+  const newLaunch = new Set();
+  const plots = new Set();
+
+  const list = Array.isArray(allProjects) ? allProjects : [];
+  for (const project of list) {
+    if (!project || project.status === false) continue;
+    const config = String(project?.projectConfiguration || project?.bhk || '');
+    if (!config) continue;
+
+    const isComm = /commercial/i.test(String(project?.propertyTypeName || ''));
+    const isNewLaunch = /new\s*launch|pre\s*launch/i.test(
+      String(project?.projectStatusName || project?.projectStatus || '')
+    );
+
+    const matched = [];
+    if (!isComm) {
+      if (/\d+\s*bhk/i.test(config)) {
+        residential.add('flat');
+        matched.push('flat');
+      }
+      if (/\bbuilder\s*floor\b/i.test(config)) {
+        residential.add('builder-floor');
+        matched.push('builder-floor');
+      }
+      if (/\bvilla\b|\bindependent\s*house\b/i.test(config)) {
+        residential.add('villa');
+        matched.push('villa');
+      }
+      if (/\bserviced\b/i.test(config)) {
+        residential.add('serviced');
+        matched.push('serviced');
+      }
+      if (/\brk\b|\bstudio\b/i.test(config)) {
+        residential.add('1 rk');
+        matched.push('1 rk');
+      }
+      if (/\bfarm\s*house\b/i.test(config)) {
+        residential.add('farm-house');
+        matched.push('farm-house');
+      }
+    }
+
+    if (/\bsco\s*plots?\b/i.test(config)) {
+      commercial.add('sco plots');
+      plots.add('sco plots');
+      matched.push('sco plots');
+    } else if (/\bplot(s)?\b|\bland\b/i.test(config)) {
+      residential.add('plots');
+      plots.add('plots');
+      matched.push('plots');
+    }
+
+    if (/\boffices?\b/i.test(config)) {
+      commercial.add('office');
+      matched.push('office');
+    }
+    if (/\bshops?\b|\bretail\b/i.test(config)) {
+      commercial.add('shops');
+      matched.push('shops');
+    }
+    if (/\bshowrooms?\b/i.test(config)) {
+      commercial.add('showroom');
+      matched.push('showroom');
+    }
+    if (/\bfood\s*courts?\b/i.test(config)) {
+      commercial.add('food court');
+      matched.push('food court');
+    }
+    if (/\bkiosks?\b/i.test(config)) {
+      commercial.add('kiosk');
+      matched.push('kiosk');
+    }
+    if (/\brestaurants?\b/i.test(config)) {
+      commercial.add('restaurant');
+      matched.push('restaurant');
+    }
+
+    if (isNewLaunch) {
+      matched.forEach((k) => newLaunch.add(k));
+    }
+  }
+
+  return {
+    residential: [...residential],
+    commercial: [...commercial],
+    newLaunch: [...newLaunch],
+    plots: [...plots],
+  };
+}
+
 export function mapHeroFilters(cityList = [], projectTypes = []) {
   const locations = [
     'All Locations',
@@ -921,6 +1014,7 @@ export function buildMpfLiveData({
     estimateChips: mapEstimateChips(cityList, allProjects),
     heroLocations: heroFilters.locations,
     heroPropertyTypes: heroFilters.propertyTypes,
+    heroAvailableSubtypes: computeHeroAvailableSubtypes(allProjects),
     testimonials: mapTestimonials(testimonialsRaw),
     socialFeeds: mapSocialFeeds(),
     vaastuVideos: mapVaastuVideos(),
