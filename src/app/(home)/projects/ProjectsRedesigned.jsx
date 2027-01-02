@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { unpackRows } from "@/lib/packRows";
 import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -142,6 +143,8 @@ const FilterSection = ({ title, children, defaultOpen = true }) => {
   );
 };
 
+const EMPTY_PROJECTS = [];
+
 export default function ProjectsRedesigned({
   initialCity = "",
   initialActiveTab = "all",
@@ -155,8 +158,12 @@ export default function ProjectsRedesigned({
   showBreadcrumb = true,
   hubCategory = "",
   lockCity = false,
-  initialProjects = [],
+  initialProjects: packedInitialProjects = EMPTY_PROJECTS,
 } = {}) {
+  const initialProjects = useMemo(
+    () => unpackRows(packedInitialProjects),
+    [packedInitialProjects],
+  );
   const isPropertyTypeLocked =
     initialActiveTab === "commercial" || initialActiveTab === "residential";
 

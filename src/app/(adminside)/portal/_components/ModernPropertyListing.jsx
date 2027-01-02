@@ -788,7 +788,7 @@ export default function ModernPropertyListing({ listingId: propListingId }) {
     const loadCities = async () => {
       setLoadingCities(true);
       try {
-        const response = await axios.get(`${baseUrl}city/all`);
+        const response = await axios.get(`${baseUrl}city/all?includePending=true`);
         // Handle different response formats
         const cityData = response.data?.data || response.data || [];
         setCities(Array.isArray(cityData) ? cityData : []);

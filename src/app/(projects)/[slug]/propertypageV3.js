@@ -1827,14 +1827,14 @@ export default function PropertyV3({
                             className="pd3-faq__icon"
                           />
                         </button>
-                        {isOpen ? (
-                          <div
-                            className="pd3-faq__a"
-                            dangerouslySetInnerHTML={{
-                              __html: sanitizeHtml(f.answer || ""),
-                            }}
-                          />
-                        ) : null}
+                        {/* Always in the HTML so crawlers can read it; hidden until opened. */}
+                        <div
+                          className="pd3-faq__a"
+                          hidden={!isOpen}
+                          dangerouslySetInnerHTML={{
+                            __html: sanitizeHtml(f.answer || ""),
+                          }}
+                        />
                       </div>
                     );
                   })}

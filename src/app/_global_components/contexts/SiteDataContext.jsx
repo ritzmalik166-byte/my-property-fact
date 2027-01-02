@@ -10,6 +10,7 @@ import {
   Suspense,
 } from "react";
 import { useSearchParams, usePathname } from "next/navigation";
+import { unpackRows } from "@/lib/packRows";
 import { projectMatchesCityFilter } from "../cityAliasUtils";
 import { matchesBudgetRangeForProject } from "../projectFilterUtils";
 import {
@@ -105,7 +106,14 @@ function QueryFiltersFromSearchParams({ onFiltersFromUrl }) {
   return null;
 }
 
-export function SiteDataProvider({ children, initialData = null }) {
+export function SiteDataProvider({ children, initialData: packedInitialData = null }) {
+  const initialData = useMemo(
+    () =>
+      packedInitialData
+        ? { ...packedInitialData, cityList: unpackRows(packedInitialData.cityList) }
+        : null,
+    [packedInitialData],
+  );
   const pathname = usePathname() || "/";
   const needsEagerProjectCatalog =
     pathname === "/properties" ||

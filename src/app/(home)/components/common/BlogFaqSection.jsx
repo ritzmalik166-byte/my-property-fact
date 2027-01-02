@@ -59,11 +59,14 @@ export default function BlogFaqSection({
                     </svg>
                   </span>
                 </button>
-                {isOpen && (
-                  <div className="faq-answer" id={`faq-answer-${index}`}>
-                    {item.a}
-                  </div>
-                )}
+                {/* Always in the HTML so crawlers can read it; hidden until opened. */}
+                <div
+                  className="faq-answer"
+                  id={`faq-answer-${index}`}
+                  hidden={!isOpen}
+                >
+                  {item.a}
+                </div>
               </div>
             );
           })}

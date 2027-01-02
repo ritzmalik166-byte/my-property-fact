@@ -3,6 +3,7 @@ import ListingPageSeoContent from "@/app/(home)/components/common/ListingPageSeo
 import HeaderComponent from "@/app/(home)/components/header/headerComponent";
 import NewFooterDesign from "@/app/(home)/components/footer/NewFooterDesign";
 import ProjectsRedesigned from "@/app/(home)/projects/ProjectsRedesigned";
+import { packRows } from "@/lib/packRows";
 import { buildListingProjectsViewConfig } from "@/lib/listingProjectsViewConfig";
 
 export default function MasterBHKProjectsPage({
@@ -33,7 +34,7 @@ export default function MasterBHKProjectsPage({
           breadcrumbLabel={listingView.breadcrumbLabel}
           pageHeading={pageHeading}
           pageIntro={pageIntro}
-          initialProjects={initialProjects}
+          initialProjects={packRows(initialProjects)}
         />
         <ListingPageSeoContent content={listingContent} />
       </main>
@@ -41,7 +42,7 @@ export default function MasterBHKProjectsPage({
         faqItems={faqItems}
         subtitle={`Find answers to common questions about ${title.toLowerCase()} on My Property Fact.`}
       />
-      <NewFooterDesign cityList={cityList} compactTop={true} />
+      <NewFooterDesign cityList={packRows(cityList)} compactTop={true} />
     </>
   );
 }

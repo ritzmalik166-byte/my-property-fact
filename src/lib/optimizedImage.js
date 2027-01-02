@@ -30,6 +30,53 @@ export function resolvePageBannerSrc(image) {
   return DEFAULT_PAGE_BANNER.src;
 }
 
+/**
+ * Rendered widths (device px) an image realistically needs for a `sizes` value:
+ * phones at 2x/3x, tablets at 2x, and desktops at 1x/2x.
+ */
+function getTargetWidths(sizes) {
+  const targets = [];
+  for (const clause of String(sizes).split(",")) {
+    const length = clause.trim().match(/([\d.]+)(px|vw)$/);
+    if (!length) return null;
+    const value = Number(length[1]);
+    const maxWidth = Number(clause.match(/max-width:\s*([\d.]+)px/)?.[1]);
+    if (length[2] === "px") {
+      targets.push(value, value * 2);
+    } else if (maxWidth) {
+      targets.push(...[780, 1290, maxWidth * 2].map((w) => (w * value) / 100));
+    } else {
+      targets.push(...[780, 1290, 1440, 1920, 2880].map((w) => (w * value) / 100));
+    }
+  }
+  return targets;
+}
+
+/**
+ * next/image lists up to 20 widths per image (all of them when `sizes` is px-only),
+ * which was the largest part of our HTML. Keep only the widths browsers would pick.
+ */
+export function pruneSrcSet(srcSet, sizes) {
+  if (!srcSet || !sizes) return srcSet;
+  const candidates = srcSet
+    .split(", ")
+    .map((entry) => ({ entry, width: Number(entry.match(/ (\d+)w$/)?.[1]) }));
+  const targets = getTargetWidths(sizes);
+  if (!targets || candidates.some(({ width }) => !width)) return srcSet;
+
+  const kept = new Set(
+    targets.map(
+      (target) =>
+        candidates.find(({ width }) => width >= target) ||
+        candidates[candidates.length - 1],
+    ),
+  );
+  return candidates
+    .filter((candidate) => kept.has(candidate))
+    .map(({ entry }) => entry)
+    .join(", ");
+}
+
 export function getOptimizedImageProps({
   src,
   width,
@@ -46,7 +93,7 @@ export function getOptimizedImageProps({
     sizes,
     quality,
   });
-  return props;
+  return { ...props, srcSet: pruneSrcSet(props.srcSet, props.sizes) };
 }
 
 const ALLOWED_REMOTE_IMAGE_HOSTS = new Set([
@@ -87,15 +134,7 @@ export function getSafeOptimizedImageProps({
   }
 
   try {
-    const { props } = getImageProps({
-      src: raw,
-      width,
-      height,
-      alt,
-      sizes,
-      quality,
-    });
-    return props;
+    return getOptimizedImageProps({ src: raw, width, height, alt, sizes, quality });
   } catch {
     return { src: raw, width, height, alt };
   }

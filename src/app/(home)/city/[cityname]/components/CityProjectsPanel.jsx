@@ -16,6 +16,7 @@ import {
 import { extractTypesFromProjectConfiguration } from "@/lib/listingFloorValidation";
 import { removeCityMentionsFromQuery } from "@/app/_global_components/cityAliasUtils";
 import { formatListingStatusLabel } from "@/lib/projectCardHelpers";
+import { unpackRows } from "@/lib/packRows";
 import { formatNoidaExtensionText } from "@/lib/slimSiteCatalog";
 import { useSiteHeaderHeight } from "@/hooks/useSiteHeaderHeight";
 import CityFilterSidebar from "./CityFilterSidebar";
@@ -167,10 +168,11 @@ function configurationSortKey(value) {
 
 export default function CityProjectsPanel({
   cityData,
-  projects,
+  projects: packedProjects,
   projectsLoading,
 }) {
   useSiteHeaderHeight();
+  const projects = useMemo(() => unpackRows(packedProjects), [packedProjects]);
   const cityName = formatNoidaExtensionText(cityData?.cityName?.trim()) || "this city";
   const listingsRef = useRef(null);
   const panelRef = useRef(null);

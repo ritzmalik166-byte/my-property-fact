@@ -1,12 +1,12 @@
 import Link from "next/link";
+import { compactRichTextHtml } from "@/lib/compactRichText";
 import { sanitizeCityDescriptionHtml } from "@/lib/cityMonumentImageUrl";
 import { formatNoidaExtensionText } from "@/lib/slimSiteCatalog";
 
 export default function CityGuideSection({ cityData }) {
   const cityName = formatNoidaExtensionText(cityData?.cityName?.trim()) || "City";
-  const description = sanitizeCityDescriptionHtml(
-    cityData?.cityDescription || "",
-    cityName,
+  const description = compactRichTextHtml(
+    sanitizeCityDescriptionHtml(cityData?.cityDescription || "", cityName),
   );
 
   return (

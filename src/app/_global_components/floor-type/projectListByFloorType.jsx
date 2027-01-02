@@ -3,6 +3,7 @@ import ListingPageSeoContent from "@/app/(home)/components/common/ListingPageSeo
 import NewFooterDesign from "@/app/(home)/components/footer/NewFooterDesign";
 import HeaderComponent from "@/app/(home)/components/header/headerComponent";
 import ProjectsRedesigned from "@/app/(home)/projects/ProjectsRedesigned";
+import { packRows } from "@/lib/packRows";
 import { buildListingProjectsViewConfig } from "@/lib/listingProjectsViewConfig";
 
 export default function ProjectListByFloorType({
@@ -38,7 +39,7 @@ export default function ProjectListByFloorType({
           breadcrumbLabel={listingView.breadcrumbLabel}
           pageHeading={pageHeading}
           pageIntro={pageIntro}
-          initialProjects={initialProjects}
+          initialProjects={packRows(initialProjects)}
         />
         <ListingPageSeoContent content={listingContent} />
       </main>
@@ -46,7 +47,7 @@ export default function ProjectListByFloorType({
         faqItems={faqItems}
         subtitle={`Find answers to common questions about ${title.toLowerCase()} on My Property Fact.`}
       />
-      <NewFooterDesign cityList={cityList} compactTop={true} />
+      <NewFooterDesign cityList={packRows(cityList)} compactTop={true} />
     </>
   );
 }

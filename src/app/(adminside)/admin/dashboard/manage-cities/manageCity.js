@@ -66,6 +66,8 @@ function buildCitySaveFormData(formData, monumentImageFile) {
     }
   });
 
+  data.append("isActive", String(formData.isActive !== false));
+
   if (monumentImageFile) {
     data.append("monumentImageFile", monumentImageFile);
   }
@@ -295,6 +297,13 @@ export default function City({ list, stateList }) {
     { field: "cityName", headerName: "City Name", flex: 1 },
     { field: "stateName", headerName: "State", flex: 1 },
     {
+      field: "isActive",
+      headerName: "Main site",
+      width: 110,
+      // Older cities have no value and count as live.
+      valueGetter: (_value, row) => (row?.isActive === false ? "Pending" : "Live"),
+    },
+    {
       field: "monumentImage",
       headerName: "Monument",
       width: 110,
@@ -451,6 +460,21 @@ export default function City({ list, stateList }) {
                 )}
               </div>
             ))}
+
+            <Form.Group className="mb-3" controlId="isActive">
+              <Form.Check
+                type="switch"
+                label="Show this city on the main website"
+                checked={formData.isActive !== false}
+                onChange={(ev) =>
+                  setFormData((prev) => ({ ...prev, isActive: ev.target.checked }))
+                }
+              />
+              <Form.Text className="text-muted">
+                Cities typed by brokers in the portal start switched off. Check the spelling before
+                turning one on.
+              </Form.Text>
+            </Form.Group>
 
             <Form.Group className="mb-3" controlId="monumentImageFile">
               <Form.Label>City monument image</Form.Label>

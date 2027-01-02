@@ -1,11 +1,13 @@
 import { cache } from "react";
 import Providers from "./providers/Providers";
 import { SiteDataProvider } from "./contexts/SiteDataContext";
+import { packRows } from "@/lib/packRows";
 import { fetchSiteMetaFromApi } from "./siteData/fetchSiteDataApi";
 
 const getSiteMetaForRootLayout = cache(async () => {
   try {
-    return await fetchSiteMetaFromApi({ includeBuilders: false });
+    const meta = await fetchSiteMetaFromApi({ includeBuilders: false });
+    return { ...meta, cityList: packRows(meta.cityList) };
   } catch (err) {
     console.error("Server site meta fetch failed:", err);
     return null;

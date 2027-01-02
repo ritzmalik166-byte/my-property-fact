@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
@@ -9,6 +9,7 @@ import { FiYoutube } from "react-icons/fi";
 import { useSiteData } from "@/app/_global_components/contexts/SiteDataContext";
 import FooterCityLinksSection from "./FooterCityLinksSection";
 import AskAiSummary from "./AskAiSummary";
+import { unpackRows } from "@/lib/packRows";
 import { useDeferredStylesheet } from "@/lib/useDeferredStylesheet";
 import { ENABLE_NAVRATRI_THEME } from "@/config/themeFlags";
 import {
@@ -37,11 +38,12 @@ const contentSnapTransition = {
 
 export default function NewFooterDesign({
   compactTop = false,
-  cityList: cityListProp,
+  cityList: packedCityList,
 }) {
   useDeferredStylesheet(() => import("./newfooter.css"));
   const reduceMotion = useReducedMotion();
   const { cityList: contextCityList = [] } = useSiteData();
+  const cityListProp = useMemo(() => unpackRows(packedCityList), [packedCityList]);
   const cityList = cityListProp ?? contextCityList;
   const footerRef = useRef(null);
   const pathname = usePathname();

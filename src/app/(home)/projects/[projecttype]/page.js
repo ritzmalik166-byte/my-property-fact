@@ -10,6 +10,7 @@ import { slimProjectForCard } from "@/lib/slimProjectListing";
 import { LoadingSpinner } from "@/app/_global_components/LoadingSpinner";
 import PropertyPage from "./propertypage";
 import ProjectsRedesigned from "../ProjectsRedesigned";
+import { packRows } from "@/lib/packRows";
 import CommonHeaderBanner from "../../components/common/commonheaderbanner";
 import ListingPageSeoContent from "../../components/common/ListingPageSeoContent";
 import {
@@ -108,7 +109,7 @@ function RedesignedProjectTypePage({
         {...config}
         pageHeading={pageHeading}
         pageIntro={pageIntro}
-        initialProjects={initialProjects}
+        initialProjects={packRows(initialProjects)}
       />
       <ListingPageSeoContent content={listingContent} />
     </main>
