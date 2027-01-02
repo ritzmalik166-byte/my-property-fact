@@ -19,6 +19,14 @@ const CommonPopUpform = dynamic(
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
+const CATEGORY_TABS = ["All Properties", "Residences", "Commercial"];
+
+function matchesCategoryTab(property, tab) {
+  if (tab === "All Properties") return true;
+  const isCommercial = /commercial/i.test(property.listingType || "");
+  return tab === "Commercial" ? isCommercial : !isCommercial;
+}
+
 export default function Properties({
   initialProperties = [],
   initialLoadError = null,
@@ -416,6 +424,8 @@ export default function Properties({
   // Filter and sort logic
   const filteredAndSortedProperties = useMemo(() => {
     let filtered = enhancedProperties.filter((property) => {
+      if (!matchesCategoryTab(property, activeTab)) return false;
+
       // Budget filter
       // const minBudget = parseBudget(budgetMin);
       // const maxBudget = parseBudget(budgetMax);
@@ -583,6 +593,7 @@ export default function Properties({
 
     return sorted;
   }, [
+    activeTab,
     budgetMin,
     budgetMax,
     selectedPropertyTypes,
@@ -603,6 +614,17 @@ export default function Properties({
     sortBy,
     enhancedProperties,
   ]);
+
+  const tabCounts = useMemo(
+    () =>
+      Object.fromEntries(
+        CATEGORY_TABS.map((tab) => [
+          tab,
+          enhancedProperties.filter((p) => matchesCategoryTab(p, tab)).length,
+        ]),
+      ),
+    [enhancedProperties],
+  );
 
   // Compute applied filters for display
   const appliedFilters = useMemo(() => {
@@ -697,6 +719,7 @@ export default function Properties({
     setAreaMax("");
     setSelectedPropertyTypes([]);
     setSelectedBedrooms([]);
+    setActiveTab("All Properties");
     setSelectedConstructionStatuses([]);
     setSelectedListingTypes([]);
     setSelectedSubTypes([]);
@@ -795,50 +818,42 @@ export default function Properties({
       {/* Breadcrumbs and Tabs Section */}
       <div className="container-fluid bg-white properties-header-section">
         <div className="container">
-          {/* Breadcrumbs Row with Title */}
+          <nav aria-label="breadcrumb" className="properties-breadcrumb">
+            <Link title="Home" href="/" className="breadcrumb-link">
+              Home
+            </Link>
+            <span className="breadcrumb-separator">/</span>
+            <span className="breadcrumb-active">{breadcrumbLabel}</span>
+          </nav>
           <div className="properties-header-row">
-            <div className="properties-breadcrumb">
-              <nav aria-label="breadcrumb">
-                <div className="d-flex align-items-center gap-2">
-                  <Link title="Home" href="/" className="breadcrumb-link">
-                    Home
-                  </Link>
-                  <span className="breadcrumb-separator">/</span>
-                  <span className="breadcrumb-active">{breadcrumbLabel}</span>
-                </div>
-              </nav>
+            <div>
+              <h1 className="properties-page-title">
+                {dynamicHeading || "Properties"}
+              </h1>
+              <p className="properties-page-subtitle">
+                Verified homes and commercial spaces from owners and brokers
+              </p>
             </div>
-            <h1 className="properties-page-title">
-              {dynamicHeading || "Properties"}
-            </h1>
-          </div>
 
-          {/* Property Category Tabs */}
-          <div className="properties-category-tabs">
-            {/* <button
-              className={`category-tab ${activeTab === "All Properties" ? "active" : ""}`}
-              onClick={() => setActiveTab("All Properties")}
-              aria-label="View All Properties"
+            {/* Property Category Tabs */}
+            <div
+              className="properties-category-tabs"
+              role="group"
+              aria-label="Property category"
             >
-              All Properties{" "}
-              <span className="tab-count">
-                ({filteredAndSortedProperties.length})
-              </span>
-            </button> */}
-            <button
-              className={`category-tab ${activeTab === "Residences" ? "active" : ""}`}
-              onClick={() => setActiveTab("Residences")}
-              aria-label="View Residences"
-            >
-              Residences
-            </button>
-            <button
-              className={`category-tab ${activeTab === "Commercial" ? "active" : ""}`}
-              onClick={() => setActiveTab("Commercial")}
-              aria-label="View Commercial"
-            >
-              Commercial
-            </button>
+              {CATEGORY_TABS.map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  className={`category-tab ${activeTab === tab ? "active" : ""}`}
+                  aria-pressed={activeTab === tab}
+                  onClick={() => setActiveTab(tab)}
+                >
+                  {tab === "All Properties" ? "All" : tab}
+                  <span className="tab-count">{tabCounts[tab]}</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -850,8 +865,13 @@ export default function Properties({
             {/* Mobile Filter & Sort Row - Only visible on mobile/tablet */}
             <div className="col-12 properties-mobile-controls-wrapper">
               <div className="properties-mobile-controls">
+                <p className="properties-result-count">
+                  <strong>{filteredAndSortedProperties.length}</strong>{" "}
+                  {filteredAndSortedProperties.length === 1 ? "property" : "properties"}
+                </p>
                 <button
                   className="properties-mobile-filter-btn"
+                  aria-label="Filters"
                   onClick={toggleMobileFilter}
                 >
                   <img
@@ -880,7 +900,7 @@ export default function Properties({
                       }
                     >
                       <span className="custom-sort-value">
-                        {sortBy || "Select"}
+                        {sortBy || "Relevance"}
                       </span>
                       <svg
                         className={`custom-sort-arrow ${isMobileSortDropdownOpen ? "rotated" : ""}`}
@@ -1928,17 +1948,14 @@ export default function Properties({
             </div>
 
             {/* Main Content - Property Listings */}
-            <div className="col-lg-9">
+            <div className="col-lg-9 properties-main-col">
               {/* Properties Header */}
               <div className="properties-list-header">
                 <div className="properties-list-header-left">
                   <h2 className="properties-list-title">
-                    {filteredAndSortedProperties.length} results |{" "}
-                    {dynamicHeading || "Properties"}
+                    <strong>{filteredAndSortedProperties.length}</strong>{" "}
+                    {filteredAndSortedProperties.length === 1 ? "property" : "properties"} found
                   </h2>
-                  <p className="properties-list-subtitle">
-                    Find your perfect property from our curated listings
-                  </p>
                 </div>
                 <div
                   className="properties-list-header-right"
@@ -1951,7 +1968,7 @@ export default function Properties({
                       onClick={() => setIsSortDropdownOpen(!isSortDropdownOpen)}
                     >
                       <span className="custom-sort-value">
-                        {sortBy || "Select"}
+                        {sortBy || "Relevance"}
                       </span>
                       <svg
                         className={`custom-sort-arrow ${isSortDropdownOpen ? "rotated" : ""}`}
@@ -2096,6 +2113,13 @@ export default function Properties({
                           </div>
                           <div className="property-top-right-badges">
                             <button
+                              type="button"
+                              aria-label={
+                                likedProperties.includes(property.id)
+                                  ? "Remove from liked"
+                                  : "Like this property"
+                              }
+                              aria-pressed={likedProperties.includes(property.id)}
                               className={`property-like-btn ${likedProperties.includes(property.id) ? "liked" : ""}`}
                               onClick={(e) => {
                                 e.preventDefault();
@@ -2127,29 +2151,26 @@ export default function Properties({
                                 </svg>
                               )}
                             </button>
-                            {property.imageCount > 0 && (
-                              <div className="new-photo-count">
-                                {property.imageCount}+ Photos
-                              </div>
-                            )}
                           </div>
+                          {property.imageCount > 0 && (
+                            <div className="new-photo-count">
+                              {property.imageCount}{" "}
+                              {property.imageCount === 1 ? "photo" : "photos"}
+                            </div>
+                          )}
                         </div>
                       </Link>
 
                       {/* Property Info */}
                       <div className="property-card-content">
-                        {/* Posted Date - Below Image */}
-                        {property.postedDate && (
-                          <div className="new-posted-date-below">
-                            <img
-                              src="/icon/calendar.svg"
-                              alt="Posted" title="Posted"
-                              width={14}
-                              height={14}
-                            />
-                            <span>Posted: {property.postedDate}</span>
-                          </div>
-                        )}
+                        <div className="property-card-price">
+                          <div className="price-main">{property.price}</div>
+                          {property.pricePerSqft && (
+                            <div className="price-per-sqft">
+                              {property.pricePerSqft}
+                            </div>
+                          )}
+                        </div>
 
                         {/* Title */}
                         <Link
@@ -2183,7 +2204,7 @@ export default function Properties({
                               height={18}
                             />
                             <div className="stat-info">
-                              <div className="stat-label">CARPET AREA</div>
+                              <div className="stat-label">Carpet area</div>
                               <div className="stat-value">
                                 {property.area
                                   ? `${property.area.toLocaleString("en-IN")} sq ft`
@@ -2228,55 +2249,23 @@ export default function Properties({
                           </div>
                         </div>
 
-                        {/* Property Details and Price */}
-                        <div className="property-details-footer">
-                          <div className="property-detail-items-inline">
-                            <div className="detail-item-inline">
-                              <span className="detail-label-inline">
-                                STATUS:
-                              </span>
-                              <span
-                                className={`status-badge ${property.status === "Ready to Move" || property.status === "Ready" ? "status-ready-badge" : ""} ${property.status === "Under-Construction" || property.status === "Under Construction" ? "status-under-construction-badge" : ""}`}
-                              >
-                                {property.status || "-"}
-                              </span>
-                            </div>
-                            <div className="detail-item-inline">
-                              <span className="detail-label-inline">
-                                TRANSACTION:
-                              </span>
-                              <span className="detail-value-inline">
-                                {property.transaction || "-"}
-                              </span>
-                            </div>
-                            <div className="detail-item-inline">
-                              <span className="detail-label-inline">TYPE:</span>
-                              <span className="detail-value-inline">
-                                {property.listingType || "-"}
-                              </span>
-                            </div>
-                            {property.facing && (
-                              <div className="detail-item-inline">
-                                <span className="detail-label-inline">
-                                  FACING:
-                                </span>
-                                <span className="detail-value-inline">
-                                  {property.facing || "-"}
-                                </span>
-                              </div>
-                            )}
-                          </div>
+                        <ul className="property-card-tags">
+                          {[
+                            property.status,
+                            property.listingType,
+                            property.facing && `${property.facing} facing`,
+                          ]
+                            .filter(Boolean)
+                            .map((tag) => (
+                              <li key={tag}>{tag}</li>
+                            ))}
+                        </ul>
 
-                          {/* Price on Right */}
-                          <div className="property-card-price">
-                            <div className="price-main">{property.price}</div>
-                            {property.pricePerSqft && (
-                              <div className="price-per-sqft">
-                                {property.pricePerSqft}
-                              </div>
-                            )}
+                        {property.postedDate && (
+                          <div className="new-posted-date-below">
+                            Posted {property.postedDate}
                           </div>
-                        </div>
+                        )}
 
                         {/* Actions: Enquiry & View Details */}
                         <div className="property-card-actions">
@@ -2285,7 +2274,7 @@ export default function Properties({
                             className="enquire-btn"
                             onClick={(e) => handleOpenEnquiry(e, property)}
                           >
-                            Enquiry
+                            Enquire
                           </button>
                           <Link
                             href={`/properties/${property.slug || property.id}`}
